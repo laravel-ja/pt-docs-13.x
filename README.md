@@ -9,34 +9,29 @@ This is a Portuguese translation repository for the Laravel 13.x official docume
 > a documentação oficial existe apenas em inglês. Por isso, **não chame a tradução para português de “documentação oficial”**.
 > Use termos adequados, como “documentação em português” ou “tradução para o português”.
 
-## Notas de operação (relação com a versão em japonês)
+## Notas de operação
 
-- O texto original é atualizado **no mesmo momento** que na versão em japonês (`laravel-ja/ja-docs-13.x`). Para evitar divergências de versão do original, ao copiar para o repositório de geração (readouble2027) é verificada a igualdade do hash de `original-en/` entre os dois repositórios.
+- O texto original é mantido sincronizado com a documentação oficial mais recente e com as demais traduções mantidas pelo projeto, para que nenhuma versão fique desatualizada em relação às outras.
 - A grafia é padronizada para o **português do Brasil (pt-BR)**.
 - É mantida a correspondência linha a linha (1 linha = 1 linha) entre `original-en/` e `translation-pt/` (mesmo número de linhas e mesma estrutura). Linhas de código, entre outras, permanecem em inglês.
-- Para atualizações do original (menores), use `do-version-up translation-pt`; para migração entre versões principais, use `scripts/generate-en-pt-translate-sed` → `scripts/apply-sed-for-same-name` (os detalhes dos procedimentos estão em `FEATURE_PLAN.md` §F2.4-1〜3 do readouble2027).
 
 ## Pedido de patrocínio
 
-Em janeiro de 2022, foi detectado um agravamento da minha doença cardíaca — sou Kawase, responsável pessoalmente por este projeto de tradução. Até então, conseguia me manter com a receita de publicidade do readouble.com, mas, com as despesas médicas decorrentes das consultas constantes, não conseguirei mais continuar a tradução somente com isso. Por essa razão, procuro pessoas dispostas a apoiar financeiramente o projeto, seja como indivíduos ou como empresas.
+Este projeto de tradução é mantido pessoalmente por uma única pessoa, com os custos cobertos pela receita de publicidade do readouble.com. Para poder continuar o trabalho de tradução de forma sustentável, conto com o apoio financeiro de pessoas e empresas dispostas a patrocinar o projeto.
 
-Você pode apoiar como pessoa física pelo GitHub Sponsors ou pelo PayPal:
+Você pode apoiar pelo GitHub Sponsors ou pelo PayPal:
 
 * Apoio pelo GitHub Sponsors
 
 <https://github.com/sponsors/HiroKws>
 
-Interface em inglês. Há duas formas de apoio: mensal ou pagamento único. Escolha o valor que puder, sem compromisso.
-
-É uma plataforma do GitHub para apoiar colaboradores de código aberto. A tela mostra a quais projetos você está apoiando e o valor, mas não é possível saber se o apoio foi feito por um patrocinador ou de forma avulsa.
+Há duas modalidades: apoio mensal ou pagamento único. Você pode escolher o valor que quiser, sem compromisso. O GitHub Sponsors é a plataforma do GitHub para apoiar colaboradores de código aberto em todo o mundo.
 
 * Apoio pelo PayPal
 
 <https://paypal.me/hirokws>
 
-Apresentar somente o GitHub, cuja interface é em inglês, seria incoerente já que o objetivo deste projeto é oferecer tradução para quem não domina o inglês. Por isso, procurei uma forma de doação em japonês. Segundo o PayPal, a interface exibida é decidida com base nas configurações do navegador do usuário; portanto, se você quiser doar pela interface em japonês, acesse pelo link acima. O antigo botão “Donate” não está mais disponível, então a doação deve ser feita como “envio de dinheiro entre pessoas”.
-
-> Até a versão 11 deste README, estava previsto publicar os nomes dos apoiadores no README, mas, como o GitHub Sponsors deixou de exibir detalhes completos, incluindo encerramento do suporte de segurança, e o PayPal também não informa quem fez a doação de forma avulsa, não é possível distinguir essas doações. Por isso, essa publicação foi abandonada. Pedimos desculpas.
+A interface do PayPal é exibida no idioma do seu navegador. O antigo botão “Donate” não está mais disponível, portanto a doação deve ser feita como “envio de dinheiro entre pessoas”.
 
 ### Para relatar erros de tradução, typos etc.
 
