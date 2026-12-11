@@ -1,66 +1,64 @@
-# Laravel13.x公式ドキュメント翻訳リポジトリ（ポルトガル語版）
+# Repositório de tradução para português da documentação oficial do Laravel 13.x
 
-このリポジトリはPHP Webアプリフレームワーク、Laravel13.xの公式英文ドキュメントをポルトガル語へ翻訳しています。ドキュメントはreadouble.comでも、公開する予定です。
+Este repositório traduz para o português a documentação oficial em inglês do Laravel 13.x. A documentação também está prevista para ser publicada em readouble.com.
 
-This is a Portuguese translation repository for Laravel 13.x official documentations.
+This is a Portuguese translation repository for the Laravel 13.x official documentation.
 
-> 注意：Laravel開発者のTaylor Otwell氏は、英語のネイティプスピーカーです。英語しか理解できません。
-> 自分の理解できないものには責任が持てないと言う理由から、
-> 公式ドキュメントは英語のみです。そのため、**ポルトガル語翻訳を「公式」と呼ばないでください**。
-> 「ポルトガル語ドキュメント」「ポルトガル語翻訳ドキュメント」など適切にお呼びください。
+> Observação: Taylor Otwell, desenvolvedor do Laravel, é falante nativo de inglês e só entende inglês.
+> Como ele afirma não poder se responsabilizar pelo que não entende,
+> a documentação oficial existe apenas em inglês. Por isso, **não chame a tradução para português de “documentação oficial”**.
+> Use termos adequados, como “documentação em português” ou “tradução para o português”.
 
-## 運用メモ（日本語版との関係）
+## Notas de operação (relação com a versão em japonês)
 
-- 原文は日本語版（`laravel-ja/ja-docs-13.x`）と**同じタイミング**で更新します。原文の版がずれないよう、生成リポジトリ（readouble2027）へコピーする時に両リポジトリの `original-en/` のハッシュ一致を照合します。
-- 表記は**ブラジル向け（pt-BR）**で統一します。
-- 1行＝1行の行合わせ（`original-en/` と `translation-pt/` で同行数・同構造）を保ちます。コード行などは英語のままです。
-- 原文の更新（マイナー）は `do-version-up translation-pt`、メジャー移行時の流用は `scripts/generate-en-pt-translate-sed` → `scripts/apply-sed-for-same-name` を使います（手順の詳細は readouble2027 の `FEATURE_PLAN.md` §F2.4-1〜3）。
+- O texto original é atualizado **no mesmo momento** que na versão em japonês (`laravel-ja/ja-docs-13.x`). Para evitar divergências de versão do original, ao copiar para o repositório de geração (readouble2027) é verificada a igualdade do hash de `original-en/` entre os dois repositórios.
+- A grafia é padronizada para o **português do Brasil (pt-BR)**.
+- É mantida a correspondência linha a linha (1 linha = 1 linha) entre `original-en/` e `translation-pt/` (mesmo número de linhas e mesma estrutura). Linhas de código, entre outras, permanecem em inglês.
+- Para atualizações do original (menores), use `do-version-up translation-pt`; para migração entre versões principais, use `scripts/generate-en-pt-translate-sed` → `scripts/apply-sed-for-same-name` (os detalhes dos procedimentos estão em `FEATURE_PLAN.md` §F2.4-1〜3 do readouble2027).
 
-## スポンサー募集のお願い
+## Pedido de patrocínio
 
-お願い：２０２２年１月、この翻訳プロジェクトを個人で進めている私、川瀬は持病の心臓病が悪化しました。今まではreadouble.comの広告収入でなんとかやりくりして生活してきましたが、今後通院するとなると、今のままでは生活できず、翻訳を継続できません。そこで、金銭面でサポートしていただける方を個人・会社・団体で求めています。
+Em janeiro de 2022, foi detectado um agravamento da minha doença cardíaca — sou Kawase, responsável pessoalmente por este projeto de tradução. Até então, conseguia me manter com a receita de publicidade do readouble.com, mas, com as despesas médicas decorrentes das consultas constantes, não conseguirei mais continuar a tradução somente com isso. Por essa razão, procuro pessoas dispostas a apoiar financeiramente o projeto, seja como indivíduos ou como empresas.
 
-個人でサポートしていただける方は、GitHub SponsorsかPayPalでの支援をお願いします。
+Você pode apoiar como pessoa física pelo GitHub Sponsors ou pelo PayPal:
 
-* GitHub Sponsorsでの支援
+* Apoio pelo GitHub Sponsors
 
 <https://github.com/sponsors/HiroKws>
 
-英語のUIです。毎月の支援と一回限りの支援の２つを用意しています。金額は負担にならない額を自由にお決めください。
+Interface em inglês. Há duas formas de apoio: mensal ou pagamento único. Escolha o valor que puder, sem compromisso.
 
-GitHubがオープンソース貢献者を支援する方々を金銭面で支援するために作ったプラットフォームです。GitHub画面で支援していただいたかたにSponsor表示が付き、その旨が通知されます。
+É uma plataforma do GitHub para apoiar colaboradores de código aberto. A tela mostra a quais projetos você está apoiando e o valor, mas não é possível saber se o apoio foi feito por um patrocinador ou de forma avulsa.
 
-* PayPalでの支援
+* Apoio pelo PayPal
 
 <https://paypal.me/hirokws>
 
-英語が苦手な方に役立てていただくための翻訳を提供しているのに、英語UIだけしか用意していないGitHubだけを紹介するのは筋が悪いので、日本語での寄付方法を探しました。PayPalではブラウザなどの設定をもとに表示言語を決めているとサポートが回答してますので、日本語UIから寄付してくださる方は、こちらをご利用ください。昔のような「寄付」ボタンはもう提供されていませんが、寄付は「個人間送金」で可能です。
+Apresentar somente o GitHub, cuja interface é em inglês, seria incoerente já que o objetivo deste projeto é oferecer tradução para quem não domina o inglês. Por isso, procurei uma forma de doação em japonês. Segundo o PayPal, a interface exibida é decidida com base nas configurações do navegador do usuário; portanto, se você quiser doar pela interface em japonês, acesse pelo link acima. O antigo botão “Donate” não está mais disponível, então a doação deve ser feita como “envio de dinheiro entre pessoas”.
 
-表示されるページの右下「送信」（「送金」の間違いと思われる）を押すと、自由に金額が設定できます。
+> Até a versão 11 deste README, estava previsto publicar os nomes dos apoiadores no README, mas, como o GitHub Sponsors deixou de exibir detalhes completos, incluindo encerramento do suporte de segurança, e o PayPal também não informa quem fez a doação de forma avulsa, não é possível distinguir essas doações. Por isso, essa publicação foi abandonada. Pedimos desculpas.
 
-> 11までのreadmeで、寄付いただいた方のお名前過ニックネームを掲載すると記載しておりましたが、Sponsorsでは当初可能であった寄付額の詳細が取得できなくなり、またPaypalでは寄付の記載がないため、他の送金と判別できなく、結果断念したしました。申し訳ございません。
+### Para relatar erros de tradução, typos etc.
 
-### 誤訳／タイポなどの報告
+> Por gentileza, não faça relatos enquanto a tradução não estiver concluída.
 
-> 翻訳完了するまでは、報告はご遠慮ください。
+* Ao relatar erros de tradução, typos, partes não traduzidas etc., inclua as seguintes informações:
+    * A página (capítulo): URL do GitHub ou do readouble.com, título da página (“Filas”, “Autenticação”) etc. O formato não importa, desde que a página seja identificável. (Não é necessário colar um link com número de linha, pois isso dá mais trabalho para o relato.)
+    * O texto em português incorreto e, se possível, sua sugestão de texto correto (encontre o trecho por meio de busca no editor.)
+* Para inconsistências de terminologia técnica, a busca é feita em todo o projeto, então não é necessário indicar a página. Para outras variações de grafia, indique a página correspondente. (Variações de expressão não podem ser corrigidas de uma só vez; serão ajustadas aos poucos, conforme forem percebidas.)
+* Este repositório gerencia apenas a tradução para português da versão 13.x. Informações sobre a versão em português publicada no readouble.com serão divulgadas posteriormente.
 
-* 誤訳やタイポ、未翻訳部分などを報告する場合、以下の内容を含めてください。
-    * ページ（章）：GitHubのリポジトリやreadouble.comのURL、もしくはページのタイトル（「キュー」、「認証」）など。ページの特定が容易であれば形式はかまいません。（報告に手間がかかるので、行番号を含めたリンクをわざわざ張る必要はありません。）
-    * 問題のあるポルトガル語文、および正しいと思われるポルトガル語文（エディターで検索して該当箇所を見つけます。）
-* 専門用語（訳語）の不統一に関しては、プロジェクト全体を検索しますので、特定のページを指定する必要はありません。それ以外の表記揺れに関しては、該当ページがわかるようにしてください。（表現上の揺れなどは、一度に変更できません。少しづつ、気がついた時点で修正します。）
-* このリポジトリでは13.xの翻訳ポルトガル語のみ管理しています。readouble.comで公開しているポルトガル語版の情報は、後日公開します。
+#### Para relatar por issue
 
-#### issueで報告する場合
+Relatar por Issue é a forma mais simples.
 
-Issueで報告していただくのが、一番簡単です。
+Clique em “New issue” na página <https://github.com/laravel-ja/pt-docs-13.x/issues> e envie seu relato.
 
-<https://github.com/laravel-ja/pt-docs-13.x/issues>のページで、"New issue"ボタンをクリックし、issueを発行してご報告ください。
+> A documentação de pacotes de terceiros incorporados, como o Cashier-mollie, não está incluída nem no original em inglês nem neste repositório de tradução. Como o número de usuários dessa documentação é pequeno, em princípio não traduzimos documentação de pacotes de terceiros, como a do mollie.
 
-> 2ndパーティーパッケージとして取り入れられたCashier-mollieのドキュメントは、オリジナル英語並びに本翻訳リポジトリに含まれていません。そもそもCashierのドキュメント利用者は少ないため、mollieドキュメントなど3rdパーティパッケージの説明は原則翻訳しません。
+#### Para relatar por pull request
 
-#### プルリクエストで報告する場合
-
-* translation-ptディレクトリ下のポルトガル語翻訳Markdownファイルのみを変更してください。それ以外のファイルは変更しないでください。
-* 翻訳対象となるバージョンの原文は、original-enディレクトリ下にあります。Laravelのドキュメントリポの最新版ではないことに注意してください。
-* ディレクトリ／ファイル構造を変更しないでください。
-* 原文と翻訳の文章構造は一致させてください。原文と翻訳は、空行・タイトル行など行ごとの構造を同一に保っています。これにより、翻訳が原文のどの箇所であるかを簡単に見つけることができます。また、原文の変更を翻訳へ反映させる処理を自動化するにも役立てています。
+* Altere somente os arquivos Markdown de tradução em português na pasta translation-pt. Não altere outros arquivos.
+* O original da versão traduzida está na pasta original-en. Observe que ele não é a versão mais recente do repositório de documentação do Laravel.
+* Não altere a estrutura de pastas/arquivos.
+* Mantenha a estrutura do texto idêntica à do original. Original e tradução mantêm exatamente a mesma estrutura linha a linha (linhas em branco, títulos etc.). Isso facilita encontrar a qual parte do original cada trecho traduzido corresponde e também ajuda a automatizar a aplicação das alterações do original à tradução.
