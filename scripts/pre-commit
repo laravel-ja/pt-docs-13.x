@@ -1,0 +1,36 @@
+#!/bin/bash
+
+# コミット前のファイル構造と内容の整合性確認スクリプト
+# ポルトガル語版（pt-docs-13.x）用。日本語版 scripts/pre-commit の同型。
+
+# オリジナル英文とポルトガル語訳のファイル構成が等しいことを確認
+
+en="$(ls original-en | tr -d [:cntrl:][:space:])"
+pt="$(ls translation-pt | tr -d [:cntrl:][:space:])"
+
+if [ "${en}" != "${pt}" ]
+then
+    echo "英葡ディレクトリ中に存在する、Markdownファイルの構成が異なっています。"
+    diff <(ls original-en) <(ls translation-pt)
+    exit 1
+fi
+
+# 各ファイルの文章構造を比較
+
+for i in $(ls original-en)
+do
+  en=$(awk -f scripts/structure-to-string.awk "original-en/${i}")
+  pt=$(awk -f scripts/structure-to-string.awk "translation-pt/${i}")
+
+  if [ "${en}" != "${pt}" ]
+  then
+    echo 英葡ファイルの構造が一致しません "${i}"
+    diff <(echo "${en}") <(echo "${pt}")
+    awk -v en="${en}" -v pt="${pt}" -e 'BEGIN {error_line=0; for (i=8; i<=length(en); i++){ if (substr(en,i,1)!= substr(pt,i,1)) {print i-5 "行目が一致しません。英語ファイル：" substr(en,i,1), "ポルトガル語ファイル：" substr(pt,i,1); if(error_line++ > 10) exit;}; } }'
+    exit 1
+fi
+done
+
+# 用語の不統一を調べる
+
+bash scripts/check-synonyms.sh
