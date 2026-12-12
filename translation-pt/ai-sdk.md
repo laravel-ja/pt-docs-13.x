@@ -75,13 +75,13 @@ Você pode instalar o Laravel AI SDK via Composer:
 composer require laravel/ai
 ```
 
-Em seguida, você deve publicar os arquivos de configuração e de migration do AI SDK usando o comando Artisan `vendor:publish`:
+Em seguida, você deve publicar os arquivos de configuração e de migração do AI SDK usando o comando Artisan `vendor:publish`:
 
 ```shell
 php artisan vendor:publish --provider="Laravel\Ai\AiServiceProvider"
 ```
 
-Por fim, você deve executar as migrations do banco de dados da sua aplicação. Isso criará as tabelas `agent_conversations` e `agent_conversation_messages` que o AI SDK usa para alimentar seu armazenamento de conversas:
+Por fim, você deve executar as migrações do banco de dados da sua aplicação. Isso criará as tabelas `agent_conversations` e `agent_conversation_messages` usadas pelo AI SDK para armazenar as conversas:
 
 ```shell
 php artisan migrate
@@ -516,7 +516,7 @@ Agentes que implementam a interface `Conversational` carregam seu próprio hist�
 <a name="remembering-conversations"></a>
 #### Lembrando Conversas
 
-> **Aviso:** Antes de usar a trait `RemembersConversations`, você deve publicar e executar as migrations do AI SDK usando o comando Artisan `vendor:publish`. Essas migrations criarão as tabelas necessárias no banco de dados para armazenar as conversas.
+> **Aviso:** Antes de usar a trait `RemembersConversations`, você deve publicar e executar as migrações do AI SDK usando o comando Artisan `vendor:publish`. Essas migrações criarão as tabelas necessárias no banco de dados para armazenar as conversas.
 
 Se você quiser que o Laravel armazene e recupere automaticamente o histórico de conversas do seu agente, você pode usar a trait `RemembersConversations`. Essa trait fornece uma maneira simples de persistir mensagens da conversa no banco de dados sem implementar manualmente a interface `Conversational`:
 
@@ -615,7 +615,7 @@ $response = (new SalesCoach)
 
 A classe morph e a chave primária do participante são armazenadas junto com a conversa. Portanto, models de tipos diferentes que têm a mesma chave primária, como `User` ID `1` e `Team` ID `1`, têm históricos de conversa separados. O método `forUser` é um alias de `forParticipant`.
 
-Você pode continuar a conversa mais recente do participante com o agente usando o método `continueLastConversation`. As conversas são delimitadas ao agente, portanto, somente conversas das quais o agente participou serão continuadas:
+Você pode continuar a conversa mais recente do participante com o agente usando o método `continueLastConversation`. As conversas têm escopo restrito ao agente, portanto, somente conversas das quais o agente participou serão continuadas:
 
 ```php
 $response = (new SalesCoach)
@@ -631,7 +631,7 @@ $response = (new SalesCoach)
     ->prompt('Tell me more about that.');
 ```
 
-A trait `HasConversations` pode ser adicionada a qualquer model Eloquent que participe de conversas. O relacionamento `conversations` resultante é um relacionamento polimórfico delimitado ao tipo e à chave primária desse model. Você também pode acessar o participante que possui uma conversa por meio do seu relacionamento inverso:
+A trait `HasConversations` pode ser adicionada a qualquer model Eloquent que participe de conversas. O relacionamento `conversations` resultante é um relacionamento polimórfico com escopo no tipo e na chave primária desse model. Você também pode acessar o participante que possui uma conversa por meio do seu relacionamento inverso:
 
 ```php
 $conversations = $team->conversations;
@@ -670,7 +670,7 @@ foreach ($messages as $message) {
 }
 ```
 
-Cada turno, que consiste em um prompt do usuário e a resposta do assistente, é armazenado como uma lista de etapas. Uma etapa é uma única requisição ao provider, portanto, um turno em que o modelo chama ferramentas conterá várias etapas. Cada resultado de ferramenta é registrado na chamada de ferramenta que o produziu. Os métodos `toolCalls`, `providerToolCalls` e `toolResults` achatam essas etapas em ordem, para que você não precise percorrê-las manualmente:
+Cada turno, que consiste em um prompt do usuário e na resposta do assistente, é armazenado como uma lista de etapas. Uma etapa é uma única requisição ao provider, portanto, um turno em que o modelo chama ferramentas conterá várias etapas. Cada resultado de ferramenta é registrado na chamada de ferramenta que o produziu. Os métodos `toolCalls`, `providerToolCalls` e `toolResults` achatam essas etapas em ordem, para que você não precise percorrê-las manualmente:
 
 ```php
 $message->steps;
@@ -1055,7 +1055,7 @@ Echo.channel('channel-name')
 ```
 
 <a name="skipping-oversized-events"></a>
-#### Ignorando Eventos de Grande Porte
+#### Ignorando Eventos de Tamanho Excessivo
 
 Algumas plataformas de broadcasting limitam mensagens WebSocket a aproximadamente 10 KB. Eventos de stream com muitos dados, como grandes resultados de ferramentas, podem exceder esse limite e fazer o broadcasting falhar. Você pode excluir tipos de evento específicos do broadcasting usando o atributo `WithoutBroadcasting`:
 
@@ -1085,7 +1085,7 @@ Os eventos excluídos nunca são transmitidos por broadcasting, mas ainda são p
 <a name="queueing"></a>
 ### Enfileiramento
 
-Usando o método `queue` de um agente, você pode enviar um prompt ao agente, mas permitir que ele processe a resposta em segundo plano, mantendo a sua aplicação rápida e responsiva. Os métodos `then` e `catch` podem ser usados para registrar closures que serão invocadas quando uma resposta estiver disponível ou se ocorrer uma exceção:
+Usando o método `queue` de um agente, você pode enviar um prompt ao agente e permitir que ele processe a resposta em segundo plano, sem deixar de manter sua aplicação rápida e responsiva. Os métodos `then` e `catch` podem ser usados para registrar closures que serão invocadas quando uma resposta estiver disponível ou se ocorrer uma exceção:
 
 ```php
 use Illuminate\Http\Request;
@@ -1217,7 +1217,7 @@ Quando a validação falha, as mensagens de validação são retornadas ao model
 <a name="repairing-tool-calls"></a>
 #### Reparando Chamadas de Ferramentas
 
-Use o atributo `RepairToolCalls` para permitir que um agente se recupere quando um modelo chama uma ferramenta local desconhecida. O Laravel retorna a chamada com falha ao modelo com os nomes das ferramentas locais disponíveis, permitindo que ele corrija a chamada:
+Use o atributo `RepairToolCalls` para permitir que um agente se recupere quando um modelo chama uma ferramenta local desconhecida. O Laravel devolve ao modelo a chamada que falhou, junto com os nomes das ferramentas locais disponíveis, permitindo que ele a corrija:
 
 ```php
 use Laravel\Ai\Attributes\RepairToolCalls;
@@ -1239,7 +1239,7 @@ Quando o Laravel deriva o número máximo de etapas automaticamente, esse atribu
 <a name="handling-tool-failures"></a>
 #### Tratando Falhas de Ferramentas
 
-Quando uma ferramenta lança uma exceção, a execução do agente continua. A exceção é reportada ao manipulador de exceções da sua aplicação, um [evento](#events) `ToolFailed` é despachado e o modelo recebe a falha como o resultado da ferramenta, permitindo que ele explique o que deu errado ou tente outra abordagem. Por exemplo, se uma ferramenta lançar uma exceção com a mensagem "O pedido 1234 não pode mais ser reembolsado.", o modelo recebe:
+Quando uma ferramenta lança uma exceção, a execução do agente continua. A exceção é relatada ao manipulador de exceções da sua aplicação, um [evento](#events) `ToolFailed` é despachado e o modelo recebe a falha como o resultado da ferramenta, permitindo que ele explique o que deu errado ou tente outra abordagem. Por exemplo, se uma ferramenta lançar uma exceção com a mensagem "O pedido 1234 não pode mais ser reembolsado.", o modelo recebe:
 
 ```text
 The tool call failed: Order 1234 can no longer be refunded.
@@ -1351,7 +1351,7 @@ Ao usar o Anthropic, opções adicionais específicas do provider podem ser pass
 <a name="file-storage-tools"></a>
 ### Ferramentas de Armazenamento de Arquivos
 
-A factory de ferramentas `FileStorage` permite dar aos agentes acesso a um [disco de filesystem](/docs/{{version}}/filesystem) do Laravel. O método `all` retorna ferramentas que permitem ao agente listar, ler, inspecionar, gerar URLs para, escrever, excluir, copiar e mover arquivos no disco dado:
+A factory de ferramentas `FileStorage` permite dar aos agentes acesso a um [disco de filesystem](/docs/{{version}}/filesystem) do Laravel. O método `all` retorna ferramentas que permitem ao agente listar, ler, inspecionar, gerar URLs de arquivos, escrever, excluir, copiar e mover arquivos no disco informado:
 
 ```php
 use Laravel\Ai\Tools\FileStorage;
@@ -1362,7 +1362,7 @@ public function tools(): iterable
 }
 ```
 
-Se o seu agente deve funcionar apenas para inspecionar arquivos, use o método `readOnly`:
+Se o seu agente puder apenas inspecionar arquivos, use o método `readOnly`:
 
 ```php
 return FileStorage::readOnly('local');
@@ -1503,7 +1503,7 @@ Ferramentas do provider podem ser retornadas pelo método `tools` do seu agente.
 <a name="web-search"></a>
 #### Busca na Web
 
-A ferramenta do provider `WebSearch` permite que os agentes pesquisem na web informações em tempo real. Isso é útil para responder a perguntas sobre eventos atuais, dados recentes ou tópicos que podem ter mudado desde o ponto de corte do treinamento do modelo.
+A ferramenta do provider `WebSearch` permite que os agentes pesquisem na web informações em tempo real. Isso é útil para responder a perguntas sobre eventos atuais, dados recentes ou tópicos que podem ter mudado desde a data de corte do treinamento do modelo.
 
 **Providers suportados:** Anthropic, OpenAI, Azure, Gemini, xAI, Groq, OpenRouter
 
@@ -1555,7 +1555,7 @@ public function tools(): iterable
 }
 ```
 
-Você pode configurar a ferramenta de obtenção na web para limitar o número de obtenções ou restringir a domínios específicos:
+Você pode configurar a ferramenta de obtenção na web para limitar o número de buscas ou restringir a domínios específicos:
 
 ```php
 (new WebFetch)->max(3)->allow(['docs.laravel.com']),
@@ -1675,7 +1675,7 @@ class CustomerSupportAgent implements Agent, HasTools
 }
 ```
 
-Para personalizar como o subagente é exposto ao agente pai, implemente a interface `CanActAsTool` no subagente e defina um nome e uma descrição voltados para ferramentas:
+Para personalizar como o subagente é exposto ao agente pai, implemente a interface `CanActAsTool` no subagente e defina um nome e uma descrição orientados ao uso como ferramenta:
 
 ```php
 use Laravel\Ai\Attributes\Provider;
@@ -1790,7 +1790,7 @@ class LogPrompts
 }
 ```
 
-Além de `provider`, `model`, `instructions`, `messages` e `tools` que estão prestes a ser enviados, a etapa expõe as etapas que já foram concluídas, seu uso combinado e o progresso da execução:
+Além do `provider`, `model`, `instructions`, `messages` e `tools` prestes a serem enviados, a etapa expõe as etapas que já foram concluídas, seu uso combinado e o progresso da execução:
 
 ```php
 $step->steps;
@@ -1840,7 +1840,7 @@ public function handle(PendingStep $step, Closure $next)
 
 Mensagens passadas para o método `withMessages` alteram apenas o que é enviado para a etapa atual. Etapas posteriores e a conversa armazenada continuam usando o histórico completo e não resumido.
 
-Você pode usar o método `then` para executar código uma vez que o modelo tenha respondido à etapa, antes que suas chamadas de ferramenta sejam executadas. Isso funciona tanto para respostas síncronas quanto em streaming:
+Você pode usar o método `then` para executar código depois que o modelo tiver respondido à etapa, antes que suas chamadas de ferramenta sejam executadas. Isso funciona tanto para respostas síncronas quanto em streaming:
 
 ```php
 use Laravel\Ai\Gateway\StepResponse;
@@ -1992,7 +1992,7 @@ class ComplexReasoner implements Agent
 ```
 
 > [!NOTE]
-> O modelo subjacente selecionado por `UseCheapestModel` e `UseSmartestModel` pode mudar entre versões do Laravel AI SDK conforme os providers lançam novos modelos. Trocar de modelos pode introduzir mudanças de comportamento, parâmetros descontinuados e diferenças significativas de custo. Se você precisa de um modelo estável e previsível e de preços estáveis, especifique o modelo explicitamente usando o atributo `Model`.
+> O modelo subjacente selecionado por `UseCheapestModel` e `UseSmartestModel` pode mudar entre versões do Laravel AI SDK conforme os providers lançam novos modelos. Trocar de modelos pode introduzir mudanças de comportamento, parâmetros descontinuados e diferenças significativas de custo. Se você precisa de um modelo e de preços estáveis e previsíveis, especifique o modelo explicitamente usando o atributo `Model`.
 
 <a name="provider-options"></a>
 ### Opções do Provider
@@ -2267,7 +2267,7 @@ O Laravel armazena o resultado de uma ferramenta aprovada antes de pedir ao mode
 <a name="complete-approval-flow"></a>
 ### Fluxo Completo de Aprovação
 
-A rota a seguir demonstra um fluxo completo de aprovação, aceitando um novo prompt de texto ou decisões de aprovação da tela de chat. Este exemplo pressupõe que o model `User` da aplicação usa a trait `HasConversations`:
+A rota a seguir demonstra um fluxo completo de aprovação, aceitando um novo prompt de texto ou decisões de aprovação da tela de chat. Este exemplo pressupõe que o modelo `User` da aplicação usa a trait `HasConversations`:
 
 ```php
 use App\Ai\Agents\FileAssistant;
@@ -2588,7 +2588,7 @@ $response = Embeddings::for([
 ])->generate(Lab::Gemini);
 ```
 
-Entradas multimodais usam as mesmas [classes de arquivo usadas para anexos](#attachments). Esses arquivos podem ser criados a partir de um caminho local, de um disco de filesystem, de uma URL remota ou de conteúdo codificado em Base64. Imagens, documentos e vídeos também podem ser criados a partir de arquivos enviados, enquanto documentos podem ser criados a partir de conteúdo de string bruto:
+Entradas multimodais usam as mesmas [classes de arquivo usadas para anexos](#attachments). Esses arquivos podem ser criados a partir de um caminho local, de um disco do sistema de arquivos, de uma URL remota ou de conteúdo codificado em Base64. Imagens, documentos e vídeos também podem ser criados a partir de arquivos enviados, enquanto documentos podem ser criados a partir de conteúdo de string bruto:
 
 ```php
 use Laravel\Ai\Files\Audio;
@@ -2618,7 +2618,7 @@ Document::fromUpload($request->file('report'));
 <a name="querying-embeddings"></a>
 ### Consultando Embeddings
 
-Uma vez gerados os embeddings, você geralmente os armazenará em uma coluna `vector` no seu banco de dados para consulta posterior. O Laravel fornece suporte nativo para colunas vetoriais no PostgreSQL por meio da extensão `pgvector` e no MariaDB. Para começar, defina uma coluna `vector` na sua migration, especificando o número de dimensões:
+Uma vez gerados os embeddings, você geralmente os armazenará em uma coluna `vector` no seu banco de dados para consulta posterior. O Laravel fornece suporte nativo para colunas vetoriais no PostgreSQL por meio da extensão `pgvector` e no MariaDB. Para começar, defina uma coluna `vector` na sua migração, especificando o número de dimensões:
 
 ```php
 Schema::ensureVectorExtensionExists();
@@ -2706,7 +2706,7 @@ A geração de embeddings pode ser colocada em cache para evitar chamadas de API
 
 Quando o cache está habilitado, os embeddings ficam em cache por 30 dias. A chave de cache é baseada no provider, no modelo, nas dimensões e no conteúdo de entrada, garantindo que requisições idênticas retornem resultados em cache, enquanto configurações diferentes geram embeddings novos.
 
-Por padrão, o embedding de cada entrada é armazenado em cache sob sua própria chave, portanto, uma requisição posterior pode atingir o cache para entradas que já viu, mesmo quando o conjunto de entradas ou sua ordem mudou. Para, em vez disso, armazenar em cache o conjunto inteiro de entradas sob uma única chave, defina a opção de configuração `ai.caching.embeddings.individually` como `false`.
+Por padrão, o embedding de cada entrada é armazenado em cache sob sua própria chave, portanto, uma requisição posterior pode atingir o cache para entradas que já viu, mesmo quando o conjunto de entradas ou sua ordem mudou. Já para armazenar em cache o conjunto inteiro de entradas sob uma única chave, defina a opção de configuração `ai.caching.embeddings.individually` como `false`.
 
 Você também pode habilitar o cache para uma requisição específica usando o método `cache`, mesmo quando o cache global está desabilitado:
 
@@ -2737,7 +2737,7 @@ $embeddings = Str::of('Napa Valley has great wine.')->toEmbeddings(cache: 3600);
 <a name="reranking"></a>
 ## Reordenação
 
-A reordenação permite reordenar uma lista de documentos com base em sua relevância para uma consulta dada. Isso é útil para melhorar os resultados de busca usando compreensão semântica:
+A reordenação permite reordenar uma lista de documentos com base em sua relevância para uma consulta específica. Isso é útil para melhorar os resultados de busca usando compreensão semântica:
 
 A classe `Laravel\Ai\Reranking` pode ser usada para reordenar documentos:
 
@@ -2803,7 +2803,7 @@ $reranked = $posts->rerank(
 > [!WARNING]
 > A classificação atualmente é experimental e sua API pode mudar em futuras versões menores do AI SDK.
 
-A classificação permite fazer um conjunto fixo de perguntas sobre uma string ou array de dados dado e receber uma resposta tipada, sustentada por uma probabilidade, para cada pergunta em vez de texto livre. Isso é útil para roteamento, moderação e pontuação, em que você precisa comparar uma resposta com um limiar ou fazer asserções sobre ela nos seus testes.
+A classificação permite fazer um conjunto fixo de perguntas sobre uma string ou um array de dados específico e receber uma resposta tipada, respaldada por uma probabilidade, para cada pergunta em vez de texto livre. Isso é útil para roteamento, moderação e pontuação, em que você precisa comparar uma resposta com um limiar ou fazer asserções sobre ela nos seus testes.
 
 A classe `Laravel\Ai\Classification` pode ser usada para classificar conteúdo. Cada pergunta recebe uma chave, e a resposta correspondente pode ser recuperada da resposta usando essa chave:
 
@@ -2840,7 +2840,7 @@ $result['urgent']->probability;             // 0.94
 $result['urgent']->isTrue(threshold: 0.8);  // true
 ```
 
-Perguntas `Choice` retornam uma das opções dadas junto com a probabilidade de cada opção. A propriedade `confidence` indica quão certo o provider está em todo o conjunto de probabilidades e será `null` quando o provider não conseguir medi-la:
+Perguntas `Choice` retornam uma das opções dadas junto com a probabilidade de cada opção. A propriedade `confidence` indica o quão confiante o provider está em todo o conjunto de probabilidades e será `null` quando o provider não conseguir medi-la:
 
 ```php
 $result['department']->choice;                      // 'technical'
@@ -2939,7 +2939,7 @@ $department = Department::all()->decide(
 );
 ```
 
-A descrição definida por meio do argumento `describe` serve como o critério que o modelo usa para determinar se o texto corresponde àquela opção, o que é útil quando o nome de uma opção sozinho é ambíguo. Quando uma closure é fornecida ao argumento `describe`, ela recebe cada item e deve retornar uma string ou um array descrevendo-o:
+A descrição definida por meio do argumento `describe` serve como o critério que o modelo usa para determinar se o texto corresponde àquela opção, o que é útil quando apenas o nome de uma opção é ambíguo. Quando uma closure é fornecida ao argumento `describe`, ela recebe cada item e deve retornar uma string ou um array descrevendo-o:
 
 ```php
 $priority = collect(Priority::cases())->decide(
@@ -2961,7 +2961,7 @@ $department = collect([
 <a name="files"></a>
 ## Arquivos
 
-A classe `Laravel\Ai\Files` ou as classes de arquivo individuais podem ser usadas para armazenar arquivos junto ao seu provider de IA para uso posterior em conversas. Isso é útil para documentos grandes ou arquivos que você quer referenciar várias vezes sem reenviar:
+A classe `Laravel\Ai\Files` ou as classes de arquivo individuais podem ser usadas para armazenar arquivos no seu provider de IA para uso posterior em conversas. Isso é útil para documentos grandes ou arquivos que você quer referenciar várias vezes sem reenviar:
 
 ```php
 use Laravel\Ai\Files\Document;
@@ -3034,7 +3034,7 @@ $response = Document::fromPath(
 )->put(provider: Lab::Anthropic);
 ```
 
-Você pode passar opções de upload específicas do provider usando o método `withProviderOptions`. Por exemplo, você pode definir o `purpose` de arquivo da OpenAI:
+Você pode passar opções de upload específicas do provider usando o método `withProviderOptions`. Por exemplo, você pode definir o `purpose` do arquivo na OpenAI:
 
 ```php
 use Laravel\Ai\Files\Document;
@@ -3061,7 +3061,7 @@ $response = Document::fromPath('/home/laravel/training.jsonl')
 <a name="using-stored-files-in-conversations"></a>
 ### Usando Arquivos Armazenados em Conversas
 
-Uma vez armazenado um arquivo junto a um provider, você pode referenciá-lo em conversas de agentes usando o método `fromId` nas classes `Document` ou `Image`:
+Uma vez armazenado um arquivo em um provider, você pode referenciá-lo em conversas de agentes usando o método `fromId` nas classes `Document` ou `Image`:
 
 ```php
 use App\Ai\Agents\DocumentAnalyzer;
@@ -3168,7 +3168,7 @@ $document->fileId;
 
 > **Nota:** Normalmente, ao adicionar arquivos previamente armazenados a stores vetoriais, o ID de documento retornado corresponderá ao ID atribuído anteriormente ao arquivo; no entanto, alguns providers de armazenamento vetorial podem retornar um novo "ID de documento" diferente. Portanto, recomenda-se sempre armazenar ambos os IDs no seu banco de dados para referência futura.
 
-Ao adicionar um arquivo a uma store da Gemini, o Laravel aguarda a conclusão da importação para que o documento seja pesquisável quando a chamada retornar. Uma `Laravel\Ai\Exceptions\AiException` será lançada se a importação falhar ou exceder cinco minutos, portanto, você pode desejar adicionar arquivos da Gemini a partir de um [job enfileirado](/docs/{{version}}/queues).
+Ao adicionar um arquivo a uma store da Gemini, o Laravel aguarda a conclusão da importação para que o documento seja pesquisável quando a chamada retornar. Uma `Laravel\Ai\Exceptions\AiException` será lançada se a importação falhar ou exceder cinco minutos, portanto, convém adicionar arquivos da Gemini a partir de um [job enfileirado](/docs/{{version}}/queues).
 
 Você pode anexar metadados aos arquivos ao adicioná-los a uma store. Esses metadados podem ser posteriormente usados para filtrar os resultados da busca ao usar a [ferramenta do provider de busca de arquivos](#file-search):
 
@@ -3374,7 +3374,7 @@ SalesCoach::assertNotPrompted('Missing prompt');
 SalesCoach::assertNeverPrompted();
 ```
 
-Ao afirmar uma continuação por aprovação, você pode inspecionar as decisões de aprovação do prompt:
+Ao fazer asserções sobre uma continuação de aprovação, você pode inspecionar as decisões de aprovação do prompt:
 
 ```php
 use Laravel\Ai\Approvals\Decisions;
@@ -3772,7 +3772,7 @@ Files::assertNotStored(fn (StorableFile $file) =>
 Files::assertNothingStored();
 ```
 
-Para afirmar sobre exclusões de arquivos, você pode passar um ID de arquivo:
+Para fazer asserções sobre exclusões de arquivos, você pode passar um ID de arquivo:
 
 ```php
 Files::assertDeleted('file-id');
@@ -3811,7 +3811,7 @@ Stores::assertNotCreated('Other Store');
 Stores::assertNothingCreated();
 ```
 
-Para afirmar sobre exclusões de stores, você pode fornecer o ID da store:
+Para fazer asserções sobre exclusões de stores, você pode fornecer o ID da store:
 
 ```php
 Stores::assertDeleted('store_id');

@@ -26,11 +26,11 @@
 ## Introdução
 
 > [!NOTE]
-> Antes de se aprofundar no Laravel Horizon, você deve se familiarizar com os [serviços de fila](/docs/{{version}}/queues) base do Laravel. O Horizon aprimora a fila do Laravel com recursos adicionais que podem ser confusos se você ainda não estiver familiarizado com os recursos básicos de fila oferecidos pelo Laravel.
+> Antes de se aprofundar no Laravel Horizon, você deve se familiarizar com os [serviços de fila](/docs/{{version}}/queues) básicos do Laravel. O Horizon aprimora a fila do Laravel com recursos adicionais que podem ser confusos se você ainda não estiver familiarizado com os recursos básicos de fila oferecidos pelo Laravel.
 
-O [Laravel Horizon](https://github.com/laravel/horizon) oferece um painel de administração bonito e uma configuração orientada por código para suas [filas Redis](/docs/{{version}}/queues) alimentadas pelo Laravel. O Horizon permite monitorar facilmente métricas importantes do seu sistema de filas, como throughput de jobs, tempo de execução e falhas de jobs.
+O [Laravel Horizon](https://github.com/laravel/horizon) oferece um painel de administração bonito e uma configuração orientada por código para suas [filas Redis](/docs/{{version}}/queues) potencializadas pelo Laravel. O Horizon permite monitorar facilmente métricas importantes do seu sistema de filas, como throughput de jobs, tempo de execução e falhas de jobs.
 
-Ao usar o Horizon, toda a configuração do worker de fila é armazenada em um único arquivo de configuração simples. Ao definir a configuração do worker da sua aplicação em um arquivo controlado por versão, você pode escalar ou modificar facilmente os workers de fila da sua aplicação ao implantar sua aplicação.
+Ao usar o Horizon, toda a configuração do worker de fila é armazenada em um único arquivo de configuração simples. Ao definir a configuração do worker da sua aplicação em um arquivo versionado, você pode escalar ou modificar facilmente os workers de fila da sua aplicação ao implantar sua aplicação.
 
 <img src="https://laravel.com/img/docs/horizon-example.png">
 
@@ -182,7 +182,7 @@ protected function gate(): void
 <a name="alternative-authentication-strategies"></a>
 #### Estratégias Alternativas de Autenticação
 
-Lembre-se de que o Laravel injeta automaticamente o usuário autenticado na closure do gate. Se sua aplicação estiver fornecendo segurança ao Horizon por outro método, como restrições de IP, seus usuários do Horizon talvez não precisem fazer "login". Portanto, você precisará alterar a assinatura da closure `function (User $user)` acima para `function (User $user = null)` para forçar o Laravel a não exigir autenticação.
+Lembre-se de que o Laravel injeta automaticamente o usuário autenticado na closure do gate. Se sua aplicação estiver protegendo o Horizon por outro método, como restrições de IP, seus usuários do Horizon talvez não precisem fazer "login". Portanto, você precisará alterar a assinatura da closure `function (User $user)` acima para `function (User $user = null)` para forçar o Laravel a não exigir autenticação.
 
 <a name="max-job-attempts"></a>
 ### Número Máximo de Tentativas do Job
@@ -206,7 +206,7 @@ Você pode definir o número máximo de tentativas que um job pode consumir na c
 > [!NOTE]
 > Essa opção é semelhante à opção `--tries` ao usar o comando Artisan para processar filas.
 
-Ajustar a opção `tries` é essencial ao usar middlewares como `WithoutOverlapping` ou `RateLimited`, porque eles consomem tentativas. Para lidar com isso, ajuste o valor de configuração `tries` no nível do supervisor ou definindo a propriedade `$tries` na classe do job.
+Ajustar a opção `tries` é essencial ao usar middlewares como `WithoutOverlapping` ou `RateLimited`, porque eles consomem tentativas. Para lidar com isso, ajuste o valor de configuração `tries` no nível do supervisor ou defina a propriedade `$tries` na classe do job.
 
 Se você não definir a opção `tries`, o Horizon usará por padrão uma única tentativa, a menos que a classe do job defina `$tries`, que tem precedência sobre a configuração do Horizon.
 
@@ -215,7 +215,7 @@ Definir `tries` ou `$tries` como 0 permite tentativas ilimitadas, o que é ideal
 <a name="job-timeout"></a>
 ### Timeout do Job
 
-Da mesma forma, você pode definir um valor `timeout` no nível do supervisor, que especifica quantos segundos um processo de worker pode executar um job antes de ser encerrado à força. Depois de encerrado, o job será tentado novamente ou marcado como com falha, dependendo da configuração da sua fila:
+Da mesma forma, você pode definir um valor `timeout` no nível do supervisor, que especifica quantos segundos um processo de worker pode executar um job antes de ser encerrado à força. Depois de encerrado, o job será tentado novamente ou marcado como tendo falhado, dependendo da configuração da sua fila:
 
 ```php
 'environments' => [
@@ -286,7 +286,7 @@ Além de `tries`, `timeout` e `backoff`, cada supervisor aceita várias outras o
 - `memory` define a quantidade máxima de memória, em megabytes, que um único processo de worker pode consumir antes de ser reiniciado. Por padrão, esse valor é `128`.
 - `maxJobs` define o número de jobs que um worker deve processar antes de reiniciar. Um valor de `0` indica que os workers não devem ser reiniciados com base no número de jobs processados. Por padrão, esse valor é `0`.
 - `maxTime` define o número de segundos que um worker deve ser executado antes de reiniciar. Um valor de `0` indica que os workers não devem ser reiniciados com base no tempo. Por padrão, esse valor é `0`.
-- `sleep` define o número de segundos que um worker deve esperar quando nenhum job estiver disponível antes de consultar a fila novamente em busca de novos jobs. Por padrão, esse valor é `3`.
+- `sleep` define quantos segundos um worker deve esperar antes de consultar a fila novamente em busca de novos jobs quando nenhum job estiver disponível. Por padrão, esse valor é `3`.
 - `rest` define o número de segundos de pausa entre o processamento de cada job. Por padrão, esse valor é `0`.
 - `nice` define a "niceness" (prioridade de escalonamento) dos processos de worker. Um valor maior dá ao processo uma prioridade menor. Por padrão, esse valor é `0`.
 
@@ -303,7 +303,7 @@ Além de `tries`, `timeout` e `backoff`, cada supervisor aceita várias outras o
 ],
 ```
 
-Além de silenciar classes de job individuais, o Horizon também suporta silenciar jobs com base em [tags](#tags). Isso pode ser útil se você quiser ocultar vários jobs que compartilham uma tag comum:
+Além de silenciar classes de job individuais, o Horizon também permite silenciar jobs com base em [tags](#tags). Isso pode ser útil se você quiser ocultar vários jobs que compartilham uma tag comum:
 
 ```php
 'silenced_tags' => [
@@ -339,7 +339,7 @@ Ao usar a estratégia `auto`, você também pode configurar as opções de confi
 <div class="content-list" markdown="1">
 
 - `minProcesses` define o número mínimo de processos de worker por fila. Esse valor deve ser maior ou igual a 1.
-- `maxProcesses` define o número total máximo de processos de worker até o qual o Horizon pode escalar em todas as filas. Esse valor normalmente deve ser maior que o número de filas multiplicado pelo valor de `minProcesses`. Para impedir que o supervisor crie qualquer processo, você pode definir esse valor como 0.
+- `maxProcesses` define o número máximo total de processos de worker que o Horizon pode atingir ao escalar em todas as filas. Esse valor normalmente deve ser maior que o número de filas multiplicado pelo valor de `minProcesses`. Para impedir que o supervisor crie qualquer processo, você pode definir esse valor como 0.
 
 </div>
 
@@ -415,7 +415,7 @@ Se você precisar impor uma prioridade relativa entre as filas, você pode defin
 ],
 ```
 
-Neste exemplo, a `queue` padrão pode escalar até 10 processos, enquanto a fila `images` é limitada a um processo. Essa configuração garante que suas filas possam escalar independentemente.
+Neste exemplo, a fila `default` pode escalar até 10 processos, enquanto a fila `images` é limitada a um processo. Essa configuração garante que suas filas possam escalar independentemente.
 
 > [!NOTE]
 > Ao despachar jobs que consomem muitos recursos, às vezes é melhor atribuí-los a uma fila dedicada com um valor limitado de `maxProcesses`. Caso contrário, esses jobs poderão consumir recursos excessivos de CPU e sobrecarregar seu sistema.
@@ -535,7 +535,7 @@ Você pode verificar o status atual de um [supervisor](#supervisors) específico
 php artisan horizon:supervisor-status supervisor-1
 ```
 
-Você pode encerrar o processo do Horizon graciosamente usando o comando Artisan `horizon:terminate`. Quaisquer jobs que estejam sendo processados atualmente serão concluídos e, em seguida, o Horizon parará de ser executado:
+Você pode encerrar o processo do Horizon de forma ordenada usando o comando Artisan `horizon:terminate`. Quaisquer jobs que estejam sendo processados atualmente serão concluídos e, em seguida, o Horizon parará de ser executado:
 
 ```shell
 php artisan horizon:terminate
@@ -618,7 +618,7 @@ stdout_logfile=/home/forge/example.com/horizon.log
 stopwaitsecs=3600
 ```
 
-Ao definir sua configuração do Supervisor, você deve garantir que o valor de `stopwaitsecs` seja maior que o número de segundos consumidos pelo seu job de execução mais longa. Caso contrário, o Supervisor poderá encerrar o job antes que ele termine de ser processado.
+Ao definir sua configuração do Supervisor, você deve garantir que o valor de `stopwaitsecs` seja maior que o número de segundos consumidos pelo seu job mais demorado. Caso contrário, o Supervisor poderá encerrar o job antes que ele termine de ser processado.
 
 > [!NOTE]
 > Embora os exemplos acima sejam válidos para servidores baseados no Ubuntu, o local e a extensão de arquivo esperados dos arquivos de configuração do Supervisor podem variar entre outros sistemas operacionais de servidor. Consulte a documentação do seu servidor para obter mais informações.
@@ -642,7 +642,7 @@ sudo supervisorctl start horizon
 <a name="tags"></a>
 ## Tags
 
-O Horizon permite atribuir "tags" a jobs, incluindo mailables, eventos de broadcast, notificações e listeners de eventos enfileirados. Na verdade, o Horizon marcará a maioria dos jobs de forma inteligente e automática, dependendo dos models Eloquent anexados ao job. Por exemplo, observe o job a seguir:
+O Horizon permite atribuir "tags" a jobs, incluindo mailables, eventos de broadcast, notificações e listeners de eventos enfileirados. Na verdade, o Horizon marcará a maioria dos jobs de forma inteligente e automática, dependendo dos models Eloquent associados ao job. Por exemplo, observe o job a seguir:
 
 ```php
 <?php
@@ -748,9 +748,9 @@ public function boot(): void
 ```
 
 <a name="configuring-notification-wait-time-thresholds"></a>
-#### Configurando Limites de Tempo de Espera de Notificação
+#### Configurando Limiares de Tempo de Espera de Notificação
 
-Você pode configurar quantos segundos são considerados uma "espera longa" no arquivo de configuração `config/horizon.php` da sua aplicação. A opção de configuração `waits` nesse arquivo permite controlar o limite de espera longa para cada combinação de conexão / fila. Qualquer combinação de conexão / fila não definida usará por padrão um limite de espera longa de 60 segundos:
+Você pode configurar quantos segundos são considerados uma "espera longa" no arquivo de configuração `config/horizon.php` da sua aplicação. A opção de configuração `waits` nesse arquivo permite controlar o limiar de espera longa para cada combinação de conexão / fila. Qualquer combinação de conexão / fila não definida usará por padrão um limiar de espera longa de 60 segundos:
 
 ```php
 'waits' => [
@@ -760,7 +760,7 @@ Você pode configurar quantos segundos são considerados uma "espera longa" no a
 ],
 ```
 
-Definir o limite de uma fila como `0` desativará as notificações de espera longa para essa fila.
+Definir o limiar de uma fila como `0` desativará as notificações de espera longa para essa fila.
 
 <a name="metrics"></a>
 ## Métricas

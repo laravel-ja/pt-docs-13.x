@@ -106,7 +106,7 @@ Route::get('/auth/callback', function () {
 ```
 
 > [!NOTE]
-> Para mais informações sobre quais informações do usuário estão disponíveis em providers OAuth específicos, consulte a documentação sobre [obtendo os detalhes do usuário](#retrieving-user-details).
+> Para mais informações sobre quais informações do usuário estão disponíveis em providers OAuth específicos, consulte a documentação sobre [como obter os detalhes do usuário](#retrieving-user-details).
 
 <a name="access-scopes"></a>
 ### Scopes de Acesso
@@ -141,7 +141,7 @@ A API do Slack fornece [diferentes tipos de tokens de acesso](https://api.slack.
 
 </div>
 
-Por padrão, o driver `slack` gerará um token `user` e invocar o método `user` do driver retornará os detalhes do usuário.
+Por padrão, o driver `slack` gerará um token `user`, e a invocação do método `user` do driver retornará os detalhes do usuário.
 
 Os tokens de bot são úteis principalmente se sua aplicação enviará notificações para workspaces do Slack externos pertencentes aos usuários da sua aplicação. Para gerar um token de bot, invoque o método `asBotUser` antes de redirecionar o usuário para o Slack para autenticação:
 
@@ -181,7 +181,7 @@ return Socialite::driver('google')
 
 Depois que o usuário for redirecionado de volta para a rota de callback de autenticação da sua aplicação, você poderá recuperar os detalhes do usuário usando o método `user` do Socialite. O objeto de usuário retornado pelo método `user` fornece várias propriedades e métodos que você poderá usar para armazenar informações sobre o usuário no seu próprio banco de dados.
 
-Propriedades e métodos diferentes podem estar disponíveis neste objeto dependendo se o provider OAuth com o qual você está se autenticando oferece suporte ao OAuth 1.0 ou ao OAuth 2.0:
+Propriedades e métodos diferentes podem estar disponíveis neste objeto dependendo de se o provider OAuth com o qual você está se autenticando oferece suporte ao OAuth 1.0 ou ao OAuth 2.0:
 
 ```php
 use Laravel\Socialite\Socialite;

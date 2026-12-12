@@ -59,7 +59,7 @@ use Illuminate\Console\Scheduling\Schedule;
 })
 ```
 
-Se você quiser visualizar um resumo das suas tarefas agendadas e a próxima vez em que elas estão programadas para serem executadas, pode usar o comando Artisan `schedule:list`:
+Se você quiser ver uma visão geral das suas tarefas agendadas e de quando cada uma será executada na próxima vez, pode usar o comando Artisan `schedule:list`:
 
 ```shell
 php artisan schedule:list
@@ -125,7 +125,7 @@ Schedule::job(new Heartbeat, 'heartbeats', 'sqs')->everyFiveMinutes();
 <a name="scheduling-shell-commands"></a>
 ### Agendando Comandos de Shell
 
-O método `exec` pode ser usado para emitir um comando ao sistema operacional:
+O método `exec` pode ser usado para enviar um comando ao sistema operacional:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -159,7 +159,7 @@ Já vimos alguns exemplos de como você pode configurar uma tarefa para ser exec
 | `->everyFifteenMinutes();`         | Executar a tarefa a cada quinze minutos. |
 | `->everyThirtyMinutes();`          | Executar a tarefa a cada trinta minutos. |
 | `->hourly();`                      | Executar a tarefa a cada hora. |
-| `->hourlyAt(17);`                  | Executar a tarefa a cada hora aos 17 minutos da hora. |
+| `->hourlyAt(17);`                  | Executar a tarefa a cada hora no minuto 17. |
 | `->everyOddHour($minutes = 0);`    | Executar a tarefa a cada hora ímpar. |
 | `->everyTwoHours($minutes = 0);`   | Executar a tarefa a cada duas horas. |
 | `->everyThreeHours($minutes = 0);` | Executar a tarefa a cada três horas. |
@@ -167,7 +167,7 @@ Já vimos alguns exemplos de como você pode configurar uma tarefa para ser exec
 | `->everySixHours($minutes = 0);`   | Executar a tarefa a cada seis horas. |
 | `->daily();`                       | Executar a tarefa todos os dias à meia-noite. |
 | `->dailyAt('13:00');`              | Executar a tarefa todos os dias às 13:00. |
-| `->twiceDaily(1, 13);`             | Executar a tarefa todos os dias às 1:00 & 13:00. |
+| `->twiceDaily(1, 13);`             | Executar a tarefa todos os dias às 1:00 e 13:00. |
 | `->twiceDailyAt(1, 13, 15);`       | Executar a tarefa todos os dias às 1:15 & 13:15. |
 | `->daysOfMonth([1, 10, 20]);`      | Executar a tarefa em dias específicos do mês. |
 | `->weekly();`                      | Executar a tarefa todos os domingos às 00:00. |
@@ -177,9 +177,9 @@ Já vimos alguns exemplos de como você pode configurar uma tarefa para ser exec
 | `->twiceMonthly(1, 16, '13:00');`  | Executar a tarefa todos os meses nos dias 1 e 16 às 13:00. |
 | `->lastDayOfMonth('15:00');`       | Executar a tarefa no último dia do mês às 15:00. |
 | `->quarterly();`                   | Executar a tarefa no primeiro dia de cada trimestre às 00:00. |
-| `->quarterlyOn(4, '14:00');`       | Executar a tarefa em cada trimestre no dia 4 às 14:00. |
+| `->quarterlyOn(4, '14:00');`       | Executar a tarefa a cada trimestre, no dia 4, às 14:00. |
 | `->yearly();`                      | Executar a tarefa no primeiro dia de cada ano às 00:00. |
-| `->yearlyOn(6, 1, '17:00');`       | Executar a tarefa todos os anos em 1º de junho às 17:00. |
+| `->yearlyOn(6, 1, '17:00');`       | Executar a tarefa todos os anos, no dia 1º de junho, às 17:00. |
 | `->timezone('America/New_York');`  | Definir o fuso horário da tarefa. |
 
 </div>
@@ -202,7 +202,7 @@ Schedule::command('foo')
     ->between('8:00', '17:00');
 ```
 
-Uma lista de restrições de agendamento adicionais pode ser encontrada abaixo:
+Abaixo está uma lista de restrições de agendamento adicionais:
 
 <div class="overflow-auto">
 
@@ -217,9 +217,9 @@ Uma lista de restrições de agendamento adicionais pode ser encontrada abaixo:
 | `->thursdays();`                         | Limitar a tarefa à quinta-feira. |
 | `->fridays();`                           | Limitar a tarefa à sexta-feira. |
 | `->saturdays();`                         | Limitar a tarefa ao sábado. |
-| `->days(array\| Limitar a tarefa a dias específicos. | Limit the task to specific days.                       |
-| `->between($startTime, $endTime);`       | Limitar a tarefa a ser executada entre os horários de início e término. |
-| `->unlessBetween($startTime, $endTime);` | Limitar a tarefa a não ser executada entre os horários de início e término. |
+| `->days(array\|mixed);` | Limitar a tarefa a dias específicos. |
+| `->between($startTime, $endTime);`       | Limitar a execução da tarefa ao intervalo entre os horários de início e término. |
+| `->unlessBetween($startTime, $endTime);` | Impedir a execução da tarefa no intervalo entre os horários de início e término. |
 | `->when(Closure);`                       | Limitar a tarefa com base em um teste de veracidade. |
 | `->environments($env);`                  | Limitar a tarefa a ambientes específicos. |
 
@@ -303,7 +303,7 @@ Schedule::command('emails:send')
 <a name="timezones"></a>
 ### Fusos Horários
 
-Usando o método `timezone`, você pode especificar que o horário de uma tarefa agendada deve ser interpretado dentro de um determinado fuso horário:
+Usando o método `timezone`, você pode especificar que o horário de uma tarefa agendada deve ser interpretado em um determinado fuso horário:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -349,11 +349,11 @@ Nos bastidores, o método `withoutOverlapping` utiliza o [cache](/docs/{{version
 ### Executando Tarefas em um Único Servidor
 
 > [!WARNING]
-> Para utilizar este recurso, sua aplicação deve estar usando o driver de cache `database`, `memcached`, `dynamodb` ou `redis` como driver de cache padrão da sua aplicação. Além disso, todos os servidores devem estar se comunicando com o mesmo servidor de cache central.
+> Para utilizar este recurso, sua aplicação deve estar usando o driver de cache `database`, `memcached`, `dynamodb` ou `redis` como driver de cache padrão da sua aplicação. Além disso, todos os servidores devem se comunicar com o mesmo servidor de cache central.
 
 Se o agendador da sua aplicação estiver sendo executado em vários servidores, você pode limitar um job agendado para ser executado apenas em um único servidor. Por exemplo, suponha que você tenha uma tarefa agendada que gera um novo relatório todas as sextas-feiras à noite. Se o agendador de tarefas estiver sendo executado em três servidores workers, a tarefa agendada será executada nos três servidores e gerará o relatório três vezes. Nada bom!
 
-Para indicar que a tarefa deve ser executada apenas em um servidor, use o método `onOneServer` ao definir a tarefa agendada. O primeiro servidor a obter a tarefa garantirá um lock atômico no job para impedir que outros servidores executem a mesma tarefa ao mesmo tempo:
+Para indicar que a tarefa deve ser executada apenas em um servidor, use o método `onOneServer` ao definir a tarefa agendada. O primeiro servidor que obtiver a tarefa reservará um lock atômico no job para impedir que outros servidores executem a mesma tarefa ao mesmo tempo:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -400,7 +400,7 @@ Schedule::job(new CheckUptime('https://vapor.laravel.com'))
     ->onOneServer();
 ```
 
-Da mesma forma, closures agendadas devem ter um nome atribuído se forem destinadas a serem executadas em um único servidor:
+Da mesma forma, closures agendadas devem receber um nome se a intenção for executá-las em um único servidor:
 
 ```php
 Schedule::call(fn () => User::resetApiRequestCount())
@@ -543,7 +543,7 @@ Schedule::command('emails:send')
     ->sendOutputTo($filePath);
 ```
 
-Se você quiser anexar a saída a um determinado arquivo, pode usar o método `appendOutputTo`:
+Se você quiser acrescentar a saída a um determinado arquivo, pode usar o método `appendOutputTo`:
 
 ```php
 Schedule::command('emails:send')
@@ -589,7 +589,7 @@ Schedule::command('emails:send')
     });
 ```
 
-Os métodos `onSuccess` e `onFailure` permitem especificar código a ser executado se a tarefa agendada for concluída com êxito ou falhar. Uma falha indica que o comando Artisan ou do sistema agendado terminou com um código de saída diferente de zero:
+Os métodos `onSuccess` e `onFailure` permitem especificar código a ser executado se a tarefa agendada for bem-sucedida ou falhar. Uma falha indica que o comando Artisan ou do sistema agendado terminou com um código de saída diferente de zero:
 
 ```php
 Schedule::command('emails:send')
@@ -602,7 +602,7 @@ Schedule::command('emails:send')
     });
 ```
 
-Se houver saída disponível do seu comando, você pode acessá-la nos seus hooks `after`, `onSuccess` ou `onFailure` tipando uma instância de `Illuminate\Support\Stringable` como o argumento `$output` da definição da closure do seu hook:
+Se houver saída disponível do seu comando, você pode acessá-la nos seus hooks `after`, `onSuccess` ou `onFailure` declarando o type-hint de uma instância de `Illuminate\Support\Stringable` no argumento `$output` da definição da closure do seu hook:
 
 ```php
 use Illuminate\Support\Stringable;

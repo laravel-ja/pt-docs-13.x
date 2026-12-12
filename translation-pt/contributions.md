@@ -14,7 +14,7 @@
 <a name="bug-reports"></a>
 ## Relatos de Bugs
 
-Para incentivar uma colaboração ativa, o Laravel incentiva fortemente pull requests que tratem de problemas, e não issues do GitHub. As issues do GitHub estão desativadas na maioria dos nossos pacotes oficiais.
+Para incentivar uma colaboração ativa, o Laravel incentiva fortemente pull requests que tratem de problemas, e não issues do GitHub. As issues do GitHub estão desativadas na maioria dos nossos pacotes first-party.
 
 Se você descobrir um problema, crie um pull request que trate do problema. Seu pull request deve conter um título e uma descrição clara do problema e da solução. Você também deve incluir o máximo de informações relevantes possível e um exemplo de código que demonstre o problema. O objetivo de um pull request é facilitar para você — e para outras pessoas — entender o problema e verificar a correção.
 
@@ -56,7 +56,7 @@ O código-fonte do Laravel é gerenciado no GitHub, e há repositórios para cad
 <a name="support-questions"></a>
 ## Perguntas de Suporte
 
-Os rastreadores de issues do GitHub do Laravel não foram criados para fornecer ajuda ou suporte ao Laravel. Em vez disso, utilize um dos seguintes canais:
+Os rastreadores de issues do GitHub do Laravel não se destinam a fornecer ajuda ou suporte ao Laravel. Em vez disso, utilize um dos seguintes canais:
 
 <div class="content-list" markdown="1">
 
@@ -72,16 +72,16 @@ Os rastreadores de issues do GitHub do Laravel não foram criados para fornecer 
 <a name="which-branch"></a>
 ## Qual Branch?
 
-**Todas** as correções de bugs devem ser enviadas para a versão mais recente que recebe correções de bugs (atualmente `13.x`). As correções de bugs **nunca** devem ser enviadas para a branch `master`, a menos que corrijam recursos que existam apenas na próxima versão.
+**Todas** as correções de bugs devem ser enviadas para a versão mais recente com suporte a correções de bugs (atualmente `13.x`). As correções de bugs **nunca** devem ser enviadas para a branch `master`, a menos que corrijam recursos que existam apenas na próxima versão.
 
-Recursos **menores** que sejam **totalmente compatíveis com versões anteriores** à versão atual podem ser enviados para a branch estável mais recente (atualmente `13.x`).
+Recursos **menores** que sejam **totalmente retrocompatíveis com a versão atual** podem ser enviados para a branch estável mais recente (atualmente `13.x`).
 
-Novos recursos **maiores** ou recursos com alterações incompatíveis devem ser sempre enviados para a branch `master`, que contém a próxima versão.
+Novos recursos **maiores** ou recursos com alterações incompatíveis devem sempre ser enviados para a branch `master`, que contém a próxima versão.
 
 <a name="compiled-assets"></a>
 ## Assets Compilados
 
-Se você estiver enviando uma alteração que afetará um arquivo compilado, como a maioria dos arquivos em `resources/css` ou `resources/js` do repositório `laravel/laravel`, não faça commit dos arquivos compilados. Devido ao seu tamanho grande, eles não podem ser revisados de forma realista por um mantenedor. Isso poderia ser explorado como uma forma de injetar código malicioso no Laravel. Para evitar isso de forma defensiva, todos os arquivos compilados serão gerados e enviados em commit pelos mantenedores do Laravel.
+Se você estiver enviando uma alteração que afetará um arquivo compilado, como a maioria dos arquivos em `resources/css` ou `resources/js` do repositório `laravel/laravel`, não faça commit dos arquivos compilados. Devido ao seu tamanho grande, não é viável que um mantenedor os revise. Isso poderia ser explorado como uma forma de injetar código malicioso no Laravel. Como medida de proteção contra isso, todos os arquivos compilados serão gerados e enviados em commit pelos mantenedores do Laravel.
 
 <a name="ai-generated-contributions"></a>
 ## Contribuições Geradas por IA
@@ -94,7 +94,7 @@ As descrições dos pull requests **devem** ser escritas inteiramente pelo contr
 
 **A abertura em massa de issues ou pull requests totalmente gerados por IA não será tolerada.** Esses pull requests serão fechados sem revisão, e o usuário que contribuiu poderá ser bloqueado no repositório.
 
-Incentivamos os contribuidores a se familiarizarem com a base de código existente, interagirem com a comunidade e enviarem pull requests que reflitam sua própria compreensão e uma consideração cuidadosa do problema que estão resolvendo.
+Incentivamos os contribuidores a se familiarizarem com a base de código existente, interagirem com a comunidade e enviarem pull requests que reflitam sua própria compreensão e sua consideração cuidadosa do problema que estão resolvendo.
 
 <a name="security-vulnerabilities"></a>
 ## Vulnerabilidades de Segurança

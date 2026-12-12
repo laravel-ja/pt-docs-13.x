@@ -17,7 +17,7 @@
 <a name="introduction"></a>
 ## Introdução
 
-Quase todas as aplicações web modernas interagem com um banco de dados. O Laravel torna extremamente simples interagir com bancos de dados em uma variedade de bancos de dados suportados usando SQL bruto, um [construtor de consultas fluente](/docs/{{version}}/queries) e o [Eloquent ORM](/docs/{{version}}/eloquent). Atualmente, o Laravel oferece suporte nativo de primeira parte para cinco bancos de dados:
+Quase todas as aplicações web modernas interagem com um banco de dados. O Laravel torna extremamente simples interagir com uma variedade de bancos de dados suportados usando SQL bruto, um [construtor de consultas fluente](/docs/{{version}}/queries) e o [Eloquent ORM](/docs/{{version}}/eloquent). Atualmente, o Laravel oferece suporte first-party para cinco bancos de dados:
 
 <div class="content-list" markdown="1">
 
@@ -41,7 +41,7 @@ Por padrão, a [configuração de ambiente](/docs/{{version}}/configuration#envi
 <a name="sqlite-configuration"></a>
 #### Configuração do SQLite
 
-Os bancos de dados SQLite ficam contidos em um único arquivo no seu sistema de arquivos. Você pode criar um novo banco de dados SQLite usando o comando `touch` no seu terminal: `touch database/database.sqlite`. Depois que o banco de dados for criado, você pode configurar facilmente suas variáveis de ambiente para apontarem para este banco de dados colocando o caminho absoluto para o banco de dados na variável de ambiente `DB_DATABASE`:
+Os bancos de dados SQLite ficam armazenados em um único arquivo no seu sistema de arquivos. Você pode criar um novo banco de dados SQLite usando o comando `touch` no seu terminal: `touch database/database.sqlite`. Depois que o banco de dados for criado, você pode configurar facilmente suas variáveis de ambiente para apontarem para este banco de dados colocando o caminho absoluto para o banco de dados na variável de ambiente `DB_DATABASE`:
 
 ```ini
 DB_CONNECTION=sqlite
@@ -84,7 +84,7 @@ Para conveniência, o Laravel suporta essas URLs como uma alternativa à configu
 <a name="read-and-write-connections"></a>
 ### Conexões de Leitura e Escrita
 
-Às vezes, você pode querer usar uma conexão com o banco de dados para instruções SELECT e outra para instruções INSERT, UPDATE e DELETE. O Laravel torna isso muito simples, e as conexões apropriadas serão sempre usadas, seja usando consultas brutas, o construtor de consultas ou o Eloquent ORM.
+Às vezes, você pode querer usar uma conexão com o banco de dados para instruções SELECT e outra para instruções INSERT, UPDATE e DELETE. O Laravel torna isso muito simples, e as conexões apropriadas serão sempre usadas, quer você esteja usando consultas brutas, o construtor de consultas ou o Eloquent ORM.
 
 Para ver como as conexões de leitura / escrita devem ser configuradas, vejamos este exemplo:
 
@@ -146,7 +146,7 @@ DB::withoutAffectingStickiness(function () {
 <a name="preventing-stale-database-reads"></a>
 #### Evitando Leituras Desatualizadas do Banco de Dados
 
-Embora a opção `sticky` afete apenas a requisição atual, o middleware `Illuminate\Foundation\Http\Middleware\PreventStaleDatabaseReads` permite que requisições subsequentes na mesma sessão leiam dados escritos recentemente a partir da conexão de escrita. Isso pode ajudar a evitar que os usuários vejam dados desatualizados enquanto suas réplicas de leitura alcançam o banco de dados de escrita.
+Embora a opção `sticky` afete apenas a requisição atual, o middleware `Illuminate\Foundation\Http\Middleware\PreventStaleDatabaseReads` permite que requisições subsequentes na mesma sessão leiam dados escritos recentemente a partir da conexão de escrita. Isso pode ajudar a evitar que os usuários vejam dados desatualizados enquanto suas réplicas de leitura acompanham o banco de dados de escrita.
 
 Para ativar esse comportamento, anexe o middleware ao grupo de middleware `web` no arquivo `bootstrap/app.php` da sua aplicação:
 
@@ -161,7 +161,7 @@ use Illuminate\Foundation\Http\Middleware\PreventStaleDatabaseReads;
 })
 ```
 
-O middleware rastreia escritas na conexão padrão com o banco de dados na sessão do usuário. Por padrão, requisições dentro de dois segundos de uma escrita usarão a conexão de escrita para leituras nessa conexão. Você pode personalizar essa duração usando o método `for` do middleware:
+O middleware rastreia escritas na conexão padrão com o banco de dados na sessão do usuário. Por padrão, requisições feitas até dois segundos após uma escrita usarão a conexão de escrita para leituras nessa conexão. Você pode personalizar essa duração usando o método `for` do middleware:
 
 ```php
 $middleware->web(append: [
@@ -208,7 +208,7 @@ Para usar um pooler de transação com o PostgreSQL, configure a conexão com po
 
 Quando uma conexão PostgreSQL é configurada como com pool, o Laravel ativa automaticamente os prepares emulados para a conexão com pool. A conexão direta herda quaisquer opções não definidas explicitamente na configuração `direct` e usa prepares nativos por padrão.
 
-O Laravel usa automaticamente a conexão direta para migrações, dumps e restaurações de esquema, `db:wipe`, `db:show` e `db:table`. O comando `db` também usa a conexão direta por padrão quando o modo com pool está ativado e uma conexão direta está configurada; você pode passar a opção `--pooled` para se conectar à conexão com pool em vez disso:
+O Laravel usa automaticamente a conexão direta para migrações, dumps e restaurações de esquema, `db:wipe`, `db:show` e `db:table`. O comando `db` também usa a conexão direta por padrão quando o modo com pool está ativado e uma conexão direta está configurada; você pode passar a opção `--pooled` para usar a conexão com pool:
 
 ```shell
 php artisan db --pooled
@@ -252,7 +252,7 @@ class UserController extends Controller
 }
 ```
 
-O primeiro argumento passado ao método `select` é a consulta SQL, enquanto o segundo argumento são quaisquer bindings de parâmetros que precisam ser vinculados à consulta. Normalmente, esses são os valores das restrições da cláusula `where`. O binding de parâmetros fornece proteção contra injeção de SQL.
+O primeiro argumento passado ao método `select` é a consulta SQL, enquanto o segundo corresponde a quaisquer bindings de parâmetros que precisam ser vinculados à consulta. Normalmente, esses são os valores das restrições da cláusula `where`. O binding de parâmetros fornece proteção contra injeção de SQL.
 
 O método `select` sempre retornará um `array` de resultados. Cada resultado dentro do array será um objeto PHP `stdClass` representando um registro do banco de dados:
 
@@ -280,7 +280,7 @@ $burgers = DB::scalar(
 <a name="selecting-multiple-result-sets"></a>
 #### Selecionando Vários Conjuntos de Resultados
 
-Se sua aplicação chama stored procedures que retornam vários conjuntos de resultados, você pode usar o método `selectResultSets` para recuperar todos os conjuntos de resultados retornados pela stored procedure:
+Se sua aplicação chama procedimentos armazenados que retornam vários conjuntos de resultados, você pode usar o método `selectResultSets` para recuperar todos os conjuntos de resultados retornados pelo procedimento armazenado:
 
 ```php
 [$options, $notifications] = DB::selectResultSets(
@@ -408,7 +408,7 @@ $isVitess = DB::connection('mysql')->isVitess();
 <a name="listening-for-query-events"></a>
 ### Ouvindo Eventos de Consulta
 
-Se você quiser especificar uma closure que é invocada para cada consulta SQL executada pela sua aplicação, você pode usar o método `listen` da facade `DB`. Este método pode ser útil para registrar consultas ou depurar. Você pode registrar sua closure ouvinte de consulta no método `boot` de um [service provider](/docs/{{version}}/providers):
+Se você quiser especificar uma closure que é invocada para cada consulta SQL executada pela sua aplicação, você pode usar o método `listen` da facade `DB`. Este método pode ser útil para registrar consultas ou depurar. Você pode registrar sua closure de listener de consulta no método `boot` de um [service provider](/docs/{{version}}/providers):
 
 ```php
 <?php
@@ -447,7 +447,7 @@ class AppServiceProvider extends ServiceProvider
 <a name="monitoring-cumulative-query-time"></a>
 ### Monitorando o Tempo Cumulativo de Consultas
 
-Um gargalo comum de desempenho das aplicações web modernas é a quantidade de tempo gasto consultando bancos de dados. Felizmente, o Laravel pode invocar uma closure ou callback de sua escolha quando gasta muito tempo consultando o banco de dados durante uma única requisição. Para começar, forneça um limite de tempo de consulta (em milissegundos) e uma closure ao método `whenQueryingForLongerThan`. Você pode invocar este método no método `boot` de um [service provider](/docs/{{version}}/providers):
+Um gargalo comum de desempenho das aplicações web modernas é a quantidade de tempo gasto consultando bancos de dados. Felizmente, o Laravel pode invocar uma closure ou callback de sua escolha quando sua aplicação gasta muito tempo consultando o banco de dados durante uma única requisição. Para começar, forneça um limite de tempo de consulta (em milissegundos) e uma closure ao método `whenQueryingForLongerThan`. Você pode invocar este método no método `boot` de um [service provider](/docs/{{version}}/providers):
 
 ```php
 <?php
@@ -546,7 +546,7 @@ Se você quiser se conectar ao CLI do seu banco de dados, você pode usar o coma
 php artisan db
 ```
 
-Se necessário, você pode especificar um nome de conexão com o banco de dados para se conectar a uma conexão com o banco de dados que não é a conexão padrão:
+Se necessário, você pode especificar o nome de uma conexão para se conectar a uma que não seja a conexão padrão:
 
 ```shell
 php artisan db mysql
@@ -611,7 +611,7 @@ Para começar, você deve agendar o comando `db:monitor` para [executar a cada m
 php artisan db:monitor --databases=mysql,pgsql --max=100
 ```
 
-Agendar esse comando sozinho não é suficiente para acionar uma notificação que o alerte sobre o número de conexões abertas. Quando o comando encontra um banco de dados cujo número de conexões abertas excede seu limite, um evento `DatabaseBusy` será despachado. Você deve ouvir esse evento dentro do `AppServiceProvider` da sua aplicação para enviar uma notificação para você ou para sua equipe de desenvolvimento:
+Agendar apenas esse comando não é suficiente para gerar uma notificação que o alerte sobre o número de conexões abertas. Quando o comando encontra um banco de dados cujo número de conexões abertas excede seu limite, um evento `DatabaseBusy` será despachado. Você deve ouvir esse evento dentro do `AppServiceProvider` da sua aplicação para enviar uma notificação a você ou à sua equipe de desenvolvimento:
 
 ```php
 use App\Notifications\DatabaseApproachingMaxConnections;

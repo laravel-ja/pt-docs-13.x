@@ -213,7 +213,7 @@ $comment = Post::find(1)->comments()
     ->first();
 ```
 
-Como o método `hasOne`, você também pode substituir as chaves estrangeira e local passando argumentos adicionais ao método `hasMany`:
+Assim como no método `hasOne`, você também pode substituir as chaves estrangeira e local passando argumentos adicionais ao método `hasMany`:
 
 ```php
 return $this->hasMany(Comment::class, 'foreign_key');
@@ -336,7 +336,7 @@ public function post(): BelongsTo
 <a name="default-models"></a>
 #### Models Padrão
 
-Os relacionamentos `belongsTo`, `hasOne`, `hasOneThrough` e `morphOne` permitem definir um model padrão que será retornado se o relacionamento informado for `null`. Esse padrão é frequentemente chamado de [padrão Null Object](https://en.wikipedia.org/wiki/Null_Object_pattern) e pode ajudar a remover verificações condicionais do seu código. No exemplo a seguir, a relação `user` retornará um model `App\Models\User` vazio se nenhum usuário estiver anexado ao model `Post`:
+Os relacionamentos `belongsTo`, `hasOne`, `hasOneThrough` e `morphOne` permitem definir um model padrão que será retornado se o relacionamento informado for `null`. Esse padrão é frequentemente chamado de [padrão Null Object](https://en.wikipedia.org/wiki/Null_Object_pattern) e pode ajudar a remover verificações condicionais do seu código. No exemplo a seguir, o relacionamento `user` retornará um model `App\Models\User` vazio se nenhum usuário estiver anexado ao model `Post`:
 
 ```php
 /**
@@ -484,7 +484,7 @@ public function latestDeployment(): HasOneThrough
 
 É possível construir relacionamentos "has one of many" mais avançados. Por exemplo, um model `Product` pode ter muitos models `Price` associados que são mantidos no sistema mesmo depois que um novo preço é publicado. Além disso, novos dados de preço do produto podem ser publicados com antecedência para entrarem em vigor em uma data futura por meio de uma coluna `published_at`.
 
-Então, resumindo, precisamos recuperar o preço publicado mais recente em que a data de publicação não esteja no futuro. Além disso, se dois preços tiverem a mesma data de publicação, preferiremos o preço com o maior ID. Para conseguir isso, devemos passar um array ao método `ofMany` contendo as colunas ordenáveis que determinam o preço mais recente. Além disso, um closure será fornecido como segundo argumento ao método `ofMany`. Esse closure será responsável por adicionar restrições adicionais de data de publicação à consulta de relacionamento:
+Então, resumindo, precisamos recuperar o preço publicado mais recente cuja data de publicação não esteja no futuro. Além disso, se dois preços tiverem a mesma data de publicação, preferiremos o preço com o maior ID. Para conseguir isso, devemos passar um array ao método `ofMany` contendo as colunas ordenáveis que determinam o preço mais recente. Além disso, um closure será fornecido como segundo argumento ao método `ofMany`. Esse closure será responsável por adicionar restrições adicionais de data de publicação à consulta de relacionamento:
 
 ```php
 /**
@@ -504,7 +504,7 @@ public function currentPricing(): HasOne
 <a name="has-one-through"></a>
 ### Has One Through
 
-O relacionamento "has-one-through" define um relacionamento um para um com outro model. No entanto, esse relacionamento indica que o model declarante pode ser correspondido a uma instância de outro model prosseguindo _por meio_ de um terceiro model.
+O relacionamento "has-one-through" define um relacionamento um para um com outro model. No entanto, esse relacionamento indica que o model declarante pode ser associado a uma instância de outro model prosseguindo _por meio_ de um terceiro model.
 
 Por exemplo, em uma aplicação de oficina mecânica de veículos, cada model `Mechanic` pode estar associado a um model `Car`, e cada model `Car` pode estar associado a um model `Owner`. Embora o mecânico e o proprietário não tenham relacionamento direto no banco de dados, o mecânico pode acessar o proprietário _por meio_ do model `Car`. Vamos analisar as tabelas necessárias para definir esse relacionamento:
 
@@ -596,7 +596,7 @@ return $this->throughCars()->hasOwner();
 <a name="has-many-through"></a>
 ### Has Many Through
 
-O relacionamento "has-many-through" oferece uma maneira conveniente de acessar relações distantes por meio de uma relação intermediária. Por exemplo, vamos supor que estamos construindo uma plataforma de implantação como o [Laravel Cloud](https://cloud.laravel.com). Um model `Application` pode acessar muitos models `Deployment` por meio de um model intermediário `Environment`. Usando esse exemplo, você poderia facilmente reunir todas as implantações de uma determinada aplicação. Vamos analisar as tabelas necessárias para definir esse relacionamento:
+O relacionamento "has-many-through" oferece uma maneira conveniente de acessar relacionamentos distantes por meio de um relacionamento intermediário. Por exemplo, vamos supor que estamos construindo uma plataforma de implantação como o [Laravel Cloud](https://cloud.laravel.com). Um model `Application` pode acessar muitos models `Deployment` por meio de um model intermediário `Environment`. Usando esse exemplo, você poderia facilmente reunir todas as implantações de uma determinada aplicação. Vamos analisar as tabelas necessárias para definir esse relacionamento:
 
 ```text
 applications
@@ -648,7 +648,7 @@ return $this->through('environments')->has('deployments');
 return $this->throughEnvironments()->hasDeployments();
 ```
 
-Embora a tabela do model `Deployment` não contenha uma coluna `application_id`, a relação `hasManyThrough` oferece acesso às implantações de uma aplicação por meio de `$application->deployments`. Para recuperar esses models, o Eloquent inspeciona a coluna `application_id` na tabela do model intermediário `Environment`. Após encontrar os IDs de ambiente relevantes, eles são usados para consultar a tabela do model `Deployment`.
+Embora a tabela do model `Deployment` não contenha uma coluna `application_id`, o relacionamento `hasManyThrough` oferece acesso às implantações de uma aplicação por meio de `$application->deployments`. Para recuperar esses models, o Eloquent inspeciona a coluna `application_id` na tabela do model intermediário `Environment`. Após encontrar os IDs de ambiente relevantes, eles são usados para consultar a tabela do model `Deployment`.
 
 <a name="has-many-through-key-conventions"></a>
 #### Convenções de Chaves
@@ -744,7 +744,7 @@ return $this->posts()->withAttributes(['featured' => true], asConditions: false)
 <a name="many-to-many"></a>
 ## Relacionamentos Muitos para Muitos
 
-As relações muitos para muitos são um pouco mais complicadas do que os relacionamentos `hasOne` e `hasMany`. Um exemplo de relacionamento muitos para muitos é um usuário que tem muitas funções e essas funções também são compartilhadas por outros usuários na aplicação. Por exemplo, um usuário pode receber a função de "Author" e "Editor"; no entanto, essas funções também podem ser atribuídas a outros usuários. Portanto, um usuário tem muitas funções e uma função tem muitos usuários.
+Os relacionamentos muitos para muitos são um pouco mais complicados do que os relacionamentos `hasOne` e `hasMany`. Um exemplo de relacionamento muitos para muitos é um usuário que tem muitas funções e essas funções também são compartilhadas por outros usuários na aplicação. Por exemplo, um usuário pode receber a função de "Author" e "Editor"; no entanto, essas funções também podem ser atribuídas a outros usuários. Portanto, um usuário tem muitas funções e uma função tem muitos usuários.
 
 <a name="many-to-many-table-structure"></a>
 #### Estrutura da Tabela
@@ -810,7 +810,7 @@ Como todos os relacionamentos também servem como construtores de consultas, voc
 $roles = User::find(1)->roles()->orderBy('name')->get();
 ```
 
-Para determinar o nome da tabela da tabela intermediária do relacionamento, o Eloquent juntará os dois nomes de models relacionados em ordem alfabética. No entanto, você pode substituir essa convenção. Você pode fazer isso passando um segundo argumento ao método `belongsToMany`:
+Para determinar o nome da tabela intermediária do relacionamento, o Eloquent juntará os dois nomes de models relacionados em ordem alfabética. No entanto, você pode substituir essa convenção. Você pode fazer isso passando um segundo argumento ao método `belongsToMany`:
 
 ```php
 return $this->belongsToMany(Role::class, 'role_user');
@@ -852,7 +852,7 @@ Como você pode ver, o relacionamento é definido exatamente da mesma forma que 
 <a name="retrieving-intermediate-table-columns"></a>
 ### Recuperando Colunas da Tabela Intermediária
 
-Como você já aprendeu, trabalhar com relações muitos para muitos requer a presença de uma tabela intermediária. O Eloquent oferece algumas maneiras muito úteis de interagir com essa tabela. Por exemplo, vamos supor que nosso model `User` tenha muitos models `Role` aos quais está relacionado. Depois de acessar esse relacionamento, podemos acessar a tabela intermediária usando o atributo `pivot` nos models:
+Como você já aprendeu, trabalhar com relacionamentos muitos para muitos requer a presença de uma tabela intermediária. O Eloquent oferece algumas maneiras muito úteis de interagir com essa tabela. Por exemplo, vamos supor que nosso model `User` tenha muitos models `Role` aos quais está relacionado. Depois de acessar esse relacionamento, podemos acessar a tabela intermediária usando o atributo `pivot` nos models:
 
 ```php
 use App\Models\User;
@@ -864,7 +864,7 @@ foreach ($user->roles as $role) {
 }
 ```
 
-Observe que cada model `Role` que recuperamos é automaticamente atribuído a um atributo `pivot`. Esse atributo contém um model que representa a tabela intermediária.
+Observe que cada model `Role` que recuperamos recebe automaticamente um atributo `pivot`. Esse atributo contém um model que representa a tabela intermediária.
 
 Por padrão, apenas as chaves do model estarão presentes no model `pivot`. Se sua tabela intermediária contiver atributos extras, você deve especificá-los ao definir o relacionamento:
 
@@ -959,7 +959,7 @@ return $this->belongsToMany(Badge::class)
 
 Se você quiser definir um model personalizado para representar a tabela intermediária do seu relacionamento muitos para muitos, pode chamar o método `using` ao definir o relacionamento. Models pivot personalizados oferecem a oportunidade de definir comportamento adicional no model pivot, como métodos e casts.
 
-Models pivot personalizados muitos para muitos devem estender a classe `Illuminate\Database\Eloquent\Relations\Pivot`, enquanto models pivot personalizados polimórficos muitos para muitos devem estender a classe `Illuminate\Database\Eloquent\Relations\MorphPivot`. Por exemplo, podemos definir um model `Role` que usa um model pivot personalizado `RoleUser`:
+Models pivot personalizados de relacionamentos muitos para muitos devem estender a classe `Illuminate\Database\Eloquent\Relations\Pivot`, enquanto models pivot personalizados polimórficos de relacionamentos muitos para muitos devem estender a classe `Illuminate\Database\Eloquent\Relations\MorphPivot`. Por exemplo, podemos definir um model `Role` que usa um model pivot personalizado `RoleUser`:
 
 ```php
 <?php
@@ -1069,7 +1069,7 @@ Um relacionamento polimórfico permite que o model filho pertença a mais de um 
 <a name="one-to-one-polymorphic-table-structure"></a>
 #### Estrutura da Tabela
 
-Uma relação polimórfica um para um é semelhante a uma relação típica um para um; no entanto, o model filho pode pertencer a mais de um tipo de model usando uma única associação. Por exemplo, um `Post` de blog e um `User` podem compartilhar uma relação polimórfica com um model `Image`. Usar uma relação polimórfica um para um permite ter uma única tabela de imagens únicas que podem ser associadas a postagens e usuários. Primeiro, vamos examinar a estrutura da tabela:
+Um relacionamento polimórfico um para um é semelhante a um relacionamento típico um para um; no entanto, o model filho pode pertencer a mais de um tipo de model usando uma única associação. Por exemplo, um `Post` de blog e um `User` podem compartilhar um relacionamento polimórfico com um model `Image`. Usar um relacionamento polimórfico um para um permite ter uma única tabela de imagens únicas que podem ser associadas a postagens e usuários. Primeiro, vamos examinar a estrutura da tabela:
 
 ```text
 posts
@@ -1087,7 +1087,7 @@ images
     imageable_id - integer
 ```
 
-Observe as colunas `imageable_id` e `imageable_type` na tabela `images`. A coluna `imageable_id` conterá o valor de ID da postagem ou do usuário, enquanto a coluna `imageable_type` conterá o nome da classe do model pai. A coluna `imageable_type` é usada pelo Eloquent para determinar qual "tipo" de model pai retornar ao acessar a relação `imageable`. Nesse caso, a coluna conteria `App\Models\Post` ou `App\Models\User`.
+Observe as colunas `imageable_id` e `imageable_type` na tabela `images`. A coluna `imageable_id` conterá o valor de ID da postagem ou do usuário, enquanto a coluna `imageable_type` conterá o nome da classe do model pai. A coluna `imageable_type` é usada pelo Eloquent para determinar qual "tipo" de model pai retornar ao acessar o relacionamento `imageable`. Nesse caso, a coluna conteria `App\Models\Post` ou `App\Models\User`.
 
 <a name="one-to-one-polymorphic-model-structure"></a>
 #### Estrutura do Model
@@ -1165,7 +1165,7 @@ $image = Image::find(1);
 $imageable = $image->imageable;
 ```
 
-A relação `imageable` no model `Image` retornará uma instância de `Post` ou de `User`, dependendo de qual tipo de model é o dono da imagem.
+O relacionamento `imageable` no model `Image` retornará uma instância de `Post` ou de `User`, dependendo de qual tipo de model é o dono da imagem.
 
 <a name="morph-one-to-one-key-conventions"></a>
 #### Convenções de Chaves
@@ -1188,7 +1188,7 @@ public function imageable(): MorphTo
 <a name="one-to-many-polymorphic-table-structure"></a>
 #### Estrutura da Tabela
 
-Uma relação polimórfica um para muitos é semelhante a uma relação típica um para muitos; no entanto, o model filho pode pertencer a mais de um tipo de model usando uma única associação. Por exemplo, imagine que os usuários da sua aplicação podem "comentar" em postagens e vídeos. Usando relacionamentos polimórficos, você pode usar uma única tabela `comments` para conter comentários tanto de postagens quanto de vídeos. Primeiro, vamos examinar a estrutura da tabela necessária para construir esse relacionamento:
+Um relacionamento polimórfico um para muitos é semelhante a um relacionamento típico um para muitos; no entanto, o model filho pode pertencer a mais de um tipo de model usando uma única associação. Por exemplo, imagine que os usuários da sua aplicação podem "comentar" em postagens e vídeos. Usando relacionamentos polimórficos, você pode usar uma única tabela `comments` para conter comentários tanto de postagens quanto de vídeos. Primeiro, vamos examinar a estrutura da tabela necessária para construir esse relacionamento:
 
 ```text
 posts
@@ -1286,7 +1286,7 @@ $comment = Comment::find(1);
 $commentable = $comment->commentable;
 ```
 
-A relação `commentable` no model `Comment` retornará uma instância de `Post` ou de `Video`, dependendo de qual tipo de model é o pai do comentário.
+O relacionamento `commentable` no model `Comment` retornará uma instância de `Post` ou de `Video`, dependendo de qual tipo de model é o pai do comentário.
 
 <a name="polymorphic-automatically-hydrating-parent-models-on-children"></a>
 #### Hidratação Automática de Models Pais em Models Filhos
@@ -1402,14 +1402,14 @@ taggables
 ```
 
 > [!NOTE]
-> Antes de se aprofundar nos relacionamentos polimórficos muitos para muitos, você pode se beneficiar da leitura da documentação sobre [relacionamentos muitos para muitos](#many-to-many) típicos.
+> Antes de se aprofundar nos relacionamentos polimórficos muitos para muitos, pode ser útil ler a documentação sobre [relacionamentos muitos para muitos](#many-to-many) típicos.
 
 <a name="many-to-many-polymorphic-model-structure"></a>
 #### Estrutura do Model
 
 Agora, estamos prontos para definir os relacionamentos nos models. Os models `Post` e `Video` conterão ambos um método `tags` que chama o método `morphToMany` fornecido pela classe base do model Eloquent.
 
-O método `morphToMany` aceita o nome do model relacionado bem como o "nome do relacionamento". Com base no nome que atribuímos à nossa tabela intermediária e às chaves que ela contém, referiremos o relacionamento como "taggable":
+O método `morphToMany` aceita o nome do model relacionado bem como o "nome do relacionamento". Com base no nome que atribuímos à nossa tabela intermediária e às chaves que ela contém, nos referiremos ao relacionamento como "taggable":
 
 ```php
 <?php
@@ -1642,7 +1642,7 @@ foreach ($user->posts as $post) {
 }
 ```
 
-As propriedades dinâmicas de relacionamento executam "carregamento preguiçoso", ou seja, só carregarão os dados do relacionamento quando você realmente acessá-las. Por causa disso, os desenvolvedores frequentemente usam o [carregamento antecipado](#eager-loading) para pré-carregar relacionamentos que sabem que serão acessados depois que o model for carregado. O carregamento antecipado oferece uma redução significativa nas consultas SQL que devem ser executadas para carregar as relações de um model.
+As propriedades dinâmicas de relacionamento executam "carregamento preguiçoso", ou seja, só carregarão os dados do relacionamento quando você realmente acessá-las. Por causa disso, os desenvolvedores frequentemente usam o [carregamento antecipado](#eager-loading) para pré-carregar relacionamentos que sabem que serão acessados depois que o model for carregado. O carregamento antecipado oferece uma redução significativa nas consultas SQL que devem ser executadas para carregar os relacionamentos de um model.
 
 <a name="querying-relationship-existence"></a>
 ### Consultando a Existência de Relacionamentos
@@ -1663,7 +1663,7 @@ Você também pode especificar um operador e um valor de contagem para personali
 $posts = Post::has('comments', '>=', 3)->get();
 ```
 
-As declarações `has` aninhadas podem ser construídas usando notação "ponto". Por exemplo, você pode recuperar todas as postagens que tenham pelo menos um comentário que tenha pelo menos uma imagem:
+As instruções `has` aninhadas podem ser construídas usando notação "ponto". Por exemplo, você pode recuperar todas as postagens que tenham pelo menos um comentário que tenha pelo menos uma imagem:
 
 ```php
 // Retrieve posts that have at least one comment with images...
@@ -1692,7 +1692,7 @@ $posts = Post::whereHas('comments', function (Builder $query) {
 <a name="many-to-many-relationship-existence-queries"></a>
 #### Consultas de Existência de Relacionamentos Muitos para Muitos
 
-O método `whereAttachedTo` pode ser usado para consultar models que têm uma anexação muitos para muitos a um model ou coleção de models:
+O método `whereAttachedTo` pode ser usado para consultar models que têm um vínculo muitos para muitos com um model ou uma coleção de models:
 
 ```php
 $users = User::whereAttachedTo($role)->get();
@@ -1717,7 +1717,7 @@ use App\Models\Post;
 $posts = Post::whereRelation('comments', 'is_approved', false)->get();
 ```
 
-Claro, como chamadas ao método `where` do construtor de consultas, você também pode especificar um operador:
+Naturalmente, assim como nas chamadas ao método `where` do construtor de consultas, você também pode especificar um operador:
 
 ```php
 $posts = Post::whereRelation(
@@ -2013,7 +2013,7 @@ foreach ($books as $book) {
 }
 ```
 
-Esse loop executará uma consulta para recuperar todos os livros dentro da tabela do banco de dados e, depois, outra consulta para cada livro a fim de recuperar o autor do livro. Portanto, se tivermos 25 livros, o código acima executaria 26 consultas: uma para o livro original e 25 consultas adicionais para recuperar o autor de cada livro.
+Esse loop executará uma consulta para recuperar todos os livros dentro da tabela do banco de dados e, depois, outra consulta para cada livro a fim de recuperar o autor do livro. Portanto, se tivermos 25 livros, o código acima executará 26 consultas: uma para o livro original e 25 consultas adicionais para recuperar o autor de cada livro.
 
 Felizmente, podemos usar o carregamento antecipado para reduzir essa operação para apenas duas consultas. Ao construir uma consulta, você pode especificar quais relacionamentos devem ser carregados antecipadamente usando o método `with`:
 
@@ -2051,7 +2051,7 @@ Para carregar antecipadamente os relacionamentos de um relacionamento, você pod
 $books = Book::with('author.contacts')->get();
 ```
 
-Como alternativa, você pode especificar relacionamentos carregados antecipadamente aninhados fornecendo um array aninhado ao método `with`, o que pode ser conveniente ao carregar antecipadamente vários relacionamentos aninhados:
+Como alternativa, você pode especificar relacionamentos aninhados com carregamento antecipado fornecendo um array aninhado ao método `with`, o que pode ser conveniente ao carregar antecipadamente vários relacionamentos aninhados:
 
 ```php
 $books = Book::with([
@@ -2105,7 +2105,7 @@ $activities = ActivityFeed::query()
 <a name="eager-loading-specific-columns"></a>
 #### Carregamento Antecipado de Colunas Específicas
 
-Você pode nem sempre precisar de todas as colunas dos relacionamentos que está recuperando. Por esse motivo, o Eloquent permite especificar quais colunas do relacionamento você gostaria de recuperar:
+Nem sempre você precisa de todas as colunas dos relacionamentos que está recuperando. Por esse motivo, o Eloquent permite especificar quais colunas do relacionamento você gostaria de recuperar:
 
 ```php
 $books = Book::with('author:id,name,book_id')->get();
@@ -2117,7 +2117,7 @@ $books = Book::with('author:id,name,book_id')->get();
 <a name="eager-loading-by-default"></a>
 #### Carregamento Antecipado por Padrão
 
-Às vezes você pode querer sempre carregar alguns relacionamentos ao recuperar um model. Para conseguir isso, você pode definir uma propriedade `$with` no model:
+Às vezes você pode querer que alguns relacionamentos sejam sempre carregados ao recuperar um model. Para conseguir isso, você pode definir uma propriedade `$with` no model:
 
 ```php
 <?php
@@ -2212,7 +2212,7 @@ Neste exemplo, o Eloquent carregará antecipadamente apenas postagens que não t
 <a name="constraining-eager-loads-with-relationship-existence"></a>
 #### Restringindo Carregamentos Antecipados por Existência de Relacionamento
 
-Você pode às vezes precisar verificar a existência de um relacionamento ao mesmo tempo em que carrega o relacionamento com base nas mesmas condições. Por exemplo, você pode querer recuperar apenas models `User` que tenham models `Post` filhos correspondentes a uma determinada condição de consulta, ao mesmo tempo em que carrega antecipadamente as postagens correspondentes. Você pode conseguir isso usando o método `withWhereHas`:
+Às vezes, você pode precisar verificar a existência de um relacionamento ao mesmo tempo em que carrega o relacionamento com base nas mesmas condições. Por exemplo, você pode querer recuperar apenas models `User` que tenham models `Post` filhos correspondentes a uma determinada condição de consulta, ao mesmo tempo em que carrega antecipadamente as postagens correspondentes. Você pode conseguir isso usando o método `withWhereHas`:
 
 ```php
 use App\Models\User;
@@ -2323,7 +2323,7 @@ foreach ($users as $user) {
 }
 ```
 
-Normalmente, o código acima executaria uma consulta para cada usuário a fim de recuperar suas postagens, bem como uma consulta para cada postagem para recuperar seus comentários. No entanto, quando o recurso `automaticallyEagerLoadRelationships` tiver sido ativado, o Laravel carregará automaticamente de forma preguiçosa e antecipada ([carregamento antecipado preguiçoso](#lazy-eager-loading)) as postagens para todos os usuários na coleção de usuários quando você tentar acessar as postagens em qualquer um dos usuários recuperados. Da mesma forma, quando você tentar acessar os comentários de qualquer postagem recuperada, todos os comentários serão carregados de forma preguiçosa e antecipada para todas as postagens originalmente recuperadas.
+Normalmente, o código acima executaria uma consulta para cada usuário a fim de recuperar suas postagens, bem como uma consulta para cada postagem para recuperar seus comentários. No entanto, quando o recurso `automaticallyEagerLoadRelationships` tiver sido ativado, o Laravel fará automaticamente o carregamento antecipado preguiçoso ([carregamento antecipado preguiçoso](#lazy-eager-loading)) das postagens para todos os usuários na coleção de usuários quando você tentar acessar as postagens em qualquer um dos usuários recuperados. Da mesma forma, quando você tentar acessar os comentários de qualquer postagem recuperada, todos os comentários passarão pelo carregamento antecipado preguiçoso para todas as postagens originalmente recuperadas.
 
 Se você não quiser ativar globalmente o carregamento antecipado automático, ainda pode ativar esse recurso para uma única instância de coleção Eloquent invocando o método `withRelationshipAutoloading` na coleção:
 
@@ -2354,7 +2354,7 @@ public function boot(): void
 
 Depois de impedir o carregamento preguiçoso, o Eloquent lançará uma exceção `Illuminate\Database\LazyLoadingViolationException` quando sua aplicação tentar carregar preguiçosamente qualquer relacionamento Eloquent.
 
-Você pode personalizar o comportamento de violações de carregamento preguiçoso usando o método `handleLazyLoadingViolationUsing`. Por exemplo, usando este método, você pode instruir as violações de carregamento preguiçoso a serem apenas registradas, em vez de interromper a execução da aplicação com exceções:
+Você pode personalizar o comportamento de violações de carregamento preguiçoso usando o método `handleLazyLoadingViolationUsing`. Por exemplo, usando este método, você pode fazer com que as violações de carregamento preguiçoso sejam apenas registradas, em vez de interromper a execução da aplicação com exceções:
 
 ```php
 Model::handleLazyLoadingViolationUsing(function (Model $model, string $relation) {
@@ -2421,7 +2421,7 @@ $post->comments[0]->author->name = 'Author Name';
 $post->push();
 ```
 
-O método `pushQuietly` pode ser usado para salvar um model e seus relacionamentos associados sem disparar nenhum evento:
+O método `pushQuietly` pode ser usado para salvar um model e seus relacionamentos associados sem despachar nenhum evento:
 
 ```php
 $post->pushQuietly();
@@ -2615,7 +2615,7 @@ $user->roles()->updateExistingPivot($roleId, [
 
 Quando um model define um relacionamento `belongsTo` ou `belongsToMany` com outro model, como um `Comment` que pertence a um `Post`, às vezes é útil atualizar o timestamp do pai quando o model filho é atualizado.
 
-Por exemplo, quando um model `Comment` é atualizado, você pode querer "tocar" automaticamente o timestamp `updated_at` do `Post` dono para que ele seja definido como a data e hora atuais. Para conseguir isso, você pode usar o atributo `Touches` no seu model filho contendo os nomes dos relacionamentos que devem ter seus timestamps `updated_at` atualizados quando o model filho é atualizado:
+Por exemplo, quando um model `Comment` é atualizado, você pode querer "tocar" automaticamente o timestamp `updated_at` do `Post` proprietário para que ele seja definido como a data e hora atuais. Para conseguir isso, você pode usar o atributo `Touches` no seu model filho contendo os nomes dos relacionamentos que devem ter seus timestamps `updated_at` atualizados quando o model filho é atualizado:
 
 ```php
 <?php

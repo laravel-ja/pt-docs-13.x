@@ -25,9 +25,9 @@
 > [!NOTE]
 > Procurando uma maneira ainda mais fácil de desenvolver aplicações Laravel no macOS ou no Windows? Conheça o [Laravel Herd](https://herd.laravel.com). O Herd inclui tudo o que você precisa para começar a desenvolver com o Laravel, incluindo o Valet, o PHP e o Composer.
 
-[Laravel Valet](https://github.com/laravel/valet) é um ambiente de desenvolvimento para minimalistas do macOS. O Laravel Valet configura seu Mac para sempre executar o [Nginx](https://www.nginx.com/) em segundo plano quando sua máquina é iniciada. Então, usando o [DnsMasq](https://en.wikipedia.org/wiki/Dnsmasq), o Valet faz proxy de todas as requisições no domínio `*.test` para apontar para sites instalados na sua máquina local.
+[Laravel Valet](https://github.com/laravel/valet) é um ambiente de desenvolvimento para minimalistas do macOS. O Laravel Valet configura seu Mac para sempre executar o [Nginx](https://www.nginx.com/) em segundo plano quando sua máquina é iniciada. Então, usando o [DnsMasq](https://en.wikipedia.org/wiki/Dnsmasq), o Valet faz proxy de todas as requisições no domínio `*.test` para que apontem para os sites instalados na sua máquina local.
 
-Em outras palavras, o Valet é um ambiente de desenvolvimento Laravel extremamente rápido que usa aproximadamente 7 MB de RAM. O Valet não é um substituto completo do [Sail](/docs/{{version}}/sail) ou do [Homestead](/docs/{{version}}/homestead), mas oferece uma ótima alternativa se você deseja o básico de forma flexível, prefere velocidade extrema ou está trabalhando em uma máquina com quantidade limitada de RAM.
+Em outras palavras, o Valet é um ambiente de desenvolvimento Laravel extremamente rápido que usa aproximadamente 7 MB de RAM. O Valet não é um substituto completo do [Sail](/docs/{{version}}/sail) ou do [Homestead](/docs/{{version}}/homestead), mas oferece uma ótima alternativa se você quer o básico com flexibilidade, prefere velocidade extrema ou está trabalhando em uma máquina com quantidade limitada de RAM.
 
 Pronto para uso, o suporte do Valet inclui, mas não se limita a:
 
@@ -90,7 +90,7 @@ Depois de instalar o PHP, você está pronto para instalar o [gerenciador de pac
 composer global require laravel/valet
 ```
 
-Finalmente, você pode executar o comando `install` do Valet. Isso configurará e instalará o Valet e o DnsMasq. Além disso, os daemons dos quais o Valet depende serão configurados para serem iniciados quando o seu sistema for iniciado:
+Finalmente, você pode executar o comando `install` do Valet. Isso configurará e instalará o Valet e o DnsMasq. Além disso, os daemons dos quais o Valet depende serão configurados para iniciar quando o seu sistema for iniciado:
 
 ```shell
 valet install
@@ -330,7 +330,7 @@ Depois de atualizar sua configuração do Nginx, execute o comando `valet restar
 <a name="site-specific-environment-variables"></a>
 ## Variáveis de Ambiente Específicas do Site
 
-Algumas aplicações que usam outros frameworks podem depender de variáveis de ambiente do servidor, mas não oferecem uma maneira de essas variáveis serem configuradas dentro do seu projeto. O Valet permite que você configure variáveis de ambiente específicas do site adicionando um arquivo `.valet-env.php` na raiz do seu projeto. Esse arquivo deve retornar um array de pares site / variável de ambiente que serão adicionados ao array global `$_SERVER` para cada site especificado no array:
+Algumas aplicações que usam outros frameworks podem depender de variáveis de ambiente do servidor, mas não oferecem uma maneira de configurar essas variáveis dentro do seu projeto. O Valet permite que você configure variáveis de ambiente específicas do site adicionando um arquivo `.valet-env.php` na raiz do seu projeto. Esse arquivo deve retornar um array de pares site / variável de ambiente que serão adicionados ao array global `$_SERVER` para cada site especificado no array:
 
 ```php
 <?php
@@ -494,7 +494,7 @@ class LocalValetDriver extends LaravelValetDriver
 <a name="valet-directories-and-files"></a>
 ## Diretórios e Arquivos do Valet
 
-Você pode achar as informações a seguir sobre diretórios e arquivos úteis ao solucionar problemas no seu ambiente Valet:
+As informações a seguir sobre diretórios e arquivos podem ser úteis ao solucionar problemas no seu ambiente Valet:
 
 #### `~/.config/valet`
 
@@ -557,4 +557,4 @@ Este arquivo é a configuração padrão do Nginx usada para construir certifica
 
 Desde o macOS 10.14, [o acesso a alguns arquivos e diretórios é restrito por padrão](https://manuals.info.apple.com/MANUALS/1000/MA1902/en_US/apple-platform-security-guide.pdf). Essas restrições incluem os diretórios Desktop, Documents e Downloads. Além disso, o acesso a volumes de rede e volumes removíveis é restrito. Portanto, o Valet recomenda que as pastas dos seus sites estejam localizadas fora desses locais protegidos.
 
-No entanto, se você deseja servir sites a partir de um desses locais, será necessário conceder ao Nginx o "Acesso Total ao Disco". Caso contrário, você pode encontrar erros do servidor ou outro comportamento imprevisível do Nginx, especialmente ao servir assets estáticos. Normalmente, o macOS solicitará automaticamente que você conceda ao Nginx acesso total a esses locais. Ou você pode fazer isso manualmente via `System Preferences` > `Security & Privacy` > `Privacy` e selecionando `Full Disk Access`. Em seguida, habilite quaisquer entradas `nginx` no painel da janela principal.
+No entanto, se você deseja servir sites a partir de um desses locais, será necessário conceder ao Nginx o "Acesso Total ao Disco". Caso contrário, você pode encontrar erros do servidor ou outro comportamento imprevisível do Nginx, especialmente ao servir assets estáticos. Normalmente, o macOS solicitará automaticamente que você conceda ao Nginx acesso total a esses locais. Ou você pode fazer isso manualmente acessando `System Preferences` > `Security & Privacy` > `Privacy` e selecionando `Full Disk Access`. Em seguida, habilite quaisquer entradas `nginx` no painel da janela principal.

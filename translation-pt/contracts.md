@@ -13,7 +13,7 @@ Os "contratos" do Laravel são um conjunto de interfaces que definem os serviço
 
 Cada contrato tem uma implementação correspondente fornecida pelo framework. Por exemplo, o Laravel fornece uma implementação de fila com diversos drivers e uma implementação de envio de e-mail baseada no [Symfony Mailer](https://symfony.com/doc/current/mailer.html).
 
-Todos os contratos do Laravel ficam em [seu próprio repositório no GitHub](https://github.com/illuminate/contracts). Isso fornece um ponto de referência rápida para todos os contratos disponíveis, bem como um único pacote desacoplado que pode ser utilizado ao construir pacotes que interagem com os serviços do Laravel.
+Todos os contratos do Laravel ficam em [seu próprio repositório no GitHub](https://github.com/illuminate/contracts). Isso fornece um ponto de referência rápido para todos os contratos disponíveis, bem como um único pacote desacoplado que pode ser utilizado ao construir pacotes que interagem com os serviços do Laravel.
 
 <a name="contracts-vs-facades"></a>
 ### Contratos vs. Facades

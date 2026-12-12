@@ -8,7 +8,7 @@
 - [Recursos](#resources)
     - [Configuração](#configuration)
     - [Rotas](#routes)
-    - [Migrations](#migrations)
+- [Migrações](#migrations)
     - [Arquivos de Idioma](#language-files)
     - [Views](#views)
     - [Componentes de View](#view-components)
@@ -31,13 +31,13 @@ Por outro lado, outros pacotes são destinados especificamente para uso com o La
 <a name="creating-a-package"></a>
 ### Criando um Pacote
 
-A maneira mais fácil de começar a construir um novo pacote Laravel é usar o [esqueleto de pacote do Laravel](https://github.com/laravel/package-skeleton) oficial. O esqueleto fornece tudo de que você precisa para construir um pacote Laravel, incluindo um service provider, testes via Pest, análise estática via Larastan, formatação de código via Pint e uma aplicação workbench para desenvolvimento de pacotes de ponta a ponta. Você pode criar um novo pacote usando o comando `package` da [CLI do instalador do Laravel](/docs/{{version}}/installation#creating-a-laravel-project):
+A maneira mais fácil de começar a construir um novo pacote Laravel é usar o [esqueleto de pacote oficial do Laravel](https://github.com/laravel/package-skeleton). O esqueleto fornece tudo de que você precisa para construir um pacote Laravel, incluindo um service provider, testes via Pest, análise estática via Larastan, formatação de código via Pint e uma aplicação workbench para desenvolvimento de pacotes de ponta a ponta. Você pode criar um novo pacote usando o comando `package` da [CLI do instalador do Laravel](/docs/{{version}}/installation#creating-a-laravel-project):
 
 ```shell
 laravel package my-package
 ```
 
-Um script de configuração interativo personalizará o esqueleto para o seu pacote, configurando seu namespace, service provider e apenas os recursos de que você precisa, como arquivos de configuração, rotas, views, traduções, migrations, assets, comandos e uma facade.
+Um script de configuração interativo personalizará o esqueleto para o seu pacote, configurando seu namespace, service provider e apenas os recursos de que você precisa, como arquivos de configuração, rotas, views, traduções, migrações, assets, comandos e uma facade.
 
 <a name="a-note-on-facades"></a>
 ### Uma Observação sobre Facades
@@ -62,7 +62,7 @@ O arquivo `bootstrap/providers.php` de uma aplicação Laravel contém a lista d
 },
 ```
 
-Depois que seu pacote for configurado para descoberta, o Laravel registrará automaticamente seus service providers e suas facades quando ele for instalado, criando uma experiência de instalação conveniente para os usuários do seu pacote.
+Depois que seu pacote for configurado para descoberta, o Laravel registrará automaticamente seus service providers e suas facades quando o pacote for instalado, criando uma experiência de instalação conveniente para os usuários do seu pacote.
 
 <a name="opting-out-of-package-discovery"></a>
 #### Desativando a Descoberta de Pacotes
@@ -132,7 +132,7 @@ $value = config('courier.option');
 
 Você também pode mesclar o arquivo de configuração do seu próprio pacote com a cópia publicada da aplicação. Isso permitirá que seus usuários definam apenas as opções que realmente desejam substituir na cópia publicada do arquivo de configuração. Para mesclar os valores do arquivo de configuração, use o método `mergeConfigFrom` dentro do método `register` do seu service provider.
 
-O método `mergeConfigFrom` aceita o caminho para o arquivo de configuração do seu pacote como seu primeiro argumento e o nome da cópia da aplicação do arquivo de configuração como seu segundo argumento:
+O método `mergeConfigFrom` aceita o caminho para o arquivo de configuração do seu pacote como seu primeiro argumento e o nome da cópia do arquivo de configuração na aplicação como seu segundo argumento:
 
 ```php
 /**
@@ -165,9 +165,9 @@ public function boot(): void
 ```
 
 <a name="migrations"></a>
-### Migrations
+### Migrações
 
-Se seu pacote contiver [migrations do banco de dados](/docs/{{version}}/migrations), você pode usar o método `publishesMigrations` para informar ao Laravel que o diretório ou arquivo fornecido contém migrations. Quando o Laravel publicar as migrations, ele atualizará automaticamente o timestamp dentro do nome do arquivo delas para refletir a data e a hora atuais:
+Se seu pacote contiver [migrações do banco de dados](/docs/{{version}}/migrations), você pode usar o método `publishesMigrations` para informar ao Laravel que o diretório ou arquivo fornecido contém migrações. Quando o Laravel publicar as migrações, ele atualizará automaticamente o timestamp no nome do arquivo para refletir a data e a hora atuais:
 
 ```php
 /**
@@ -261,7 +261,7 @@ Route::get('/dashboard', function () {
 <a name="overriding-package-views"></a>
 #### Substituindo Views do Pacote
 
-Quando você usa o método `loadViewsFrom`, o Laravel na verdade registra dois locais para suas views: o diretório `resources/views/vendor` da aplicação e o diretório que você especificar. Assim, usando o pacote `courier` como exemplo, o Laravel primeiro verificará se uma versão personalizada da view foi colocada no diretório `resources/views/vendor/courier` pelo desenvolvedor. Em seguida, se a view não tiver sido personalizada, o Laravel pesquisará no diretório de views do pacote que você especificou na sua chamada para `loadViewsFrom`. Isso torna fácil para os usuários do pacote personalizar / substituir as views do seu pacote.
+Quando você usa o método `loadViewsFrom`, o Laravel na verdade registra dois locais para suas views: o diretório `resources/views/vendor` da aplicação e o diretório que você especificar. Assim, usando o pacote `courier` como exemplo, o Laravel primeiro verificará se uma versão personalizada da view foi colocada no diretório `resources/views/vendor/courier` pelo desenvolvedor. Em seguida, se a view não tiver sido personalizada, o Laravel pesquisará no diretório de views do pacote que você especificou na sua chamada para `loadViewsFrom`. Isso facilita que os usuários do pacote personalizem / substituam as views do seu pacote.
 
 <a name="publishing-views"></a>
 #### Publicando Views
@@ -325,7 +325,7 @@ public function boot(): void
 }
 ```
 
-Isso permitirá o uso de componentes do pacote por seu namespace de fornecedor usando a sintaxe `package-name::`:
+Isso permitirá o uso dos componentes do pacote pelo seu namespace de vendor usando a sintaxe `package-name::`:
 
 ```blade
 <x-nightshade::calendar />

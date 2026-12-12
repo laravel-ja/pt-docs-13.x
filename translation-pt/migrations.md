@@ -40,7 +40,7 @@ Você pode usar o [comando Artisan](/docs/{{version}}/artisan) `make:migration` 
 php artisan make:migration create_flights_table
 ```
 
-O Laravel usará o nome da migração para tentar adivinhar o nome da tabela e se a migração criará ou não uma nova tabela. Se o Laravel conseguir determinar o nome da tabela a partir do nome da migração, ele preencherá previamente o arquivo de migração gerado com a tabela especificada. Caso contrário, você pode simplesmente especificar a tabela manualmente no arquivo de migração.
+O Laravel usará o nome da migração para tentar adivinhar o nome da tabela e se a migração criará ou não uma nova tabela. Se o Laravel conseguir determinar o nome da tabela a partir do nome da migração, ele já preencherá o arquivo de migração gerado com a tabela especificada. Caso contrário, você pode simplesmente especificar a tabela manualmente no arquivo de migração.
 
 Se você quiser especificar um caminho personalizado para a migração gerada, pode usar a opção `--path` ao executar o comando `make:migration`. O caminho informado deve ser relativo ao caminho base da sua aplicação.
 
@@ -61,14 +61,14 @@ php artisan schema:dump --prune
 
 Quando você executa esse comando, o Laravel grava um arquivo "schema" no diretório `database/schema` da sua aplicação. O nome do arquivo de esquema corresponde à conexão com o banco de dados. Agora, quando você tenta migrar seu banco de dados e nenhuma outra migração foi executada, o Laravel primeiro executará as instruções SQL no arquivo de esquema da conexão com o banco de dados que você está usando. Depois de executar as instruções SQL do arquivo de esquema, o Laravel executará todas as migrações restantes que não faziam parte do dump do esquema.
 
-Se os testes da sua aplicação usarem uma conexão com o banco de dados diferente da que você normalmente usa durante o desenvolvimento local, você deve garantir que um arquivo de esquema tenha sido gerado usando essa conexão com o banco de dados para que seus testes consigam construir o seu banco de dados. Você pode fazer isso depois de gerar o dump da conexão com o banco de dados que normalmente usa durante o desenvolvimento local:
+Se os testes da sua aplicação usarem uma conexão com o banco de dados diferente da que você normalmente usa durante o desenvolvimento local, você deve garantir que um arquivo de esquema tenha sido gerado usando essa conexão com o banco de dados para que seus testes consigam criar o seu banco de dados. Você pode fazer isso depois de gerar o dump da conexão com o banco de dados que normalmente usa durante o desenvolvimento local:
 
 ```shell
 php artisan schema:dump
 php artisan schema:dump --database=testing --prune
 ```
 
-Você deve confirmar seu arquivo de esquema do banco de dados no controle de versão para que outros novos desenvolvedores da sua equipe possam criar rapidamente a estrutura inicial do banco de dados da sua aplicação.
+Você deve fazer commit do seu arquivo de esquema do banco de dados no controle de versão para que outros novos desenvolvedores da sua equipe possam criar rapidamente a estrutura inicial do banco de dados da sua aplicação.
 
 > [!WARNING]
 > A compactação de migrações está disponível apenas para os bancos de dados MariaDB, MySQL, PostgreSQL e SQLite e utiliza o cliente de linha de comando do banco de dados.
@@ -115,7 +115,7 @@ return new class extends Migration
 <a name="setting-the-migration-connection"></a>
 #### Definindo a Conexão da Migração
 
-Se a sua migração interagirá com uma conexão de banco de dados diferente da conexão padrão da sua aplicação, você deve definir a propriedade `$connection` da sua migração:
+Caso a sua migração interaja com uma conexão de banco de dados diferente da conexão padrão da sua aplicação, você deve definir a propriedade `$connection` da sua migração:
 
 ```php
 /**
@@ -184,14 +184,14 @@ php artisan migrate --pretend
 
 Se você estiver implantando sua aplicação em vários servidores e executando migrações como parte do seu processo de implantação, provavelmente não quer que dois servidores tentem migrar o banco de dados ao mesmo tempo. Para evitar isso, você pode usar a opção `isolated` ao invocar o comando `migrate`.
 
-Quando a opção `isolated` é fornecida, o Laravel adquirirá um lock atômico usando o driver de cache da sua aplicação antes de tentar executar suas migrações. Todas as outras tentativas de executar o comando `migrate` enquanto esse lock estiver ativo não serão executadas; no entanto, o comando ainda sairá com um código de status de saída bem-sucedido:
+Quando a opção `isolated` é fornecida, o Laravel adquirirá um lock atômico usando o driver de cache da sua aplicação antes de tentar executar suas migrações. Todas as outras tentativas de executar o comando `migrate` enquanto esse lock estiver ativo não serão executadas; no entanto, o comando ainda sairá com um código de saída de sucesso:
 
 ```shell
 php artisan migrate --isolated
 ```
 
 > [!WARNING]
-> Para utilizar esse recurso, sua aplicação deve estar usando o driver de cache `memcached`, `redis`, `dynamodb`, `database`, `file` ou `array` como driver de cache padrão da sua aplicação. Além disso, todos os servidores devem estar se comunicando com o mesmo servidor de cache central.
+> Para utilizar esse recurso, sua aplicação deve estar usando o driver de cache `memcached`, `redis`, `dynamodb`, `database`, `file` ou `array` como driver de cache padrão da sua aplicação. Além disso, todos os servidores devem se comunicar com o mesmo servidor de cache central.
 
 <a name="forcing-migrations-to-run-in-production"></a>
 #### Forçando a Execução de Migrações em Produção
@@ -205,7 +205,7 @@ php artisan migrate --force
 <a name="rolling-back-migrations"></a>
 ### Revertendo Migrações
 
-Para reverter a operação de migração mais recente, você pode usar o comando Artisan `rollback`. Esse comando reverte o último "lote" de migrations, que pode incluir vários arquivos de migração:
+Para reverter a operação de migração mais recente, você pode usar o comando Artisan `rollback`. Esse comando reverte o último "lote" de migrações, que pode incluir vários arquivos de migração:
 
 ```shell
 php artisan migrate:rollback
@@ -402,7 +402,7 @@ Schema::dropIfExists('users');
 <a name="renaming-tables-with-foreign-keys"></a>
 #### Renomeando Tabelas com Chaves Estrangeiras
 
-Antes de renomear uma tabela, você deve verificar se quaisquer restrições de chave estrangeira na tabela têm um nome explícito nos seus arquivos de migração, em vez de deixar o Laravel atribuir um nome baseado em convenção. Caso contrário, o nome da restrição de chave estrangeira se referirá ao nome antigo da tabela.
+Antes de renomear uma tabela, você deve verificar se todas as restrições de chave estrangeira na tabela têm um nome explícito nos seus arquivos de migração, em vez de deixar o Laravel atribuir um nome baseado em convenção. Caso contrário, o nome da restrição de chave estrangeira se referirá ao nome antigo da tabela.
 
 <a name="columns"></a>
 ## Colunas
@@ -901,7 +901,7 @@ $table->mediumText('data')->charset('binary'); // MEDIUMBLOB
 <a name="column-method-morphs"></a>
 #### `morphs()` {.collection-method}
 
-O método `morphs` é um método de conveniência que adiciona uma coluna equivalente a `{column}_type` `VARCHAR` e uma coluna equivalente a `{column}_id`. O tipo da coluna para `{column}_id` será `UNSIGNED BIGINT`, `CHAR(36)` ou `CHAR(26)`, dependendo do tipo da chave do modelo.
+O método `morphs` é um método de conveniência que adiciona uma coluna `{column}_type` equivalente a `VARCHAR` e uma coluna equivalente a `{column}_id`. O tipo da coluna para `{column}_id` será `UNSIGNED BIGINT`, `CHAR(36)` ou `CHAR(26)`, dependendo do tipo da chave do modelo.
 
 Esse método deve ser usado ao definir as colunas necessárias para um [relacionamento Eloquent](/docs/{{version}}/eloquent-relationships) polimórfico. No exemplo a seguir, as colunas `taggable_type` e `taggable_id` seriam criadas:
 
@@ -939,7 +939,7 @@ $table->nullableUuidMorphs('taggable');
 <a name="column-method-rememberToken"></a>
 #### `rememberToken()` {.collection-method}
 
-O método `rememberToken` cria uma coluna equivalente anulável `VARCHAR(100)` destinada a armazenar o [token de autenticação](/docs/{{version}}/authentication#remembering-users) atual do "remember me":
+O método `rememberToken` cria uma coluna anulável equivalente a `VARCHAR(100)` destinada a armazenar o [token de autenticação](/docs/{{version}}/authentication#remembering-users) atual do "remember me":
 
 ```php
 $table->rememberToken();
@@ -975,7 +975,7 @@ $table->smallInteger('votes');
 <a name="column-method-softDeletesTz"></a>
 #### `softDeletesTz()` {.collection-method}
 
-O método `softDeletesTz` adiciona uma coluna equivalente anulável `deleted_at` `TIMESTAMP` (com fuso horário) com uma precisão opcional de segundos fracionários. Essa coluna é destinada a armazenar o timestamp `deleted_at` necessário para a funcionalidade de "soft delete" do Eloquent:
+O método `softDeletesTz` adiciona uma coluna `deleted_at` anulável equivalente a `TIMESTAMP` (com fuso horário) com uma precisão opcional de segundos fracionários. Essa coluna é destinada a armazenar o timestamp `deleted_at` necessário para a funcionalidade de "soft delete" do Eloquent:
 
 ```php
 $table->softDeletesTz('deleted_at', precision: 0);
@@ -984,7 +984,7 @@ $table->softDeletesTz('deleted_at', precision: 0);
 <a name="column-method-softDeletes"></a>
 #### `softDeletes()` {.collection-method}
 
-O método `softDeletes` adiciona uma coluna equivalente anulável `deleted_at` `TIMESTAMP` com uma precisão opcional de segundos fracionários. Essa coluna é destinada a armazenar o timestamp `deleted_at` necessário para a funcionalidade de "soft delete" do Eloquent:
+O método `softDeletes` adiciona uma coluna `deleted_at` anulável equivalente a `TIMESTAMP` com uma precisão opcional de segundos fracionários. Essa coluna é destinada a armazenar o timestamp `deleted_at` necessário para a funcionalidade de "soft delete" do Eloquent:
 
 ```php
 $table->softDeletes('deleted_at', precision: 0);
@@ -1053,7 +1053,7 @@ $table->timestamp('added_at', precision: 0);
 <a name="column-method-timestampsTz"></a>
 #### `timestampsTz()` {.collection-method}
 
-O método `timestampsTz` cria colunas equivalentes a `created_at` e `updated_at` `TIMESTAMP` (com fuso horário) com uma precisão opcional de segundos fracionários:
+O método `timestampsTz` cria as colunas `created_at` e `updated_at` equivalentes a `TIMESTAMP` (com fuso horário) com uma precisão opcional de segundos fracionários:
 
 ```php
 $table->timestampsTz(precision: 0);
@@ -1062,7 +1062,7 @@ $table->timestampsTz(precision: 0);
 <a name="column-method-timestamps"></a>
 #### `timestamps()` {.collection-method}
 
-O método `timestamps` cria colunas equivalentes a `created_at` e `updated_at` `TIMESTAMP` com uma precisão opcional de segundos fracionários:
+O método `timestamps` cria as colunas `created_at` e `updated_at` equivalentes a `TIMESTAMP` com uma precisão opcional de segundos fracionários:
 
 ```php
 $table->timestamps(precision: 0);
@@ -1149,7 +1149,7 @@ $table->unsignedTinyInteger('votes');
 <a name="column-method-ulidMorphs"></a>
 #### `ulidMorphs()` {.collection-method}
 
-O método `ulidMorphs` é um método de conveniência que adiciona uma coluna equivalente a `{column}_type` `VARCHAR` e uma coluna equivalente a `{column}_id` `CHAR(26)`.
+O método `ulidMorphs` é um método de conveniência que adiciona uma coluna `{column}_type` equivalente a `VARCHAR` e uma coluna `{column}_id` equivalente a `CHAR(26)`.
 
 Esse método deve ser usado ao definir as colunas necessárias para um [relacionamento Eloquent](/docs/{{version}}/eloquent-relationships) polimórfico que usa identificadores ULID. No exemplo a seguir, as colunas `taggable_type` e `taggable_id` seriam criadas:
 
@@ -1160,7 +1160,7 @@ $table->ulidMorphs('taggable');
 <a name="column-method-uuidMorphs"></a>
 #### `uuidMorphs()` {.collection-method}
 
-O método `uuidMorphs` é um método de conveniência que adiciona uma coluna equivalente a `{column}_type` `VARCHAR` e uma coluna equivalente a `{column}_id` `CHAR(36)`.
+O método `uuidMorphs` é um método de conveniência que adiciona uma coluna `{column}_type` equivalente a `VARCHAR` e uma coluna `{column}_id` equivalente a `CHAR(36)`.
 
 Esse método deve ser usado ao definir as colunas necessárias para um [relacionamento Eloquent polimórfico](/docs/{{version}}/eloquent-relationships#polymorphic-relationships) que usa identificadores UUID. No exemplo a seguir, as colunas `taggable_type` e `taggable_id` seriam criadas:
 
@@ -1237,7 +1237,7 @@ A tabela a seguir contém todos os modificadores de coluna disponíveis. Esta li
 | Modificador | Descrição |
 | ----------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `->after('column')` | Posiciona a coluna "depois" de outra coluna (MariaDB / MySQL). |
-| `->autoIncrement()` | Define colunas `INTEGER` como com incremento automático (chave primária). |
+| `->autoIncrement()` | Define colunas `INTEGER` com incremento automático (chave primária). |
 | `->charset('utf8mb4')` | Especifica um conjunto de caracteres para a coluna (MariaDB / MySQL). |
 | `->collation('utf8mb4_unicode_ci')` | Especifica uma collation para a coluna. |
 | `->comment('my comment')` | Adiciona um comentário a uma coluna (MariaDB / MySQL / PostgreSQL). |
@@ -1250,7 +1250,7 @@ A tabela a seguir contém todos os modificadores de coluna disponíveis. Esta li
 | `->nullable($value = true)` | Permite que valores `NULL` sejam inseridos na coluna. |
 | `->storedAs($expression)` | Cria uma coluna gerada armazenada (MariaDB / MySQL / PostgreSQL / SQLite). |
 | `->unsigned()` | Define colunas `INTEGER` como `UNSIGNED` (MariaDB / MySQL). |
-| `->using($expression)` | Especifica uma expressão de casting ao alterar o tipo da coluna (PostgreSQL). |
+| `->using($expression)` | Especifica uma expressão de conversão ao alterar o tipo da coluna (PostgreSQL). |
 | `->useCurrent()` | Define colunas `TIMESTAMP` para usar `CURRENT_TIMESTAMP` como valor padrão. |
 | `->useCurrentOnUpdate()` | Define colunas `TIMESTAMP` para usar `CURRENT_TIMESTAMP` quando um registro é atualizado (MariaDB / MySQL). |
 | `->virtualAs($expression)` | Cria uma coluna gerada virtual (MariaDB / MySQL / SQLite). |
@@ -1460,7 +1460,7 @@ $table->unique('email', 'unique_email');
 <a name="available-index-types"></a>
 #### Tipos de Índice Disponíveis
 
-A classe blueprint do construtor de esquema do Laravel fornece métodos para criar cada tipo de índice suportado pelo Laravel. Cada método de índice aceita um segundo argumento opcional para especificar o nome do índice. Se omitido, o nome será derivado dos nomes da tabela e coluna(s) usada(s) para o índice, bem como do tipo de índice. Cada um dos métodos de índice disponíveis é descrito na tabela abaixo:
+A classe blueprint do construtor de esquema do Laravel fornece métodos para criar cada tipo de índice suportado pelo Laravel. Cada método de índice aceita um segundo argumento opcional para especificar o nome do índice. Se omitido, o nome será derivado dos nomes da tabela e das colunas usadas para o índice, bem como do tipo de índice. Cada um dos métodos de índice disponíveis é descrito na tabela abaixo:
 
 <div class="overflow-auto">
 
@@ -1645,7 +1645,7 @@ Schema::withoutForeignKeyConstraints(function () {
 <a name="events"></a>
 ## Eventos
 
-Por conveniência, cada operação de migração disparará um [evento](/docs/{{version}}/events). Com exceção de `SchemaDumped` e `SchemaLoaded`, todos os eventos a seguir implementam a interface `Illuminate\Contracts\Database\Events\MigrationEvent`:
+Por conveniência, cada operação de migração despachará um [evento](/docs/{{version}}/events). Com exceção de `SchemaDumped` e `SchemaLoaded`, todos os eventos a seguir implementam a interface `Illuminate\Contracts\Database\Events\MigrationEvent`:
 
 <div class="overflow-auto">
 

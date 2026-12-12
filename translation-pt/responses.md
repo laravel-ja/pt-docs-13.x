@@ -50,7 +50,7 @@ Route::get('/', function () {
 <a name="response-objects"></a>
 #### Objetos de Resposta
 
-Normalmente, você não estará apenas retornando strings ou arrays simples das ações das suas rotas. Em vez disso, você retornará instâncias completas de `Illuminate\Http\Response` ou [views](/docs/{{version}}/views).
+Normalmente, você não retornará apenas strings ou arrays simples a partir das ações das suas rotas. Em vez disso, você retornará instâncias completas de `Illuminate\Http\Response` ou [views](/docs/{{version}}/views).
 
 Retornar uma instância completa de `Response` permite personalizar o código de status HTTP e os cabeçalhos da resposta. Uma instância de `Response` herda da classe `Symfony\Component\HttpFoundation\Response`, que fornece diversos métodos para construir respostas HTTP:
 
@@ -133,7 +133,7 @@ return response('Hello World')->cookie(
 );
 ```
 
-O método `cookie` também aceita mais alguns argumentos, usados com menos frequência. Geralmente, esses argumentos têm o mesmo objetivo e significado dos argumentos que seriam passados ao método nativo [setcookie](https://secure.php.net/manual/en/function.setcookie.php) do PHP:
+O método `cookie` também aceita mais alguns argumentos, usados com menos frequência. Geralmente, esses argumentos têm o mesmo propósito e significado dos argumentos que seriam passados ao método nativo [setcookie](https://secure.php.net/manual/en/function.setcookie.php) do PHP:
 
 ```php
 return response('Hello World')->cookie(
@@ -200,7 +200,7 @@ Por padrão, graças ao middleware `Illuminate\Cookie\Middleware\EncryptCookies`
 <a name="redirects"></a>
 ## Redirecionamentos
 
-As respostas de redirecionamento são instâncias da classe `Illuminate\Http\RedirectResponse` e contêm os cabeçalhos adequados necessários para redirecionar o usuário para outra URL. Existem várias maneiras de gerar uma instância de `RedirectResponse`. O método mais simples é usar o helper global `redirect`:
+As respostas de redirecionamento são instâncias da classe `Illuminate\Http\RedirectResponse` e contêm os cabeçalhos adequados para redirecionar o usuário para outra URL. Existem várias maneiras de gerar uma instância de `RedirectResponse`. O método mais simples é usar o helper global `redirect`:
 
 ```php
 Route::get('/dashboard', function () {
@@ -208,7 +208,7 @@ Route::get('/dashboard', function () {
 });
 ```
 
-Às vezes, você pode querer redirecionar o usuário para sua localização anterior, como quando um formulário enviado é inválido. Você pode fazer isso usando a função auxiliar global `back`. Como esse recurso utiliza a [sessão](/docs/{{version}}/session), certifique-se de que a rota que chama a função `back` esteja usando o grupo de middleware `web`:
+Às vezes, você pode querer redirecionar o usuário para o local anterior, como quando um formulário enviado é inválido. Você pode fazer isso usando a função auxiliar global `back`. Como esse recurso utiliza a [sessão](/docs/{{version}}/session), certifique-se de que a rota que chama a função `back` esteja usando o grupo de middleware `web`:
 
 ```php
 Route::post('/user/profile', function () {
@@ -289,7 +289,7 @@ return redirect()->away('https://www.google.com');
 <a name="redirecting-with-flashed-session-data"></a>
 ### Redirecionando com Dados Flash da Sessão
 
-Redirecionar para uma nova URL e [enviar dados flash para a sessão](/docs/{{version}}/session#flash-data) geralmente são feitos ao mesmo tempo. Normalmente, isso é feito após executar uma ação com sucesso, quando você envia uma mensagem de sucesso para a sessão em flash. Para conveniência, você pode criar uma instância de `RedirectResponse` e enviar dados flash para a sessão em uma única cadeia de métodos fluente:
+Redirecionar para uma nova URL e [enviar dados flash para a sessão](/docs/{{version}}/session#flash-data) geralmente são feitos ao mesmo tempo. Normalmente, isso é feito após executar uma ação com sucesso, quando você envia uma mensagem de sucesso para a sessão como dados flash. Para conveniência, você pode criar uma instância de `RedirectResponse` e enviar dados flash para a sessão em uma única cadeia de métodos fluente:
 
 ```php
 Route::post('/user/profile', function () {
@@ -312,7 +312,7 @@ Após o redirecionamento do usuário, você pode exibir a mensagem flash da [ses
 <a name="redirecting-with-input"></a>
 #### Redirecionando com Entrada
 
-Você pode usar o método `withInput` fornecido pela instância de `RedirectResponse` para enviar os dados de entrada da requisição atual para a sessão em flash antes de redirecionar o usuário para um novo local. Isso geralmente é feito se o usuário tiver encontrado um erro de validação. Depois que a entrada tiver sido enviada para a sessão em flash, você poderá facilmente [recuperá-la](/docs/{{version}}/requests#retrieving-old-input) durante a próxima requisição para repovoar o formulário:
+Você pode usar o método `withInput` fornecido pela instância de `RedirectResponse` para enviar os dados de entrada da requisição atual para a sessão como dados flash antes de redirecionar o usuário para um novo local. Isso geralmente é feito se o usuário tiver encontrado um erro de validação. Depois que a entrada tiver sido enviada para a sessão como dados flash, você poderá facilmente [recuperá-la](/docs/{{version}}/requests#retrieving-old-input) durante a próxima requisição para repovoar o formulário:
 
 ```php
 return back()->withInput();
@@ -383,7 +383,7 @@ return response()->download($pathToFile, $name, $headers);
 ```
 
 > [!WARNING]
-> O Symfony HttpFoundation, que gerencia os downloads de arquivo, exige que o arquivo a ser baixado tenha um nome de arquivo ASCII.
+> O Symfony HttpFoundation, que gerencia os downloads de arquivo, exige que o arquivo baixado tenha um nome em ASCII.
 
 <a name="file-responses"></a>
 ### Respostas de Arquivo
@@ -414,7 +414,7 @@ Route::get('/stream', function () {
 });
 ```
 
-Para conveniência, se o closure fornecido ao método `stream` retornar um [Generator](https://www.php.net/manual/en/language.generators.overview.php), o Laravel fará automaticamente o flush do buffer de saída entre as strings retornadas pelo generator, bem como desativará o buffering de saída do Nginx:
+Para conveniência, se o closure fornecido ao método `stream` retornar um [Generator](https://www.php.net/manual/en/language.generators.overview.php), o Laravel fará automaticamente o flush do buffer de saída entre as strings retornadas pelo gerador, bem como desativará o buffering de saída do Nginx:
 
 ```php
 Route::post('/chat', function () {
@@ -518,7 +518,7 @@ const sendMessage = () => {
 </div>
 ```
 
-Ao enviar dados de volta para o stream via `send`, a conexão ativa com o stream é cancelada antes do envio dos novos dados. Todas as requisições são enviadas como requisições JSON `POST`.
+Ao enviar dados de volta para o stream via `send`, a conexão ativa com o stream é cancelada antes do envio dos novos dados. Todas as requisições são enviadas como `POST` JSON.
 
 > [!WARNING]
 > Como o hook `useStream` faz uma requisição `POST` para sua aplicação, é necessário um token CSRF válido. A maneira mais fácil de fornecer o token CSRF é [incluí-lo por meio de uma meta tag no head do layout da sua aplicação](/docs/{{version}}/csrf#csrf-x-csrf-token).
@@ -889,7 +889,7 @@ const loadUsers = () => {
 <a name="event-streams"></a>
 ### Fluxos de Eventos (SSE)
 
-O método `eventStream` pode ser usado para retornar uma resposta em streaming de eventos enviados pelo servidor (server-sent events, SSE) usando o tipo de conteúdo `text/event-stream`. O método `eventStream` aceita um closure que deve [yield](https://www.php.net/manual/en/language.generators.overview.php) respostas para o stream conforme elas ficam disponíveis:
+O método `eventStream` pode ser usado para retornar uma resposta em streaming de eventos enviados pelo servidor (server-sent events, SSE) usando o tipo de conteúdo `text/event-stream`. O método `eventStream` aceita um closure que deve fazer [yield](https://www.php.net/manual/en/language.generators.overview.php) de respostas para o stream conforme elas ficarem disponíveis:
 
 ```php
 Route::get('/chat', function () {

@@ -142,7 +142,7 @@ A configuração `cache` padrão da aplicação agora inclui uma opção `serial
 ],
 ```
 
-Se sua aplicação anteriormente dependia da desserialização de objetos em cache arbitrários, você precisará migrar esse uso para listas de classes permitidas explícitas ou para payloads de cache que não sejam objetos (como arrays).
+Se sua aplicação anteriormente dependia da desserialização de objetos em cache arbitrários, você precisará migrar esse uso para listas de permissão de classes explícitas ou para payloads de cache que não sejam objetos (como arrays).
 
 <a name="container"></a>
 ### Container
@@ -214,7 +214,7 @@ Embora os drivers de banco de dados MariaDB e MySQL ignorem o valor de `uniqueBy
 
 O Laravel agora compila consultas completas `DELETE ... JOIN` incluindo `ORDER BY` e `LIMIT` para a gramática do MySQL.
 
-Nas versões anteriores, as cláusulas `ORDER BY` / `LIMIT` podiam ser silenciosamente ignoradas em deletes com join. No Laravel 13, essas cláusulas são incluídas no SQL gerado. Como resultado, mecanismos de banco de dados que não suportam essa sintaxe (MySQL e MariaDB anterior à 11.8.1) podem agora lançar uma `QueryException` em vez de executar um delete sem limites.
+Nas versões anteriores, as cláusulas `ORDER BY` / `LIMIT` podiam ser silenciosamente ignoradas em deletes com join. No Laravel 13, essas cláusulas são incluídas no SQL gerado. Como resultado, motores de banco de dados que não suportam essa sintaxe (MySQL e MariaDB anterior à 11.8.1) podem agora lançar uma `QueryException` em vez de executar um delete sem limites.
 
 <a name="eloquent"></a>
 ### Eloquent
@@ -224,7 +224,7 @@ Nas versões anteriores, as cláusulas `ORDER BY` / `LIMIT` podiam ser silencios
 
 **Probabilidade de Impacto: Muito Baixa**
 
-Criar uma nova instância de model enquanto esse model ainda está sendo inicializado agora não é permitido e lança uma `LogicException`.
+Criar uma nova instância de model enquanto esse model ainda está sendo inicializado não é mais permitido e lança uma `LogicException`.
 
 Isso afeta o código que instancia models de dentro de métodos `boot` do model ou métodos `boot*` de traits:
 
@@ -254,7 +254,7 @@ Se sua aplicação dependia dos nomes inferidos anteriores no singular para tabe
 
 **Probabilidade de Impacto: Baixa**
 
-Quando collections de models Eloquent são serializadas e restauradas (como em jobs enfileirados), as relações carregadas antecipadamente agora são restauradas para os models da collection.
+Quando coleções de models Eloquent são serializadas e restauradas (como em jobs enfileirados), as relações carregadas antecipadamente agora são restauradas nos models da coleção.
 
 Se seu código dependia de relações não estarem presentes após a desserialização, talvez você precise ajustar essa lógica.
 
@@ -302,7 +302,7 @@ Se seus testes, asserções ou substituições de tradução dependiam da string
 
 Notificações enfileiradas agora respeitam o atributo `#[DeleteWhenMissingModels]` e a propriedade `$deleteWhenMissingModels` definidos na classe da notificação.
 
-Nas versões anteriores, models ausentes ainda podiam fazer jobs de notificação enfileirados falharem em casos em que você esperava que eles fossem excluídos.
+Nas versões anteriores, models ausentes ainda podiam fazer com que jobs de notificação enfileirados falhassem em casos em que você esperava que eles fossem excluídos.
 
 <a name="queue"></a>
 ### Fila
@@ -387,7 +387,7 @@ Se você deseja manter as sessões ativas sem interrupção durante sua atualiza
 
 Agendamentos registrados via `ApplicationBuilder::withScheduling()` agora são adiados até que `Schedule` seja resolvido.
 
-Se sua aplicação dependia do tempo imediato de registro de agendamento durante a inicialização, talvez você precise ajustar essa lógica.
+Se sua aplicação dependia do registro imediato dos agendamentos durante a inicialização, talvez você precise ajustar essa lógica.
 
 <a name="security"></a>
 ### Segurança
@@ -422,7 +422,7 @@ A API de configuração de middleware agora também fornece `preventRequestForge
 
 **Probabilidade de Impacto: Baixa**
 
-Closures de drivers personalizados registrados via métodos `extend` do manager agora são vinculadas à instância do manager.
+Closures de drivers personalizados registradas via métodos `extend` do manager agora são vinculadas à instância do manager.
 
 Se anteriormente você dependia de outro objeto vinculado (como uma instância de service provider) como `$this` dentro desses callbacks, você deve mover esses valores para capturas de closure usando `use (...)`.
 
@@ -452,9 +452,9 @@ Se seus testes ou comparações de saída do frontend dependiam de sequências U
 
 **Probabilidade de Impacto: Baixa**
 
-O Laravel 13 introduz uma dependência de `symfony/polyfill-php85`. Em versões do PHP abaixo da 8.5, esse polyfill define funções globais como `array_first()` e `array_last()`, a menos que elas já tenham sido definidas anteriormente durante a inicialização.
+O Laravel 13 introduz uma dependência de `symfony/polyfill-php85`. Em versões do PHP abaixo da 8.5, esse polyfill define funções globais como `array_first()` e `array_last()`, a menos que elas já tenham sido definidas durante a inicialização.
 
-Essas funções podem entrar em conflito com pacotes auxiliares legados como `laravel/helpers` ou helpers globais personalizados que usam os mesmos nomes. Por exemplo, o helper histórico `array_first()` aceitava um callback para retornar o primeiro elemento correspondente, enquanto a versão polyfilled retorna apenas o primeiro elemento do array.
+Essas funções podem entrar em conflito com pacotes de helpers legados como `laravel/helpers` ou helpers globais personalizados que usam os mesmos nomes. Por exemplo, o helper histórico `array_first()` aceitava um callback para retornar o primeiro elemento correspondente, enquanto a versão com polyfill retorna apenas o primeiro elemento do array.
 
 Para evitar conflitos e garantir o comportamento consistente entre versões do PHP, você deve preferir os métodos `Illuminate\Support\Arr`:
 
@@ -507,7 +507,7 @@ User::where(function ($query) {
 // Laravel >= 13.x: the "active" scope is removed from the entire query
 ```
 
-Como o escopo não é mais aplicado à consulta externa, essas consultas agora podem retornar registros que anteriormente excluíam. Se sua aplicação dependia do comportamento antigo, remova a remoção de escopo da closure aninhada. Se você queria remover o escopo, chame-o no builder externo, por exemplo `User::withoutGlobalScope('active')->where(...)`.
+Como o escopo não é mais aplicado à consulta externa, essas consultas agora podem retornar registros que anteriormente excluíam. Se sua aplicação dependia do comportamento antigo, remova a chamada de remoção de escopo da closure aninhada. Se você queria remover o escopo, chame-o no builder externo, por exemplo `User::withoutGlobalScope('active')->where(...)`.
 
 <a name="miscellaneous"></a>
 ### Diversos

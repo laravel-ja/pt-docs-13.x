@@ -52,7 +52,7 @@ Em seguida, você deve publicar os arquivos de configuração e de migração do
 php artisan vendor:publish --provider="Laravel\Pennant\PennantServiceProvider"
 ```
 
-Por fim, você deve executar as migrações do banco de dados da sua aplicação. Isso criará uma tabela `features` que o Pennant usa para alimentar seu driver `database`:
+Por fim, você deve executar as migrações do banco de dados da sua aplicação. Isso criará uma tabela `features` que o Pennant usa para dar suporte ao seu driver `database`:
 
 ```shell
 php artisan migrate
@@ -106,7 +106,7 @@ Como você pode ver, temos as seguintes regras para o nosso recurso:
 
 Na primeira vez que o recurso `new-api` for verificado para um determinado usuário, o resultado da closure será armazenado pelo driver de armazenamento. Na próxima vez que o recurso for verificado para o mesmo usuário, o valor será recuperado do armazenamento e a closure não será invocada.
 
-Por conveniência, se uma definição de recurso retornar apenas um sorteio, você pode omitir a closure completamente:
+Por conveniência, se uma definição de recurso retornar apenas um Lottery, você pode omitir a closure completamente:
 
     Feature::define('site-redesign', Lottery::odds(1, 1000));
 
@@ -269,7 +269,7 @@ class PodcastController
 <a name="conditional-execution"></a>
 ### Execução Condicional
 
-O método `when` pode ser usado para executar fluentemente uma determinada closure se um recurso estiver ativo. Além disso, uma segunda closure pode ser fornecida e será executada se o recurso estiver inativo:
+O método `when` pode ser usado para executar de forma fluente uma determinada closure se um recurso estiver ativo. Além disso, uma segunda closure pode ser fornecida e será executada se o recurso estiver inativo:
 
 ```php
 <?php
@@ -423,7 +423,7 @@ public function boot(): void
 <a name="intercepting-feature-checks"></a>
 ### Interceptando Verificações de Recursos
 
-Às vezes, pode ser útil realizar algumas verificações em memória antes de recuperar o valor armazenado de um determinado recurso. Imagine que você está desenvolvendo uma nova API por trás de uma feature flag e quer poder desativar a nova API sem perder nenhum dos valores resolvidos do recurso no armazenamento. Se você notar um bug na nova API, poderá desativá-la facilmente para todos, exceto para os membros da equipe interna, corrigir o bug e depois reativar a nova API para os usuários que anteriormente tinham acesso ao recurso.
+Às vezes, pode ser útil realizar algumas verificações em memória antes de recuperar o valor armazenado de um determinado recurso. Imagine que você está desenvolvendo uma nova API por trás de uma feature flag e quer poder desativar a nova API sem perder nenhum dos valores resolvidos do recurso no armazenamento. Se você notar um bug na nova API, poderá desativá-la facilmente para todos, exceto os membros da equipe interna, corrigir o bug e depois reativar a nova API para os usuários que anteriormente tinham acesso ao recurso.
 
 Você pode conseguir isso com o método `before` de um [recurso baseado em classe](#class-based-features). Quando presente, o método `before` é sempre executado em memória antes de recuperar o valor do armazenamento. Se um valor diferente de `null` for retornado pelo método, ele será usado no lugar do valor armazenado do recurso durante toda a requisição:
 
@@ -462,7 +462,7 @@ class NewApi
 }
 ```
 
-Você também pode usar esse recurso para agendar o lançamento global de um recurso que estava anteriormente por trás de uma feature flag:
+Você também pode usar essa funcionalidade para agendar o lançamento global de um recurso que estava anteriormente por trás de uma feature flag:
 
 ```php
 <?php
@@ -517,7 +517,7 @@ return Feature::for($user)->active('new-api')
     : $this->resolveLegacyApiResponse($request);
 ```
 
-Claro, os escopos de recursos não se limitam a "usuários". Imagine que você construiu uma nova experiência de faturamento que está lançando para equipes inteiras em vez de usuários individuais. Talvez você queira que as equipes mais antigas tenham um lançamento mais lento do que as equipes mais novas. Sua closure de resolução de recursos pode ser algo como o seguinte:
+Claro, os escopos de recursos não se limitam a "usuários". Imagine que você construiu uma nova experiência de faturamento que você está lançando para equipes inteiras em vez de usuários individuais. Talvez você queira que as equipes mais antigas tenham um lançamento mais lento do que as equipes mais novas. Sua closure de resolução de recursos pode ser algo como o seguinte:
 
 ```php
 use App\Models\Team;
@@ -627,7 +627,7 @@ Os drivers de armazenamento internos `array` e `database` do Pennant sabem como 
 
 Diante disso, o Pennant permite formatar valores de escopo para armazenamento implementando o contrato `FeatureScopeable` nos objetos da sua aplicação que são usados como escopos do Pennant.
 
-Por exemplo, imagine que você está usando dois drivers de recursos diferentes em uma única aplicação: o driver interno `database` e um driver de terceiros "Flag Rocket". O driver "Flag Rocket" não sabe como armazenar corretamente um model Eloquent. Em vez disso, ele requer uma instância de `FlagRocketUser`. Implementando o `toFeatureIdentifier` definido pelo contrato `FeatureScopeable`, podemos personalizar o valor de escopo armazenável fornecido a cada driver usado pela nossa aplicação:
+Por exemplo, imagine que você está usando dois drivers de recursos diferentes em uma única aplicação: o driver interno `database` e um driver de terceiros "Flag Rocket". O driver "Flag Rocket" não sabe como armazenar corretamente um model Eloquent. Em vez disso, ele requer uma instância de `FlagRocketUser`. Implementando o método `toFeatureIdentifier` definido pelo contrato `FeatureScopeable`, podemos personalizar o valor de escopo armazenável fornecido a cada driver usado pela nossa aplicação:
 
 ```php
 <?php
@@ -656,7 +656,7 @@ class User extends Model implements FeatureScopeable
 <a name="serializing-scope"></a>
 ### Serializando o Escopo
 
-Por padrão, o Pennant usará um nome de classe totalmente qualificado ao armazenar um recurso associado a um model Eloquent. Se você já está usando um [morph map do Eloquent](/docs/{{version}}/eloquent-relationships#custom-polymorphic-types), pode optar por fazer o Pennant também usar o morph map para desvincular o recurso armazenado da estrutura da sua aplicação.
+Por padrão, o Pennant usará um nome de classe totalmente qualificado ao armazenar um recurso associado a um model Eloquent. Se você já está usando um [morph map do Eloquent](/docs/{{version}}/eloquent-relationships#custom-polymorphic-types), pode optar por fazer com que o Pennant também use o morph map para desvincular o recurso armazenado da estrutura da sua aplicação.
 
 Para isso, depois de definir seu morph map do Eloquent em um service provider, você pode invocar o método `useMorphMap` da facade `Feature`:
 
@@ -757,7 +757,7 @@ Feature::all();
 
 No entanto, recursos baseados em classes são registrados dinamicamente e não são conhecidos pelo Pennant até serem verificados explicitamente. Isso significa que os recursos baseados em classes da sua aplicação podem não aparecer nos resultados retornados pelo método `all` se ainda não tiverem sido verificados durante a requisição atual.
 
-Se você quiser garantir que as classes de recurso sejam sempre incluídas ao usar o método `all`, pode usar os recursos de descoberta de recursos do Pennant. Para começar, invoque o método `discover` em um dos service providers da sua aplicação:
+Se você quiser garantir que as classes de recurso sejam sempre incluídas ao usar o método `all`, pode usar a funcionalidade de descoberta de recursos do Pennant. Para começar, invoque o método `discover` em um dos service providers da sua aplicação:
 
 ```php
 <?php
@@ -842,7 +842,7 @@ Feature::for($users)->loadAll();
 <a name="updating-values"></a>
 ## Atualizando Valores
 
-Quando o valor de um recurso é resolvido pela primeira vez, o driver subjacente armazenará o resultado no armazenamento. Isso geralmente é necessário para garantir uma experiência consistente para seus usuários entre requisições. No entanto, às vezes você pode querer atualizar manualmente o valor armazenado do recurso.
+Quando o valor de um recurso é resolvido pela primeira vez, o driver subjacente armazenará o resultado. Isso geralmente é necessário para garantir uma experiência consistente para seus usuários entre requisições. No entanto, às vezes você pode querer atualizar manualmente o valor armazenado do recurso.
 
 Para isso, você pode usar os métodos `activate` e `deactivate` para alternar um recurso entre "ligado" e "desligado":
 
@@ -1174,7 +1174,7 @@ Este evento é despachado quando um [recurso baseado em classe](#class-based-fea
 
 Este evento é despachado quando um escopo `null` é passado para uma definição de recurso que [não suporta null](#nullable-scope).
 
-Essa situação é tratada de forma graciosa e o recurso retornará `false`. No entanto, se você quiser optar por não usar o comportamento gracioso padrão desse recurso, pode registrar um listener para este evento no método `boot` do `AppServiceProvider` da sua aplicação:
+Essa situação é tratada de forma transparente e o recurso retornará `false`. No entanto, se você quiser desativar esse tratamento transparente padrão, pode registrar um listener para este evento no método `boot` do `AppServiceProvider` da sua aplicação:
 
 ```php
 use Illuminate\Support\Facades\Log;

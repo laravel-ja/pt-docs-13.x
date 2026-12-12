@@ -18,13 +18,13 @@ O Laravel inclui a capacidade de popular seu banco de dados com dados usando cla
 <a name="writing-seeders"></a>
 ## Escrevendo Seeders
 
-Para gerar um seeder, execute o `make:seeder` [comando Artisan](/docs/{{version}}/artisan). Todos os seeders gerados pelo framework serão colocados no diretório `database/seeders`:
+Para gerar um seeder, execute o [comando Artisan](/docs/{{version}}/artisan) `make:seeder`. Todos os seeders gerados pelo framework serão colocados no diretório `database/seeders`:
 
 ```shell
 php artisan make:seeder UserSeeder
 ```
 
-Uma classe seeder contém apenas um método por padrão: `run`. Este método é chamado quando o `db:seed` [comando Artisan](/docs/{{version}}/artisan) é executado. Dentro do método `run`, você pode inserir dados no seu banco de dados da maneira que desejar. Você pode usar o [construtor de consultas](/docs/{{version}}/queries) para inserir dados manualmente ou pode usar [factories de modelos Eloquent](/docs/{{version}}/eloquent-factories).
+Uma classe seeder contém apenas um método por padrão: `run`. Este método é chamado quando o [comando Artisan](/docs/{{version}}/artisan) `db:seed` é executado. Dentro do método `run`, você pode inserir dados no seu banco de dados da maneira que desejar. Você pode usar o [construtor de consultas](/docs/{{version}}/queries) para inserir dados manualmente ou pode usar [factories de modelos Eloquent](/docs/{{version}}/eloquent-factories).
 
 Como exemplo, vamos modificar a classe padrão `DatabaseSeeder` e adicionar uma instrução de inserção no banco de dados ao método `run`:
 
@@ -55,14 +55,14 @@ class DatabaseSeeder extends Seeder
 ```
 
 > [!NOTE]
-> Você pode tipar qualquer dependência necessária dentro da assinatura do método `run`. Elas serão resolvidas automaticamente através do [service container](/docs/{{version}}/container) do Laravel.
+> Você pode declarar o type-hint de qualquer dependência necessária dentro da assinatura do método `run`. Elas serão resolvidas automaticamente através do [service container](/docs/{{version}}/container) do Laravel.
 
 <a name="using-model-factories"></a>
 ### Usando Factories de Modelos
 
 É claro que especificar manualmente os atributos de cada seed de modelo é trabalhoso. Em vez disso, você pode usar [factories de modelos](/docs/{{version}}/eloquent-factories) para gerar convenientemente grandes quantidades de registros no banco de dados. Primeiro, revise a [documentação de factories de modelos](/docs/{{version}}/eloquent-factories) para aprender como definir suas factories.
 
-Por exemplo, vamos criar 50 usuários que cada um possui um post relacionado:
+Por exemplo, vamos criar 50 usuários, cada um com um post relacionado:
 
 ```php
 use App\Models\User;
@@ -101,7 +101,7 @@ public function run(): void
 <a name="muting-model-events"></a>
 ### Silenciando Eventos de Modelos
 
-Ao executar seeds, você pode querer impedir que os modelos despachem eventos. Você pode fazer isso usando a trait `WithoutModelEvents`. Quando usada, a trait `WithoutModelEvents` garante que nenhum evento de modelo seja despachado, mesmo se classes seeder adicionais forem executadas via o método `call`:
+Ao executar seeds, você pode querer impedir que os modelos despachem eventos. Você pode fazer isso usando a trait `WithoutModelEvents`. Quando usada, a trait `WithoutModelEvents` garante que nenhum evento de modelo seja despachado, mesmo se classes seeder adicionais forem executadas por meio do método `call`:
 
 ```php
 <?php

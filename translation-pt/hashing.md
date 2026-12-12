@@ -102,7 +102,7 @@ if (Hash::check('plain-text', $hashedPassword)) {
 <a name="determining-if-a-password-needs-to-be-rehashed"></a>
 ### Determinando se uma Senha Precisa Ter o Hash Gerado Novamente
 
-O método `needsRehash` fornecido pela facade `Hash` permite determinar se o fator de trabalho usado pelo hasher mudou desde que a senha teve seu hash gerado. Algumas aplicações optam por realizar essa verificação durante o processo de autenticação da aplicação:
+O método `needsRehash` fornecido pela facade `Hash` permite determinar se o fator de trabalho usado pelo hasher mudou desde que o hash da senha foi gerado. Algumas aplicações optam por realizar essa verificação durante o processo de autenticação da aplicação:
 
 ```php
 if (Hash::needsRehash($hashed)) {

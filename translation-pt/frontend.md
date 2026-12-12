@@ -59,7 +59,7 @@ Dentro do ecossistema do Laravel, a necessidade de criar frontends modernos e di
 
 O [Laravel Livewire](https://livewire.laravel.com) é um framework para criar frontends baseados no Laravel que parecem dinâmicos, modernos e vivos, assim como frontends criados com frameworks JavaScript modernos como React, Svelte e Vue.
 
-Ao usar o Livewire, você criará "componentes" do Livewire que renderizam uma parte discreta da sua UI e expõem métodos e dados que podem ser invocados e interagidos a partir do frontend da sua aplicação. Por exemplo, um componente simples "Counter" pode ser assim:
+Ao usar o Livewire, você criará "componentes" do Livewire que renderizam uma parte discreta da sua UI e expõem métodos e dados que podem ser invocados e com os quais é possível interagir a partir do frontend da sua aplicação. Por exemplo, um componente simples "Counter" pode ser assim:
 
 ```php
 <?php
@@ -98,11 +98,11 @@ Se você quiser criar seu frontend usando PHP e Livewire, pode aproveitar nosso 
 <a name="using-react-svelte-or-vue"></a>
 ## Usando React, Svelte ou Vue
 
-Embora seja possível criar frontends modernos usando Laravel e Livewire, muitos desenvolvedores ainda preferem aproveitar o poder de um framework JavaScript como React, Svelte ou Vue. Isso permite que os desenvolvedores tirem vantagem do rico ecossistema de pacotes e ferramentas JavaScript disponíveis via NPM.
+Embora seja possível criar frontends modernos usando Laravel e Livewire, muitos desenvolvedores ainda preferem aproveitar o poder de um framework JavaScript como React, Svelte ou Vue. Isso permite que os desenvolvedores aproveitem o rico ecossistema de pacotes e ferramentas JavaScript disponíveis via NPM.
 
-No entanto, sem ferramentas adicionais, combinar o Laravel com React, Svelte ou Vue nos deixaria precisando resolver uma variedade de problemas complicados, como roteamento no lado do cliente, hidratação de dados e autenticação. O roteamento no lado do cliente é frequentemente simplificado usando frameworks opinativos de React / Svelte / Vue como [Next](https://nextjs.org/) e [Nuxt](https://nuxt.com/); no entanto, a hidratação de dados e a autenticação continuam sendo problemas complicados e trabalhosos de resolver ao combinar um framework de backend como o Laravel com esses frameworks de frontend.
+No entanto, sem ferramentas adicionais, combinar o Laravel com React, Svelte ou Vue nos obrigaria a resolver uma variedade de problemas complicados, como roteamento no lado do cliente, hidratação de dados e autenticação. O roteamento no lado do cliente é frequentemente simplificado usando frameworks opinativos de React / Svelte / Vue como [Next](https://nextjs.org/) e [Nuxt](https://nuxt.com/); no entanto, a hidratação de dados e a autenticação continuam sendo problemas complicados e trabalhosos de resolver ao combinar um framework de backend como o Laravel com esses frameworks de frontend.
 
-Além disso, os desenvolvedores ficam mantendo dois repositórios de código separados, muitas vezes precisando coordenar manutenção, lançamentos e implantações entre os dois repositórios. Embora esses problemas não sejam intransponíveis, não acreditamos que seja uma forma produtiva ou agradável de desenvolver aplicações.
+Além disso, os desenvolvedores acabam mantendo dois repositórios de código separados, muitas vezes precisando coordenar manutenção, lançamentos e implantações entre os dois repositórios. Embora esses problemas não sejam intransponíveis, não acreditamos que seja uma forma produtiva ou agradável de desenvolver aplicações.
 
 <a name="inertia"></a>
 ### Inertia
@@ -167,7 +167,7 @@ Se você quiser criar seu frontend usando Inertia e React / Svelte / Vue, pode a
 
 Independentemente de você optar por desenvolver seu frontend usando Blade e Livewire ou React / Svelte / Vue e Inertia, provavelmente precisará empacotar o CSS da sua aplicação em assets prontos para produção. É claro que, se você optar por criar o frontend da sua aplicação com React, Svelte ou Vue, também precisará empacotar seus componentes em assets JavaScript prontos para o navegador.
 
-Por padrão, o Laravel utiliza o [Vite](https://vitejs.dev) para empacotar seus assets. O Vite oferece tempos de compilação extremamente rápidos e Hot Module Replacement (HMR) quase instantânea durante o desenvolvimento local. Em todas as novas aplicações Laravel, incluindo aquelas que usam nossos [kits iniciais](/docs/{{version}}/starter-kits), você encontrará um arquivo `vite.config.js` que carrega nosso plugin leve do Laravel para o Vite, que torna o uso do Vite nas aplicações Laravel um prazer.
+Por padrão, o Laravel utiliza o [Vite](https://vitejs.dev) para empacotar seus assets. O Vite oferece tempos de compilação extremamente rápidos e Hot Module Replacement (HMR) quase instantâneo durante o desenvolvimento local. Em todas as novas aplicações Laravel, incluindo aquelas que usam nossos [kits iniciais](/docs/{{version}}/starter-kits), você encontrará um arquivo `vite.config.js` que carrega nosso plugin leve do Laravel para o Vite, que torna o uso do Vite nas aplicações Laravel um prazer.
 
 A maneira mais rápida de começar com Laravel e Vite é iniciar o desenvolvimento da sua aplicação usando [nossos kits iniciais de aplicação](/docs/{{version}}/starter-kits), que dão um impulso inicial à sua aplicação fornecendo a estrutura de autenticação de frontend e backend.
 

@@ -17,7 +17,7 @@
 A maioria das aplicações web oferece uma maneira de os usuários redefinirem suas senhas esquecidas. Em vez de obrigar você a reimplementar isso manualmente para cada aplicação que cria, o Laravel oferece serviços convenientes para enviar links de redefinição de senha e redefinir senhas com segurança.
 
 > [!NOTE]
-> Quer começar rápido? Instale um [kit inicial de aplicação](/docs/{{version}}/starter-kits) em uma nova aplicação Laravel. Os kits iniciais do Laravel cuidam de toda a estrutura do seu sistema de autenticação, incluindo a redefinição de senhas esquecidas.
+> Quer começar rápido? Instale um [kit inicial de aplicação](/docs/{{version}}/starter-kits) em uma nova aplicação Laravel. Os kits iniciais do Laravel cuidarão de criar toda a estrutura do seu sistema de autenticação, incluindo a redefinição de senhas esquecidas.
 
 <a name="configuration"></a>
 ### Configuração
@@ -58,7 +58,7 @@ Há também um driver de cache disponível para lidar com redefinições de senh
 ],
 ```
 
-Para evitar que uma chamada para `artisan cache:clear` apague seus dados de redefinição de senha, você pode opcionalmente especificar um store de cache separado com a chave de configuração `store`. O valor deve corresponder a um store configurado no valor de configuração do seu `config/cache.php`.
+Para evitar que uma chamada para `artisan cache:clear` apague seus dados de redefinição de senha, você pode opcionalmente especificar um store de cache separado com a chave de configuração `store`. O valor deve corresponder a um store configurado no arquivo de configuração `config/cache.php`.
 
 <a name="model-preparation"></a>
 ### Preparação do Modelo
@@ -212,7 +212,7 @@ Schedule::command('auth:clear-resets')->everyFifteenMinutes();
 ```
 
 <a name="password-customization"></a>
-## Customização
+## Personalização
 
 <a name="reset-link-customization"></a>
 #### Personalização do Link de Redefinição

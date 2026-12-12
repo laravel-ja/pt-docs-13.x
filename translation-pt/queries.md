@@ -42,10 +42,10 @@
 
 O construtor de consultas do banco de dados do Laravel fornece uma interface fluente e conveniente para criar e executar consultas no banco de dados. Ele pode ser usado para realizar a maioria das operações de banco de dados na sua aplicação e funciona perfeitamente com todos os sistemas de banco de dados suportados pelo Laravel.
 
-O construtor de consultas do Laravel usa a vinculação de parâmetros do PDO para proteger sua aplicação contra ataques de injeção de SQL. Não é necessário limpar ou sanitizar as strings passadas ao construtor de consultas como vinculações de consulta.
+O construtor de consultas do Laravel usa o binding de parâmetros do PDO para proteger sua aplicação contra ataques de injeção de SQL. Não é necessário limpar ou sanitizar as strings passadas ao construtor de consultas como bindings de consulta.
 
 > [!WARNING]
-> O PDO não oferece suporte à vinculação de nomes de colunas. Portanto, você nunca deve permitir que a entrada do usuário dite os nomes de colunas referenciados pelas suas consultas, incluindo as colunas do "order by".
+> O PDO não oferece suporte ao binding de nomes de colunas. Portanto, você nunca deve permitir que a entrada do usuário dite os nomes de colunas referenciados pelas suas consultas, incluindo as colunas do "order by".
 
 <a name="running-database-queries"></a>
 ## Executando Consultas no Banco de Dados
@@ -155,7 +155,7 @@ foreach ($titles as $name => $title) {
 <a name="chunking-results"></a>
 ### Processamento em Blocos de Resultados
 
-Se você precisar trabalhar com milhares de registros do banco de dados, considere usar o método `chunk` fornecido pela facade `DB`. Esse método recupera um pequeno bloco de resultados por vez e alimenta cada bloco em um closure para processamento. Por exemplo, vamos recuperar toda a tabela `users` em blocos de 100 registros por vez:
+Se você precisar trabalhar com milhares de registros do banco de dados, considere usar o método `chunk` fornecido pela facade `DB`. Esse método recupera um pequeno bloco de resultados por vez e passa cada bloco para um closure para processamento. Por exemplo, vamos recuperar toda a tabela `users` em blocos de 100 registros por vez:
 
 ```php
 use Illuminate\Support\Collection;
@@ -304,7 +304,7 @@ $users = $query->addSelect('age')->get();
 <a name="raw-expressions"></a>
 ## Expressões Raw
 
-Às vezes, você pode precisar inserir uma string arbitrária em uma consulta. Para criar uma expressão de string raw, você pode usar o método `raw` fornecido pela facade `DB`:
+Às vezes, você pode precisar inserir uma string arbitrária em uma consulta. Para criar uma expressão de string bruta, você pode usar o método `raw` fornecido pela facade `DB`:
 
 ```php
 $users = DB::table('users')
@@ -325,7 +325,7 @@ Em vez de usar o método `DB::raw`, você também pode usar os métodos a seguir
 <a name="selectraw"></a>
 #### `selectRaw`
 
-O método `selectRaw` pode ser usado no lugar de `addSelect(DB::raw(/* ... */))`. Esse método aceita um array opcional de vinculações como seu segundo argumento:
+O método `selectRaw` pode ser usado no lugar de `addSelect(DB::raw(/* ... */))`. Esse método aceita um array opcional de bindings como seu segundo argumento:
 
 ```php
 $orders = DB::table('orders')
@@ -416,7 +416,7 @@ $users = DB::table('users')
 <a name="cross-join-clause"></a>
 #### Cláusula Cross Join
 
-Você pode usar o método `crossJoin` para realizar um "cross join". Cross joins geram um produto cartesiano entre a primeira tabela e a tabela com a qual foi feito o join:
+Você pode usar o método `crossJoin` para realizar um "cross join". Cross joins geram um produto cartesiano entre a primeira tabela e a tabela unida:
 
 ```php
 $sizes = DB::table('sizes')
@@ -523,7 +523,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-Por conveniência, se quiser verificar se uma coluna é `=` a um determinado valor, você pode passar o valor como segundo argumento para o método `where`. O Laravel presumirá que você deseja usar o operador `=`:
+Por conveniência, se quiser verificar se uma coluna é igual (`=`) a um determinado valor, você pode passar o valor como segundo argumento para o método `where`. O Laravel presumirá que você deseja usar o operador `=`:
 
 ```php
 $users = DB::table('users')->where('votes', 100)->get();
@@ -846,7 +846,7 @@ select * from comments where user_id in (
 ```
 
 > [!NOTE]
-> Se você estiver adicionando um array grande de vinculações de inteiros à sua consulta, os métodos `whereIntegerInRaw` ou `whereIntegerNotInRaw` podem ser usados para reduzir bastante o uso de memória.
+> Se você estiver adicionando um grande array de bindings de inteiros à sua consulta, os métodos `whereIntegerInRaw` ou `whereIntegerNotInRaw` podem ser usados para reduzir bastante o uso de memória.
 
 **whereBetween / orWhereBetween**
 
@@ -860,7 +860,7 @@ $users = DB::table('users')
 
 **whereNotBetween / orWhereNotBetween**
 
-O método `whereNotBetween` verifica se o valor de uma coluna está fora de dois valores:
+O método `whereNotBetween` verifica se o valor de uma coluna está fora do intervalo entre dois valores:
 
 ```php
 $users = DB::table('users')
@@ -1061,7 +1061,7 @@ $users = DB::table('users')
 <a name="logical-grouping"></a>
 ### Agrupamento Lógico
 
-Às vezes, você pode precisar agrupar várias cláusulas "where" entre parênteses para alcançar o agrupamento lógico desejado da sua consulta. Na verdade, você geralmente deve sempre agrupar as chamadas ao método `orWhere` entre parênteses para evitar comportamento inesperado da consulta. Para fazer isso, você pode passar um closure para o método `where`:
+Às vezes, você pode precisar agrupar várias cláusulas "where" entre parênteses para alcançar o agrupamento lógico desejado da sua consulta. Na verdade, em geral você deve sempre agrupar as chamadas ao método `orWhere` entre parênteses para evitar comportamento inesperado da consulta. Para fazer isso, você pode passar um closure para o método `where`:
 
 ```php
 $users = DB::table('users')
@@ -1172,7 +1172,7 @@ $users = DB::table('users')
 > [!NOTE]
 > Cláusulas de similaridade de vetores atualmente são suportadas em conexões PostgreSQL usando a extensão `pgvector` e no MariaDB 11.7 ou posterior. Para informações sobre como definir colunas de vetor e índices, consulte a [documentação de migrações](/docs/{{version}}/migrations#available-column-types).
 
-O método `whereVectorSimilarTo` filtra os resultados pela similaridade de cosseno com um determinado vetor e ordena os resultados por relevância. O limite `minSimilarity` deve ser um valor entre `0.0` e `1.0`, em que `1.0` é idêntico:
+O método `whereVectorSimilarTo` filtra os resultados pela similaridade de cosseno com um determinado vetor e ordena os resultados por relevância. O limite `minSimilarity` deve ser um valor entre `0.0` e `1.0`, em que `1.0` indica resultados idênticos:
 
 ```php
 $documents = DB::table('documents')
@@ -1572,7 +1572,7 @@ $deleted = DB::table('users')->where('votes', '>', 100)->delete();
 <a name="pessimistic-locking"></a>
 ## Bloqueio Pessimista
 
-O construtor de consultas também inclui algumas funções para ajudar você a alcançar o "bloqueio pessimista" ao executar suas instruções `select`. Para executar uma instrução com um "bloqueio compartilhado", você pode chamar o método `sharedLock`. Um bloqueio compartilhado impede que as linhas selecionadas sejam modificadas até que sua transação seja confirmada:
+O construtor de consultas também inclui algumas funções para ajudar você a alcançar o "bloqueio pessimista" ao executar suas instruções `select`. Para executar uma instrução com um "lock compartilhado", você pode chamar o método `sharedLock`. Um lock compartilhado impede que as linhas selecionadas sejam modificadas até que sua transação seja confirmada:
 
 ```php
 DB::table('users')
@@ -1590,7 +1590,7 @@ DB::table('users')
     ->get();
 ```
 
-Embora não seja obrigatório, é recomendável envolver bloqueios pessimistas dentro de uma [transação](/docs/{{version}}/database#database-transactions). Isso garante que os dados recuperados permaneçam inalterados no banco de dados até que toda a operação seja concluída. Em caso de falha, a transação reverterá quaisquer alterações e liberará os bloqueios automaticamente:
+Embora não seja obrigatório, é recomendável envolver os bloqueios pessimistas em uma [transação](/docs/{{version}}/database#database-transactions). Isso garante que os dados recuperados permaneçam inalterados no banco de dados até que toda a operação seja concluída. Em caso de falha, a transação reverterá quaisquer alterações e liberará os bloqueios automaticamente:
 
 ```php
 DB::transaction(function () {
@@ -1709,7 +1709,7 @@ DB::table('flights')
 
 O método `tap` sempre retornará o construtor de consultas. Se quiser extrair um objeto que executa a consulta e retorna outro valor, você pode usar o método `pipe`.
 
-Considere o objeto de consulta a seguir, que contém a lógica compartilhada de [paginação](/docs/{{version}}/pagination) usada em toda uma aplicação. Ao contrário do `DestinationFilter`, que aplica condições de consulta à consulta, o objeto `Paginate` executa a consulta e retorna uma instância de paginador:
+Considere o objeto de consulta a seguir, que contém a lógica compartilhada de [paginação](/docs/{{version}}/pagination) usada em toda uma aplicação. Ao contrário do `DestinationFilter`, que aplica condições à consulta, o objeto `Paginate` executa a consulta e retorna uma instância de paginador:
 
 ```php
 <?php
@@ -1748,7 +1748,7 @@ $flights = DB::table('flights')
 <a name="debugging"></a>
 ## Depuração
 
-Você pode usar os métodos `dd` e `dump` enquanto constrói uma consulta para despejar as vinculações atuais da consulta e o SQL. O método `dd` exibirá as informações de depuração e, em seguida, interromperá a execução da requisição. O método `dump` exibirá as informações de depuração, mas permitirá que a execução continue:
+Você pode usar os métodos `dd` e `dump` enquanto constrói uma consulta para despejar os bindings atuais da consulta e o SQL. O método `dd` exibirá as informações de depuração e, em seguida, interromperá a execução da requisição. O método `dump` exibirá as informações de depuração, mas permitirá que a execução continue:
 
 ```php
 DB::table('users')->where('votes', '>', 100)->dd();
@@ -1756,7 +1756,7 @@ DB::table('users')->where('votes', '>', 100)->dd();
 DB::table('users')->where('votes', '>', 100)->dump();
 ```
 
-Os métodos `dumpRawSql` e `ddRawSql` podem ser invocados em uma consulta para despejar o SQL da consulta com todas as vinculações de parâmetros devidamente substituídas:
+Os métodos `dumpRawSql` e `ddRawSql` podem ser invocados em uma consulta para despejar o SQL da consulta com todos os bindings de parâmetros devidamente substituídos:
 
 ```php
 DB::table('users')->where('votes', '>', 100)->dumpRawSql();

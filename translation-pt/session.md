@@ -71,7 +71,7 @@ Antes de usar sessões Redis com o Laravel, você precisará instalar a extensã
 <a name="retrieving-data"></a>
 ### Recuperando Dados
 
-Há duas maneiras principais de trabalhar com dados da sessão no Laravel: o helper global `session` e por meio de uma instância de `Request`. Primeiro, vamos ver como acessar a sessão por meio de uma instância de `Request`, que pode ser indicada com type-hint em um closure de rota ou em um método de controlador. Lembre-se: as dependências de métodos de controlador são injetadas automaticamente pelo [service container](/docs/{{version}}/container) do Laravel:
+Há duas maneiras principais de trabalhar com dados da sessão no Laravel: o helper global `session` e por meio de uma instância de `Request`. Primeiro, vamos ver como acessar a sessão por meio de uma instância de `Request`, que pode receber type-hint em um closure de rota ou em um método de controlador. Lembre-se: as dependências de métodos de controlador são injetadas automaticamente pelo [service container](/docs/{{version}}/container) do Laravel:
 
 ```php
 <?php
@@ -112,7 +112,7 @@ $value = $request->session()->get('key', function () {
 <a name="the-global-session-helper"></a>
 #### O Helper Global de Sessão
 
-Você também pode usar a função auxiliar global `session` do PHP para recuperar e armazenar dados na sessão. Quando o helper `session` é chamado com um único argumento de string, ele retornará o valor daquela chave de sessão. Quando o helper é chamado com um array de pares chave / valor, esses valores serão armazenados na sessão:
+Você também pode usar a função auxiliar global `session` do PHP para recuperar e armazenar dados na sessão. Quando a função auxiliar `session` é chamada com um único argumento de string, ela retornará o valor daquela chave de sessão. Quando a função auxiliar é chamada com um array de pares chave / valor, esses valores serão armazenados na sessão:
 
 ```php
 Route::get('/home', function () {
@@ -264,7 +264,7 @@ $request->session()->flush();
 <a name="regenerating-the-session-id"></a>
 ### Regenerando o ID da Sessão
 
-Regenerar o ID da sessão é frequentemente feito para impedir que usuários mal-intencionados explorem um ataque de [fixação de sessão](https://owasp.org/www-community/attacks/Session_fixation) contra a sua aplicação.
+Regenerar o ID da sessão costuma ser feito para impedir que usuários mal-intencionados explorem um ataque de [fixação de sessão](https://owasp.org/www-community/attacks/Session_fixation) contra a sua aplicação.
 
 O Laravel regenera automaticamente o ID da sessão durante a autenticação se você estiver usando um dos [kits iniciais de aplicação](/docs/{{version}}/starter-kits) do Laravel ou o [Laravel Fortify](/docs/{{version}}/fortify); no entanto, se precisar regenerar manualmente o ID da sessão, poderá usar o método `regenerate`:
 
@@ -303,9 +303,9 @@ Para obter mais informações sobre os métodos de cache do Laravel, consulte a 
 > [!WARNING]
 > Para utilizar o bloqueio de sessão, sua aplicação precisa usar um driver de cache que suporte [locks atômicos](/docs/{{version}}/cache#atomic-locks). Atualmente, esses drivers de cache incluem os drivers `memcached`, `dynamodb`, `redis`, `mongodb` (incluído no pacote oficial `mongodb/laravel-mongodb`), `database`, `file` e `array`. Além disso, você não pode usar o driver de sessão `cookie`.
 
-Por padrão, o Laravel permite que requisições que usam a mesma sessão sejam executadas simultaneamente. Assim, por exemplo, se você usar uma biblioteca HTTP em JavaScript para fazer duas requisições HTTP à sua aplicação, ambas serão executadas ao mesmo tempo. Para muitas aplicações, isso não é um problema; no entanto, pode ocorrer perda de dados da sessão em um pequeno subconjunto de aplicações que fazem requisições simultâneas a dois endpoints diferentes da aplicação, e ambos gravam dados na sessão.
+Por padrão, o Laravel permite que requisições que usam a mesma sessão sejam executadas simultaneamente. Assim, por exemplo, se você usar uma biblioteca HTTP em JavaScript para fazer duas requisições HTTP à sua aplicação, ambas serão executadas ao mesmo tempo. Para muitas aplicações, isso não é um problema; no entanto, pode ocorrer perda de dados da sessão em um pequeno subconjunto de aplicações que fazem requisições simultâneas a dois endpoints diferentes da aplicação, ambos gravando dados na sessão.
 
-Para mitigar isso, o Laravel oferece uma funcionalidade que permite limitar requisições simultâneas para uma determinada sessão. Para começar, você pode simplesmente encadear o método `block` na definição da sua rota. Neste exemplo, uma requisição de entrada para o endpoint `/profile` adquiriria um lock de sessão. Enquanto esse lock estiver sendo mantido, qualquer requisição de entrada para os endpoints `/profile` ou `/order` que compartilhem o mesmo ID de sessão aguardará a primeira requisição terminar de executar antes de continuar sua execução:
+Para mitigar isso, o Laravel oferece uma funcionalidade que permite limitar requisições simultâneas para uma determinada sessão. Para começar, você pode simplesmente encadear o método `block` na definição da sua rota. Neste exemplo, uma requisição de entrada para o endpoint `/profile` adquiriria um lock de sessão. Enquanto esse lock estiver sendo mantido, qualquer requisição de entrada para os endpoints `/profile` ou `/order` que compartilhem o mesmo ID de sessão aguardará que a primeira requisição termine de executar antes de continuar sua execução:
 
 ```php
 Route::post('/profile', function () {
@@ -335,7 +335,7 @@ Route::post('/profile', function () {
 <a name="implementing-the-driver"></a>
 ### Implementando o Driver
 
-Se nenhum dos drivers de sessão existentes atender às necessidades da sua aplicação, o Laravel permite que você escreva seu próprio manipulador de sessão. Seu driver de sessão personalizado deve implementar a `SessionHandlerInterface` integrada do PHP. Essa interface contém apenas alguns métodos simples. Uma implementação MongoDB esboçada fica assim:
+Se nenhum dos drivers de sessão existentes atender às necessidades da sua aplicação, o Laravel permite que você escreva seu próprio manipulador de sessão. Seu driver de sessão personalizado deve implementar a `SessionHandlerInterface` integrada do PHP. Essa interface contém apenas alguns métodos simples. Uma implementação MongoDB de exemplo (stub) fica assim:
 
 ```php
 <?php
@@ -364,14 +364,14 @@ Como o propósito desses métodos não é facilmente compreensível, aqui está 
 - O método `read` deve retornar a versão em string dos dados da sessão associados ao `$sessionId` fornecido. Não há necessidade de fazer qualquer serialização ou outra codificação ao recuperar ou armazenar dados da sessão no seu driver, pois o Laravel fará a serialização para você.
 - O método `write` deve gravar a string `$data` fornecida, associada ao `$sessionId`, em algum sistema de armazenamento persistente, como o MongoDB ou outro sistema de armazenamento de sua escolha. Novamente, você não deve fazer nenhuma serialização - o Laravel já terá tratado isso para você.
 - O método `destroy` deve remover os dados associados ao `$sessionId` do armazenamento persistente.
-- O método `gc` deve destruir todos os dados da sessão mais antigos que o `$lifetime` fornecido, que é um número de segundos. Para sistemas autoexpiráveis como Memcached e Redis, esse método pode ser deixado vazio.
+- O método `gc` deve destruir todos os dados da sessão mais antigos que o `$lifetime` fornecido, que é um número de segundos. Para sistemas com expiração automática como Memcached e Redis, esse método pode ser deixado vazio.
 
 </div>
 
 <a name="registering-the-driver"></a>
 ### Registrando o Driver
 
-Depois que seu driver tiver sido implementado, você estará pronto para registrá-lo no Laravel. Para adicionar drivers adicionais ao backend de sessão do Laravel, você pode usar o método `extend` fornecido pela [facade](/docs/{{version}}/facades) `Session`. Você deve chamar o método `extend` a partir do método `boot` de um [service provider](/docs/{{version}}/providers). Você pode fazer isso a partir do `App\Providers\AppServiceProvider` existente ou criar um provider completamente novo:
+Depois que seu driver tiver sido implementado, você estará pronto para registrá-lo no Laravel. Para adicionar drivers adicionais ao backend de sessão do Laravel, você pode usar o método `extend` fornecido pela [facade](/docs/{{version}}/facades) `Session`. Você deve chamar o método `extend` dentro do método `boot` de um [service provider](/docs/{{version}}/providers). Você pode fazer isso a partir do `App\Providers\AppServiceProvider` existente ou criar um provider completamente novo:
 
 ```php
 <?php

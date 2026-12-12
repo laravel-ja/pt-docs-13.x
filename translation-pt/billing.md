@@ -35,7 +35,7 @@
     - [Quantidade da Assinatura](#subscription-quantity)
     - [Assinaturas com Vários Produtos](#subscriptions-with-multiple-products)
     - [Várias Assinaturas](#multiple-subscriptions)
-    - [Cobrança Baseada no Uso](#usage-based-billing)
+- [Faturamento Baseado no Uso](#usage-based-billing)
     - [Impostos da Assinatura](#subscription-taxes)
     - [Data de Referência da Assinatura](#subscription-anchor-date)
     - [Cancelando Assinaturas](#cancelling-subscriptions)
@@ -51,7 +51,7 @@
     - [Cobrança Simples](#simple-charge)
     - [Cobrança com Fatura](#charge-with-invoice)
     - [Criando Payment Intents](#creating-payment-intents)
-    - [Estornando Cobranças](#refunding-charges)
+- [Reembolsando Cobranças](#refunding-charges)
 - [Faturas](#invoices)
     - [Obtendo Faturas](#retrieving-invoices)
     - [Faturas Futuras](#upcoming-invoices)
@@ -74,7 +74,7 @@
 <a name="introduction"></a>
 ## Introdução
 
-[Laravel Cashier Stripe](https://github.com/laravel/cashier-stripe) oferece uma interface expressiva e fluente para os serviços de assinatura e faturamento do [Stripe](https://stripe.com). Ele cuida de quase todo o código repetitivo de cobrança por assinatura que você gostaria de evitar escrever. Além do gerenciamento básico de assinaturas, o Cashier também lida com cupons, troca de assinatura, "quantidades" da assinatura, períodos de graça para cancelamento e até pode gerar PDFs de faturas.
+[Laravel Cashier Stripe](https://github.com/laravel/cashier-stripe) oferece uma interface expressiva e fluente para os serviços de assinatura e faturamento do [Stripe](https://stripe.com). Ele cuida de quase todo o código repetitivo de cobrança por assinatura que você gostaria de evitar escrever. Além do gerenciamento básico de assinaturas, o Cashier também lida com cupons, troca de assinatura, "quantidades" da assinatura, períodos de cortesia para cancelamento e até pode gerar PDFs de faturas.
 
 <a name="upgrading-cashier"></a>
 ## Atualizando o Cashier
@@ -93,7 +93,7 @@ Primeiro, instale o pacote Cashier para Stripe usando o gerenciador de pacotes C
 composer require laravel/cashier
 ```
 
-Após instalar o pacote, publique as migrations do Cashier usando o comando Artisan `vendor:publish`:
+Após instalar o pacote, publique as migrações do Cashier usando o comando Artisan `vendor:publish`:
 
 ```shell
 php artisan vendor:publish --tag="cashier-migrations"
@@ -116,7 +116,7 @@ php artisan vendor:publish --tag="cashier-config"
 Por fim, para garantir que o Cashier trate corretamente todos os eventos do Stripe, lembre-se de [configurar o tratamento de webhooks do Cashier](#handling-stripe-webhooks).
 
 > [!WARNING]
-> O Stripe recomenda que qualquer coluna usada para armazenar identificadores do Stripe seja case-sensitive. Portanto, garanta que a collation da coluna `stripe_id` esteja definida como `utf8_bin` ao usar o MySQL. Mais informações sobre isso podem ser encontradas na [documentação do Stripe](https://stripe.com/docs/upgrades#what-changes-does-stripe-consider-to-be-backwards-compatible).
+> O Stripe recomenda que qualquer coluna usada para armazenar identificadores do Stripe seja sensível a maiúsculas e minúsculas. Portanto, garanta que a collation da coluna `stripe_id` esteja definida como `utf8_bin` ao usar o MySQL. Mais informações sobre isso podem ser encontradas na [documentação do Stripe](https://stripe.com/docs/upgrades#what-changes-does-stripe-consider-to-be-backwards-compatible).
 
 <a name="configuration"></a>
 ## Configuração
@@ -202,7 +202,7 @@ public function boot(): void
 }
 ```
 
-Depois de ativar o cálculo de impostos, qualquer nova assinatura e qualquer fatura avulsa gerada receberá o cálculo automático de impostos.
+Depois de ativar o cálculo de impostos, qualquer nova assinatura e qualquer fatura avulsa gerada receberão o cálculo automático de impostos.
 
 Para esse recurso funcionar corretamente, os dados de faturamento do seu cliente, como nome, endereço e ID fiscal, precisam estar sincronizados com o Stripe. Você pode usar os métodos de [sincronização de dados do cliente](#syncing-customer-data-with-stripe) e de [ID fiscal](#tax-ids) oferecidos pelo Cashier para isso.
 
@@ -341,7 +341,7 @@ Route::get('/checkout/success', function (Request $request) {
 })->name('checkout-success');
 ```
 
-Consulte a documentação do Stripe para mais informações sobre os [dados contidos pelo objeto de sessão do Checkout](https://stripe.com/docs/api/checkout/sessions/object).
+Consulte a documentação do Stripe para mais informações sobre os [dados contidos no objeto de sessão do Checkout](https://stripe.com/docs/api/checkout/sessions/object).
 
 <a name="quickstart-selling-subscriptions"></a>
 ### Vendendo Assinaturas
@@ -380,7 +380,7 @@ Agora que os clientes podem iniciar assinaturas, precisamos restringir certas pa
 @endif
 ```
 
-Também podemos determinar facilmente se um usuário está assinando um produto ou preço específico:
+Também podemos determinar facilmente se um usuário é assinante de um produto ou preço específico:
 
 ```blade
 @if ($user->subscribedToProduct('pro_basic'))
@@ -457,7 +457,7 @@ Route::get('/billing', function (Request $request) {
 ```
 
 > [!NOTE]
-> Enquanto você tiver configurado o tratamento de webhooks do Cashier, o Cashier manterá automaticamente as tabelas do banco de dados relacionadas ao Cashier da sua aplicação sincronizadas, inspecionando os webhooks recebidos do Stripe. Assim, por exemplo, quando um usuário cancela sua assinatura pelo Portal de Faturamento do Cliente do Stripe, o Cashier receberá o webhook correspondente e marcará a assinatura como "cancelada" no banco de dados da sua aplicação.
+> Desde que você tenha configurado o tratamento de webhooks do Cashier, o Cashier manterá automaticamente as tabelas do banco de dados relacionadas ao Cashier da sua aplicação sincronizadas, inspecionando os webhooks recebidos do Stripe. Assim, por exemplo, quando um usuário cancela sua assinatura pelo Portal de Faturamento do Cliente do Stripe, o Cashier receberá o webhook correspondente e marcará a assinatura como "cancelada" no banco de dados da sua aplicação.
 
 <a name="customers"></a>
 ## Clientes
@@ -530,7 +530,7 @@ Fornecer um valor ao método `debitBalance` debitará o saldo do cliente:
 $user->debitBalance(300, 'Bad usage penalty.');
 ```
 
-O método `applyBalance` criará novas transações de saldo do cliente para o cliente. Você pode obter esses registros de transação usando o método `balanceTransactions`, o que pode ser útil para fornecer um log de créditos e débitos para o cliente revisar:
+O método `applyBalance` criará novas transações de saldo para o cliente. Você pode obter esses registros de transação usando o método `balanceTransactions`, o que pode ser útil para fornecer um log de créditos e débitos para o cliente revisar:
 
 ```php
 // Retrieve all transactions...
@@ -877,7 +877,7 @@ $user->updateDefaultPaymentMethodFromStripe();
 ```
 
 > [!WARNING]
-> O método de pagamento padrão de um cliente só pode ser usado para faturamento e criação de novas assinaturas. Devido a limitações impostas pelo Stripe, ele não pode ser usado para cobranças únicas.
+> O método de pagamento padrão de um cliente só pode ser usado para emissão de faturas e criação de novas assinaturas. Devido a limitações impostas pelo Stripe, ele não pode ser usado para cobranças únicas.
 
 <a name="adding-payment-methods"></a>
 ### Adicionando Métodos de Pagamento
@@ -953,13 +953,13 @@ O método `create`, que aceita [um identificador de método de pagamento do Stri
 <a name="collecting-recurring-payments-via-invoice-emails"></a>
 #### Coletando Pagamentos Recorrentes via E-mails de Fatura
 
-Em vez de coletar os pagamentos recorrentes do seu cliente automaticamente, você pode instruir o Stripe a enviar uma fatura por e-mail ao cliente toda vez que seu pagamento recorrente for devido. Em seguida, o cliente pode pagar a fatura manualmente quando a receber. O cliente não precisa fornecer um método de pagamento desde o início ao coletar pagamentos recorrentes via faturas:
+Em vez de coletar os pagamentos recorrentes do seu cliente automaticamente, você pode instruir o Stripe a enviar uma fatura por e-mail ao cliente toda vez que o pagamento recorrente vencer. Em seguida, o cliente pode pagar a fatura manualmente quando a receber. O cliente não precisa fornecer um método de pagamento desde o início ao coletar pagamentos recorrentes via faturas:
 
 ```php
 $user->newSubscription('default', 'price_monthly')->createAndSendInvoice();
 ```
 
-O tempo que o cliente tem para pagar sua fatura antes que sua assinatura seja cancelada é determinado pela opção `days_until_due`. Por padrão, esse valor é de 30 dias; no entanto, você pode fornecer um valor específico para essa opção, se desejar:
+O prazo que o cliente tem para pagar sua fatura antes que sua assinatura seja cancelada é determinado pela opção `days_until_due`. Por padrão, esse valor é de 30 dias; no entanto, você pode fornecer um valor específico para essa opção, se desejar:
 
 ```php
 $user->newSubscription('default', 'price_monthly')->createAndSendInvoice([], [
@@ -1089,7 +1089,7 @@ Por fim, garanta sempre adicionar apenas uma assinatura ativa por tipo de assina
 <a name="checking-subscription-status"></a>
 ### Verificando o Status da Assinatura
 
-Depois que um cliente assina sua aplicação, você pode verificar facilmente o status da sua assinatura usando vários métodos convenientes. Primeiro, o método `subscribed` retorna `true` se o cliente tiver uma assinatura ativa, mesmo que a assinatura esteja atualmente no seu período de teste. O método `subscribed` aceita o tipo da assinatura como seu primeiro argumento:
+Depois que um cliente assina sua aplicação, você pode verificar facilmente o status da assinatura do cliente usando vários métodos convenientes. Primeiro, o método `subscribed` retorna `true` se o cliente tiver uma assinatura ativa, mesmo que a assinatura esteja atualmente no seu período de teste. O método `subscribed` aceita o tipo da assinatura como seu primeiro argumento:
 
 ```php
 if ($user->subscribed('default')) {
@@ -1135,7 +1135,7 @@ if ($user->subscription('default')->onTrial()) {
 }
 ```
 
-O método `subscribedToProduct` pode ser usado para determinar se o usuário assina um determinado produto com base no identificador de um produto do Stripe. No Stripe, produtos são coleções de preços. Neste exemplo, determinaremos se a assinatura `default` do usuário assina ativamente o produto "premium" da aplicação. O identificador do produto do Stripe fornecido deve corresponder a um dos identificadores dos seus produtos no painel do Stripe:
+O método `subscribedToProduct` pode ser usado para determinar se o usuário é assinante de um determinado produto com base no identificador de um produto do Stripe. No Stripe, produtos são coleções de preços. Neste exemplo, determinaremos se a assinatura `default` do usuário está ativa para o produto "premium" da aplicação. O identificador do produto do Stripe fornecido deve corresponder a um dos identificadores dos seus produtos no painel do Stripe:
 
 ```php
 if ($user->subscribedToProduct('prod_premium', 'default')) {
@@ -1143,7 +1143,7 @@ if ($user->subscribedToProduct('prod_premium', 'default')) {
 }
 ```
 
-Ao passar um array ao método `subscribedToProduct`, você pode determinar se a assinatura `default` do usuário assina ativamente o produto "basic" ou "premium" da aplicação:
+Ao passar um array ao método `subscribedToProduct`, você pode determinar se a assinatura `default` do usuário está ativa para o produto "basic" ou "premium" da aplicação:
 
 ```php
 if ($user->subscribedToProduct(['prod_basic', 'prod_premium'], 'default')) {
@@ -1159,7 +1159,7 @@ if ($user->subscribedToPrice('price_basic_monthly', 'default')) {
 }
 ```
 
-O método `recurring` pode ser usado para determinar se o usuário está atualmente assinando e não está mais dentro do seu período de teste:
+O método `recurring` pode ser usado para determinar se o usuário é atualmente assinante e não está mais dentro do seu período de teste:
 
 ```php
 if ($user->subscription('default')->recurring()) {
@@ -1181,7 +1181,7 @@ if ($user->subscription('default')->canceled()) {
 }
 ```
 
-Você também pode determinar se um usuário cancelou sua assinatura, mas ainda está no seu "período de graça" até a assinatura expirar completamente. Por exemplo, se um usuário cancela uma assinatura em 5 de março que estava programada para expirar em 10 de março, o usuário está no seu "período de graça" até 10 de março. Observe que o método `subscribed` ainda retorna `true` durante esse tempo:
+Você também pode determinar se um usuário cancelou sua assinatura, mas ainda está no seu "período de cortesia" até a assinatura expirar completamente. Por exemplo, se um usuário cancela uma assinatura em 5 de março que estava programada para expirar em 10 de março, o usuário está no seu "período de cortesia" até 10 de março. Observe que o método `subscribed` ainda retorna `true` durante esse tempo:
 
 ```php
 if ($user->subscription('default')->onGracePeriod()) {
@@ -1189,7 +1189,7 @@ if ($user->subscription('default')->onGracePeriod()) {
 }
 ```
 
-Para determinar se o usuário cancelou sua assinatura e não está mais dentro do seu "período de graça", você pode usar o método `ended`:
+Para determinar se o usuário cancelou sua assinatura e não está mais dentro do seu "período de cortesia", você pode usar o método `ended`:
 
 ```php
 if ($user->subscription('default')->ended()) {
@@ -1432,7 +1432,7 @@ $user = User::find(1);
 $user->subscription('default')->swap(['price_pro', 'price_chat']);
 ```
 
-Ao executar o exemplo acima, o item de assinatura subjacente com o `price_basic` é excluído e o com o `price_chat` é mantido. Além disso, um novo item de assinatura para o `price_pro` é criado.
+Ao executar o exemplo acima, o item de assinatura subjacente com o `price_basic` é excluído e o item com o `price_chat` é mantido. Além disso, um novo item de assinatura para o `price_pro` é criado.
 
 Você também pode especificar opções do item de assinatura passando um array de pares chave / valor ao método `swap`. Por exemplo, talvez você precise especificar as quantidades dos preços da assinatura:
 
@@ -1653,7 +1653,7 @@ public function priceTaxRates(): array
 <a name="syncing-tax-rates"></a>
 #### Sincronizando Taxas de Imposto
 
-Ao alterar os IDs de taxas de imposto codificados retornados pelo método `taxRates`, as configurações de imposto de qualquer assinatura existente do usuário permanecerão as mesmas. Se você quiser atualizar o valor do imposto das assinaturas existentes com os novos valores de `taxRates`, deve chamar o método `syncTaxRates` na instância da assinatura do usuário:
+Ao alterar os IDs de taxas de imposto embutidos no código e retornados pelo método `taxRates`, as configurações de imposto de qualquer assinatura existente do usuário permanecerão as mesmas. Se você quiser atualizar o valor do imposto das assinaturas existentes com os novos valores de `taxRates`, deve chamar o método `syncTaxRates` na instância da assinatura do usuário:
 
 ```php
 $user->subscription('default')->syncTaxRates();
@@ -1713,7 +1713,7 @@ Quando uma assinatura é cancelada, o Cashier definirá automaticamente a coluna
 
 Por exemplo, se um cliente cancela uma assinatura em 1º de março, mas a assinatura não estava programada para terminar antes de 5 de março, o método `subscribed` continuará retornando `true` até 5 de março. Isso ocorre porque um usuário normalmente pode continuar usando uma aplicação até o fim do seu ciclo de faturamento.
 
-Você pode determinar se um usuário cancelou sua assinatura, mas ainda está no seu "período de graça", usando o método `onGracePeriod`:
+Você pode determinar se um usuário cancelou sua assinatura, mas ainda está no seu "período de cortesia", usando o método `onGracePeriod`:
 
 ```php
 if ($user->subscription('default')->onGracePeriod()) {
@@ -1783,7 +1783,7 @@ Route::post('/user/subscribe', function (Request $request) {
 Esse método definirá a data de término do período de teste no registro da assinatura dentro do banco de dados e instruirá o Stripe a não começar a faturar o cliente até depois dessa data. Ao usar o método `trialDays`, o Cashier substituirá qualquer período de teste padrão configurado para o preço no Stripe.
 
 > [!WARNING]
-> Se a assinatura do cliente não for cancelada antes da data de término do período de teste, ele será cobrado assim que o período de teste expirar, portanto garanta notificar seus usuários sobre a data de término do período de teste.
+> Se a assinatura do cliente não for cancelada antes da data de término do período de teste, ele será cobrado assim que o período de teste expirar, portanto certifique-se de notificar seus usuários sobre a data de término do período de teste.
 
 O método `trialUntil` permite fornecer uma instância `DateTime` que especifica quando o período de teste deve terminar:
 
@@ -2019,7 +2019,7 @@ Route::post('/purchase', function (Request $request) {
 });
 ```
 
-O método `charge` aceita um array como seu terceiro argumento, permitindo passar quaisquer opções desejadas à criação subjacente do Payment Intent do Stripe. Mais informações sobre as opções disponíveis ao criar Payment Intents podem ser encontradas na [documentação do Stripe](https://stripe.com/docs/api/payment_intents/create):
+O método `charge` aceita um array como terceiro argumento, permitindo passar quaisquer opções desejadas à criação do Payment Intent subjacente do Stripe. Mais informações sobre as opções disponíveis ao criar Payment Intents podem ser encontradas na [documentação do Stripe](https://stripe.com/docs/api/payment_intents/create):
 
 ```php
 $user->charge(100, $paymentMethod, [
@@ -2125,9 +2125,9 @@ Route::post('/pay', function (Request $request) {
 > Os métodos `pay` e `payWith` aceitam o valor do pagamento na menor denominação da moeda usada pela sua aplicação. Por exemplo, se os clientes estiverem pagando em Dólares dos Estados Unidos, os valores devem ser especificados em centavos.
 
 <a name="refunding-charges"></a>
-### Estornando Cobranças
+### Reembolsando Cobranças
 
-Se você precisar estornar um pagamento do Stripe, pode usar o método `refund`. Esse método aceita o ID do Payment Intent do Stripe como seu primeiro argumento:
+Se você precisar reembolsar um pagamento do Stripe, pode usar o método `refund`. Esse método aceita o ID do Payment Intent do Stripe como seu primeiro argumento:
 
 ```php
 $payment = $user->charge(100, $paymentMethodId);
@@ -2249,7 +2249,7 @@ return $request->user()->downloadInvoice($invoiceId, [], 'my-invoice');
 <a name="custom-invoice-render"></a>
 #### Renderizador de Faturas Personalizado
 
-O Cashier também possibilita usar um renderizador de faturas personalizado. Por padrão, o Cashier usa a implementação `DompdfInvoiceRenderer`, que utiliza a biblioteca PHP [dompdf](https://github.com/dompdf/dompdf) para gerar as faturas do Cashier. No entanto, você pode usar qualquer renderizador desejado implementando a interface `Laravel\Cashier\Contracts\InvoiceRenderer`. Por exemplo, você pode querer renderizar um PDF de fatura usando uma chamada de API a um serviço terceirizado de renderização de PDFs:
+O Cashier também possibilita usar um renderizador de faturas personalizado. Por padrão, o Cashier usa a implementação `DompdfInvoiceRenderer`, que utiliza a biblioteca PHP [dompdf](https://github.com/dompdf/dompdf) para gerar as faturas do Cashier. No entanto, você pode usar qualquer renderizador desejado implementando a interface `Laravel\Cashier\Contracts\InvoiceRenderer`. Por exemplo, você pode querer renderizar um PDF de fatura usando uma chamada de API a um serviço de terceiros de renderização de PDFs:
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -2282,7 +2282,7 @@ A documentação a seguir contém informações sobre como começar a usar o Str
 <a name="product-checkouts"></a>
 ### Checkouts de Produtos
 
-Você pode realizar um checkout para um produto existente criado no seu painel do Stripe usando o método `checkout` em um modelo faturável. O método `checkout` iniciará uma nova sessão do Stripe Checkout. Por padrão, você deve passar um ID de Preço do Stripe:
+Você pode realizar um checkout para um produto existente criado no seu painel do Stripe usando o método `checkout` em um modelo faturável. O método `checkout` iniciará uma nova sessão do Stripe Checkout. Por padrão, você deve passar um ID de preço do Stripe:
 
 ```php
 use Illuminate\Http\Request;
@@ -2302,7 +2302,7 @@ Route::get('/product-checkout', function (Request $request) {
 });
 ```
 
-Quando um cliente visita essa rota, ele será redirecionado à página de Checkout do Stripe. Por padrão, quando um usuário conclui ou cancela uma compra com sucesso, ele será redirecionado ao local da sua rota `home`, mas você pode especificar URLs de retorno personalizadas usando as opções `success_url` e `cancel_url`:
+Quando um cliente visita essa rota, ele será redirecionado à página de Checkout do Stripe. Por padrão, quando um usuário conclui com sucesso uma compra ou a cancela, ele será redirecionado ao local da sua rota `home`, mas você pode especificar URLs de retorno personalizadas usando as opções `success_url` e `cancel_url`:
 
 ```php
 use Illuminate\Http\Request;
@@ -2315,7 +2315,7 @@ Route::get('/product-checkout', function (Request $request) {
 });
 ```
 
-Ao definir sua opção de checkout `success_url`, você pode instruir o Stripe a adicionar o ID da sessão de checkout como parâmetro da query string ao invocar sua URL. Para isso, adicione a string literal `{CHECKOUT_SESSION_ID}` à query string do seu `success_url`. O Stripe substituirá esse placeholder pelo ID real da sessão de checkout:
+Ao definir sua opção de checkout `success_url`, você pode instruir o Stripe a adicionar o ID da sessão de checkout como parâmetro da query string ao invocar sua URL. Para isso, adicione a string literal `{CHECKOUT_SESSION_ID}` à query string do seu `success_url`. O Stripe substituirá esse marcador de posição pelo ID real da sessão de checkout:
 
 ```php
 use Illuminate\Http\Request;
@@ -2427,7 +2427,7 @@ $checkout = Auth::user()->newSubscription('default', 'price_monthly')
     ->checkout();
 ```
 
-No entanto, o período de teste deve ser de pelo menos 48 horas, que é a quantidade mínima de tempo de teste suportada pelo Stripe Checkout.
+No entanto, o período de teste deve ser de pelo menos 48 horas, que é o tempo mínimo de teste suportado pelo Stripe Checkout.
 
 <a name="stripe-checkout-subscriptions-and-webhooks"></a>
 #### Assinaturas e Webhooks
@@ -2481,7 +2481,7 @@ Route::get('/product-checkout', function (Request $request) {
 });
 ```
 
-Depois que um checkout como convidado for concluído, o Stripe pode despachar um evento de webhook `checkout.session.completed`, portanto garanta [configurar seu webhook do Stripe](https://dashboard.stripe.com/webhooks) para realmente enviar esse evento à sua aplicação. Depois que o webhook for habilitado no painel do Stripe, você pode [tratá-lo com o Cashier](#handling-stripe-webhooks). O objeto contido no payload do webhook será um [objeto de checkout](https://stripe.com/docs/api/checkout/sessions/object) que você pode inspecionar para atender ao pedido do seu cliente.
+Depois que um checkout como convidado for concluído, o Stripe pode despachar um evento de webhook `checkout.session.completed`, portanto certifique-se de [configurar seu webhook do Stripe](https://dashboard.stripe.com/webhooks) para realmente enviar esse evento à sua aplicação. Depois que o webhook for habilitado no painel do Stripe, você pode [tratá-lo com o Cashier](#handling-stripe-webhooks). O objeto contido no payload do webhook será um [objeto de checkout](https://stripe.com/docs/api/checkout/sessions/object) que você pode inspecionar para atender ao pedido do seu cliente.
 
 <a name="handling-failed-payments"></a>
 ## Lidando com Pagamentos com Falha

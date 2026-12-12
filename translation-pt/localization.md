@@ -195,7 +195,7 @@ Se você estiver usando o [mecanismo de template Blade](/docs/{{version}}/blade)
 <a name="replacing-parameters-in-translation-strings"></a>
 ### Substituindo Parâmetros em Strings de Tradução
 
-Se desejar, você pode definir placeholders em suas strings de tradução. Todos os placeholders são prefixados com um `:`. Por exemplo, você pode definir uma mensagem de boas-vindas com um placeholder de nome:
+Se desejar, você pode definir marcadores de posição em suas strings de tradução. Todos os marcadores de posição são prefixados com um `:`. Por exemplo, você pode definir uma mensagem de boas-vindas com um marcador de posição para o nome:
 
 ```php
 'welcome' => 'Welcome, :name',
@@ -219,7 +219,7 @@ Se o seu placeholder contiver apenas letras maiúsculas, ou tiver apenas a prime
 
 Se você tentar fornecer um objeto como placeholder de tradução, o método `__toString` do objeto será invocado. O método [__toString](https://www.php.net/manual/en/language.oop5.magic.php#object.tostring) é um dos "métodos mágicos" integrados do PHP. No entanto, às vezes você pode não ter controle sobre o método `__toString` de uma determinada classe, como quando a classe com a qual você está interagindo pertence a uma biblioteca de terceiros.
 
-Nesses casos, o Laravel permite registrar um manipulador de formatação personalizado para esse tipo específico de objeto. Para conseguir isso, você deve invocar o método `stringable` do tradutor. O método `stringable` aceita um closure, que deve type-hintar o tipo de objeto pelo qual é responsável pela formatação. Normalmente, o método `stringable` deve ser invocado dentro do método `boot` da classe `AppServiceProvider` da sua aplicação:
+Nesses casos, o Laravel permite registrar um manipulador de formatação personalizado para esse tipo específico de objeto. Para conseguir isso, você deve invocar o método `stringable` do tradutor. O método `stringable` aceita um closure, que deve declarar o type-hint do tipo de objeto que ele é responsável por formatar. Normalmente, o método `stringable` deve ser invocado dentro do método `boot` da classe `AppServiceProvider` da sua aplicação:
 
 ```php
 use Illuminate\Support\Facades\Lang;

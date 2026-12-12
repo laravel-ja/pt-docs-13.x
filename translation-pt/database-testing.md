@@ -14,7 +14,7 @@ O Laravel oferece uma variedade de ferramentas e asserções úteis para facilit
 <a name="resetting-the-database-after-each-test"></a>
 ### Redefinindo o Banco de Dados Após Cada Teste
 
-Antes de prosseguir muito mais, vamos discutir como redefinir seu banco de dados após cada um dos seus testes, para que os dados de um teste anterior não interfiram nos testes subsequentes. A trait `Illuminate\Foundation\Testing\RefreshDatabase` incluída no Laravel cuidará disso para você. Basta usar a trait na sua classe de teste:
+Antes de irmos muito mais longe, vamos ver como redefinir seu banco de dados após cada um dos seus testes, para que os dados de um teste anterior não interfiram nos testes subsequentes. A trait `Illuminate\Foundation\Testing\RefreshDatabase` incluída no Laravel cuidará disso para você. Basta usar a trait na sua classe de teste:
 
 ```php tab=Pest
 <?php

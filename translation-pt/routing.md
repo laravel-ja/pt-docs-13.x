@@ -33,7 +33,7 @@
 <a name="basic-routing"></a>
 ## Roteamento Básico
 
-As rotas mais básicas do Laravel aceitam uma URI e um closure, oferecendo um método muito simples e expressivo para definir rotas e comportamento sem arquivos de configuração de roteamento complicados:
+As rotas mais básicas do Laravel aceitam uma URI e um closure, oferecendo uma maneira muito simples e expressiva de definir rotas e comportamento sem arquivos de configuração de roteamento complicados:
 
 ```php
 use Illuminate\Support\Facades\Route;
@@ -115,12 +115,12 @@ Route::any('/', function () {
 ```
 
 > [!NOTE]
-> Ao definir várias rotas que compartilham a mesma URI, as rotas que usam os métodos `get`, `post`, `put`, `patch`, `delete`, `options` e `query` devem ser definidas antes das rotas que usam os métodos `any`, `match` e `redirect`. Isso garante que a requisição recebida seja correspondida à rota correta.
+> Ao definir várias rotas que compartilham a mesma URI, as rotas que usam os métodos `get`, `post`, `put`, `patch`, `delete`, `options` e `query` devem ser definidas antes das rotas que usam os métodos `any`, `match` e `redirect`. Isso garante que a requisição recebida corresponda à rota correta.
 
 <a name="dependency-injection"></a>
 #### Injeção de Dependência
 
-Você pode usar type-hint para qualquer dependência necessária para a sua rota na assinatura do callback da rota. As dependências declaradas serão resolvidas e injetadas automaticamente no callback pelo [service container](/docs/{{version}}/container) do Laravel. Por exemplo, você pode usar type-hint na classe `Illuminate\Http\Request` para que a requisição HTTP atual seja injetada automaticamente no callback da sua rota:
+Você pode declarar o type-hint de qualquer dependência necessária para a sua rota na assinatura do callback da rota. As dependências declaradas serão resolvidas e injetadas automaticamente no callback pelo [service container](/docs/{{version}}/container) do Laravel. Por exemplo, você pode declarar o type-hint da classe `Illuminate\Http\Request` para que a requisição HTTP atual seja injetada automaticamente no callback da sua rota:
 
 ```php
 use Illuminate\Http\Request;
@@ -310,7 +310,7 @@ Route::get('/user/{id}', function (Request $request, string $id) {
 <a name="parameters-optional-parameters"></a>
 ### Parâmetros Opcionais
 
-Ocasionalmente, você pode precisar especificar um parâmetro de rota que nem sempre esteja presente na URI. Você pode fazer isso colocando uma marca `?` após o nome do parâmetro. Certifique-se de atribuir um valor padrão à variável correspondente da rota:
+Ocasionalmente, você pode precisar especificar um parâmetro de rota que nem sempre esteja presente na URI. Você pode fazer isso colocando um sinal `?` após o nome do parâmetro. Certifique-se de atribuir um valor padrão à variável correspondente da rota:
 
 ```php
 Route::get('/user/{name?}', function (?string $name = null) {
@@ -397,9 +397,9 @@ Route::get('/user/{id}', function (string $id) {
 ```
 
 <a name="parameters-encoded-forward-slashes"></a>
-#### Barras Encodadas
+#### Barras Codificadas
 
-O componente de roteamento do Laravel permite que todos os caracteres, exceto `/`, estejam presentes dentro dos valores dos parâmetros de rota. Você deve permitir explicitamente que `/` faça parte do seu placeholder usando uma expressão regular de condição `where`:
+O componente de roteamento do Laravel permite que todos os caracteres, exceto `/`, estejam presentes dentro dos valores dos parâmetros de rota. Você deve permitir explicitamente que `/` faça parte do seu marcador de posição usando uma expressão regular de condição `where`:
 
 ```php
 Route::get('/search/{search}', function (string $search) {
@@ -408,7 +408,7 @@ Route::get('/search/{search}', function (string $search) {
 ```
 
 > [!WARNING]
-> Barras encodadas só são suportadas dentro do último segmento da rota.
+> Barras codificadas só são suportadas no último segmento da rota.
 
 <a name="named-routes"></a>
 ## Rotas Nomeadas
@@ -565,7 +565,7 @@ Route::prefix('admin')->group(function () {
 <a name="route-group-name-prefixes"></a>
 ### Prefixos de Nome de Rota
 
-O método `name` pode ser usado para prefixar cada nome de rota do grupo com uma determinada string. Por exemplo, você pode querer prefixar os nomes de todas as rotas do grupo com `admin`. A string fornecida é prefixada ao nome da rota exatamente como especificada, então garantiremos fornecer o caractere `.` final no prefixo:
+O método `name` pode ser usado para prefixar cada nome de rota do grupo com uma determinada string. Por exemplo, você pode querer prefixar os nomes de todas as rotas do grupo com `admin`. A string fornecida é prefixada ao nome da rota exatamente como especificada, então certifique-se de fornecer o caractere `.` final no prefixo:
 
 ```php
 Route::name('admin.')->group(function () {
@@ -593,7 +593,7 @@ Route::get('/users/{user}', function (User $user) {
 });
 ```
 
-Como a variável `$user` tem type-hint como o modelo Eloquent `App\Models\User` e o nome da variável corresponde ao segmento de URI `{user}`, o Laravel injetará automaticamente a instância do modelo que tem um ID correspondente ao valor da URI da requisição. Se uma instância de modelo correspondente não for encontrada no banco de dados, uma resposta HTTP 404 será gerada automaticamente.
+Como a variável `$user` tem o type-hint do modelo Eloquent `App\Models\User` e o nome da variável corresponde ao segmento de URI `{user}`, o Laravel injetará automaticamente a instância do modelo que tem um ID correspondente ao valor da URI da requisição. Se uma instância de modelo correspondente não for encontrada no banco de dados, uma resposta HTTP 404 será gerada automaticamente.
 
 Claro, o binding implícito também é possível ao usar métodos de controlador. Novamente, observe que o segmento de URI `{user}` corresponde à variável `$user` no controlador que contém um type-hint `App\Models\User`:
 
@@ -612,9 +612,9 @@ public function show(User $user)
 ```
 
 <a name="implicit-soft-deleted-models"></a>
-#### Modelos com Soft Delete
+#### Modelos Excluídos Temporariamente (Soft Deleted)
 
-Normalmente, o binding implícito de modelo não recuperará modelos que foram [excluídos com soft delete](/docs/{{version}}/eloquent#soft-deleting). No entanto, você pode instruir o binding implícito a recuperar esses modelos encadeando o método `withTrashed` à definição da sua rota:
+Normalmente, o binding implícito de modelo não recuperará modelos que foram [excluídos temporariamente (Soft Deleted)](/docs/{{version}}/eloquent#soft-deleting). No entanto, você pode instruir o binding implícito a recuperar esses modelos encadeando o método `withTrashed` à definição da sua rota:
 
 ```php
 use App\Models\User;
@@ -653,7 +653,7 @@ class Post extends Model
 <a name="implicit-model-binding-scoping"></a>
 #### Chaves Personalizadas e Escopo
 
-Ao vincular implicitamente vários modelos Eloquent em uma única definição de rota, você pode querer restringir o segundo modelo Eloquent de modo que ele deva ser filho do modelo Eloquent anterior. Por exemplo, considere esta definição de rota que recupera um post de blog pelo slug para um usuário específico:
+Ao vincular implicitamente vários modelos Eloquent em uma única definição de rota, você pode querer aplicar escopo ao segundo modelo Eloquent de modo que ele deva ser filho do modelo Eloquent anterior. Por exemplo, considere esta definição de rota que recupera um post de blog pelo slug para um usuário específico:
 
 ```php
 use App\Models\Post;
@@ -664,9 +664,9 @@ Route::get('/users/{user}/posts/{post:slug}', function (User $user, Post $post) 
 });
 ```
 
-Ao usar um binding implícito com chave personalizada como parâmetro de rota aninhado, o Laravel restringirá automaticamente a consulta para recuperar o modelo aninhado pelo seu pai usando convenções para adivinhar o nome da relação no pai. Nesse caso, será presumido que o modelo `User` tem uma relação chamada `posts` (a forma plural do nome do parâmetro de rota) que pode ser usada para recuperar o modelo `Post`.
+Ao usar um binding implícito com chave personalizada como parâmetro de rota aninhado, o Laravel escopará automaticamente a consulta para recuperar o modelo aninhado pelo seu pai usando convenções para adivinhar o nome do relacionamento no pai. Nesse caso, será presumido que o modelo `User` tem um relacionamento chamado `posts` (a forma plural do nome do parâmetro de rota) que pode ser usada para recuperar o modelo `Post`.
 
-Se desejar, você pode instruir o Laravel a restringir bindings "filhos" mesmo quando uma chave personalizada não for fornecida. Para isso, você pode invocar o método `scopeBindings` ao definir a sua rota:
+Se desejar, você pode instruir o Laravel a aplicar escopo aos bindings "filhos" mesmo quando uma chave personalizada não for fornecida. Para isso, você pode invocar o método `scopeBindings` ao definir a sua rota:
 
 ```php
 use App\Models\Post;
@@ -687,7 +687,7 @@ Route::scopeBindings()->group(function () {
 });
 ```
 
-Da mesma forma, você pode instruir explicitamente o Laravel a não restringir bindings invocando o método `withoutScopedBindings`:
+Da mesma forma, você pode instruir explicitamente o Laravel a não aplicar escopo aos bindings invocando o método `withoutScopedBindings`:
 
 ```php
 Route::get('/users/{user}/posts/{post:slug}', function (User $user, Post $post) {
@@ -715,7 +715,7 @@ Route::get('/locations/{location:slug}', [LocationsController::class, 'show'])
 <a name="implicit-enum-binding"></a>
 ### Binding Implícito de Enum
 
-O PHP 8.1 introduziu suporte para [Enums](https://www.php.net/manual/en/language.enumerations.backed.php). Para complementar esse recurso, o Laravel permite que você use type-hint em um [Enum backed por string](https://www.php.net/manual/en/language.enumerations.backed.php) na sua definição de rota e o Laravel só invocará a rota se esse segmento de rota corresponder a um valor válido do Enum. Caso contrário, uma resposta HTTP 404 será retornada automaticamente. Por exemplo, dado o seguinte Enum:
+O PHP 8.1 introduziu suporte para [Enums](https://www.php.net/manual/en/language.enumerations.backed.php). Para complementar esse recurso, o Laravel permite que você declare o type-hint de um [Enum respaldado por string](https://www.php.net/manual/en/language.enumerations.backed.php) na sua definição de rota e o Laravel só invocará a rota se esse segmento de rota corresponder a um valor válido do Enum. Caso contrário, uma resposta HTTP 404 será retornada automaticamente. Por exemplo, dado o seguinte Enum:
 
 ```php
 <?php
@@ -828,7 +828,7 @@ public function resolveChildRouteBinding($childType, $value, $field)
 <a name="fallback-routes"></a>
 ## Rotas de Fallback
 
-Usando o método `Route::fallback`, você pode definir uma rota que será executada quando nenhuma outra rota corresponder à requisição recebida. Normalmente, requisições não tratadas renderizarão automaticamente uma página "404" por meio do manipulador de exceções da sua aplicação. No entanto, como você normalmente definiria a rota `fallback` dentro do seu arquivo `routes/web.php`, todos os middleware no grupo de middleware `web` serão aplicados à rota. Você pode adicionar middleware adicionais a essa rota conforme necessário:
+Usando o método `Route::fallback`, você pode definir uma rota que será executada quando nenhuma outra rota corresponder à requisição recebida. Normalmente, requisições não tratadas renderizarão automaticamente uma página "404" por meio do manipulador de exceções da sua aplicação. No entanto, já que você normalmente define a rota `fallback` dentro do seu arquivo `routes/web.php`, todos os middleware no grupo de middleware `web` serão aplicados à rota. Você pode adicionar middleware adicionais a essa rota conforme necessário:
 
 ```php
 Route::fallback(function () {
@@ -913,7 +913,7 @@ RateLimiter::for('uploads', function (Request $request) {
 });
 ```
 
-Para ilustrar esse recurso usando outro exemplo, podemos limitar o acesso à rota a 100 vezes por minuto por ID de usuário autenticado ou 10 vezes por minuto por endereço IP para visitantes:
+Para ilustrar esse recurso usando outro exemplo, podemos limitar o acesso à rota a 100 vezes por minuto por ID de usuário autenticado ou 10 vezes por minuto por endereço IP para usuários convidados:
 
 ```php
 RateLimiter::for('uploads', function (Request $request) {
@@ -951,9 +951,9 @@ RateLimiter::for('uploads', function (Request $request) {
 <a name="response-base-rate-limiting"></a>
 #### Limitação de Taxa Baseada em Resposta
 
-Além de limitar a taxa de requisições recebidas, o Laravel permite limitar a taxa com base na resposta usando o método `after`. Isso é útil quando você só quer contar determinadas respostas no limite de taxa, como erros de validação, respostas 404 ou outros códigos de status HTTP específicos.
+Além de limitar a taxa de requisições recebidas, o Laravel permite limitar a taxa com base na resposta usando o método `after`. Isso é útil quando você só quer contar determinadas respostas para o limite de taxa, como erros de validação, respostas 404 ou outros códigos de status HTTP específicos.
 
-O método `after` aceita um closure que recebe a resposta e deve retornar `true` se a resposta deve ser contada no limite de taxa, ou `false` se deve ser ignorada. Isso é particularmente útil para prevenir ataques de enumeração limitando respostas 404 consecutivas, ou permitir que os usuários tentem novamente requisições que falham na validação sem esgotar o seu limite de taxa em um endpoint que deve limitar apenas operações bem-sucedidas:
+O método `after` aceita um closure que recebe a resposta e deve retornar `true` se a resposta deve ser contada para o limite de taxa, ou `false` se deve ser ignorada. Isso é particularmente útil para prevenir ataques de enumeração limitando respostas 404 consecutivas, ou permitir que os usuários tentem novamente requisições que falham na validação sem esgotar o seu limite de taxa em um endpoint que deve limitar apenas operações bem-sucedidas:
 
 ```php
 use Illuminate\Cache\RateLimiting\Limit;

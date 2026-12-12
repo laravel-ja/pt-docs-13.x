@@ -30,7 +30,7 @@
 <a name="introduction"></a>
 ## Introdução
 
-A estrutura padrão de uma aplicação Laravel foi desenvolvida para fornecer um ótimo ponto de partida tanto para aplicações grandes quanto pequenas. Mas você tem liberdade para organizar sua aplicação como preferir. O Laravel impõe quase nenhuma restrição sobre onde uma determinada classe pode estar localizada, desde que o Composer consiga realizar o autoload da classe.
+A estrutura padrão de uma aplicação Laravel destina-se a fornecer um ótimo ponto de partida tanto para aplicações grandes quanto pequenas. Mas você tem liberdade para organizar sua aplicação como preferir. O Laravel praticamente não impõe restrições sobre onde uma determinada classe está localizada, desde que o Composer consiga realizar o autoload da classe.
 
 <a name="the-root-directory"></a>
 ## O Diretório Raiz
@@ -90,7 +90,7 @@ O diretório `storage/app/public` pode ser usado para armazenar arquivos gerados
 <a name="the-tests-directory"></a>
 ### O Diretório Tests
 
-O diretório `tests` contém seus testes automatizados. Testes unitários e de recurso do Pest ou do PHPUnit são fornecidos prontos para uso. Cada classe de teste deve terminar com a palavra `Test`. Você pode executar seus testes usando os comandos `/vendor/bin/pest` ou `/vendor/bin/phpunit`. Ou, se preferir uma representação mais detalhada e bonita dos resultados dos testes, você pode executar seus testes usando o comando Artisan `php artisan test`.
+O diretório `tests` contém seus testes automatizados. Exemplos de testes unitários e de recurso do Pest ou do PHPUnit são fornecidos prontos para uso. Cada classe de teste deve terminar com a palavra `Test`. Você pode executar seus testes usando os comandos `/vendor/bin/pest` ou `/vendor/bin/phpunit`. Ou, se preferir uma representação mais detalhada e bonita dos resultados dos testes, você pode executar seus testes usando o comando Artisan `php artisan test`.
 
 <a name="the-vendor-directory"></a>
 ### O Diretório Vendor
@@ -104,7 +104,7 @@ A maior parte da sua aplicação fica no diretório `app`. Por padrão, este dir
 
 Por padrão, o diretório `app` contém os diretórios `Http`, `Models` e `Providers`. No entanto, com o tempo, uma variedade de outros diretórios será gerada dentro do diretório app conforme você usa os comandos Artisan make para gerar classes. Por exemplo, o diretório `app/Console` não existirá até que você execute o comando Artisan `make:command` para gerar uma classe de comando.
 
-Ambos os diretórios `Console` e `Http` são explicados com mais detalhes em suas respectivas seções abaixo, mas pense nos diretórios `Console` e `Http` como fornecendo uma API para o núcleo da sua aplicação. O protocolo HTTP e a CLI são mecanismos para interagir com sua aplicação, mas não contêm lógica de aplicação. Em outras palavras, são duas formas de emitir comandos para sua aplicação. O diretório `Console` contém todos os seus comandos Artisan, enquanto o diretório `Http` contém seus controllers, middleware e requisições.
+Ambos os diretórios `Console` e `Http` são explicados com mais detalhes em suas respectivas seções abaixo, mas pense nos diretórios `Console` e `Http` como formas de fornecer uma API para o núcleo da sua aplicação. O protocolo HTTP e a CLI são mecanismos para interagir com sua aplicação, mas não contêm lógica de aplicação. Em outras palavras, são duas formas de emitir comandos para sua aplicação. O diretório `Console` contém todos os seus comandos Artisan, enquanto o diretório `Http` contém seus controllers, middleware e requisições.
 
 > [!NOTE]
 > Muitas das classes no diretório `app` podem ser geradas pelo Artisan por meio de comandos. Para revisar os comandos disponíveis, execute o comando `php artisan list make` no seu terminal.
@@ -137,7 +137,7 @@ O diretório `Http` contém seus controllers, middleware e requisições de form
 <a name="the-jobs-directory"></a>
 ### O Diretório Jobs
 
-Este diretório não existe por padrão, mas será criado para você se você executar o comando Artisan `make:job`. O diretório `Jobs` abriga os [jobs enfileiráveis](/docs/{{version}}/queues) da sua aplicação. Os jobs podem ser enfileirados pela sua aplicação ou executados sincronamente dentro do ciclo de vida da requisição atual. Jobs executados sincronamente durante a requisição atual são às vezes chamados de "commands", pois são uma implementação do [padrão command](https://en.wikipedia.org/wiki/Command_pattern).
+Este diretório não existe por padrão, mas será criado para você se você executar o comando Artisan `make:job`. O diretório `Jobs` abriga os [jobs enfileiráveis](/docs/{{version}}/queues) da sua aplicação. Os jobs podem ser enfileirados pela sua aplicação ou executados de forma síncrona dentro do ciclo de vida da requisição atual. Jobs executados de forma síncrona durante a requisição atual são às vezes chamados de "commands", pois são uma implementação do [padrão command](https://en.wikipedia.org/wiki/Command_pattern).
 
 <a name="the-listeners-directory"></a>
 ### O Diretório Listeners
@@ -157,7 +157,7 @@ O diretório `Models` contém todas as suas [classes de modelos Eloquent](/docs/
 <a name="the-notifications-directory"></a>
 ### O Diretório Notifications
 
-Este diretório não existe por padrão, mas será criado para você se você executar o comando Artisan `make:notification`. O diretório `Notifications` contém todas as [notificações](/docs/{{version}}/notifications) "transacionais" enviadas pela sua aplicação, como notificações simples sobre eventos que acontecem dentro da sua aplicação. O recurso de notificações do Laravel abstrai o envio de notificações por uma variedade de drivers, como e-mail, Slack, SMS ou armazenadas em um banco de dados.
+Este diretório não existe por padrão, mas será criado para você se você executar o comando Artisan `make:notification`. O diretório `Notifications` contém todas as [notificações](/docs/{{version}}/notifications) "transacionais" enviadas pela sua aplicação, como notificações simples sobre eventos que acontecem dentro da sua aplicação. O recurso de notificações do Laravel abstrai o envio de notificações por meio de uma variedade de drivers, como e-mail, Slack ou SMS, ou o armazenamento em um banco de dados.
 
 <a name="the-policies-directory"></a>
 ### O Diretório Policies

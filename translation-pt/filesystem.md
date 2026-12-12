@@ -65,7 +65,7 @@ Para criar o link simbólico, você pode usar o comando Artisan `storage:link`:
 php artisan storage:link
 ```
 
-Depois que um arquivo foi armazenado e o link simbólico foi criado, você pode criar uma URL para os arquivos usando o helper `asset`:
+Depois que um arquivo foi armazenado e o link simbólico foi criado, você pode criar uma URL para os arquivos usando a função auxiliar `asset`:
 
 ```php
 echo asset('storage/file.txt');
@@ -237,7 +237,7 @@ Normalmente, depois de atualizar as credenciais do disco para corresponder às c
 <a name="obtaining-disk-instances"></a>
 ## Obtendo Instâncias de Disco
 
-A facade `Storage` pode ser usada para interagir com qualquer um dos seus discos configurados. Por exemplo, você pode usar o método `put` na facade para armazenar um avatar no disco padrão. Se você chamar métodos na facade `Storage` sem chamar primeiro o método `disk`, o método será passado automaticamente para o disco padrão:
+A facade `Storage` pode ser usada para interagir com qualquer um dos seus discos configurados. Por exemplo, você pode usar o método `put` na facade para armazenar um avatar no disco padrão. Se você chamar métodos na facade `Storage` sem chamar primeiro o método `disk`, o método será automaticamente direcionado ao disco padrão:
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -270,7 +270,7 @@ $disk->put('image.jpg', $content);
 <a name="retrieving-files"></a>
 ## Recuperando Arquivos
 
-O método `get` pode ser usado para recuperar o conteúdo de um arquivo. O conteúdo bruto em string do arquivo será retornado pelo método. Lembre-se: todos os caminhos de arquivo devem ser especificados em relação ao local "root" do disco:
+O método `get` pode ser usado para recuperar o conteúdo de um arquivo. O método retornará o conteúdo bruto do arquivo como uma string. Lembre-se: todos os caminhos de arquivo devem ser especificados em relação ao local "root" do disco:
 
 ```php
 $contents = Storage::get('file.jpg');
@@ -290,7 +290,7 @@ if (Storage::disk('s3')->exists('file.jpg')) {
 }
 ```
 
-O método `missing` pode ser usado para determinar se um arquivo está faltando no disco:
+O método `missing` pode ser usado para determinar se um arquivo está ausente do disco:
 
 ```php
 if (Storage::disk('s3')->missing('file.jpg')) {
@@ -424,7 +424,7 @@ class AppServiceProvider extends ServiceProvider
 > [!WARNING]
 > A capacidade de gerar URLs temporárias de upload é suportada apenas pelos drivers `s3` e `local`.
 
-Se você precisar gerar uma URL temporária que possa ser usada para enviar um arquivo diretamente da sua aplicação do lado do cliente, pode usar o método `temporaryUploadUrl`. Esse método aceita um caminho e uma instância `DateTime` que especifica quando a URL deve expirar. O método `temporaryUploadUrl` retorna um array associativo que pode ser desestruturado em URL de upload e cabeçalhos que devem ser incluídos na requisição de upload:
+Se você precisar gerar uma URL temporária que possa ser usada para enviar um arquivo diretamente da sua aplicação do lado do cliente, pode usar o método `temporaryUploadUrl`. Esse método aceita um caminho e uma instância `DateTime` que especifica quando a URL deve expirar. O método `temporaryUploadUrl` retorna um array associativo que pode ser desestruturado na URL de upload e nos cabeçalhos que devem ser incluídos na requisição de upload:
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -434,7 +434,7 @@ use Illuminate\Support\Facades\Storage;
 );
 ```
 
-Este método é especialmente útil em ambientes serverless que exigem que a aplicação do lado do cliente envie arquivos diretamente para um sistema de armazenamento em nuvem, como o Amazon S3.
+Este método é útil principalmente em ambientes serverless que exigem que a aplicação do lado do cliente envie arquivos diretamente para um sistema de armazenamento em nuvem, como o Amazon S3.
 
 <a name="file-metadata"></a>
 ### Metadados do Arquivo
@@ -504,7 +504,7 @@ Se desejar, você pode definir a opção `throw` dentro do array de configuraç�
 ],
 ```
 
-Como alternativa, você pode definir a opção `report` dentro do array de configuração do disco de filesystem. Quando essa opção é definida como `true`, o Laravel registrará a exceção subjacente usando o manipulador de exceções da sua aplicação quando uma operação de "escrita" falhar, sem lançar a exceção ou interromper o valor de retorno da operação de escrita:
+Como alternativa, você pode definir a opção `report` dentro do array de configuração do disco de filesystem. Quando essa opção é definida como `true`, o Laravel registrará a exceção subjacente usando o manipulador de exceções da sua aplicação quando uma operação de "escrita" falhar, sem lançar a exceção nem afetar o valor de retorno da operação de escrita:
 
 ```php
 'public' => [
@@ -562,7 +562,7 @@ Storage::disk('local')->copyToDisk('s3', 'tmp/report.pdf', 'reports/report.pdf',
 <a name="automatic-streaming"></a>
 ### Streaming Automático
 
-Transmitir arquivos para o armazenamento (streaming) oferece uso de memória significativamente reduzido. Se você quiser que o Laravel gerencie automaticamente o streaming de um determinado arquivo para o seu local de armazenamento, pode usar o método `putFile` ou `putFileAs`. Esse método aceita uma instância `Illuminate\Http\File` ou `Illuminate\Http\UploadedFile` e transmitirá automaticamente o arquivo para o local desejado:
+Fazer streaming de arquivos para o armazenamento reduz significativamente o uso de memória. Se você quiser que o Laravel gerencie automaticamente o streaming de um determinado arquivo para o seu local de armazenamento, pode usar o método `putFile` ou `putFileAs`. Esse método aceita uma instância `Illuminate\Http\File` ou `Illuminate\Http\UploadedFile` e transmitirá automaticamente o arquivo para o local desejado:
 
 ```php
 use Illuminate\Http\File;
@@ -675,7 +675,7 @@ $name = $file->getClientOriginalName();
 $extension = $file->getClientOriginalExtension();
 ```
 
-No entanto, tenha em mente que os métodos `getClientOriginalName` e `getClientOriginalExtension` são considerados inseguros, pois o nome do arquivo e a extensão podem ser adulterados por um usuário malicioso. Por esse motivo, geralmente você deve preferir os métodos `hashName` e `extension` para obter um nome e uma extensão para o determinado upload de arquivo:
+No entanto, tenha em mente que os métodos `getClientOriginalName` e `getClientOriginalExtension` são considerados inseguros, pois o nome do arquivo e a extensão podem ser adulterados por um usuário malicioso. Por esse motivo, geralmente você deve preferir os métodos `hashName` e `extension` para obter um nome e uma extensão para o upload de arquivo em questão:
 
 ```php
 $file = $request->file('avatar');
@@ -738,7 +738,7 @@ $image = Storage::disk('public')->image('avatars/photo.jpg');
 <a name="local-files-and-visibility"></a>
 #### Arquivos Locais e Visibilidade
 
-Ao usar o driver `local`, a [visibilidade](#file-visibility) `public` se traduz em permissões `0755` para diretórios e permissões `0644` para arquivos. Você pode modificar os mapeamentos de permissões no arquivo de configuração `filesystems` da sua aplicação:
+Ao usar o driver `local`, a [visibilidade](#file-visibility) `public` corresponde a permissões `0755` para diretórios e permissões `0644` para arquivos. Você pode modificar os mapeamentos de permissões no arquivo de configuração `filesystems` da sua aplicação:
 
 ```php
 'local' => [
@@ -809,7 +809,7 @@ $directories = Storage::allDirectories($directory);
 <a name="create-a-directory"></a>
 #### Criando um Diretório
 
-O método `makeDirectory` criará o diretório fornecido, incluindo quaisquer subdiretórios necessários:
+O método `makeDirectory` criará o diretório informado, incluindo quaisquer subdiretórios necessários:
 
 ```php
 Storage::makeDirectory($directory);
@@ -827,7 +827,7 @@ Storage::deleteDirectory($directory);
 <a name="testing"></a>
 ## Testes
 
-O método `fake` da facade `Storage` permite gerar facilmente um disco falso que, combinado com os utilitários de geração de arquivos da classe `Illuminate\Http\UploadedFile`, simplifica bastante os testes de uploads de arquivos. Por exemplo:
+O método `fake` da facade `Storage` permite gerar facilmente um disco simulado que, combinado com os utilitários de geração de arquivos da classe `Illuminate\Http\UploadedFile`, simplifica bastante os testes de uploads de arquivos. Por exemplo:
 
 ```php tab=Pest
 <?php

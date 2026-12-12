@@ -41,7 +41,7 @@
 
 O Laravel se esforça para tornar toda a experiência de desenvolvimento em PHP prazerosa, incluindo o seu ambiente de desenvolvimento local. O [Laravel Homestead](https://github.com/laravel/homestead) é uma Vagrant box oficial e pré-empacotada que oferece um excelente ambiente de desenvolvimento sem exigir que você instale PHP, um servidor web ou qualquer outro software de servidor na sua máquina local.
 
-O [Vagrant](https://www.vagrantup.com) oferece uma forma simples e elegante de gerenciar e provisionar Máquinas Virtuais. As Vagrant boxes são completamente descartáveis. Se algo der errado, você pode destruir e recriar a box em minutos!
+O [Vagrant](https://www.vagrantup.com) oferece uma forma simples e elegante de gerenciar e provisionar máquinas virtuais. As Vagrant boxes são completamente descartáveis. Se algo der errado, você pode destruir e recriar a box em minutos!
 
 O Homestead roda em qualquer sistema Windows, macOS ou Linux e inclui Nginx, PHP, MySQL, PostgreSQL, Redis, Memcached, Node e todos os outros softwares de que você precisa para desenvolver aplicações Laravel incríveis.
 
@@ -158,7 +158,7 @@ Para usar o provider Parallels, você precisará instalar o [plug-in do Parallel
 <a name="installing-homestead"></a>
 #### Instalando o Homestead
 
-Você pode instalar o Homestead clonando o repositório do Homestead na sua máquina host. Considere clonar o repositório em uma pasta `Homestead` dentro do diretório "home", já que a máquina virtual do Homestead servirá como host para todas as suas aplicações Laravel. Ao longo desta documentação, referiremos esse diretório como seu "diretório do Homestead":
+Você pode instalar o Homestead clonando o repositório do Homestead na sua máquina host. Considere clonar o repositório em uma pasta `Homestead` dentro do diretório "home", já que a máquina virtual do Homestead servirá como host para todas as suas aplicações Laravel. Ao longo desta documentação, nos referiremos a esse diretório como seu "diretório do Homestead":
 
 ```shell
 git clone https://github.com/laravel/homestead.git ~/Homestead
@@ -535,7 +535,7 @@ Por padrão, as seguintes portas são encaminhadas para o seu ambiente Homestead
 
 <div class="content-list" markdown="1">
 
-- **HTTP:** 8000 &rarr; Encaminha Para 80
+- **HTTP:** 8000 &rarr; Encaminha para 80
 - **HTTPS:** 44300 &rarr; Encaminha Para 443
 
 </div>
@@ -595,7 +595,7 @@ php8.2 artisan list
 php8.3 artisan list
 ```
 
-Você pode alterar a versão padrão do PHP usada pela CLI emitindo os seguintes comandos dentro da sua máquina virtual do Homestead:
+Você pode alterar a versão padrão do PHP usada pela CLI executando os seguintes comandos dentro da sua máquina virtual do Homestead:
 
 ```shell
 php56
@@ -613,7 +613,7 @@ php83
 <a name="connecting-to-databases"></a>
 ### Conectando a Bancos de Dados
 
-Um banco de dados `homestead` é configurado para MySQL e PostgreSQL logo de saída. Para conectar ao seu banco de dados MySQL ou PostgreSQL a partir do cliente de banco de dados da sua máquina host, você deve conectar a `127.0.0.1` na porta `33060` (MySQL) ou `54320` (PostgreSQL). O nome de usuário e a senha de ambos os bancos de dados são `homestead` / `secret`.
+Um banco de dados `homestead` já vem configurado para MySQL e PostgreSQL. Para conectar ao seu banco de dados MySQL ou PostgreSQL a partir do cliente de banco de dados da sua máquina host, você deve conectar a `127.0.0.1` na porta `33060` (MySQL) ou `54320` (PostgreSQL). O nome de usuário e a senha de ambos os bancos de dados são `homestead` / `secret`.
 
 > [!WARNING]
 > Você deve usar essas portas não padrão somente ao conectar aos bancos de dados a partir da sua máquina host. Você usará as portas padrão 3306 e 5432 no arquivo de configuração `database` da sua aplicação Laravel, já que o Laravel está rodando _dentro_ da máquina virtual.
@@ -634,7 +634,7 @@ Depois de configurado, o Homestead exportará seus bancos de dados para os diret
 
 O Laravel oferece uma forma conveniente de [agendar tarefas cron](/docs/{{version}}/scheduling) agendando um único comando Artisan `schedule:run` para ser executado a cada minuto. O comando `schedule:run` examinará o agendamento de tarefas definido no seu arquivo `routes/console.php` para determinar quais tarefas agendadas devem ser executadas.
 
-Se você gostaria que o comando `schedule:run` fosse executado para um site do Homestead, pode definir a opção `schedule` como `true` ao definir o site:
+Se você quiser que o comando `schedule:run` seja executado para um site do Homestead, pode definir a opção `schedule` como `true` ao definir o site:
 
 ```yaml
 sites:
@@ -680,7 +680,7 @@ AWS_SECRET_ACCESS_KEY=secretkey
 AWS_DEFAULT_REGION=us-east-1
 ```
 
-Para provisionar buckets "S3" alimentados pelo Minio, adicione uma diretiva `buckets` ao seu arquivo `Homestead.yaml`. Depois de definir seus buckets, execute o comando `vagrant reload --provision` no seu terminal:
+Para provisionar buckets "S3" fornecidos pelo Minio, adicione uma diretiva `buckets` ao seu arquivo `Homestead.yaml`. Depois de definir seus buckets, execute o comando `vagrant reload --provision` no seu terminal:
 
 ```yaml
 buckets:
@@ -707,7 +707,7 @@ Depois de habilitar o recurso `webdriver`, execute o comando `vagrant reload --p
 <a name="sharing-your-environment"></a>
 ### Compartilhando Seu Ambiente
 
-Às vezes, você pode querer compartilhar o que está trabalhando com colegas de trabalho ou com um cliente. O Vagrant tem suporte integrado para isso pelo comando `vagrant share`; no entanto, isso não funcionará se você tiver vários sites configurados no seu arquivo `Homestead.yaml`.
+Às vezes, você pode querer compartilhar aquilo em que está trabalhando com colegas de trabalho ou com um cliente. O Vagrant tem suporte integrado para isso pelo comando `vagrant share`; no entanto, isso não funcionará se você tiver vários sites configurados no seu arquivo `Homestead.yaml`.
 
 Para resolver esse problema, o Homestead inclui seu próprio comando `share`. Para começar, [entre na sua máquina virtual do Homestead via SSH](#connecting-via-ssh) com `vagrant ssh` e execute o comando `share homestead.test`. Esse comando compartilhará o site `homestead.test` a partir do seu arquivo de configuração `Homestead.yaml`. Você pode substituir `homestead.test` por qualquer outro dos seus sites configurados:
 
@@ -715,7 +715,7 @@ Para resolver esse problema, o Homestead inclui seu próprio comando `share`. Pa
 share homestead.test
 ```
 
-Após executar o comando, você verá uma tela do Ngrok aparecer, contendo o log de atividades e as URLs publicamente acessíveis do site compartilhado. Se você gostaria de especificar uma região, subdomínio ou outra opção de tempo de execução do Ngrok personalizada, pode adicioná-las ao comando `share`:
+Após executar o comando, você verá surgir uma tela do Ngrok, contendo o log de atividades e as URLs publicamente acessíveis do site compartilhado. Se quiser especificar uma região, subdomínio ou outra opção de tempo de execução do Ngrok personalizada, pode adicioná-las ao comando `share`:
 
 ```shell
 share homestead.test -region=eu -subdomain=laravel
@@ -734,7 +734,7 @@ Se você precisar compartilhar conteúdo via HTTPS em vez de HTTP, usar o comand
 
 O Homestead inclui suporte para depuração passo a passo usando o [Xdebug](https://xdebug.org). Por exemplo, você pode acessar uma página no navegador e o PHP se conectará ao seu IDE para permitir a inspeção e a modificação do código em execução.
 
-Por padrão, o Xdebug já está em execução e pronto para aceitar conexões. Se você precisar habilitar o Xdebug na CLI, execute o comando `sudo phpenmod xdebug` dentro da sua máquina virtual do Homestead. Em seguida, siga as instruções do seu IDE para habilitar a depuração. Por fim, configure seu navegador para disparar o Xdebug com uma extensão ou [bookmarklet](https://www.jetbrains.com/phpstorm/marklets/).
+Por padrão, o Xdebug já está em execução e pronto para aceitar conexões. Se você precisar habilitar o Xdebug na CLI, execute o comando `sudo phpenmod xdebug` dentro da sua máquina virtual do Homestead. Em seguida, siga as instruções do seu IDE para habilitar a depuração. Por fim, configure seu navegador para acionar o Xdebug com uma extensão ou [bookmarklet](https://www.jetbrains.com/phpstorm/marklets/).
 
 > [!WARNING]
 > O Xdebug faz o PHP rodar significativamente mais lento. Para desativar o Xdebug, execute `sudo phpdismod xdebug` dentro da sua máquina virtual do Homestead e reinicie o serviço FPM.
@@ -742,7 +742,7 @@ Por padrão, o Xdebug já está em execução e pronto para aceitar conexões. S
 <a name="autostarting-xdebug"></a>
 #### Inicialização Automática do Xdebug
 
-Ao depurar testes funcionais que fazem requisições ao servidor web, é mais fácil autostartar a depuração em vez de modificar os testes para passar por um cabeçalho (header) ou cookie personalizado para disparar a depuração. Para forçar o Xdebug a iniciar automaticamente, modifique o arquivo `/etc/php/7.x/fpm/conf.d/20-xdebug.ini` dentro da sua máquina virtual do Homestead e adicione a seguinte configuração:
+Ao depurar testes funcionais que fazem requisições ao servidor web, é mais fácil iniciar a depuração automaticamente em vez de modificar os testes para passar por um cabeçalho (header) ou cookie personalizado para acionar a depuração. Para forçar o Xdebug a iniciar automaticamente, modifique o arquivo `/etc/php/7.x/fpm/conf.d/20-xdebug.ini` dentro da sua máquina virtual do Homestead e adicione a seguinte configuração:
 
 ```ini
 ; If Homestead.yaml contains a different subnet for the IP address, this address may be different...
@@ -835,7 +835,7 @@ sudo apt-get -y \
 <a name="user-customizations"></a>
 ### Personalizações do Usuário
 
-Ao usar o Homestead com sua equipe, você pode querer ajustar o Homestead para se adequar melhor ao seu estilo pessoal de desenvolvimento. Para isso, você pode criar um arquivo `user-customizations.sh` na raiz do seu diretório do Homestead (o mesmo diretório que contém seu arquivo `Homestead.yaml`). Dentro desse arquivo, você pode fazer qualquer personalização que desejar; no entanto, o `user-customizations.sh` não deve ser controlado por versão.
+Ao usar o Homestead com sua equipe, você pode querer ajustar o Homestead para se adequar melhor ao seu estilo pessoal de desenvolvimento. Para isso, você pode criar um arquivo `user-customizations.sh` na raiz do seu diretório do Homestead (o mesmo diretório que contém seu arquivo `Homestead.yaml`). Dentro desse arquivo, você pode fazer qualquer personalização que desejar; no entanto, o `user-customizations.sh` não deve ser versionado.
 
 <a name="provider-specific-settings"></a>
 ## Configurações Específicas do Provider

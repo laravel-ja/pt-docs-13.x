@@ -31,7 +31,7 @@ Sem a proteção CSRF, um site malicioso poderia criar um formulário HTML que a
 
 Se o site malicioso enviar automaticamente o formulário quando a página for carregada, o usuário malicioso só precisa atrair um usuário desavisado da sua aplicação para visitar o site dele e o endereço de e-mail dele será alterado na sua aplicação.
 
-Para evitar essa vulnerabilidade, precisamos inspecionar toda requisição `POST`, `PUT`, `PATCH`, `DELETE` ou `QUERY` recebida em busca de um valor secreto de sessão ao qual a aplicação maliciosa não consegue acessar.
+Para evitar essa vulnerabilidade, precisamos inspecionar toda requisição `POST`, `PUT`, `PATCH`, `DELETE` ou `QUERY` recebida em busca de um valor secreto de sessão que a aplicação maliciosa não consegue acessar.
 
 <a name="preventing-csrf-requests"></a>
 ## Prevenindo Requisições CSRF
@@ -58,7 +58,7 @@ Route::get('/token', function (Request $request) {
 });
 ```
 
-Sempre que você definir um formulário HTML "POST", "PUT", "PATCH" ou "DELETE" na sua aplicação, você deve incluir um campo oculto `_token` CSRF no formulário para que o middleware de proteção CSRF possa validar a requisição. Para sua conveniência, você pode usar a diretiva Blade `@csrf` para gerar o campo de entrada oculto do token:
+Sempre que você definir um formulário HTML "POST", "PUT", "PATCH" ou "DELETE" na sua aplicação, você deve incluir um campo oculto `_token` de CSRF no formulário para que o middleware de proteção CSRF possa validar a requisição. Para sua conveniência, você pode usar a diretiva Blade `@csrf` para gerar o campo de entrada oculto do token:
 
 ```blade
 <form method="POST" action="/profile">
@@ -87,7 +87,7 @@ No entanto, se você quiser depender apenas da verificação de origem e desativ
 })
 ```
 
-Ao usar o modo somente origem, as requisições que falharem na verificação de origem receberão uma resposta HTTP `403` em vez da resposta `419` tipicamente associada a incompatibilidades de token CSRF.
+Ao usar o modo somente origem, as requisições que falharem na verificação de origem receberão uma resposta HTTP `403` em vez da resposta `419` tipicamente associada a divergências no token CSRF.
 
 > [!WARNING]
 > O cabeçalho `Sec-Fetch-Site` só é enviado por navegadores em conexões seguras (HTTPS). Se sua aplicação não for servida por HTTPS, a verificação de origem não estará disponível e o middleware recorrerá à validação de token CSRF.

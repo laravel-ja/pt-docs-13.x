@@ -301,7 +301,7 @@ use App\Http\Controllers\PhotoController;
 Route::resource('photos', PhotoController::class);
 ```
 
-Essa única declaração de rota cria várias rotas para lidar com uma variedade de ações no recurso. O controlador gerado já terá métodos criados para cada uma dessas ações. Lembre-se: você sempre pode ter uma visão geral rápida das rotas da sua aplicação executando o comando Artisan `route:list`.
+Essa única declaração de rota cria várias rotas para lidar com uma variedade de ações no recurso. O controlador gerado já terá métodos stub para cada uma dessas ações. Lembre-se: você sempre pode ter uma visão geral rápida das rotas da sua aplicação executando o comando Artisan `route:list`.
 
 Você pode até registrar vários controladores de recursos de uma vez passando um array para o método `resources`:
 
@@ -365,7 +365,7 @@ use App\Http\Controllers\PhotoController;
 Route::resource('photos', PhotoController::class)->withTrashed();
 ```
 
-Chamar `withTrashed` sem argumentos permitirá modelos excluídos temporariamente para as rotas de recurso `show`, `edit` e `update`. Você pode especificar um subconjunto dessas rotas passando um array para o método `withTrashed`:
+Chamar `withTrashed` sem argumentos permitirá modelos excluídos temporariamente nas rotas de recurso `show`, `edit` e `update`. Você pode especificar um subconjunto dessas rotas passando um array para o método `withTrashed`:
 
 ```php
 Route::resource('photos', PhotoController::class)->withTrashed(['show']);
@@ -381,7 +381,7 @@ php artisan make:controller PhotoController --model=Photo --resource
 ```
 
 <a name="generating-form-requests"></a>
-#### Gerando Form Requests
+#### Gerando Requisições de Formulário
 
 Você pode fornecer a opção `--requests` ao gerar um controlador de recurso para instruir o Artisan a gerar [classes de requisição de formulário](/docs/{{version}}/validation#form-request-validation) para os métodos de armazenamento e atualização do controlador:
 
@@ -438,7 +438,7 @@ php artisan make:controller PhotoController --api
 <a name="restful-nested-resources"></a>
 ### Recursos Aninhados
 
-Às vezes, você pode precisar definir rotas para um recurso aninhado. Por exemplo, um recurso foto pode ter vários comentários que podem ser anexados à foto. Para aninhar os controladores de recursos, você pode usar a notação "de ponto" na sua declaração de rota:
+Às vezes, você pode precisar definir rotas para um recurso aninhado. Por exemplo, um recurso foto pode ter vários comentários que podem ser anexados à foto. Para aninhar os controladores de recursos, você pode usar a notação de ponto na sua declaração de rota:
 
 ```php
 use App\Http\Controllers\PhotoCommentController;
@@ -455,7 +455,7 @@ Esta rota registrará um recurso aninhado que pode ser acessado com URIs como as
 <a name="scoping-nested-resources"></a>
 #### Escopando Recursos Aninhados
 
-O recurso de [binding implícito de modelo](/docs/{{version}}/routing#implicit-model-binding-scoping) do Laravel pode escopar automaticamente os bindings aninhados de forma que o modelo filho resolvido seja confirmado como pertencente ao modelo pai. Usando o método `scoped` ao definir seu recurso aninhado, você pode habilitar o escopo automático e também instruir o Laravel sobre qual campo o recurso filho deve ser recuperado. Para mais informações sobre como fazer isso, consulte a documentação sobre [escopo de rotas de recursos](#restful-scoping-resource-routes).
+O recurso de [binding implícito de modelo](/docs/{{version}}/routing#implicit-model-binding-scoping) do Laravel pode escopar automaticamente os bindings aninhados de forma que o modelo filho resolvido seja confirmado como pertencente ao modelo pai. Usando o método `scoped` ao definir seu recurso aninhado, você pode habilitar o escopo automático e também instruir o Laravel sobre por qual campo o recurso filho deve ser recuperado. Para mais informações sobre como fazer isso, consulte a documentação sobre [escopo de rotas de recursos](#restful-scoping-resource-routes).
 
 <a name="shallow-nesting"></a>
 #### Aninhamento Raso (Shallow Nesting)
@@ -500,7 +500,7 @@ Route::resource('photos', PhotoController::class)->names([
 <a name="restful-naming-resource-route-parameters"></a>
 ### Nomeando Parâmetros de Rotas de Recursos
 
-Por padrão, `Route::resource` criará os parâmetros de rota para suas rotas de recursos com base na versão "singularizada" do nome do recurso. Você pode facilmente substituir isso por recurso usando o método `parameters`. O array passado para o método `parameters` deve ser um array associativo de nomes de recursos e nomes de parâmetros:
+Por padrão, `Route::resource` criará os parâmetros de rota para suas rotas de recursos com base na versão "singularizada" do nome do recurso. Você pode facilmente substituir isso para cada recurso usando o método `parameters`. O array passado para o método `parameters` deve ser um array associativo de nomes de recursos e nomes de parâmetros:
 
 ```php
 use App\Http\Controllers\AdminUserController;
@@ -519,7 +519,7 @@ O exemplo acima gera a seguinte URI para a rota `show` do recurso:
 <a name="restful-scoping-resource-routes"></a>
 ### Escopando Rotas de Recursos
 
-O recurso de [binding implícito de modelo com escopo](/docs/{{version}}/routing#implicit-model-binding-scoping) do Laravel pode escopar automaticamente os bindings aninhados de forma que o modelo filho resolvido seja confirmado como pertencente ao modelo pai. Usando o método `scoped` ao definir seu recurso aninhado, você pode habilitar o escopo automático e também instruir o Laravel sobre qual campo o recurso filho deve ser recuperado:
+O recurso de [binding implícito de modelo com escopo](/docs/{{version}}/routing#implicit-model-binding-scoping) do Laravel pode escopar automaticamente os bindings aninhados de forma que o modelo filho resolvido seja confirmado como pertencente ao modelo pai. Usando o método `scoped` ao definir seu recurso aninhado, você pode habilitar o escopo automático e também instruir o Laravel sobre por qual campo o recurso filho deve ser recuperado:
 
 ```php
 use App\Http\Controllers\PhotoCommentController;
@@ -535,7 +535,7 @@ Esta rota registrará um recurso aninhado com escopo que pode ser acessado com U
 /photos/{photo}/comments/{comment:slug}
 ```
 
-Ao usar um binding implícito com chave personalizada como parâmetro de rota aninhado, o Laravel escopará automaticamente a consulta para recuperar o modelo aninhado pelo seu pai usando convenções para adivinhar o nome da relação no pai. Nesse caso, será presumido que o modelo `Photo` tem uma relação chamada `comments` (a forma plural do nome do parâmetro de rota) que pode ser usada para recuperar o modelo `Comment`.
+Ao usar um binding implícito com chave personalizada como parâmetro de rota aninhado, o Laravel escopará automaticamente a consulta para recuperar o modelo aninhado pelo seu pai usando convenções para adivinhar o nome do relacionamento no pai. Nesse caso, será presumido que o modelo `Photo` tem um relacionamento chamado `comments` (a forma plural do nome do parâmetro de rota) que pode ser usada para recuperar o modelo `Comment`.
 
 <a name="restful-localizing-resource-uris"></a>
 ### Localizando URIs de Recursos
@@ -667,7 +667,7 @@ Route::apiSingleton('photos.thumbnail', ProfileController::class)->creatable();
 <a name="middleware-and-resource-controllers"></a>
 ### Middleware e Controladores de Recursos
 
-O Laravel permite atribuir middleware a todos, ou apenas a métodos específicos, de rotas de recursos usando os métodos `middleware`, `middlewareFor` e `withoutMiddlewareFor`. Esses métodos oferecem controle detalhado sobre qual middleware é aplicado a cada ação de recurso.
+O Laravel permite atribuir middleware a todos os métodos, ou apenas a métodos específicos, das rotas de recursos usando os métodos `middleware`, `middlewareFor` e `withoutMiddlewareFor`. Esses métodos oferecem controle detalhado sobre qual middleware é aplicado a cada ação de recurso.
 
 #### Aplicando Middleware a Todos os Métodos
 
@@ -729,7 +729,7 @@ Route::middleware(['auth', 'verified', 'subscribed'])->group(function () {
 <a name="constructor-injection"></a>
 #### Injeção no Construtor
 
-O [service container](/docs/{{version}}/container) do Laravel é usado para resolver todos os controladores do Laravel. Como resultado, você pode indicar com tipo qualquer dependência de que seu controlador possa precisar no construtor. As dependências declaradas serão resolvidas e injetadas automaticamente na instância do controlador:
+O [service container](/docs/{{version}}/container) do Laravel é usado para resolver todos os controladores do Laravel. Como resultado, você pode declarar o type-hint de qualquer dependência de que seu controlador possa precisar no construtor. As dependências declaradas serão resolvidas e injetadas automaticamente na instância do controlador:
 
 ```php
 <?php
@@ -752,7 +752,7 @@ class UserController extends Controller
 <a name="method-injection"></a>
 #### Injeção em Métodos
 
-Além da injeção no construtor, você também pode indicar com tipo dependências nos métodos do seu controlador. Um caso de uso comum para injeção em métodos é injetar a instância `Illuminate\Http\Request` nos métodos do seu controlador:
+Além da injeção no construtor, você também pode declarar o type-hint de dependências nos métodos do seu controlador. Um caso de uso comum para injeção em métodos é injetar a instância `Illuminate\Http\Request` nos métodos do seu controlador:
 
 ```php
 <?php
@@ -786,7 +786,7 @@ use App\Http\Controllers\UserController;
 Route::put('/user/{id}', [UserController::class, 'update']);
 ```
 
-Você ainda pode indicar com tipo `Illuminate\Http\Request` e acessar seu parâmetro `id` definindo o método do controlador da seguinte forma:
+Você ainda pode declarar o type-hint de `Illuminate\Http\Request` e acessar seu parâmetro `id` definindo o método do controlador da seguinte forma:
 
 ```php
 <?php

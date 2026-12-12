@@ -41,7 +41,7 @@ Route::post('/users', function (StoreUserRequest $request) {
 })->middleware([HandlePrecognitiveRequests::class]);
 ```
 
-Em seguida, você deve instalar os helpers de frontend do Laravel Precognition para Vue via NPM:
+Em seguida, você deve instalar as funções auxiliares de frontend do Laravel Precognition para Vue via NPM:
 
 ```shell
 npm install laravel-precognition-vue
@@ -93,7 +93,7 @@ const submit = () => form.submit();
 </template>
 ```
 
-Agora, conforme o formulário é preenchido pelo usuário, o Precognition fornecerá uma saída de validação ao vivo alimentada pelas regras de validação da requisição de formulário da rota. Quando os campos do formulário são alterados, uma requisição de validação "precognitiva" com debounce será enviada para sua aplicação Laravel. Você pode configurar o timeout do debounce chamando a função `setValidationTimeout` do formulário:
+Agora, conforme o formulário é preenchido pelo usuário, o Precognition fornecerá uma saída de validação ao vivo potencializada pelas regras de validação da requisição de formulário da rota. Quando os campos do formulário são alterados, uma requisição de validação "precognitiva" com debounce será enviada para sua aplicação Laravel. Você pode configurar o timeout do debounce chamando a função `setValidationTimeout` do formulário:
 
 ```js
 form.setValidationTimeout(3000);
@@ -152,7 +152,7 @@ Se você estiver validando um subconjunto dos campos de um formulário com o Pre
 >
 ```
 
-Como vimos, você pode se conectar ao evento `change` de um campo e validar campos individuais à medida que o usuário interage com eles; porém, talvez você precise validar campos com os quais o usuário ainda não interagiu. Isso é comum ao criar um "wizard", onde você deseja validar todos os campos visíveis, o usuário tenha interagido com eles ou não, antes de passar para a próxima etapa.
+Como vimos, você pode se conectar ao evento `change` de um campo e validar campos individuais à medida que o usuário interage com eles; porém, talvez você precise validar campos com os quais o usuário ainda não interagiu. Isso é comum ao criar um "wizard", onde você deseja validar todos os campos visíveis, independentemente de o usuário ter interagido com eles, antes de passar para a próxima etapa.
 
 Para fazer isso com o Precognition, você deve chamar o método `validate` passando os nomes dos campos que deseja validar para a chave de configuração `only`. Você pode tratar o resultado da validação com os callbacks `onSuccess` ou `onValidationError`:
 
@@ -167,7 +167,7 @@ Para fazer isso com o Precognition, você deve chamar o método `validate` passa
 >Next Step</button>
 ```
 
-Claro, você também pode executar código em reação à resposta do envio do formulário. A função `submit` do formulário retorna uma promise de requisição do Axios. Isso fornece uma maneira conveniente de acessar o payload da resposta, redefinir os campos do formulário após um envio bem-sucedido ou tratar uma requisição com falha:
+Claro, você também pode executar código em resposta ao envio do formulário. A função `submit` do formulário retorna uma promise de requisição do Axios. Isso fornece uma maneira conveniente de acessar o payload da resposta, redefinir os campos do formulário após um envio bem-sucedido ou tratar uma requisição com falha:
 
 ```js
 const submit = () => form.submit()
@@ -205,7 +205,7 @@ Route::post('/users', function (StoreUserRequest $request) {
 })->middleware([HandlePrecognitiveRequests::class]);
 ```
 
-Em seguida, você deve instalar os helpers de frontend do Laravel Precognition para React via NPM:
+Em seguida, você deve instalar as funções auxiliares de frontend do Laravel Precognition para React via NPM:
 
 ```shell
 npm install laravel-precognition-react
@@ -364,7 +364,7 @@ Route::post('/users', function (CreateUserRequest $request) {
 })->middleware([HandlePrecognitiveRequests::class]);
 ```
 
-Em seguida, você deve instalar os helpers de frontend do Laravel Precognition para Alpine via NPM:
+Em seguida, você deve instalar as funções auxiliares de frontend do Laravel Precognition para Alpine via NPM:
 
 ```shell
 npm install laravel-precognition-alpine
@@ -493,7 +493,7 @@ Você pode determinar se uma requisição de envio de formulário está em andam
 <a name="repopulating-old-form-data"></a>
 #### Repreenchendo Dados Antigos do Formulário
 
-No exemplo de criação de usuário discutido acima, estamos usando o Precognition para realizar validação ao vivo; porém, estamos realizando um envio de formulário tradicional do lado do servidor para enviar o formulário. Portanto, o formulário deve ser preenchido com qualquer entrada "antiga" e erros de validação retornados do envio de formulário do lado do servidor:
+No exemplo de criação de usuário discutido acima, estamos usando o Precognition para realizar validação ao vivo; porém, estamos realizando um envio de formulário tradicional do lado do servidor. Portanto, o formulário deve ser preenchido com qualquer entrada "antiga" e erros de validação retornados do envio de formulário do lado do servidor:
 
 ```html
 <form x-data="{
@@ -532,7 +532,7 @@ Como alternativa, se você preferir enviar o formulário via XHR, pode usar a fu
 <a name="configuring-axios"></a>
 ### Configurando o Axios
 
-As bibliotecas de validação do Precognition usam o cliente HTTP [Axios](https://github.com/axios/axios) para enviar requisições ao backend da sua aplicação. Para maior conveniência, a instância do Axios pode ser personalizada, se necessário, pela sua aplicação. Por exemplo, ao usar a biblioteca `laravel-precognition-vue`, você pode adicionar cabeçalhos de requisição adicionais a cada requisição de saída no arquivo `resources/js/app.js` da sua aplicação:
+As bibliotecas de validação do Precognition usam o cliente HTTP [Axios](https://github.com/axios/axios) para enviar requisições ao backend da sua aplicação. Para maior conveniência, a instância do Axios pode ser personalizada, se a sua aplicação precisar. Por exemplo, ao usar a biblioteca `laravel-precognition-vue`, você pode adicionar cabeçalhos de requisição adicionais a cada requisição de saída no arquivo `resources/js/app.js` da sua aplicação:
 
 ```js
 import { client } from 'laravel-precognition-vue';
@@ -573,7 +573,7 @@ form.validate('users.*.*');
 
 É possível personalizar as regras de validação executadas durante uma requisição precognitiva usando o método `isPrecognitive` da requisição.
 
-Por exemplo, em um formulário de criação de usuário, talvez queiramos validar que uma senha está "não comprometida" apenas no envio final do formulário. Para requisições de validação precognitivas, simplesmente validaremos que a senha é obrigatória e tem um mínimo de 8 caracteres. Usando o método `isPrecognitive`, podemos personalizar as regras definidas pela nossa requisição de formulário:
+Por exemplo, em um formulário de criação de usuário, talvez queiramos validar que uma senha não foi comprometida apenas no envio final do formulário. Para requisições de validação precognitivas, simplesmente validaremos que a senha é obrigatória e tem um mínimo de 8 caracteres. Usando o método `isPrecognitive`, podemos personalizar as regras definidas pela nossa requisição de formulário:
 
 ```php
 <?php
@@ -610,7 +610,7 @@ class StoreUserRequest extends FormRequest
 
 Por padrão, o Laravel Precognition não faz upload nem valida arquivos durante uma requisição de validação precognitiva. Isso garante que arquivos grandes não sejam enviados várias vezes desnecessariamente.
 
-Por causa desse comportamento, você deve garantir que sua aplicação [personaliza as regras de validação da requisição de formulário correspondente](#customizing-validation-rules) para especificar que o campo só é obrigatório para envios completos de formulário:
+Por causa desse comportamento, você deve garantir que sua aplicação [personaliza as regras de validação da requisição de formulário correspondente](#customizing-validation-rules) para especificar que o campo só é obrigatório no envio completo do formulário:
 
 ```php
 /**
@@ -673,7 +673,7 @@ class InteractionMiddleware
 <a name="testing"></a>
 ## Testes
 
-Se você quiser fazer requisições precognitivas nos seus testes, o `TestCase` do Laravel inclui um helper `withPrecognition` que adicionará o cabeçalho de requisição `Precognition`.
+Se você quiser fazer requisições precognitivas nos seus testes, o `TestCase` do Laravel inclui uma função auxiliar `withPrecognition` que adicionará o cabeçalho de requisição `Precognition`.
 
 Além disso, se você quiser afirmar que uma requisição precognitiva foi bem-sucedida, por exemplo, não retornou nenhum erro de validação, você pode usar o método `assertSuccessfulPrecognition` na resposta:
 

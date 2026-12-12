@@ -193,7 +193,7 @@ class ExampleTest extends DuskTestCase
 <a name="reset-truncation"></a>
 #### Usando Truncamento de Banco de Dados
 
-A trait `DatabaseTruncation` migrará seu banco de dados no primeiro teste para garantir que as tabelas do seu banco de dados tenham sido criadas corretamente. No entanto, nos testes subsequentes, as tabelas do banco de dados serão simplesmente truncadas — proporcionando um aumento de velocidade em comparação com a execução de todas as suas migrações de banco de dados novamente:
+A trait `DatabaseTruncation` migrará seu banco de dados no primeiro teste para garantir que as tabelas do seu banco de dados tenham sido criadas corretamente. No entanto, nos testes subsequentes, as tabelas do banco de dados serão simplesmente truncadas — proporcionando um aumento de velocidade em comparação com executar novamente todas as suas migrações de banco de dados:
 
 ```php tab=Pest
 <?php
@@ -482,7 +482,7 @@ O método `fitContent` redimensionará a janela do navegador para corresponder a
 $browser->fitContent();
 ```
 
-Quando um teste falha, o Dusk redimensionará automaticamente o navegador para caber o conteúdo antes de capturar uma captura de tela. Você pode desativar esse recurso chamando o método `disableFitOnFailure` dentro do seu teste:
+Quando um teste falha, o Dusk redimensionará automaticamente o navegador para se ajustar ao conteúdo antes de tirar uma captura de tela. Você pode desativar esse recurso chamando o método `disableFitOnFailure` dentro do seu teste:
 
 ```php
 $browser->disableFitOnFailure();
@@ -523,7 +523,7 @@ class DuskServiceProvider extends ServiceProvider
 }
 ```
 
-A função `macro` aceita um nome como seu primeiro argumento e uma closure como seu segundo. A closure da macro será executada ao chamar a macro como um método em uma instância de `Browser`:
+A função `macro` aceita um nome como primeiro argumento e uma closure como segundo. A closure da macro será executada ao chamar a macro como um método em uma instância de `Browser`:
 
 ```php
 $this->browse(function (Browser $browser) use ($user) {
@@ -651,7 +651,7 @@ Escolher bons seletores CSS para interagir com elementos é uma das partes mais 
 $browser->click('.login-page .container div > button');
 ```
 
-Os seletores do Dusk permitem que você se concentre em escrever testes eficazes em vez de memorizar seletores CSS. Para definir um seletor, adicione um atributo `dusk` ao seu elemento HTML. Em seguida, ao interagir com um navegador do Dusk, prefixe o seletor com `@` para manipular o elemento anexado dentro do seu teste:
+Os seletores do Dusk permitem que você se concentre em escrever testes eficazes em vez de memorizar seletores CSS. Para definir um seletor, adicione um atributo `dusk` ao seu elemento HTML. Em seguida, ao interagir com um navegador do Dusk, prefixe o seletor com `@` para manipular o elemento associado dentro do seu teste:
 
 ```html
 // HTML...
@@ -725,7 +725,7 @@ O Dusk fornece uma variedade de métodos para interagir com formulários e eleme
 $browser->type('email', 'taylor@laravel.com');
 ```
 
-Observe que, embora o método aceite um se necessário, não somos obrigados a passar um seletor CSS para o método `type`. Se um seletor CSS não for fornecido, o Dusk procurará um campo `input` ou `textarea` com o atributo `name` informado.
+Observe que, embora o método aceite um seletor CSS quando necessário, não somos obrigados a passá-lo para o método `type`. Se um seletor CSS não for fornecido, o Dusk procurará um campo `input` ou `textarea` com o atributo `name` informado.
 
 Para anexar texto a um campo sem limpar seu conteúdo, você pode usar o método `append`:
 
@@ -953,7 +953,7 @@ O método `clickAtXPath` pode ser usado para clicar em um elemento que correspon
 $browser->clickAtXPath('//div[@class = "selector"]');
 ```
 
-O método `clickAtPoint` pode ser usado para clicar no elemento mais superior em um determinado par de coordenadas em relação à área visível do navegador:
+O método `clickAtPoint` pode ser usado para clicar no elemento no topo em um determinado par de coordenadas em relação à área visível do navegador:
 
 ```php
 $browser->clickAtPoint($x = 0, $y = 0);
@@ -1036,7 +1036,7 @@ $browser->dragOffset('.selector', $x = 10, $y = 10);
 <a name="javascript-dialogs"></a>
 ### Diálogos JavaScript
 
-O Dusk fornece vários métodos para interagir com Diálogos JavaScript. Por exemplo, você pode usar o método `waitForDialog` para aguardar que um diálogo JavaScript apareça. Esse método aceita um argumento opcional indicando quantos segundos aguardar até que o diálogo apareça:
+O Dusk fornece vários métodos para interagir com diálogos JavaScript. Por exemplo, você pode usar o método `waitForDialog` para aguardar que um diálogo JavaScript apareça. Esse método aceita um argumento opcional indicando quantos segundos aguardar até que o diálogo apareça:
 
 ```php
 $browser->waitForDialog($seconds = null);
@@ -1083,7 +1083,7 @@ $browser->withinFrame('#credit-card-details', function ($browser) {
 <a name="scoping-selectors"></a>
 ### Escopando Seletores
 
-Às vezes você pode desejar realizar várias operações mantendo todas as operações dentro de um determinado seletor. Por exemplo, você pode desejar afirmar que algum texto existe apenas dentro de uma tabela e, em seguida, clicar em um botão dentro dessa tabela. Você pode usar o método `with` para isso. Todas as operações realizadas dentro da closure fornecida ao método `with` terão escopo limitado ao seletor original:
+Às vezes você pode desejar realizar várias operações com escopo restrito a um determinado seletor. Por exemplo, você pode desejar afirmar que algum texto existe apenas dentro de uma tabela e, em seguida, clicar em um botão dentro dessa tabela. Você pode usar o método `with` para isso. Todas as operações realizadas dentro da closure fornecida ao método `with` terão escopo limitado ao seletor original:
 
 ```php
 $browser->with('.table', function (Browser $table) {
@@ -1362,7 +1362,7 @@ $browser->waitUsing(10, 1, function () use ($something) {
 <a name="scrolling-an-element-into-view"></a>
 ### Rolando um Elemento para a Visualização
 
-Às vezes você pode não conseguir clicar em um elemento porque ele está fora da área visível do navegador. O método `scrollIntoView` rolará a janela do navegador até que o elemento no seletor informado esteja dentro da visualização:
+Às vezes você pode não conseguir clicar em um elemento porque ele está fora da área visível do navegador. O método `scrollIntoView` rolará a janela do navegador até que o elemento no seletor informado esteja dentro da área visível:
 
 ```php
 $browser->scrollIntoView('.selector')
@@ -1777,7 +1777,7 @@ $browser->assertCount($selector, $count);
 <a name="assert-script"></a>
 #### assertScript
 
-Afirme que a expressão JavaScript informada é avaliada como o valor informado:
+Afirme que a expressão JavaScript informada é avaliada para o valor informado:
 
 ```php
 $browser->assertScript('window.isLoaded')
@@ -2000,7 +2000,7 @@ Afirme que o elemento que corresponde ao seletor informado tem o valor informado
 $browser->assertAriaAttribute($selector, $attribute, $value);
 ```
 
-Por exemplo, dado o markup `<button aria-label="Add"></button>`, você pode fazer uma asserção sobre o atributo `aria-label` assim:
+Por exemplo, dada a marcação `<button aria-label="Add"></button>`, você pode fazer uma asserção sobre o atributo `aria-label` assim:
 
 ```php
 $browser->assertAriaAttribute('button', 'label', 'Add');
@@ -2060,7 +2060,7 @@ $browser->assertMissing($selector);
 <a name="assert-input-present"></a>
 #### assertInputPresent
 
-Afirme que uma entrada com o nome informado está presente:
+Afirme que um campo de entrada com o nome informado está presente:
 
 ```php
 $browser->assertInputPresent($name);
@@ -2521,7 +2521,7 @@ class ExampleTest extends DuskTestCase
 }
 ```
 
-O método `component` pode ser usado para recuperar uma instância de navegador com escopo limitado ao componente informado:
+O método `component` pode ser usado para recuperar uma instância de navegador com escopo restrito ao componente informado:
 
 ```php
 $datePicker = $browser->component(new DatePickerComponent);
@@ -2535,7 +2535,7 @@ $datePicker->assertSee('January');
 ## Integração Contínua
 
 > [!WARNING]
-> A maioria das configurações de integração contínua do Dusk espera que sua aplicação Laravel seja servida usando o servidor de desenvolvimento integrado do PHP na porta 8000. Portanto, antes de continuar, você deve garantir que seu ambiente de integração contínua tenha um valor de variável de ambiente `APP_URL` de `http://127.0.0.1:8000`.
+> A maioria das configurações de integração contínua do Dusk espera que sua aplicação Laravel seja servida usando o servidor de desenvolvimento integrado do PHP na porta 8000. Portanto, antes de continuar, você deve garantir que seu ambiente de integração contínua tenha um valor para a variável de ambiente `APP_URL` de `http://127.0.0.1:8000`.
 
 <a name="running-tests-on-heroku-ci"></a>
 ### Heroku CI
@@ -2590,7 +2590,7 @@ script:
 <a name="running-tests-on-github-actions"></a>
 ### GitHub Actions
 
-Se você estiver usando o [GitHub Actions](https://github.com/features/actions) para executar seus testes do Dusk, você pode usar o seguinte arquivo de configuração como ponto de partida. Como o TravisCI, usaremos o comando `php artisan serve` para iniciar o servidor web integrado do PHP:
+Se você estiver usando o [GitHub Actions](https://github.com/features/actions) para executar seus testes do Dusk, você pode usar o seguinte arquivo de configuração como ponto de partida. Assim como no TravisCI, usaremos o comando `php artisan serve` para iniciar o servidor web integrado do PHP:
 
 ```yaml
 name: CI

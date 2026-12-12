@@ -31,7 +31,7 @@ Em toda a documentação do Laravel, muitos dos exemplos usarão facades para de
 <a name="helper-functions"></a>
 #### Funções Auxiliares
 
-Complementando as facades, o Laravel oferece uma variedade de "funções auxiliares" globais que facilitam ainda mais a interação com recursos comuns do Laravel. Algumas das funções auxiliares comuns com as quais você pode interagir são `view`, `response`, `url`, `config` e outras. Cada função auxiliar oferecida pelo Laravel é documentada junto ao recurso correspondente; no entanto, uma lista completa está disponível na [documentação dedicada de helpers](/docs/{{version}}/helpers).
+Complementando as facades, o Laravel oferece uma variedade de "funções auxiliares" globais que facilitam ainda mais a interação com recursos comuns do Laravel. Algumas das funções auxiliares comuns com as quais você pode interagir são `view`, `response`, `url`, `config` e outras. Cada função auxiliar oferecida pelo Laravel é documentada junto ao recurso correspondente; no entanto, uma lista completa está disponível na [documentação dedicada de funções auxiliares](/docs/{{version}}/helpers).
 
 Por exemplo, em vez de usar a facade `Illuminate\Support\Facades\Response` para gerar uma resposta JSON, podemos simplesmente usar a função `response`. Como as funções auxiliares estão disponíveis globalmente, você não precisa importar nenhuma classe para usá-las:
 
@@ -54,9 +54,9 @@ Route::get('/users', function () {
 <a name="when-to-use-facades"></a>
 ## Quando Utilizar Facades
 
-As facades têm muitos benefícios. Elas oferecem uma sintaxe concisa e memorável que permite usar os recursos do Laravel sem precisar memorizar nomes longos de classes que precisam ser injetadas ou configuradas manualmente. Além disso, devido ao seu uso exclusivo de métodos dinâmicos do PHP, são fáceis de testar.
+As facades têm muitos benefícios. Elas oferecem uma sintaxe concisa e memorável que permite usar os recursos do Laravel sem precisar memorizar nomes longos de classes que precisam ser injetadas ou configuradas manualmente. Além disso, devido ao seu uso peculiar de métodos dinâmicos do PHP, são fáceis de testar.
 
-Entretanto, é preciso ter algum cuidado ao usar facades. O principal perigo das facades é o "scope creep" das classes. Como as facades são tão fáceis de usar e não exigem injeção, pode ser fácil deixar suas classes crescerem continuamente e usarem muitas facades em uma única classe. Com a injeção de dependências, esse potencial é mitigado pelo feedback visual que um construtor grande oferece de que sua classe está ficando grande demais. Portanto, ao usar facades, preste atenção especial ao tamanho da sua classe para que seu escopo de responsabilidade permaneça restrito. Se sua classe ficar grande demais, considere dividi-la em várias classes menores.
+Entretanto, é preciso ter algum cuidado ao usar facades. O principal perigo das facades é o "scope creep" das classes. Como as facades são tão fáceis de usar e não exigem injeção, pode ser fácil deixar suas classes crescerem continuamente e usarem muitas facades em uma única classe. Com a injeção de dependências, esse potencial é mitigado pelo feedback visual que um construtor grande oferece, indicando que sua classe está ficando grande demais. Portanto, ao usar facades, preste atenção especial ao tamanho da sua classe para que seu escopo de responsabilidade permaneça restrito. Se sua classe ficar grande demais, considere dividi-la em várias classes menores.
 
 <a name="facades-vs-dependency-injection"></a>
 ### Facades vs. Injeção de Dependências
@@ -126,7 +126,7 @@ Route::get('/cache', function () {
 });
 ```
 
-O helper `cache` chamará o método `get` na classe subjacente à facade `Cache`. Portanto, mesmo usando a função auxiliar, podemos escrever o seguinte teste para verificar que o método foi chamado com o argumento que esperávamos:
+A função auxiliar `cache` chamará o método `get` na classe subjacente à facade `Cache`. Portanto, mesmo usando a função auxiliar, podemos escrever o seguinte teste para verificar que o método foi chamado com o argumento que esperávamos:
 
 ```php
 use Illuminate\Support\Facades\Cache;

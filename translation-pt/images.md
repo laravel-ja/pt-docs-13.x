@@ -20,7 +20,7 @@
 <a name="introduction"></a>
 ## Introdução
 
-O Laravel fornece uma API fluente de manipulação de imagens que permite redimensionar, recortar, codificar e armazenar imagens usando as mesmas convenções expressivas encontradas em todo o framework. Os recursos de imagem do Laravel são alimentados pelo [Intervention Image](https://image.intervention.io/) e suportam as extensões PHP GD e Imagick.
+O Laravel fornece uma API fluente de manipulação de imagens que permite redimensionar, recortar, codificar e armazenar imagens usando as mesmas convenções expressivas encontradas em todo o framework. Os recursos de imagem do Laravel funcionam com base no [Intervention Image](https://image.intervention.io/) e suportam as extensões PHP GD e Imagick.
 
 A API de imagens é útil ao trabalhar com arquivos enviados, arquivos armazenados em [discos de filesystem](/docs/{{version}}/filesystem) do Laravel, arquivos locais, URLs remotas ou bytes brutos de imagens:
 
@@ -66,7 +66,7 @@ IMAGE_DRIVER=imagick
 <a name="reading-images"></a>
 ## Lendo Imagens
 
-A facade `Image` fornece vários métodos para ler imagens de fontes comuns. O conteúdo da imagem é carregado de forma lazy, então a fonte normalmente não é lida até que a imagem seja processada ou seus bytes sejam solicitados.
+A facade `Image` fornece vários métodos para ler imagens de fontes comuns. O conteúdo da imagem é carregado sob demanda, então a fonte normalmente não é lida até que a imagem seja processada ou seus bytes sejam solicitados.
 
 <a name="uploaded-files"></a>
 ### Arquivos Enviados
@@ -184,7 +184,7 @@ $image = $image->contain(400, 400, 'dominant');
 
 Você pode especificar `dominant` como a cor de fundo para preencher o espaço vazio usando a cor dominante da imagem.
 
-Você pode recortar uma imagem usando o método `crop`. Os dois primeiros argumentos são a largura e a altura desejadas, e o terceiro e quarto argumentos opcionais especificam as coordenadas `x` e `y` do recorte:
+Você pode recortar uma imagem usando o método `crop`. Os dois primeiros argumentos são a largura e a altura desejadas, e os terceiro e quarto argumentos opcionais especificam as coordenadas `x` e `y` do recorte:
 
 ```php
 $image = $image->crop(300, 200);

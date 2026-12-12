@@ -53,7 +53,7 @@ $response->header($header) : string;
 $response->headers() : array;
 ```
 
-O objeto `Illuminate\Http\Client\Response` também implementa a interface `ArrayAccess` do PHP, permitindo que você acesse diretamente os dados da resposta JSON na resposta:
+O objeto `Illuminate\Http\Client\Response` também implementa a interface `ArrayAccess` do PHP, permitindo que você acesse diretamente os dados JSON da resposta no próprio objeto de resposta:
 
 ```php
 return Http::get('http://example.com/users/1')['name'];
@@ -95,7 +95,7 @@ Http::withUrlParameters([
 ```
 
 <a name="dumping-requests"></a>
-#### Inspecionando Requisições com Dump
+#### Fazendo Dump de Requisições
 
 Se você quiser inspecionar a instância da requisição de saída antes de ela ser enviada e interromper a execução do script, você pode adicionar o método `dd` ao início da definição da sua requisição:
 
@@ -164,7 +164,7 @@ $response = Http::withBody(
 <a name="multi-part-requests"></a>
 #### Requisições Multipart
 
-Se você quiser enviar arquivos como requisições multipart, você deve chamar o método `attach` antes de fazer a sua requisição. Esse método aceita o nome do arquivo e seu conteúdo. Se necessário, você pode fornecer um terceiro argumento que será considerado o nome de arquivo do arquivo, enquanto um quarto argumento pode ser usado para fornecer cabeçalhos associados ao arquivo:
+Se você quiser enviar arquivos como requisições multipart, você deve chamar o método `attach` antes de fazer a sua requisição. Esse método aceita o nome do arquivo e seu conteúdo. Se necessário, você pode fornecer um terceiro argumento que será considerado o nome do arquivo, enquanto um quarto argumento pode ser usado para fornecer cabeçalhos associados ao arquivo:
 
 ```php
 $response = Http::attach(
@@ -268,7 +268,7 @@ Se você quiser que o cliente HTTP tente a requisição automaticamente novament
 $response = Http::retry(3, 100)->post(/* ... */);
 ```
 
-Se você quiser calcular manualmente o número de milissegundos para dormir entre as tentativas, você pode passar uma closure como segundo argumento para o método `retry`:
+Se você quiser calcular manualmente o número de milissegundos a aguardar entre as tentativas, você pode passar uma closure como segundo argumento para o método `retry`:
 
 ```php
 use Exception;
@@ -278,7 +278,7 @@ $response = Http::retry(3, function (int $attempt, Exception $exception) {
 })->post(/* ... */);
 ```
 
-Por conveniência, você também pode fornecer um array como primeiro argumento para o método `retry`. Esse array será usado para determinar quantos milissegundos dormir entre as tentativas subsequentes:
+Por conveniência, você também pode fornecer um array como primeiro argumento para o método `retry`. Esse array será usado para determinar quantos milissegundos aguardar entre as tentativas subsequentes:
 
 ```php
 $response = Http::retry([100, 200])->post(/* ... */);
@@ -426,7 +426,7 @@ return Http::truncateExceptionsAt(240)->post(/* ... */);
 <a name="guzzle-middleware"></a>
 ### Middleware do Guzzle
 
-Como o cliente HTTP do Laravel é alimentado pelo Guzzle, você pode aproveitar o [Middleware do Guzzle](https://docs.guzzlephp.org/en/stable/handlers-and-middleware.html) para manipular a requisição de saída ou inspecionar a resposta de entrada. Para manipular a requisição de saída, registre um middleware do Guzzle por meio do método `withRequestMiddleware`:
+Como o cliente HTTP do Laravel funciona com base no Guzzle, você pode aproveitar o [Middleware do Guzzle](https://docs.guzzlephp.org/en/stable/handlers-and-middleware.html) para manipular a requisição de saída ou inspecionar a resposta de entrada. Para manipular a requisição de saída, registre um middleware do Guzzle por meio do método `withRequestMiddleware`:
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -506,7 +506,7 @@ public function boot(): void
 <a name="concurrent-requests"></a>
 ## Requisições Concorrentes
 
-Às vezes, você pode querer fazer várias requisições HTTP ao mesmo tempo. Em outras palavras, você quer que várias requisições sejam despachadas ao mesmo tempo em vez de emitir as requisições sequencialmente. Isso pode levar a melhorias substanciais de desempenho ao interagir com APIs HTTP lentas.
+Às vezes, você pode querer fazer várias requisições HTTP ao mesmo tempo. Em outras palavras, você quer que várias requisições sejam despachadas ao mesmo tempo em vez de enviar as requisições sequencialmente. Isso pode levar a melhorias substanciais de desempenho ao interagir com APIs HTTP lentas.
 
 <a name="request-pooling"></a>
 ### Agrupamento de Requisições
@@ -677,7 +677,7 @@ $responses = Http::batch(fn (Batch $batch) => [
 <a name="macros"></a>
 ## Macros
 
-O cliente HTTP do Laravel permite definir "macros", que podem servir como um mecanismo fluente e expressivo para configurar caminhos e cabeçalhos de requisições comuns ao interagir com serviços em toda a sua aplicação. Para começar, você pode definir a macro dentro do método `boot` da classe `App\Providers\AppServiceProvider` da sua aplicação:
+O cliente HTTP do Laravel permite definir "macros", que podem servir como um mecanismo fluente e expressivo para configurar caminhos de requisição e cabeçalhos comuns ao interagir com serviços em toda a sua aplicação. Para começar, você pode definir a macro dentro do método `boot` da classe `App\Providers\AppServiceProvider` da sua aplicação:
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -759,7 +759,7 @@ Http::fake([
 <a name="faking-connection-exceptions"></a>
 #### Simulando Exceções
 
-Às vezes você pode precisar testar o comportamento da sua aplicação se o cliente HTTP encontrar uma `Illuminate\Http\Client\ConnectionException` ao tentar fazer uma requisição. Você pode instruir o cliente HTTP a lançar uma exceção de conexão usando o método `failedConnection`:
+Às vezes você pode precisar testar o comportamento da sua aplicação se o cliente HTTP se deparar com uma `Illuminate\Http\Client\ConnectionException` ao tentar fazer uma requisição. Você pode instruir o cliente HTTP a lançar uma exceção de conexão usando o método `failedConnection`:
 
 ```php
 Http::fake([
@@ -830,7 +830,7 @@ Http::fake(function (Request $request) {
 
 Ao simular respostas, você ocasionalmente pode querer inspecionar as requisições que o cliente recebe para garantir que a sua aplicação esteja enviando os dados ou cabeçalhos corretos. Você pode fazer isso chamando o método `Http::assertSent` após chamar `Http::fake`.
 
-O método `assertSent` aceita uma closure que receberá uma instância de `Illuminate\Http\Client\Request` e deve retornar um valor booleano indicando se a requisição corresponde às suas expectativas. Para que o teste passe, pelo menos uma requisição deve ter sido emitida correspondendo às expectativas fornecidas:
+O método `assertSent` aceita uma closure que receberá uma instância de `Illuminate\Http\Client\Request` e deve retornar um valor booleano indicando se a requisição corresponde às suas expectativas. Para que o teste passe, pelo menos uma requisição deve ter sido enviada de acordo com as expectativas fornecidas:
 
 ```php
 use Illuminate\Http\Client\Request;

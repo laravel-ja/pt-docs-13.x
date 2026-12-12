@@ -134,7 +134,7 @@ class ComposerServiceProvider extends ServiceProvider
 <a name="boot-method-dependency-injection"></a>
 #### Injeção de Dependência no Método Boot
 
-Você pode usar type-hint para as dependências do método `boot` do seu service provider. O [service container](/docs/{{version}}/container) injetará automaticamente todas as dependências de que você precisar:
+Você pode declarar o type-hint das dependências do método `boot` do seu service provider. O [service container](/docs/{{version}}/container) injetará automaticamente todas as dependências de que você precisar:
 
 ```php
 use Illuminate\Contracts\Routing\ResponseFactory;
@@ -179,7 +179,7 @@ return [
 
 Se o seu provider estiver registrando **apenas** bindings no [service container](/docs/{{version}}/container), você pode optar por adiar seu registro até que um dos bindings registrados seja realmente necessário. Adiar o carregamento de tal provider melhora o desempenho da sua aplicação, pois ele não é carregado do sistema de arquivos em todas as requisições.
 
-O Laravel compila e armazena uma lista de todos os serviços fornecidos por service providers diferidos, junto com o nome da sua classe de service provider. Então, somente quando você tenta resolver um desses serviços é que o Laravel carrega o service provider.
+O Laravel compila e armazena uma lista de todos os serviços fornecidos por service providers diferidos, junto com o nome da classe do service provider correspondente. Então, somente quando você tenta resolver um desses serviços é que o Laravel carrega o service provider.
 
 Para adiar o carregamento de um provider, implemente a interface `\Illuminate\Contracts\Support\DeferrableProvider` e defina um método `provides`. O método `provides` deve retornar os bindings do service container registrados pelo provider:
 

@@ -21,19 +21,19 @@
 <a name="introduction"></a>
 ## Introdução
 
-Quase toda aplicação precisa de busca. Seja quando seus usuários estão procurando artigos relevantes em uma base de conhecimento, explorando um catálogo de produtos ou fazendo perguntas em linguagem natural sobre um conjunto de documentos, o Laravel oferece ferramentas integradas para lidar com cada um desses cenários — e você geralmente não precisa de nenhum serviço externo para isso.
+Quase toda aplicação precisa de busca. Seja quando seus usuários estão buscando artigos relevantes em uma base de conhecimento, explorando um catálogo de produtos ou fazendo perguntas em linguagem natural sobre um conjunto de documentos, o Laravel oferece ferramentas integradas para lidar com cada um desses cenários — e você geralmente não precisa de nenhum serviço externo para isso.
 
 A maioria das aplicações perceberá que as opções integradas baseadas no banco de dados fornecidas pelo Laravel são mais do que suficientes — serviços externos de busca só são necessários quando você precisa de recursos como filtragem por facetas ou busca geográfica em escala massiva.
 
 <a name="introduction-full-text-search"></a>
 #### Busca de Texto Completo
 
-Quando você precisa de classificação por relevância de palavras-chave — em que o banco de dados pontua e ordena os resultados com base no quanto eles correspondem aos termos de busca — o método do construtor de consultas `whereFullText` do Laravel aproveita índices de texto completo nativos no MariaDB, no MySQL e no PostgreSQL. A busca de texto completo entende limites de palavra e stemming, de modo que uma busca por "running" pode corresponder a registros que contêm "run". Nenhum serviço externo é necessário.
+Quando você precisa de classificação por relevância de palavras-chave — em que o banco de dados pontua e ordena os resultados com base no quão bem eles correspondem aos termos de busca — o método do construtor de consultas `whereFullText` do Laravel aproveita índices de texto completo nativos no MariaDB, no MySQL e no PostgreSQL. A busca de texto completo entende limites de palavra e stemming, de modo que uma busca por "running" pode corresponder a registros que contêm "run". Nenhum serviço externo é necessário.
 
 <a name="introduction-semantic-vector-search"></a>
 #### Busca Semântica / Vetorial
 
-Para uma busca semântica com tecnologia de IA que corresponde resultados pelo *significado* em vez de palavras-chave exatas, o método do construtor de consultas `whereVectorSimilarTo` usa embeddings vetoriais armazenados no PostgreSQL com a extensão `pgvector` ou no MariaDB. Por exemplo, uma busca por "melhores vinícolas do Vale de Napa" pode exibir um artigo intitulado "Principais Vinhedos para Visitar" — mesmo que as palavras não se sobreponham. A busca vetorial requer o PostgreSQL com a extensão `pgvector` ou o MariaDB 11.7 ou posterior, bem como o [Laravel AI SDK](/docs/{{version}}/ai-sdk).
+Para uma busca semântica com tecnologia de IA que corresponde a resultados pelo *significado* em vez de palavras-chave exatas, o método do construtor de consultas `whereVectorSimilarTo` usa embeddings vetoriais armazenados no PostgreSQL com a extensão `pgvector` ou no MariaDB. Por exemplo, uma busca por "melhores vinícolas do Vale de Napa" pode exibir um artigo intitulado "Principais Vinhedos para Visitar" — mesmo que as palavras não se sobreponham. A busca vetorial requer o PostgreSQL com a extensão `pgvector` ou o MariaDB 11.7 ou posterior, bem como o [Laravel AI SDK](/docs/{{version}}/ai-sdk).
 
 <a name="introduction-reranking"></a>
 #### Reordenação
@@ -48,7 +48,7 @@ Para aplicações que desejam uma trait `Searchable` que mantém automaticamente
 <a name="full-text-search"></a>
 ## Busca de Texto Completo
 
-Embora as consultas `LIKE` funcionem bem para correspondência simples de substring, elas não entendem linguagem. Uma busca `LIKE` por "running" não encontrará um registro que contém "run", e os resultados não são classificados por relevância — eles são simplesmente retornados na ordem em que o banco de dados os encontra. A busca de texto completo resolve ambos esses problemas usando índices especializados que entendem limites de palavra, stemming e pontuação de relevância, permitindo que o banco de dados retorne primeiro os resultados mais relevantes.
+Embora as consultas `LIKE` funcionem bem para correspondência simples de substring, elas não entendem linguagem. Uma busca `LIKE` por "running" não encontrará um registro que contém "run", e os resultados não são classificados por relevância — eles são simplesmente retornados na ordem em que o banco de dados os encontra. A busca de texto completo resolve esses dois problemas usando índices especializados que entendem limites de palavra, stemming e pontuação de relevância, permitindo que o banco de dados retorne primeiro os resultados mais relevantes.
 
 Uma busca de texto completo rápida está integrada ao MariaDB, ao MySQL e ao PostgreSQL — nenhum serviço externo de busca é necessário. Você só precisa adicionar um índice de texto completo às colunas que deseja buscar e, em seguida, usar o método do construtor de consultas `whereFullText` para buscar nelas.
 
@@ -182,7 +182,7 @@ $documents = Document::query()
     ->get();
 ```
 
-Como conveniência, quando uma string simples é fornecida em vez de um array de embedding, o Laravel gerará automaticamente o embedding para você usando seu provedor de embeddings configurado. Isso significa que você pode passar a consulta de busca do usuário diretamente, sem convertê-la manualmente em um embedding antes:
+Por conveniência, quando uma string simples é fornecida em vez de um array de embedding, o Laravel gerará automaticamente o embedding para você usando seu provedor de embeddings configurado. Isso significa que você pode passar a consulta de busca do usuário diretamente, sem convertê-la manualmente em um embedding antes:
 
 ```php
 $documents = Document::query()
@@ -226,7 +226,7 @@ Para detalhes completos sobre como configurar provedores de reordenação e as o
 <a name="laravel-scout"></a>
 ## Laravel Scout
 
-As técnicas de busca descritas acima são todas métodos do construtor de consultas que você chama diretamente no seu código. O [Laravel Scout](/docs/{{version}}/scout) adota uma abordagem diferente: ele fornece uma trait `Searchable` que você adiciona aos seus modelos Eloquent, e o Scout mantém automaticamente seus índices de busca sincronizados à medida que os registros são criados, atualizados e excluídos. Isso é particularmente conveniente quando você deseja que seus modelos estejam sempre pesquisáveis sem gerenciar manualmente as atualizações dos índices.
+As técnicas de busca descritas acima são todos métodos do construtor de consultas que você chama diretamente no seu código. O [Laravel Scout](/docs/{{version}}/scout) adota uma abordagem diferente: ele fornece uma trait `Searchable` que você adiciona aos seus modelos Eloquent, e o Scout mantém automaticamente seus índices de busca sincronizados à medida que os registros são criados, atualizados e excluídos. Isso é particularmente conveniente quando você deseja que seus modelos estejam sempre pesquisáveis sem gerenciar manualmente as atualizações dos índices.
 
 <a name="database-engine"></a>
 ### Motor de Banco de Dados
@@ -263,7 +263,7 @@ class Article extends Model
 ```
 
 > [!WARNING]
-> Antes de especificar que uma coluna deve usar restrições de consulta de texto completo, certifique-se de que a coluna foi atribuída a um [índice de texto completo](/docs/{{version}}/migrations#available-index-types).
+> Antes de especificar que uma coluna deve usar restrições de consulta de texto completo, certifique-se de que a coluna tenha sido associada a um [índice de texto completo](/docs/{{version}}/migrations#available-index-types).
 
 Depois que a trait for adicionada, você pode buscar no seu modelo usando o método `search` do Scout. O motor de banco de dados do Scout ordenará automaticamente os resultados por relevância, mesmo no PostgreSQL:
 
@@ -278,7 +278,7 @@ No PostgreSQL, o Scout também é compatível com [busca de texto completo ponde
 <a name="third-party-engines"></a>
 ### Motores de Terceiros
 
-O Scout também é compatível com motores de busca de terceiros, como [Algolia](https://www.algolia.com/), [Meilisearch](https://www.meilisearch.com) e [Typesense](https://typesense.org). Esses serviços dedicados de busca oferecem recursos avançados como tolerância a erros de digitação, filtragem por facetas, busca geográfica e regras de classificação personalizadas — recursos que se tornam importantes em escala muito grande ou quando você precisa de uma experiência de busca conforme você digita altamente refinada.
+O Scout também é compatível com motores de busca de terceiros, como [Algolia](https://www.algolia.com/), [Meilisearch](https://www.meilisearch.com) e [Typesense](https://typesense.org). Esses serviços dedicados de busca oferecem recursos avançados como tolerância a erros de digitação, filtragem por facetas, busca geográfica e regras de classificação personalizadas — recursos que se tornam importantes em escala muito grande ou quando você precisa de uma experiência altamente refinada de busca conforme você digita.
 
 Como o Scout fornece uma API unificada em todos os seus drivers, mudar do motor de banco de dados para um motor de terceiros posteriormente requer alterações mínimas no código. Você pode começar com o motor de banco de dados e migrar para um serviço de terceiros somente se as necessidades da sua aplicação superarem o que o banco de dados pode oferecer.
 
@@ -306,7 +306,7 @@ $articles = Article::query()
 
 **Busca Vetorial + Filtros Tradicionais**
 
-Combine a similaridade vetorial com cláusulas `where` padrão para restringir a busca semântica a um subconjunto de registros. Isso é útil quando você deseja uma busca baseada em significado, mas precisa restringir os resultados por propriedade, categoria ou qualquer outro atributo:
+Combine a similaridade vetorial com cláusulas `where` padrão para restringir a busca semântica a um subconjunto de registros. Isso é útil quando você deseja uma busca baseada em significado, mas precisa restringir os resultados por proprietário, categoria ou qualquer outro atributo:
 
 ```php
 $documents = Document::query()

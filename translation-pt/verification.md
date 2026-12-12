@@ -54,7 +54,7 @@ event(new Registered($user));
 <a name="database-preparation"></a>
 ### Preparação do Banco de Dados
 
-Em seguida, sua tabela `users` deve conter uma coluna `email_verified_at` para armazenar a data e hora em que o endereço de e-mail do usuário foi verificado. Normalmente, isso já está incluído na migração padrão `0001_01_01_000000_create_users_table.php` do banco de dados do Laravel.
+Em seguida, sua tabela `users` deve conter uma coluna `email_verified_at` para armazenar a data e hora em que o endereço de e-mail do usuário foi verificado. Normalmente, isso já está incluído na migração de banco de dados padrão do Laravel `0001_01_01_000000_create_users_table.php`.
 
 <a name="verification-routing"></a>
 ## Roteamento
@@ -79,7 +79,7 @@ Route::get('/email/verify', function () {
 A rota que retorna o aviso de verificação de e-mail deve ser nomeada `verification.notice`. É importante que a rota receba exatamente esse nome, pois o middleware `verified` [incluído no Laravel](#protecting-routes) redirecionará automaticamente para esse nome de rota se um usuário não tiver verificado seu endereço de e-mail.
 
 > [!NOTE]
-> Ao implementar manualmente a verificação de e-mail, você precisará definir você mesmo o conteúdo da view do aviso de verificação. Se você quiser uma criação de estrutura que inclua todas as views necessárias de autenticação e verificação, confira os [kits iniciais de aplicação Laravel](/docs/{{version}}/starter-kits).
+> Ao implementar manualmente a verificação de e-mail, você precisará definir você mesmo o conteúdo da view do aviso de verificação. Se você quiser uma estrutura que inclua todas as views necessárias de autenticação e verificação, confira os [kits iniciais de aplicação Laravel](/docs/{{version}}/starter-kits).
 
 <a name="the-email-verification-handler"></a>
 ### O Manipulador de Verificação de E-mail
@@ -103,7 +103,7 @@ Em seguida, podemos prosseguir diretamente para chamar o método `fulfill` na re
 <a name="resending-the-verification-email"></a>
 ### Reenviando o E-mail de Verificação
 
-Às vezes, um usuário pode extraviar ou excluir acidentalmente o e-mail de verificação do endereço de e-mail. Para atender a essa situação, talvez você queira definir uma rota que permita ao usuário solicitar o reenvio do e-mail de verificação. Você pode então fazer uma requisição a essa rota colocando um simples botão de envio de formulário dentro da sua [view do aviso de verificação](#the-email-verification-notice):
+Às vezes, um usuário pode extraviar ou excluir acidentalmente o e-mail de verificação. Para atender a essa situação, talvez você queira definir uma rota que permita ao usuário solicitar o reenvio do e-mail de verificação. Você pode então fazer uma requisição a essa rota colocando um simples botão de envio de formulário dentro da sua [view do aviso de verificação](#the-email-verification-notice):
 
 ```php
 use Illuminate\Http\Request;

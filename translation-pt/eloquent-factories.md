@@ -71,7 +71,7 @@ class UserFactory extends Factory
 
 Como você pode ver, em sua forma mais básica, as factories são classes que estendem a classe factory base do Laravel e definem um método `definition`. O método `definition` retorna o conjunto padrão de valores de atributos que devem ser aplicados ao criar um model usando a factory.
 
-Por meio do helper `fake`, as factories têm acesso à biblioteca PHP [Faker](https://github.com/FakerPHP/Faker), que permite gerar convenientemente vários tipos de dados aleatórios para testes e seeding.
+Por meio da função auxiliar `fake`, as factories têm acesso à biblioteca PHP [Faker](https://github.com/FakerPHP/Faker), que permite gerar convenientemente vários tipos de dados aleatórios para testes e seeding.
 
 > [!NOTE]
 > Você pode alterar o locale do Faker da sua aplicação atualizando a opção `faker_locale` no arquivo de configuração `config/app.php`.
@@ -93,7 +93,7 @@ A nova classe factory será colocada no diretório `database/factories` da sua a
 <a name="factory-and-model-discovery-conventions"></a>
 #### Convenções de Descoberta de Modelos e Factories
 
-Depois de definir suas factories, você pode usar o método estático `factory` fornecido aos seus models pela trait `Illuminate\Database\Eloquent\Factories\HasFactory` para instanciar uma instância de factory para esse model.
+Depois de definir suas factories, você pode usar o método estático `factory` fornecido aos seus models pela trait `Illuminate\Database\Eloquent\Factories\HasFactory` para criar uma instância de factory para esse model.
 
 O método `factory` da trait `HasFactory` usará convenções para determinar a factory adequada para o model ao qual a trait é atribuída. Especificamente, o método procurará uma factory no namespace `Database\Factories` que tenha um nome de classe correspondente ao nome do model e seja sufixado com `Factory`. Se essas convenções não se aplicarem à sua aplicação ou factory em particular, você pode adicionar o atributo `UseFactory` ao model para especificar manualmente a factory do model:
 
@@ -108,7 +108,7 @@ class Flight extends Model
 }
 ```
 
-Como alternativa, você pode sobrescrever o método `newFactory` no seu model para retornar diretamente uma instância da factory correspondente do model:
+Como alternativa, você pode sobrescrever o método `newFactory` no seu model para retornar diretamente uma instância da factory correspondente ao model:
 
 ```php
 use Database\Factories\Administration\FlightFactory;
@@ -173,7 +173,7 @@ $user = User::factory()->trashed()->create();
 <a name="factory-callbacks"></a>
 ### Callbacks de Factory
 
-Os callbacks de factory são registrados usando os métodos `afterMaking` e `afterCreating` e permitem executar tarefas adicionais depois da instanciação em memória (making) ou da criação persistida (creating) de um model. Você deve registrar esses callbacks definindo um método `configure` na classe da sua factory. Esse método será chamado automaticamente pelo Laravel quando a factory for instanciada:
+Os callbacks de factory são registrados usando os métodos `afterMaking` e `afterCreating` e permitem executar tarefas adicionais depois da instanciação em memória (making) ou da criação no banco de dados (creating) de um model. Você deve registrar esses callbacks definindo um método `configure` na classe da sua factory. Esse método será chamado automaticamente pelo Laravel quando a factory for instanciada:
 
 ```php
 namespace Database\Factories;
@@ -228,7 +228,7 @@ public function suspended(): Factory
 <a name="instantiating-models"></a>
 ### Instanciando Models
 
-Depois de definir suas factories, você pode usar o método estático `factory` fornecido aos seus models pela trait `Illuminate\Database\Eloquent\Factories\HasFactory` para instanciar uma instância de factory para esse model. Vamos analisar alguns exemplos de criação de models. Primeiro, usaremos o método `make` para criar models sem persistí-los no banco de dados:
+Depois de definir suas factories, você pode usar o método estático `factory` fornecido aos seus models pela trait `Illuminate\Database\Eloquent\Factories\HasFactory` para criar uma instância de factory para esse model. Vamos analisar alguns exemplos de criação de models. Primeiro, usaremos o método `make` para criar models sem persistí-los no banco de dados:
 
 ```php
 use App\Models\User;
@@ -276,7 +276,7 @@ $user = User::factory()->state([
 <a name="persisting-models"></a>
 ### Persistindo Models
 
-O método `create` instancia instâncias de model e as persiste no banco de dados usando o método `save` do Eloquent:
+O método `create` cria instâncias de model e as persiste no banco de dados usando o método `save` do Eloquent:
 
 ```php
 use App\Models\User;
@@ -358,7 +358,7 @@ $users = User::factory()
 <a name="has-many-relationships"></a>
 ### Relacionamentos Has Many
 
-Em seguida, vamos explorar como construir relacionamentos entre models do Eloquent usando os métodos fluentes de factory do Laravel. Primeiro, vamos supor que nossa aplicação tenha um model `App\Models\User` e um model `App\Models\Post`. Além disso, vamos supor que o model `User` defina um relacionamento `hasMany` com `Post`. Podemos criar um usuário que tenha três posts usando o método `has` fornecido pelas factories do Laravel. O método `has` aceita uma instância de factory:
+Em seguida, vamos explorar como construir relacionamentos entre models do Eloquent usando os métodos fluentes das factories do Laravel. Primeiro, vamos supor que nossa aplicação tenha um model `App\Models\User` e um model `App\Models\Post`. Além disso, vamos supor que o model `User` defina um relacionamento `hasMany` com `Post`. Podemos criar um usuário que tenha três posts usando o método `has` fornecido pelas factories do Laravel. O método `has` aceita uma instância de factory:
 
 ```php
 use App\Models\Post;
@@ -536,7 +536,7 @@ $user = User::factory()
     ->create();
 ```
 
-Se você já tiver instâncias de model que gostaria de anexar aos models que está criando, você pode passar as instâncias de model para o método `hasAttached`. Neste exemplo, as mesmas três funções serão anexadas aos três usuários:
+Se você já tiver instâncias de model que gostaria de anexar aos models que está criando, você pode passar as instâncias de model para o método `hasAttached`. Neste exemplo, os mesmos três papéis serão anexados aos três usuários:
 
 ```php
 $roles = Role::factory()->count(3)->create();

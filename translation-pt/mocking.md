@@ -11,7 +11,7 @@
 
 Ao testar aplicações Laravel, você pode querer "mockar" certos aspectos da sua aplicação para que não sejam realmente executados durante um determinado teste. Por exemplo, ao testar um controlador que despacha um evento, você pode querer mockar os listeners de eventos para que não sejam realmente executados durante o teste. Isso permite testar apenas a resposta HTTP do controlador, sem se preocupar com a execução dos listeners de eventos, pois eles podem ser testados em seu próprio caso de teste.
 
-O Laravel fornece métodos úteis para mockar eventos, jobs e outras facades prontos para uso. Esses helpers fornecem principalmente uma camada de conveniência sobre o Mockery, para que você não precise fazer manualmente chamadas de métodos complexas ao Mockery.
+O Laravel fornece métodos úteis para mockar eventos, jobs e outras facades prontos para uso. Esses métodos auxiliares fornecem principalmente uma camada de conveniência sobre o Mockery, para que você não precise fazer manualmente chamadas de métodos complexas ao Mockery.
 
 <a name="mocking-objects"></a>
 ## Mockando Objetos
@@ -86,7 +86,7 @@ $spy->shouldHaveReceived('process');
 <a name="mocking-facades"></a>
 ## Mockando Facades
 
-Diferentemente das chamadas tradicionais de métodos estáticos, as [facades](/docs/{{version}}/facades) (incluindo as [facades em tempo real](/docs/{{version}}/facades#real-time-facades)) podem ser mockadas. Isso fornece uma grande vantagem sobre os métodos estáticos tradicionais e concede a mesma testabilidade que você teria se estivesse usando a injeção de dependência tradicional. Ao testar, você frequentemente pode querer mockar uma chamada a uma facade do Laravel que ocorre em um dos seus controladores. Por exemplo, considere a seguinte ação de controlador:
+Diferentemente das chamadas tradicionais de métodos estáticos, as [facades](/docs/{{version}}/facades) (incluindo as [facades em tempo real](/docs/{{version}}/facades#real-time-facades)) podem ser mockadas. Isso fornece uma grande vantagem sobre os métodos estáticos tradicionais e oferece a mesma testabilidade que você teria se estivesse usando a injeção de dependência tradicional. Ao testar, você frequentemente pode querer mockar uma chamada a uma facade do Laravel que ocorre em um dos seus controladores. Por exemplo, considere a seguinte ação de controlador:
 
 ```php
 <?php
@@ -194,7 +194,7 @@ public function test_values_are_stored_in_cache(): void
 <a name="interacting-with-time"></a>
 ## Interagindo com o Tempo
 
-Ao testar, você pode ocasionalmente precisar modificar o tempo retornado por helpers como `now` ou `Illuminate\Support\Carbon::now()`. Felizmente, a classe base de testes de recurso do Laravel inclui helpers que permitem manipular o horário atual:
+Ao testar, você pode ocasionalmente precisar modificar o tempo retornado por helpers como `now` ou `Illuminate\Support\Carbon::now()`. Felizmente, a classe base de testes de recurso do Laravel inclui funções auxiliares que permitem manipular o horário atual:
 
 ```php tab=Pest
 test('time can be manipulated', function () {
@@ -241,7 +241,7 @@ public function test_time_can_be_manipulated(): void
 }
 ```
 
-Você também pode fornecer uma closure aos vários métodos de viagem no tempo. A closure será invocada com o tempo congelado no horário especificado. Assim que a closure for executada, o tempo retomará ao normal:
+Você também pode fornecer uma closure aos vários métodos de viagem no tempo. A closure será invocada com o tempo congelado no horário especificado. Assim que a closure for executada, o tempo voltará ao normal:
 
 ```php
 $this->travel(5)->days(function () {
@@ -269,7 +269,7 @@ $this->freezeSecond(function (Carbon $time) {
 });
 ```
 
-Como esperado, todos os métodos discutidos acima são principalmente úteis para testar comportamentos da aplicação sensíveis ao tempo, como bloquear posts inativos em um fórum de discussão:
+Como esperado, todos os métodos discutidos acima são úteis principalmente para testar comportamentos da aplicação sensíveis ao tempo, como bloquear posts inativos em um fórum de discussão:
 
 ```php tab=Pest
 use App\Models\Thread;

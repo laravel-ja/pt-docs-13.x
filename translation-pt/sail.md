@@ -438,7 +438,7 @@ sail up
 <a name="sail-php-extensions"></a>
 ### Extensões PHP Adicionais
 
-As imagens de runtime do Sail incluem um conjunto comum de extensões PHP. Se sua aplicação exigir extensões adicionais, você pode instalá-las ao construir a imagem adicionando um argumento de build `PHP_EXTENSIONS` separado por espaços ao serviço `laravel.test` no arquivo `compose.yaml` da sua aplicação:
+As imagens de runtime do Sail incluem um conjunto comum de extensões PHP. Se sua aplicação exigir extensões adicionais, você pode instalá-las ao construir a imagem adicionando um argumento de build `PHP_EXTENSIONS` com valores separados por espaço ao serviço `laravel.test` no arquivo `compose.yaml` da sua aplicação:
 
 ```yaml
 build:
@@ -472,13 +472,13 @@ sail up
 <a name="sharing-your-site"></a>
 ## Compartilhando Seu Site
 
-Às vezes, você pode precisar compartilhar seu site publicamente para visualizar seu site para um colega ou testar integrações de webhook com sua aplicação. Para compartilhar seu site, você pode usar o comando `share`. Depois de executar esse comando, você receberá uma URL aleatória `laravel-sail.site` que poderá usar para acessar sua aplicação:
+Às vezes, você pode precisar compartilhar seu site publicamente para mostrá-lo a um colega ou testar integrações de webhook com sua aplicação. Para compartilhar seu site, você pode usar o comando `share`. Depois de executar esse comando, você receberá uma URL aleatória `laravel-sail.site` que poderá usar para acessar sua aplicação:
 
 ```shell
 sail share
 ```
 
-Ao compartilhar seu site via o comando `share`, você deve configurar os proxies confiáveis da sua aplicação usando o método de middleware `trustProxies` no arquivo `bootstrap/app.php` da sua aplicação. Caso contrário, os helpers de geração de URL, como `url` e `route`, não conseguirão determinar o host HTTP correto que deve ser usado durante a geração de URL:
+Ao compartilhar seu site via o comando `share`, você deve configurar os proxies confiáveis da sua aplicação usando o método de middleware `trustProxies` no arquivo `bootstrap/app.php` da sua aplicação. Caso contrário, as funções auxiliares de geração de URL, como `url` e `route`, não conseguirão determinar o host HTTP correto que deve ser usado durante a geração de URL:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {

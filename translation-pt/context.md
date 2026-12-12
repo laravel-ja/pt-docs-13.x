@@ -15,7 +15,7 @@
 <a name="introduction"></a>
 ## Introdução
 
-Os recursos de "contexto" do Laravel permitem que você capture, recupere e compartilhe informações ao longo de requisições, jobs e comandos executados dentro da sua aplicação. Essas informações capturadas também são incluídas nos logs escritos pela sua aplicação, proporcionando uma visão mais profunda do histórico de execução de código ao redor que ocorreu antes da gravação de uma entrada de log e permitindo que você rastreie fluxos de execução em todo um sistema distribuído.
+Os recursos de "contexto" do Laravel permitem que você capture, recupere e compartilhe informações ao longo de requisições, jobs e comandos executados dentro da sua aplicação. Essas informações capturadas também são incluídas nos logs escritos pela sua aplicação, proporcionando uma visão mais profunda do histórico de execução do código circundante que ocorreu antes da gravação de uma entrada de log e permitindo que você rastreie fluxos de execução em todo um sistema distribuído.
 
 <a name="how-it-works"></a>
 ### Como Funciona
@@ -100,7 +100,7 @@ A entrada de log resultante conteria as informações que foram adicionadas ao c
 Processing podcast. {"podcast_id":95} {"url":"https://example.com/login","trace_id":"e04e1a11-e75c-4db3-b5b5-cfef4ef56697"}
 ```
 
-Embora tenhamos nos concentrado nos recursos relacionados ao logging integrado do contexto do Laravel, a documentação a seguir ilustrará como o contexto permite compartilhar informações entre a requisição HTTP / job enfileirado e até mesmo como adicionar [dados de contexto ocultos](#hidden-context) que não são escritos com as entradas de log.
+Embora tenhamos nos concentrado nos recursos relacionados ao logging integrado do contexto do Laravel, a documentação a seguir ilustrará como o contexto permite compartilhar informações atravessando o limite entre a requisição HTTP e o job enfileirado e até mesmo como adicionar [dados de contexto ocultos](#hidden-context) que não são escritos com as entradas de log.
 
 <a name="capturing-context"></a>
 ## Capturando o Contexto

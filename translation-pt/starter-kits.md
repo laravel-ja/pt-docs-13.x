@@ -64,7 +64,7 @@ Depois de iniciar o servidor de desenvolvimento do Laravel, sua aplicação fica
 
 Nosso kit inicial do React oferece um ponto de partida robusto e moderno para construir aplicações Laravel com um frontend em React usando o [Inertia](https://inertiajs.com).
 
-O Inertia permite que você crie aplicações modernas em React de página única usando roteamento e controladores clássicos do lado do servidor. Isso permite que você aproveite o poder do frontend do React combinado com a incrível produtividade de backend do Laravel e a compilação relâmpago do Vite.
+O Inertia permite que você crie aplicações modernas em React de página única usando roteamento e controladores clássicos do lado do servidor. Isso permite que você aproveite o poder do frontend do React combinado com a incrível produtividade de backend do Laravel e a compilação ultrarrápida do Vite.
 
 O kit inicial do React utiliza React 19, TypeScript, Tailwind e a biblioteca de componentes [shadcn/ui](https://ui.shadcn.com).
 
@@ -150,7 +150,7 @@ import AppLayoutTemplate from '@/layouts/app/app-header-layout'; // [tl! add]
 <a name="react-sidebar-variants"></a>
 #### Variantes do Sidebar
 
-O layout sidebar inclui três variantes diferentes: a variante sidebar padrão, a variante "inset" e a variante "floating". Você pode escolher a variante que mais gosta modificando o componente `resources/js/components/app-sidebar.tsx`:
+O layout sidebar inclui três variantes diferentes: a variante sidebar padrão, a variante "inset" e a variante "floating". Você pode escolher a variante de que mais gosta modificando o componente `resources/js/components/app-sidebar.tsx`:
 
 ```text
 <Sidebar collapsible="icon" variant="sidebar"> [tl! remove]
@@ -325,7 +325,7 @@ resources/views
 <a name="livewire-available-layouts"></a>
 #### Layouts Disponíveis
 
-O kit inicial do Livewire inclui dois layouts principais diferentes para você escolher: um layout de "sidebar" e um layout de "header". O layout sidebar é o padrão, mas você pode mudar para o layout header modificando o layout que é usado pelo arquivo `resources/views/layouts/app.blade.php` da sua aplicação. Além disso, você deve adicionar o atributo `container` ao componente Flux principal:
+O kit inicial do Livewire inclui dois layouts principais diferentes para você escolher: um layout de "sidebar" e um layout de "header". O layout sidebar é o padrão, mas você pode mudar para o layout header modificando o layout usado no arquivo `resources/views/layouts/app.blade.php` da sua aplicação. Além disso, você deve adicionar o atributo `container` ao componente Flux principal:
 
 ```blade
 <x-layouts::app.header>
@@ -340,7 +340,7 @@ O kit inicial do Livewire inclui dois layouts principais diferentes para você e
 
 As páginas de autenticação incluídas no kit inicial do Livewire, como a página de login e a página de registro, também oferecem três variantes de layout diferentes: "simple", "card" e "split".
 
-Para alterar seu layout de autenticação, modifique o layout que é usado pelo arquivo `resources/views/layouts/auth.blade.php` da sua aplicação:
+Para alterar seu layout de autenticação, modifique o layout usado no arquivo `resources/views/layouts/auth.blade.php` da sua aplicação:
 
 ```blade
 <x-layouts::auth.split>
@@ -465,9 +465,9 @@ RateLimiter::for('login', function ($request) {
 
 Os kits iniciais do React, Svelte, Vue e Livewire também podem ser gerados com suporte a equipes. Quando o recurso de equipes está ativado, cada usuário pertence a uma ou mais equipes e tem uma equipe atual. Durante o registro, novos usuários recebem automaticamente uma equipe pessoal. Os kits iniciais também incluem telas de gerenciamento de equipes para criar equipes, alternar entre equipes, convidar membros e atualizar detalhes da equipe.
 
-Quando uma rota é delimitada à equipe atual, o slug da equipe atual é incluído na URL. Por exemplo, a rota do dashboard se torna `/{current_team}/dashboard`, enquanto as páginas de gerenciamento de equipes usam rotas como `settings/teams/{team}`. Ao usar os parâmetros de rota `{current_team}` e `{team}`, os kits iniciais garantem automaticamente que o usuário autenticado pertence à equipe solicitada antes de permitir o acesso à rota.
+Quando uma rota tem escopo restrito à equipe atual, o slug da equipe atual é incluído na URL. Por exemplo, a rota do painel de administração se torna `/{current_team}/dashboard`, enquanto as páginas de gerenciamento de equipes usam rotas como `settings/teams/{team}`. Ao usar os parâmetros de rota `{current_team}` e `{team}`, os kits iniciais garantem automaticamente que o usuário autenticado pertence à equipe solicitada antes de permitir o acesso à rota.
 
-Para tornar a geração de URLs com reconhecimento de equipe mais conveniente, os kits iniciais registram padrões de URL para a equipe atual do usuário autenticado. Isso permite que chamadas a helpers como `route('dashboard')` incluam automaticamente o slug da equipe atual. Quando um usuário faz login, se registra ou alterna de equipe, os kits iniciais atualizam a equipe atual e atualizam esses padrões de URL para que os links gerados continuem usando o contexto de equipe correto.
+Para tornar a geração de URLs com reconhecimento de equipe mais conveniente, os kits iniciais registram padrões de URL para a equipe atual do usuário autenticado. Isso permite que chamadas a funções auxiliares como `route('dashboard')` incluam automaticamente o slug da equipe atual. Quando um usuário faz login, se registra ou troca de equipe, os kits iniciais atualizam a equipe atual e renovam esses padrões de URL para que os links gerados continuem usando o contexto de equipe correto.
 
 Ao criar ou renomear uma equipe, os kits iniciais também impedem que os usuários escolham nomes reservados que possam produzir segmentos de rota inseguros ou conflitantes. Por exemplo, nomes que colidiriam com prefixos de rota como `settings`, `login` ou `dashboard` não podem ser usados.
 
@@ -510,7 +510,7 @@ Ao usar um kit inicial baseado no WorkOS, recomendamos desativar a autenticaçã
 <a name="configuring-authkit-session-timeouts"></a>
 #### Configurando os Timeouts de Sessão do AuthKit
 
-Além disso, recomendamos configurar o timeout de inatividade da sessão do WorkOS AuthKit para corresponder ao limite de timeout de sessão configurado da sua aplicação Laravel, que geralmente é de duas horas.
+Além disso, recomendamos configurar o timeout de inatividade da sessão do WorkOS AuthKit para corresponder ao limite de timeout de sessão configurado na sua aplicação Laravel, que geralmente é de duas horas.
 
 <a name="inertia-ssr"></a>
 ### Inertia SSR

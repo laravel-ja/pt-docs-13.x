@@ -277,7 +277,7 @@ Se a string de tradução ou a chave especificada não existir, a função `__` 
 <a name="method-class-basename"></a>
 #### `class_basename()` {.collection-method}
 
-A função `class_basename` retorna o nome da classe fornecida sem o namespace da classe:
+A função `class_basename` retorna o nome da classe fornecida com o namespace da classe removido:
 
 ```php
 $class = class_basename('Foo\Bar\Baz');
@@ -299,7 +299,7 @@ echo e('<html>foo</html>');
 <a name="method-preg-replace-array"></a>
 #### `preg_replace_array()` {.collection-method}
 
-A função `preg_replace_array` substitui um padrão fornecido na string sequencialmente usando um array:
+A função `preg_replace_array` substitui, em sequência, um padrão fornecido na string usando um array:
 
 ```php
 $string = 'The event will take place between :start and :end';
@@ -916,7 +916,7 @@ $isUuid = Str::isUuid('laravel');
 // false
 ```
 
-Você também pode validar se o UUID fornecido corresponde a uma especificação de UUID por versão (1, 3, 4, 5, 6, 7 ou 8):
+Você também pode validar se o UUID fornecido corresponde à especificação de uma versão de UUID (1, 3, 4, 5, 6, 7 ou 8):
 
 ```php
 use Illuminate\Support\Str;
@@ -1139,7 +1139,7 @@ return (string) Str::orderedUuid();
 <a name="method-str-padboth"></a>
 #### `Str::padBoth()` {.collection-method}
 
-O método `Str::padBoth` envolve a função `str_pad` do PHP, preenchendo os dois lados de uma string com outra string até que a string final atinja o comprimento desejado:
+O método `Str::padBoth` encapsula a função `str_pad` do PHP, preenchendo os dois lados de uma string com outra string até que a string final atinja o comprimento desejado:
 
 ```php
 use Illuminate\Support\Str;
@@ -1207,7 +1207,7 @@ $password = Str::password(12);
 <a name="method-str-counted"></a>
 #### `Str::counted()` {.collection-method}
 
-O método `Str::counted` converte uma string de palavra no singular para sua forma no singular ou plural com base na contagem fornecida e prefixa o resultado com a contagem formatada:
+O método `Str::counted` converte uma palavra no singular para a forma singular ou plural com base na contagem fornecida e prefixa o resultado com a contagem formatada:
 
 ```php
 use Illuminate\Support\Str;
@@ -1224,7 +1224,7 @@ $label = Str::counted('order', 1000);
 <a name="method-str-plural"></a>
 #### `Str::plural()` {.collection-method}
 
-O método `Str::plural` converte uma string de palavra no singular para sua forma plural. Esta função suporta [qualquer um dos idiomas suportados pelo pluralizador do Laravel](/docs/{{version}}/localization#pluralization-language):
+O método `Str::plural` converte uma palavra no singular para sua forma plural. Esta função suporta [qualquer um dos idiomas suportados pelo pluralizador do Laravel](/docs/{{version}}/localization#pluralization-language):
 
 ```php
 use Illuminate\Support\Str;
@@ -1265,7 +1265,7 @@ $label = Str::plural('car', 1000, prependCount: true);
 <a name="method-str-plural-studly"></a>
 #### `Str::pluralStudly()` {.collection-method}
 
-O método `Str::pluralStudly` converte uma string de palavra no singular formatada em caixa studly para sua forma plural. Esta função suporta [qualquer um dos idiomas suportados pelo pluralizador do Laravel](/docs/{{version}}/localization#pluralization-language):
+O método `Str::pluralStudly` converte para o plural uma palavra no singular escrita em StudlyCase. Esta função suporta [qualquer um dos idiomas suportados pelo pluralizador do Laravel](/docs/{{version}}/localization#pluralization-language):
 
 ```php
 use Illuminate\Support\Str;
@@ -1398,7 +1398,7 @@ $replaced = Str::replace(
 <a name="method-str-replace-array"></a>
 #### `Str::replaceArray()` {.collection-method}
 
-O método `Str::replaceArray` substitui um valor fornecido na string sequencialmente usando um array:
+O método `Str::replaceArray` substitui, em sequência, um valor fornecido na string usando um array:
 
 ```php
 use Illuminate\Support\Str;
@@ -1787,7 +1787,7 @@ $string = Str::ucfirst('foo bar');
 <a name="method-str-ucsplit"></a>
 #### `Str::ucsplit()` {.collection-method}
 
-O método `Str::ucsplit` divide a string fornecida em um array por caracteres em maiúscula:
+O método `Str::ucsplit` divide a string fornecida em um array nos caracteres maiúsculos:
 
 ```php
 use Illuminate\Support\Str;
@@ -1936,7 +1936,7 @@ Str::wordCount('Hello, world!'); // 2
 <a name="method-str-word-wrap"></a>
 #### `Str::wordWrap()` {.collection-method}
 
-O método `Str::wordWrap` envolve uma string até um número fornecido de caracteres:
+O método `Str::wordWrap` quebra a string em linhas com o número de caracteres especificado:
 
 ```php
 use Illuminate\Support\Str;
@@ -1985,7 +1985,7 @@ Str::wrap('is', before: 'This ', after: ' Laravel!');
 <a name="method-str"></a>
 #### `str()` {.collection-method}
 
-A função `str` retorna uma nova instância de `Illuminate\Support\Stringable` da string fornecida. Esta função é equivalente ao método `Str::of`:
+A função `str` retorna uma nova instância de `Illuminate\Support\Stringable` para a string fornecida. Esta função é equivalente ao método `Str::of`:
 
 ```php
 $string = str('Taylor')->append(' Otwell');
@@ -1993,7 +1993,7 @@ $string = str('Taylor')->append(' Otwell');
 // 'Taylor Otwell'
 ```
 
-Se nenhum argumento for fornecido à função `str`, a função retornará um objeto que faz proxy das chamadas de método para `Illuminate\Support\Str`:
+Se nenhum argumento for fornecido à função `str`, a função retornará um objeto que encaminha as chamadas de método para `Illuminate\Support\Str`:
 
 ```php
 $snake = str()->snake('FooBar');
@@ -2096,7 +2096,7 @@ $string = Str::of('ü')->ascii();
 <a name="method-fluent-str-basename"></a>
 #### `basename` {.collection-method}
 
-O método `basename` retorna o componente de nome final da string fornecida:
+O método `basename` retorna o componente final do nome da string fornecida:
 
 ```php
 use Illuminate\Support\Str;
@@ -2119,7 +2119,7 @@ $string = Str::of('/foo/bar/baz.jpg')->basename('.jpg');
 <a name="method-fluent-str-before"></a>
 #### `before` {.collection-method}
 
-O método `before` retorna tudo o que vem antes do valor fornecido em uma string:
+O método `before` retorna tudo o que existe antes de um determinado valor em uma string:
 
 ```php
 use Illuminate\Support\Str;
@@ -2256,7 +2256,7 @@ $url = Str::of('http://laravel.com')->chopEnd(['.com', '.io']);
 <a name="method-fluent-str-contains"></a>
 #### `contains` {.collection-method}
 
-O método `contains` determina se a string fornecida contém o valor fornecido. Por padrão, este método é sensível a maiúsculas e minúsculas:
+O método `contains` determina se a string contém o valor informado. Por padrão, este método é sensível a maiúsculas e minúsculas:
 
 ```php
 use Illuminate\Support\Str;
@@ -2521,7 +2521,7 @@ $excerpt = Str::of('This is my name')->excerpt('my', [
 // '...is my na...'
 ```
 
-A opção `radius`, cujo padrão é `100`, permite definir o número de caracteres que devem aparecer em cada lado da string truncada.
+A opção `radius`, cujo valor padrão é `100`, permite definir o número de caracteres que devem aparecer em cada lado da string truncada.
 
 Além disso, você pode usar a opção `omission` para alterar a string que será adicionada no início e no final da string truncada:
 
@@ -2582,7 +2582,7 @@ $decoded = Str::of('TGFyYXZlbA==')->fromBase64();
 <a name="method-fluent-str-hash"></a>
 #### `hash` {.collection-method}
 
-O método `hash` aplica hash na string usando o [algoritmo](https://www.php.net/manual/en/function.hash-algos.php) fornecido:
+O método `hash` gera o hash da string usando o [algoritmo](https://www.php.net/manual/en/function.hash-algos.php) fornecido:
 
 ```php
 use Illuminate\Support\Str;
@@ -2834,7 +2834,7 @@ $result = Str::of('Taylor')->isUuid();
 // false
 ```
 
-Você também pode validar se o UUID fornecido corresponde a uma especificação de UUID por versão (1, 3, 4, 5, 6, 7 ou 8):
+Você também pode validar se o UUID fornecido corresponde à especificação de uma versão do UUID (1, 3, 4, 5, 6, 7 ou 8):
 
 ```php
 use Illuminate\Support\Str;
@@ -2976,7 +2976,7 @@ $string = Str::of('taylor@example.com')->mask('*', 3);
 // tay***************
 ```
 
-Se necessário, você pode fornecer números negativos como segundo ou terceiro argumento ao método `mask`, o que instruirá o método a começar a mascarar a partir da distância fornecida em relação ao final da string:
+Se necessário, você pode fornecer números negativos como segundo ou terceiro argumento ao método `mask`, o que instruirá o método a começar a mascarar a partir da distância informada, contada do final da string:
 
 ```php
 $string = Str::of('taylor@example.com')->mask('*', -15, 3);
@@ -3018,7 +3018,7 @@ $result = Str::of('bar foo bar')->matchAll('/bar/');
 // collect(['bar', 'bar'])
 ```
 
-Se você especificar um grupo de correspondência dentro da expressão, o Laravel retornará uma coleção das correspondências do primeiro grupo correspondente:
+Se você especificar um grupo de correspondência dentro da expressão, o Laravel retornará uma coleção com as correspondências do primeiro grupo correspondente:
 
 ```php
 use Illuminate\Support\Str;
@@ -3064,7 +3064,7 @@ $padded = Str::of('Laravel')->newLine()->append('Framework');
 <a name="method-fluent-str-padboth"></a>
 #### `padBoth` {.collection-method}
 
-O método `padBoth` envolve a função `str_pad` do PHP, preenchendo os dois lados de uma string com outra string até que a string final atinja o comprimento desejado:
+O método `padBoth` encapsula a função `str_pad` do PHP, preenchendo os dois lados de uma string com outra string até que a string final atinja o comprimento desejado:
 
 ```php
 use Illuminate\Support\Str;
@@ -3081,7 +3081,7 @@ $padded = Str::of('James')->padBoth(10);
 <a name="method-fluent-str-padleft"></a>
 #### `padLeft` {.collection-method}
 
-O método `padLeft` envolve a função `str_pad` do PHP, preenchendo o lado esquerdo de uma string com outra string até que a string final atinja o comprimento desejado:
+O método `padLeft` encapsula a função `str_pad` do PHP, preenchendo o lado esquerdo de uma string com outra string até que a string final atinja o comprimento desejado:
 
 ```php
 use Illuminate\Support\Str;
@@ -3098,7 +3098,7 @@ $padded = Str::of('James')->padLeft(10);
 <a name="method-fluent-str-padright"></a>
 #### `padRight` {.collection-method}
 
-O método `padRight` envolve a função `str_pad` do PHP, preenchendo o lado direito de uma string com outra string até que a string final atinja o comprimento desejado:
+O método `padRight` encapsula a função `str_pad` do PHP, preenchendo o lado direito de uma string com outra string até que a string final atinja o comprimento desejado:
 
 ```php
 use Illuminate\Support\Str;
@@ -3135,7 +3135,7 @@ $closure = Str::of('foo')->pipe(function (Stringable $str) {
 <a name="method-fluent-str-counted"></a>
 #### `counted` {.collection-method}
 
-O método `counted` converte uma string de palavra no singular para sua forma no singular ou plural com base na contagem fornecida e prefixa o resultado com a contagem formatada:
+O método `counted` converte uma palavra no singular para sua forma no singular ou plural com base na contagem fornecida e prefixa o resultado com a contagem formatada:
 
 ```php
 use Illuminate\Support\Str;
@@ -3152,7 +3152,7 @@ $label = Str::of('order')->counted(1000);
 <a name="method-fluent-str-plural"></a>
 #### `plural` {.collection-method}
 
-O método `plural` converte uma string de palavra no singular para sua forma plural. Esta função suporta [qualquer um dos idiomas suportados pelo pluralizador do Laravel](/docs/{{version}}/localization#pluralization-language):
+O método `plural` converte uma string com uma única palavra no singular para sua forma plural. Esta função suporta [qualquer um dos idiomas suportados pelo pluralizador do Laravel](/docs/{{version}}/localization#pluralization-language):
 
 ```php
 use Illuminate\Support\Str;
@@ -3251,7 +3251,7 @@ $repeated = Str::of('a')->repeat(5);
 <a name="method-fluent-str-replace"></a>
 #### `replace` {.collection-method}
 
-O método `replace` substitui uma string fornecida dentro da string:
+O método `replace` substitui uma determinada string dentro da string:
 
 ```php
 use Illuminate\Support\Str;
@@ -3272,7 +3272,7 @@ $replaced = Str::of('macOS 13.x')->replace(
 <a name="method-fluent-str-replace-array"></a>
 #### `replaceArray` {.collection-method}
 
-O método `replaceArray` substitui um valor fornecido na string sequencialmente usando um array:
+O método `replaceArray` substitui sequencialmente na string as ocorrências do valor fornecido, usando um array:
 
 ```php
 use Illuminate\Support\Str;
@@ -3372,7 +3372,7 @@ $replaced = Str::of('Hello World')->replaceEnd('Hello', 'Laravel');
 <a name="method-fluent-str-scan"></a>
 #### `scan` {.collection-method}
 
-O método `scan` analisa a entrada de uma string em uma coleção de acordo com um formato suportado pela [`sscanf` PHP function](https://www.php.net/manual/en/function.sscanf.php):
+O método `scan` analisa uma string e a converte em uma coleção de acordo com um formato suportado pela [função `sscanf` do PHP](https://www.php.net/manual/en/function.sscanf.php):
 
 ```php
 use Illuminate\Support\Str;
@@ -3681,7 +3681,7 @@ $email = Str::of('ⓣⓔⓢⓣ@ⓛⓐⓡⓐⓥⓔⓛ.ⓒⓞⓜ')->transliterate(
 <a name="method-fluent-str-trim"></a>
 #### `trim` {.collection-method}
 
-O método `trim` remove os espaços em branco da string fornecida. Diferentemente da função nativa `trim` do PHP, o método `trim` do Laravel também remove caracteres de espaço em branco Unicode:
+O método `trim` apara a string fornecida. Diferentemente da função nativa `trim` do PHP, o método `trim` do Laravel também remove caracteres de espaço em branco Unicode:
 
 ```php
 use Illuminate\Support\Str;
@@ -3698,7 +3698,7 @@ $string = Str::of('/Laravel/')->trim('/');
 <a name="method-fluent-str-ltrim"></a>
 #### `ltrim` {.collection-method}
 
-O método `ltrim` remove os espaços em branco do lado esquerdo da string. Diferentemente da função nativa `ltrim` do PHP, o método `ltrim` do Laravel também remove caracteres de espaço em branco Unicode:
+O método `ltrim` apara o lado esquerdo da string. Diferentemente da função nativa `ltrim` do PHP, o método `ltrim` do Laravel também remove caracteres de espaço em branco Unicode:
 
 ```php
 use Illuminate\Support\Str;
@@ -3715,7 +3715,7 @@ $string = Str::of('/Laravel/')->ltrim('/');
 <a name="method-fluent-str-rtrim"></a>
 #### `rtrim` {.collection-method}
 
-O método `rtrim` remove os espaços em branco do lado direito da string fornecida. Diferentemente da função nativa `rtrim` do PHP, o método `rtrim` do Laravel também remove caracteres de espaço em branco Unicode:
+O método `rtrim` apara o lado direito da string fornecida. Diferentemente da função nativa `rtrim` do PHP, o método `rtrim` do Laravel também remove caracteres de espaço em branco Unicode:
 
 ```php
 use Illuminate\Support\Str;
@@ -3758,7 +3758,7 @@ $string = Str::of('Foo Bar')->ucsplit();
 <a name="method-fluent-str-ucwords"></a>
 #### `ucwords` {.collection-method}
 
-O método `ucwords` converte o primeiro caractere de cada palavra na string fornecida para maiúscula:
+O método `ucwords` converte para maiúscula o primeiro caractere de cada palavra da string fornecida:
 
 ```php
 use Illuminate\Support\Str;
@@ -3771,7 +3771,7 @@ $string = Str::of('laravel framework')->ucwords();
 <a name="method-fluent-str-unwrap"></a>
 #### `unwrap` {.collection-method}
 
-O método `unwrap` remove as strings especificadas do início e do final de uma string fornecida:
+O método `unwrap` remove as strings especificadas do início e do final de uma determinada string:
 
 ```php
 use Illuminate\Support\Str;

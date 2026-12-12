@@ -159,7 +159,7 @@ $user = $users->findOrFail(1);
 <a name="method-fresh"></a>
 #### `fresh($with = [])` {.collection-method}
 
-O método `fresh` recupera uma nova instância de cada modelo na coleção a partir do banco de dados. Além disso, quaisquer relacionamentos especificados serão carregados de forma eager:
+O método `fresh` recupera uma nova instância de cada modelo na coleção a partir do banco de dados. Além disso, quaisquer relacionamentos especificados serão carregados antecipadamente:
 
 ```php
 $users = $users->fresh();
@@ -181,7 +181,7 @@ $users = $users->intersect(User::whereIn('id', [1, 2, 3])->get());
 <a name="method-load"></a>
 #### `load($relations)` {.collection-method}
 
-O método `load` carrega de forma eager os relacionamentos fornecidos para todos os modelos na coleção:
+O método `load` carrega antecipadamente os relacionamentos fornecidos para todos os modelos na coleção:
 
 ```php
 $users->load(['comments', 'posts']);
@@ -194,7 +194,7 @@ $users->load(['comments', 'posts' => fn ($query) => $query->where('active', 1)])
 <a name="method-loadMissing"></a>
 #### `loadMissing($relations)` {.collection-method}
 
-O método `loadMissing` carrega de forma eager os relacionamentos fornecidos para todos os modelos na coleção se os relacionamentos ainda não estiverem carregados:
+O método `loadMissing` carrega antecipadamente os relacionamentos fornecidos para todos os modelos na coleção se os relacionamentos ainda não estiverem carregados:
 
 ```php
 $users->loadMissing(['comments', 'posts']);
@@ -303,7 +303,7 @@ $users = $users->setHidden(['email', 'password', 'remember_token']);
 <a name="method-toquery"></a>
 #### `toQuery()` {.collection-method}
 
-O método `toQuery` retorna uma instância do query builder do Eloquent contendo uma restrição `whereIn` sobre as chaves primárias do modelo da coleção:
+O método `toQuery` retorna uma instância do construtor de consultas do Eloquent contendo uma restrição `whereIn` sobre as chaves primárias do modelo da coleção:
 
 ```php
 use App\Models\User;
@@ -318,7 +318,7 @@ $users->toQuery()->update([
 <a name="method-unique"></a>
 #### `unique($key = null, $strict = false)` {.collection-method}
 
-O método `unique` retorna todos os modelos únicos na coleção. Quaisquer modelos que possuam a mesma chave primária que outro modelo na coleção serão removidos:
+O método `unique` retorna todos os modelos únicos na coleção. Quaisquer modelos que possuam a mesma chave primária que a de outro modelo na coleção serão removidos:
 
 ```php
 $users = $users->unique();

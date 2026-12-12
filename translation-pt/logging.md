@@ -37,7 +37,7 @@ Por padrão, o Laravel usará o canal `stack` ao registrar mensagens. O canal `s
 <a name="available-channel-drivers"></a>
 ### Drivers de Canal Disponíveis
 
-Cada canal de log é alimentado por um "driver". O driver determina como e onde a mensagem de log é realmente registrada. Os drivers de canal de log a seguir estão disponíveis em toda aplicação Laravel. A entrada da maioria desses drivers já está presente no arquivo de configuração `config/logging.php` da sua aplicação, então não deixe de revisar esse arquivo para se familiarizar com o conteúdo dele:
+Cada canal de log é alimentado por um "driver". O driver determina como e onde a mensagem de log é realmente registrada. Os drivers de canal de log a seguir estão disponíveis em todas as aplicações Laravel. A entrada da maioria desses drivers já está presente no arquivo de configuração `config/logging.php` da sua aplicação, então não deixe de revisar esse arquivo para se familiarizar com o conteúdo dele:
 
 <div class="overflow-auto">
 

@@ -31,7 +31,7 @@ Acessores, mutadores e a conversão de atributos permitem transformar os valores
 <a name="defining-an-accessor"></a>
 ### Definindo um Acessor
 
-Um acessor transforma o valor de um atributo do Eloquent quando ele é acessado. Para definir um acessor, crie um método protegido no seu modelo para representar o atributo acessível. Quando aplicável, o nome desse método deve corresponder à representação em "camel case" do atributo do modelo subjacente verdadeiro / da coluna do banco de dados.
+Um acessor transforma o valor de um atributo do Eloquent quando ele é acessado. Para definir um acessor, crie um método protegido no seu modelo para representar o atributo acessível. Quando aplicável, o nome desse método deve corresponder à representação em "camel case" do atributo real do modelo subjacente / da coluna do banco de dados.
 
 Neste exemplo, definiremos um acessor para o atributo `first_name`. O acessor será chamado automaticamente pelo Eloquent ao tentar recuperar o valor do atributo `first_name`. Todos os métodos de acessor / mutador de atributos devem declarar um type-hint de retorno de `Illuminate\Database\Eloquent\Casts\Attribute`:
 
@@ -111,7 +111,7 @@ $user->address->lineTwo = 'Updated Address Line 2 Value';
 $user->save();
 ```
 
-No entanto, às vezes você pode querer ativar o cache para valores primitivos como strings e booleanos, principalmente se eles forem intensivos em termos de computação. Para isso, você pode invocar o método `shouldCache` ao definir o seu acessor:
+No entanto, às vezes você pode querer ativar o cache para valores primitivos como strings e booleanos, principalmente se exigirem muito processamento. Para isso, você pode invocar o método `shouldCache` ao definir o seu acessor:
 
 ```php
 protected function hash(): Attribute
@@ -167,7 +167,7 @@ class User extends Model
 }
 ```
 
-O closure do mutador receberá o valor que está sendo definido no atributo, permitindo que você manipule esse valor e retorne o valor manipulado. Para usar o nosso mutador, basta definir o atributo `first_name` em um modelo Eloquent:
+O closure do mutador receberá o valor que está sendo definido para o atributo, permitindo que você manipule esse valor e retorne o valor manipulado. Para usar o nosso mutador, basta definir o atributo `first_name` em um modelo Eloquent:
 
 ```php
 use App\Models\User;
@@ -177,7 +177,7 @@ $user = User::find(1);
 $user->first_name = 'Sally';
 ```
 
-Neste exemplo, o callback `set` será chamado com o valor `Sally`. O mutador aplicará então a função `strtolower` ao nome e definirá o valor resultante no array interno `$attributes` do modelo.
+Neste exemplo, o callback `set` será chamado com o valor `Sally`. O mutador aplicará então a função `strtolower` ao nome e atribuirá o valor resultante ao array interno `$attributes` do modelo.
 
 <a name="mutating-multiple-attributes"></a>
 #### Mutando Vários Atributos
@@ -392,7 +392,7 @@ protected function casts(): array
 <a name="array-object-and-collection-casting"></a>
 #### Conversão para ArrayObject e Collection
 
-Embora a conversão `array` padrão seja suficiente para muitas aplicações, ela tem algumas desvantagens. Como a conversão `array` retorna um tipo primitivo, não é possível mutar um offset do array diretamente. Por exemplo, o código a seguir acionará um erro do PHP:
+Embora a conversão `array` padrão seja suficiente para muitas aplicações, ela tem algumas desvantagens. Como a conversão `array` retorna um tipo primitivo, não é possível modificar um offset do array diretamente. Por exemplo, o código a seguir acionará um erro do PHP:
 
 ```php
 $user = User::find(1);
@@ -400,7 +400,7 @@ $user = User::find(1);
 $user->options['key'] = $value;
 ```
 
-Para resolver isso, o Laravel oferece uma conversão `AsArrayObject` que converte o seu atributo JSON em uma classe [ArrayObject](https://www.php.net/manual/en/class.arrayobject.php). Esse recurso é implementado usando a implementação de [conversão personalizada](#custom-casts) do Laravel, que permite ao Laravel armazenar em cache e transformar inteligentemente o objeto mutado, de modo que offsets individuais possam ser modificados sem acionar um erro do PHP. Para usar a conversão `AsArrayObject`, basta atribuí-la a um atributo:
+Para resolver isso, o Laravel oferece uma conversão `AsArrayObject` que converte o seu atributo JSON em uma classe [ArrayObject](https://www.php.net/manual/en/class.arrayobject.php). Esse recurso é implementado com base na [conversão personalizada](#custom-casts) do Laravel, que permite ao Laravel armazenar em cache e transformar o objeto mutado de forma inteligente, de modo que offsets individuais possam ser modificados sem acionar um erro do PHP. Para usar a conversão `AsArrayObject`, basta atribuí-la a um atributo:
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
@@ -555,7 +555,7 @@ class Option implements Arrayable, JsonSerializable
 <a name="vector-casting"></a>
 ### Conversão de Vetores
 
-Você pode usar a classe de conversão `Illuminate\Database\Eloquent\Casts\AsVector` para converter uma coluna de vetor do banco de dados de e para um array PHP:
+Você pode usar a classe de conversão `Illuminate\Database\Eloquent\Casts\AsVector` para converter uma coluna de vetor do banco de dados em um array PHP e vice-versa:
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsVector;
@@ -578,7 +578,7 @@ Ao definir o atributo, a conversão aceita um array PHP ou uma instância `Array
 <a name="binary-casting"></a>
 ### Conversão Binária
 
-Se o seu modelo Eloquent tiver uma coluna `uuid` ou `ulid` do tipo [binário](/docs/{{version}}/migrations#column-method-binary), além da coluna de ID com incremento automático do seu modelo, você pode usar a conversão `AsBinary` para converter automaticamente o valor de e para sua representação binária:
+Se o seu modelo Eloquent tiver uma coluna `uuid` ou `ulid` do tipo [binário](/docs/{{version}}/migrations#column-method-binary), além da coluna de ID com incremento automático do seu modelo, você pode usar a conversão `AsBinary` para converter automaticamente o valor para sua representação binária e vice-versa:
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsBinary;
@@ -597,7 +597,7 @@ protected function casts(): array
 }
 ```
 
-Uma vez definida a conversão no modelo, você pode definir o valor do atributo UUID / ULID como uma instância de objeto ou uma string. O Eloquent converterá automaticamente o valor para sua representação binária. Ao recuperar o valor do atributo, você sempre receberá um valor de string de texto simples:
+Uma vez definida a conversão no modelo, você pode definir o valor do atributo UUID / ULID como uma instância de objeto ou uma string. O Eloquent converterá automaticamente o valor para a sua representação binária. Ao recuperar o valor do atributo, você sempre receberá uma string em texto simples:
 
 ```php
 use Illuminate\Support\Str;
@@ -659,9 +659,9 @@ class Flight extends Model
 <a name="date-casting-and-timezones"></a>
 #### Conversão de Datas, Serialização e Fusos Horários
 
-Por padrão, as conversões `date` e `datetime` serializarão as datas em uma string de data ISO-8601 UTC (`YYYY-MM-DDTHH:MM:SS.uuuuuuZ`), independentemente do fuso horário especificado na opção de configuração `timezone` da sua aplicação. Recomendamos fortemente que você sempre use esse formato de serialização, bem como que armazene as datas da sua aplicação no fuso horário UTC, não alterando a opção de configuração `timezone` da sua aplicação do seu valor padrão `UTC`. Usar consistentemente o fuso horário UTC em toda a sua aplicação fornecerá o máximo nível de interoperabilidade com outras bibliotecas de manipulação de datas escritas em PHP e JavaScript.
+Por padrão, as conversões `date` e `datetime` serializarão as datas em uma string de data ISO-8601 UTC (`YYYY-MM-DDTHH:MM:SS.uuuuuuZ`), independentemente do fuso horário especificado na opção de configuração `timezone` da sua aplicação. Recomendamos fortemente que você sempre use esse formato de serialização, assim como armazenar as datas da sua aplicação no fuso horário UTC, sem alterar a opção de configuração `timezone` da sua aplicação em relação ao seu valor padrão `UTC`. Usar consistentemente o fuso horário UTC em toda a sua aplicação fornecerá o máximo nível de interoperabilidade com outras bibliotecas de manipulação de datas escritas em PHP e JavaScript.
 
-Se um formato personalizado for aplicado à conversão `date` ou `datetime`, como `datetime:Y-m-d H:i:s`, o fuso horário interno da instância Carbon será usado durante a serialização da data. Normalmente, esse será o fuso horário especificado na opção de configuração `timezone` da sua aplicação. No entanto, é importante observar que colunas `timestamp`, como `created_at` e `updated_at`, estão isentas desse comportamento e são sempre formatadas em UTC, independentemente da configuração de fuso horário da aplicação.
+Se um formato personalizado for aplicado à conversão `date` ou `datetime`, como `datetime:Y-m-d H:i:s`, o fuso horário interno da instância Carbon será usado durante a serialização da data. Normalmente, esse será o fuso horário especificado na opção de configuração `timezone` da sua aplicação. No entanto, é importante observar que colunas `timestamp`, como `created_at` e `updated_at`, não seguem esse comportamento e são sempre formatadas em UTC, independentemente da configuração de fuso horário da aplicação.
 
 <a name="enum-casting"></a>
 ### Conversão de Enums
@@ -684,7 +684,7 @@ protected function casts(): array
 }
 ```
 
-Uma vez definida a conversão no seu modelo, o atributo especificado será convertido automaticamente de e para um enum quando você interagir com o atributo:
+Uma vez definida a conversão no seu modelo, o atributo especificado será automaticamente convertido para um enum e vice-versa quando você interagir com ele:
 
 ```php
 if ($server->status == ServerStatus::Provisioned) {
@@ -765,7 +765,7 @@ O Laravel tem uma variedade de tipos de conversão integrados e úteis; no entan
 php artisan make:cast AsJson
 ```
 
-Todas as classes de conversão personalizada implementam a interface `CastsAttributes`. As classes que implementam essa interface devem definir um método `get` e um método `set`. O método `get` é responsável por transformar um valor bruto do banco de dados em um valor convertido, enquanto o método `set` deve transformar um valor convertido em um valor bruto que possa ser armazenado no banco de dados. Como exemplo, reimplementaremos o tipo de conversão `json` integrado como um tipo de conversão personalizado:
+Todas as classes de conversão personalizadas implementam a interface `CastsAttributes`. As classes que implementam essa interface devem definir um método `get` e um método `set`. O método `get` é responsável por transformar um valor bruto do banco de dados em um valor convertido, enquanto o método `set` deve transformar um valor convertido em um valor bruto que possa ser armazenado no banco de dados. Como exemplo, reimplementaremos o tipo de conversão `json` integrado como um tipo de conversão personalizado:
 
 ```php
 <?php
@@ -914,7 +914,7 @@ $user->save();
 
 Quando atributos que são convertidos para objetos de valor são resolvidos, eles são armazenados em cache pelo Eloquent. Portanto, a mesma instância de objeto será retornada se o atributo for acessado novamente.
 
-Se você quiser desativar o comportamento de cache de objetos das classes de conversão personalizada, você pode declarar uma propriedade pública `withoutObjectCaching` na sua classe de conversão personalizada:
+Se você quiser desativar o comportamento de cache de objetos das classes de conversão personalizadas, você pode declarar uma propriedade pública `withoutObjectCaching` na sua classe de conversão personalizada:
 
 ```php
 class AsAddress implements CastsAttributes
@@ -930,7 +930,7 @@ class AsAddress implements CastsAttributes
 
 Ao converter um modelo Eloquent em um array ou JSON usando os métodos `toArray` e `toJson`, seus objetos de valor de conversão personalizada normalmente também serão serializados, desde que implementem as interfaces `Illuminate\Contracts\Support\Arrayable` e `JsonSerializable`. No entanto, ao usar objetos de valor fornecidos por bibliotecas de terceiros, você pode não ter a capacidade de adicionar essas interfaces ao objeto.
 
-Portanto, você pode especificar que sua classe de conversão personalizada será responsável por serializar o objeto de valor. Para isso, sua classe de conversão personalizada deve implementar a interface `Illuminate\Contracts\Database\Eloquent\SerializesCastableAttributes`. Essa interface afirma que sua classe deve conter um método `serialize` que deve retornar a forma serializada do seu objeto de valor:
+Portanto, você pode especificar que sua classe de conversão personalizada será responsável por serializar o objeto de valor. Para isso, sua classe de conversão personalizada deve implementar a interface `Illuminate\Contracts\Database\Eloquent\SerializesCastableAttributes`. Essa interface determina que sua classe deve conter um método `serialize` que deve retornar a forma serializada do seu objeto de valor:
 
 ```php
 /**
@@ -1020,7 +1020,7 @@ protected function casts(): array
 
 Se você quiser definir como dois valores convertidos devem ser comparados para determinar se foram alterados, sua classe de conversão personalizada pode implementar a interface `Illuminate\Contracts\Database\Eloquent\ComparesCastableAttributes`. Isso permite que você tenha controle granular sobre quais valores o Eloquent considera alterados e, portanto, salva no banco de dados quando um modelo é atualizado.
 
-Essa interface afirma que sua classe deve conter um método `compare` que deve retornar `true` se os valores fornecidos forem considerados iguais:
+Essa interface determina que sua classe deve conter um método `compare` que deve retornar `true` se os valores fornecidos forem considerados iguais:
 
 ```php
 /**
@@ -1045,7 +1045,7 @@ public function compare(
 <a name="castables"></a>
 ### Castables
 
-Você pode querer permitir que os objetos de valor da sua aplicação definam suas próprias classes de conversão personalizada. Em vez de anexar a classe de conversão personalizada ao seu modelo, você pode, alternativamente, anexar uma classe de objeto de valor que implementa a interface `Illuminate\Contracts\Database\Eloquent\Castable`:
+Você pode querer permitir que os objetos de valor da sua aplicação definam suas próprias classes de conversão personalizadas. Em vez de anexar a classe de conversão personalizada ao seu modelo, você pode, alternativamente, anexar uma classe de objeto de valor que implementa a interface `Illuminate\Contracts\Database\Eloquent\Castable`:
 
 ```php
 use App\ValueObjects\Address;
@@ -1058,7 +1058,7 @@ protected function casts(): array
 }
 ```
 
-Objetos que implementam a interface `Castable` devem definir um método `castUsing` que retorna o nome da classe do conversor personalizado responsável por converter de e para a classe `Castable`:
+Objetos que implementam a interface `Castable` devem definir um método `castUsing` que retorna o nome da classe de conversão personalizada responsável por converter de e para a classe `Castable`:
 
 ```php
 <?php

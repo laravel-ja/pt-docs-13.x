@@ -1,4 +1,4 @@
-# URL Generation
+# Geração de URLs
 
 - [Introdução](#introduction)
 - [O Básico](#the-basics)
@@ -13,7 +13,7 @@
 <a name="introduction"></a>
 ## Introdução
 
-O Laravel oferece vários auxiliares para ajudá-lo a gerar URLs para a sua aplicação. Esses auxiliares são principalmente úteis ao construir links em seus templates e respostas de API, ou ao gerar respostas de redirecionamento para outra parte da sua aplicação.
+O Laravel oferece várias funções auxiliares para ajudá-lo a gerar URLs para a sua aplicação. Essas funções auxiliares são principalmente úteis ao construir links em seus templates e respostas de API, ou ao gerar respostas de redirecionamento para outra parte da sua aplicação.
 
 <a name="the-basics"></a>
 ## O Básico
@@ -21,7 +21,7 @@ O Laravel oferece vários auxiliares para ajudá-lo a gerar URLs para a sua apli
 <a name="generating-urls"></a>
 ### Gerando URLs
 
-O auxiliar `url` pode ser usado para gerar URLs arbitrárias para a sua aplicação. A URL gerada usará automaticamente o esquema (HTTP ou HTTPS) e o host da requisição atual que está sendo tratada pela aplicação:
+A função auxiliar `url` pode ser usada para gerar URLs arbitrárias para a sua aplicação. A URL gerada usará automaticamente o esquema (HTTP ou HTTPS) e o host da requisição atual que está sendo tratada pela aplicação:
 
 ```php
 $post = App\Models\Post::find(1);
@@ -66,7 +66,7 @@ echo urldecode($url);
 <a name="accessing-the-current-url"></a>
 ### Acessando a URL Atual
 
-Se nenhum caminho for fornecido ao auxiliar `url`, uma instância de `Illuminate\Routing\UrlGenerator` será retornada, permitindo que você acesse informações sobre a URL atual:
+Se nenhum caminho for fornecido à função auxiliar `url`, uma instância de `Illuminate\Routing\UrlGenerator` será retornada, permitindo que você acesse informações sobre a URL atual:
 
 ```php
 // Get the current URL without the query string...
@@ -109,7 +109,7 @@ Route::post('/users', function (Request $request) {
 });
 ```
 
-Também é possível recuperar o nome da rota da URL visitada anteriormente pela sessão:
+Também é possível recuperar, pela sessão, o nome da rota da URL visitada anteriormente:
 
 ```php
 $previousRoute = $request->session()->previousRoute();
@@ -157,7 +157,7 @@ echo route('post.show', ['post' => 1, 'search' => 'rocket']);
 <a name="eloquent-models"></a>
 #### Modelos Eloquent
 
-Você frequentemente gerará URLs usando a chave da rota (normalmente a chave primária) de [modelos Eloquent](/docs/{{version}}/eloquent). Por esse motivo, você pode passar modelos Eloquent como valores de parâmetros. O auxiliar `route` extrairá automaticamente a chave de rota do modelo:
+Você frequentemente gerará URLs usando a chave da rota (normalmente a chave primária) de [modelos Eloquent](/docs/{{version}}/eloquent). Por esse motivo, você pode passar modelos Eloquent como valores de parâmetros. A função auxiliar `route` extrairá automaticamente a chave da rota do modelo:
 
 ```php
 echo route('post.show', ['post' => $post]);
@@ -182,7 +182,7 @@ Você pode excluir o domínio do hash da URL assinada fornecendo o argumento `ab
 return URL::signedRoute('unsubscribe', ['user' => 1], absolute: false);
 ```
 
-Se você quiser gerar uma URL de rota assinada temporária que expira após um período especificado, você pode usar o método `temporarySignedRoute`. Quando o Laravel valida uma URL de rota assinada temporária, ele garantirá que o registro de data e hora de expiração codificado na URL assinada não tenha transcorrido:
+Se você quiser gerar uma URL assinada temporária para uma rota que expira após um período determinado, você pode usar o método `temporarySignedRoute`. Quando o Laravel valida uma URL assinada temporária de rota, ele garantirá que o timestamp de expiração codificado na URL assinada ainda não tenha passado:
 
 ```php
 use Illuminate\Support\Facades\URL;
@@ -195,7 +195,7 @@ return URL::temporarySignedRoute(
 <a name="validating-signed-route-requests"></a>
 #### Validando Requisições de Rotas Assinadas
 
-Para verificar se uma requisição recebida tem uma assinatura válida, você deve chamar o método `hasValidSignature` na instância recebida de `Illuminate\Http\Request`:
+Para verificar se uma requisição recebida tem uma assinatura válida, você deve chamar o método `hasValidSignature` na instância `Illuminate\Http\Request` recebida:
 
 ```php
 use Illuminate\Http\Request;
@@ -239,7 +239,7 @@ Route::post('/unsubscribe/{user}', function (Request $request) {
 <a name="responding-to-invalid-signed-routes"></a>
 #### Respondendo a Rotas Assinadas Inválidas
 
-Quando alguém visita uma URL assinada que expirou, receberá uma página de erro genérica para o código de status HTTP `403`. No entanto, você pode personalizar esse comportamento definindo um fechamento "render" personalizado para a exceção `InvalidSignatureException` no arquivo `bootstrap/app.php` da sua aplicação:
+Quando alguém visita uma URL assinada que expirou, receberá uma página de erro genérica para o código de status HTTP `403`. No entanto, você pode personalizar esse comportamento definindo uma closure "render" personalizada para a exceção `InvalidSignatureException` no arquivo `bootstrap/app.php` da sua aplicação:
 
 ```php
 use Illuminate\Routing\Exceptions\InvalidSignatureException;
@@ -254,7 +254,7 @@ use Illuminate\Routing\Exceptions\InvalidSignatureException;
 <a name="urls-for-controller-actions"></a>
 ## URLs para Ações do Controlador
 
-A função `action` gera uma URL para a ação do controlador dada:
+A função `action` gera uma URL para a ação de controlador informada:
 
 ```php
 use App\Http\Controllers\HomeController;
@@ -298,7 +298,7 @@ $uri = $request->uri();
 $uri = $request->session()->previousUri();
 ```
 
-Depois de ter uma instância de URI, você pode modificá-la fluentemente:
+Depois de ter uma instância de URI, você pode modificá-la de forma fluente:
 
 ```php
 $uri = Uri::of('https://example.com')
@@ -323,7 +323,7 @@ Route::get('/{locale}/posts', function () {
 })->name('post.index');
 ```
 
-É trabalhoso sempre passar o `locale` toda vez que você chama o auxiliar `route`. Portanto, você pode usar o método `URL::defaults` para definir um valor padrão para esse parâmetro que será sempre aplicado durante a requisição atual. Você pode querer chamar esse método a partir de um [middleware de rota](/docs/{{version}}/middleware#assigning-middleware-to-routes) para ter acesso à requisição atual:
+É trabalhoso passar o `locale` toda vez que você chama a função auxiliar `route`. Portanto, você pode usar o método `URL::defaults` para definir um valor padrão para esse parâmetro que será sempre aplicado durante a requisição atual. Você pode querer chamar esse método a partir de um [middleware de rota](/docs/{{version}}/middleware#assigning-middleware-to-routes) para ter acesso à requisição atual:
 
 ```php
 <?php
@@ -356,7 +356,7 @@ Depois que o valor padrão do parâmetro `locale` for definido, você não preci
 <a name="url-defaults-middleware-priority"></a>
 #### Valores Padrão de URL e Prioridade do Middleware
 
-Definir valores padrão de URL pode interferir no tratamento do Laravel dos bindings de modelo implícitos. Portanto, você deve [priorizar seu middleware](/docs/{{version}}/middleware#sorting-middleware) que define valores padrão de URL para ser executado antes do próprio middleware `SubstituteBindings` do Laravel. Você pode fazer isso usando o método `priority` do middleware no arquivo `bootstrap/app.php` da sua aplicação:
+Definir valores padrão de URL pode interferir no tratamento de bindings implícitos de modelo pelo Laravel. Portanto, você deve [priorizar seu middleware](/docs/{{version}}/middleware#sorting-middleware) que define valores padrão de URL, para que ele seja executado antes do próprio middleware `SubstituteBindings` do Laravel. Você pode fazer isso usando o método `priority` do middleware no arquivo `bootstrap/app.php` da sua aplicação:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {

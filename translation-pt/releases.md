@@ -7,7 +7,7 @@
 <a name="versioning-scheme"></a>
 ## Esquema de Versionamento
 
-O Laravel e seus outros pacotes first-party seguem o [Versionamento Semântico](https://semver.org). Os lançamentos principais do framework acontecem todos os anos (~1º trimestre), enquanto os lançamentos menores e de correções podem acontecer até todas as semanas. Lançamentos menores e de correções **nunca** devem conter alterações que quebram a compatibilidade.
+O Laravel e seus outros pacotes first-party seguem o [Versionamento Semântico](https://semver.org). As versões principais do framework são lançadas todos os anos (~1º trimestre), enquanto as versões menores e de correções podem ser lançadas semanalmente. Versões menores e de correções **nunca** devem conter alterações que quebram a compatibilidade.
 
 Ao referenciar o framework Laravel ou seus componentes a partir da sua aplicação ou pacote, você deve usar sempre uma restrição de versão como `^13.0`, já que os lançamentos principais do Laravel incluem alterações que quebram a compatibilidade. No entanto, nós nos esforçamos para garantir que você sempre possa atualizar para um novo lançamento principal em um dia ou menos.
 
@@ -48,7 +48,7 @@ Para todos os lançamentos do Laravel, correções de bugs são fornecidas por 1
 <a name="laravel-13"></a>
 ## Laravel 13
 
-O Laravel 13 mantém a cadência anual de lançamentos do Laravel, com foco em fluxos de trabalho nativos de IA, padrões mais robustos e APIs de desenvolvedor mais expressivas. Este lançamento inclui primitivas de IA first-party, recursos JSON:API, recursos de busca semântica / vetorial e melhorias incrementais em filas, cache e segurança.
+O Laravel 13 mantém a cadência anual de lançamentos do Laravel, com foco em fluxos de trabalho nativos de IA, padrões predefinidos mais robustos e APIs de desenvolvedor mais expressivas. Este lançamento inclui primitivas de IA first-party, recursos JSON:API, recursos de busca semântica / vetorial e melhorias incrementais em filas, cache e segurança.
 
 <a name="minimal-breaking-changes"></a>
 ### Alterações Incompatíveis Mínimas
@@ -69,7 +69,7 @@ O Laravel 13 apresenta o [Laravel AI SDK](https://laravel.com/ai) first-party, o
 
 Com o AI SDK, você pode construir recursos de IA independentes do provider, mantendo uma experiência de desenvolvedor consistente e nativa do Laravel.
 
-Por exemplo, um agente básico pode ser solicitado com uma única chamada:
+Por exemplo, um agente básico pode receber um prompt com uma única chamada:
 
 ```php
 use App\Ai\Agents\SalesCoach;
@@ -81,7 +81,7 @@ return (string) $response;
 
 O Laravel AI SDK também pode gerar imagens, áudio e embeddings:
 
-Para casos de uso de geração visual, o SDK oferece uma API limpa para criar imagens a partir de prompts em linguagem simples:
+Para casos de uso de geração visual, o SDK oferece uma API simples para criar imagens a partir de prompts em linguagem simples:
 
 ```php
 use Laravel\Ai\Image;
@@ -114,7 +114,7 @@ $embeddings = Str::of('Napa Valley has great wine.')->toEmbeddings();
 
 O Laravel agora inclui recursos [JSON:API](/docs/{{version}}/eloquent-resources#jsonapi-resources) first-party, tornando simples retornar respostas em conformidade com a especificação JSON:API.
 
-Os recursos JSON:API tratam da serialização de objetos de recurso, inclusão de relacionamentos, conjuntos de campos esparsos, links e cabeçalhos de resposta em conformidade com JSON:API.
+Os recursos JSON:API tratam da serialização de objetos de recurso, inclusão de relacionamentos, fieldsets esparsos, links e cabeçalhos de resposta em conformidade com JSON:API.
 
 <a name="request-forgery-protection"></a>
 ### Proteção contra Falsificação de Requisições
@@ -133,11 +133,11 @@ Queue::route(ProcessPodcast::class, connection: 'redis', queue: 'podcasts');
 <a name="php-attributes"></a>
 ### Atributos PHP Expandidos
 
-O Laravel 13 continua expandindo o suporte a atributos PHP first-party em todo o framework, tornando preocupações comuns de configuração e comportamento mais declarativas e colocadas junto às suas classes e métodos.
+O Laravel 13 continua expandindo o suporte a atributos PHP first-party em todo o framework, tornando aspectos comuns de configuração e comportamento mais declarativos e colocados junto às suas classes e métodos.
 
 Adições notáveis incluem atributos de controlador e de autorização como [`#[Middleware]`](/docs/{{version}}/controllers#controller-middleware) e [`#[Authorize]`](/docs/{{version}}/controllers#authorization-attributes), bem como controles de jobs orientados a filas como [`#[Tries]`](/docs/{{version}}/queues#max-job-attempts-and-timeout), [`#[Backoff]`](/docs/{{version}}/queues#dealing-with-failed-jobs), [`#[Timeout]`](/docs/{{version}}/queues#max-job-attempts-and-timeout) e [`#[FailOnTimeout]`](/docs/{{version}}/queues#failing-on-timeout).
 
-Por exemplo, middleware de controlador e verificações de políticas agora podem ser declarados diretamente em classes e métodos:
+Por exemplo, middleware de controlador e verificações de policy agora podem ser declarados diretamente em classes e métodos:
 
 ```php
 <?php
@@ -171,11 +171,11 @@ O Laravel agora inclui [`Cache::touch(...)`](/docs/{{version}}/cache), que permi
 <a name="semantic-search"></a>
 ### Busca Semântica / Vetorial
 
-O Laravel 13 aprofunda sua história de busca semântica com suporte nativo a consultas vetoriais, fluxos de trabalho de embeddings e APIs relacionadas documentadas em [busca](/docs/{{version}}/search#semantic-vector-search), [consultas](/docs/{{version}}/queries#vector-similarity-clauses) e o [AI SDK](/docs/{{version}}/ai-sdk#embeddings).
+O Laravel 13 aprofunda seus recursos de busca semântica com suporte nativo a consultas vetoriais, fluxos de trabalho de embeddings e APIs relacionadas documentadas em [busca](/docs/{{version}}/search#semantic-vector-search), [consultas](/docs/{{version}}/queries#vector-similarity-clauses) e o [AI SDK](/docs/{{version}}/ai-sdk#embeddings).
 
-Esses recursos tornam simples construir experiências de busca impulsionadas por IA usando PostgreSQL + `pgvector`, incluindo busca por similaridade em embeddings gerados diretamente a partir de strings.
+Esses recursos tornam simples construir experiências de busca potencializadas por IA usando PostgreSQL + `pgvector`, incluindo busca por similaridade em embeddings gerados diretamente a partir de strings.
 
-Por exemplo, você pode executar buscas de similaridade semântica diretamente a partir do query builder:
+Por exemplo, você pode executar buscas de similaridade semântica diretamente a partir do construtor de consultas:
 
 ```php
 $documents = DB::table('documents')

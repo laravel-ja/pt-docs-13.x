@@ -48,7 +48,7 @@ Como mencionado anteriormente, o Laravel Fortify é uma implementação de backe
 
 **Você não é obrigado a usar o Fortify para usar os recursos de autenticação do Laravel.** Você é sempre livre para interagir manualmente com os serviços de autenticação do Laravel seguindo a documentação disponível em [autenticação](/docs/{{version}}/authentication), [redefinição de senha](/docs/{{version}}/passwords) e [verificação de e-mail](/docs/{{version}}/verification).
 
-Se você é novo no Laravel, talvez queira explorar [nossos kits iniciais de aplicação](/docs/{{version}}/starter-kits). Os kits iniciais de aplicação do Laravel usam o Fortify internamente para fornecer a criação da estrutura de autenticação da sua aplicação, incluindo uma interface de usuário construída com [Tailwind CSS](https://tailwindcss.com). Isso permite que você estude e se familiarize com os recursos de autenticação do Laravel.
+Se você é novo no Laravel, talvez queira explorar [nossos kits iniciais de aplicação](/docs/{{version}}/starter-kits). Os kits iniciais de aplicação do Laravel usam o Fortify internamente para fornecer a estrutura de autenticação da sua aplicação, incluindo uma interface de usuário construída com [Tailwind CSS](https://tailwindcss.com). Isso permite que você estude e se familiarize com os recursos de autenticação do Laravel.
 
 O Laravel Fortify essencialmente pega as rotas e os controladores dos nossos kits iniciais de aplicação e os oferece como um pacote que não inclui uma interface de usuário. Isso permite que você ainda crie rapidamente a estrutura da implementação de backend da camada de autenticação da sua aplicação, sem ficar preso a opiniões particulares sobre o frontend.
 
@@ -125,7 +125,7 @@ Se você optar por desativar as views do Fortify e for implementar recursos de r
 <a name="authentication"></a>
 ## Autenticação
 
-Para começar, precisamos instruir o Fortify sobre como retornar a nossa view de "login". Lembre-se: o Fortify é uma biblioteca de autenticação headless. Se você gostaria de uma implementação de frontend dos recursos de autenticação do Laravel já concluída para você, você deve usar um [kit inicial de aplicação](/docs/{{version}}/starter-kits).
+Para começar, precisamos instruir o Fortify sobre como retornar a nossa view de "login". Lembre-se: o Fortify é uma biblioteca de autenticação headless. Se você quiser uma implementação de frontend dos recursos de autenticação do Laravel já concluída para você, você deve usar um [kit inicial de aplicação](/docs/{{version}}/starter-kits).
 
 Toda a lógica de renderização da view de autenticação pode ser personalizada usando os métodos apropriados disponíveis por meio da classe `Laravel\Fortify\Fortify`. Normalmente, você deve chamar esse método a partir do método `boot` da classe `App\Providers\FortifyServiceProvider` da sua aplicação. O Fortify cuidará de definir a rota `/login` que retorna essa view:
 
@@ -154,7 +154,7 @@ Se a requisição não for bem-sucedida, o usuário será redirecionado de volta
 <a name="customizing-user-authentication"></a>
 ### Personalizando a Autenticação de Usuário
 
-O Fortify recuperará e autenticará automaticamente o usuário com base nas credenciais fornecidas e no guard de autenticação configurado para a sua aplicação. No entanto, às vezes você pode desejar personalização completa sobre como as credenciais de login são autenticadas e como os usuários são recuperados. Felizmente, o Fortify permite que você faça isso facilmente usando o método `Fortify::authenticateUsing`.
+O Fortify recuperará e autenticará automaticamente o usuário com base nas credenciais fornecidas e no guard de autenticação configurado para a sua aplicação. No entanto, às vezes você pode desejar controle total sobre como as credenciais de login são autenticadas e como os usuários são recuperados. Felizmente, o Fortify permite que você faça isso facilmente usando o método `Fortify::authenticateUsing`.
 
 Esse método aceita uma closure que recebe a requisição HTTP recebida. A closure é responsável por validar as credenciais de login anexadas à requisição e retornar a instância de usuário associada. Se as credenciais forem inválidas ou nenhum usuário puder ser encontrado, `null` ou `false` deve ser retornado pela closure. Normalmente, esse método deve ser chamado a partir do método `boot` do seu `FortifyServiceProvider`:
 
@@ -190,7 +190,7 @@ Você pode personalizar o guard de autenticação usado pelo Fortify dentro do a
 <a name="customizing-the-authentication-pipeline"></a>
 ### Personalizando o Pipeline de Autenticação
 
-O Laravel Fortify autentica requisições de login por meio de um pipeline de classes invocáveis. Se você quiser, você pode definir um pipeline personalizado de classes pelas quais as requisições de login devem passar. Cada classe deve ter um método `__invoke` que recebe a instância recebida de `Illuminate\Http\Request` e, assim como [middleware](/docs/{{version}}/middleware), uma variável `$next` que é invocada para passar a requisição para a próxima classe no pipeline.
+O Laravel Fortify autentica requisições de login por meio de um pipeline de classes invocáveis. Se você quiser, você pode definir um pipeline personalizado de classes pelas quais as requisições de login devem passar. Cada classe deve ter um método `__invoke` que recebe a instância de `Illuminate\Http\Request` e, assim como [middleware](/docs/{{version}}/middleware), uma variável `$next` que é invocada para passar a requisição para a próxima classe no pipeline.
 
 Para definir o seu pipeline personalizado, você pode usar o método `Fortify::authenticateThrough`. Esse método aceita uma closure que deve retornar o array de classes pelas quais a requisição de login deve passar. Normalmente, esse método deve ser chamado a partir do método `boot` da classe `App\Providers\FortifyServiceProvider` da sua aplicação.
 
@@ -219,7 +219,7 @@ Fortify::authenticateThrough(function (Request $request) {
 
 #### Limitação de Taxa de Autenticação
 
-Por padrão, o Fortify limitará a taxa das tentativas de autenticação usando o middleware `EnsureLoginIsNotThrottled`. Esse middleware limita a taxa das tentativas exclusivas para uma combinação de nome de usuário e endereço IP.
+Por padrão, o Fortify limitará a taxa das tentativas de autenticação usando o middleware `EnsureLoginIsNotThrottled`. Esse middleware limita a taxa de tentativas exclusivas por combinação de nome de usuário e endereço IP.
 
 Algumas aplicações podem exigir uma abordagem diferente para limitar a taxa das tentativas de autenticação, como limitar a taxa apenas pelo endereço IP. Portanto, o Fortify permite que você especifique o seu próprio [limitador de taxa](/docs/{{version}}/routing#rate-limiting) por meio da opção de configuração `fortify.limiters.login`.
 
@@ -306,7 +306,7 @@ Se você estiver construindo um frontend com JavaScript, você pode fazer uma re
 <a name="confirming-two-factor-authentication"></a>
 #### Confirmando a Autenticação de Dois Fatores
 
-Além de exibir o código QR de autenticação de dois fatores do usuário, você deve fornecer uma entrada de texto onde o usuário possa fornecer um código de autenticação válido para "confirmar" a sua configuração de autenticação de dois fatores. Esse código deve ser fornecido à aplicação Laravel por meio de uma requisição POST para o endpoint `/user/confirmed-two-factor-authentication` definido pelo Fortify.
+Além de exibir o código QR de autenticação de dois fatores do usuário, você deve fornecer um campo de texto onde o usuário possa informar um código de autenticação válido para "confirmar" a sua configuração de autenticação de dois fatores. Esse código deve ser fornecido à aplicação Laravel por meio de uma requisição POST para o endpoint `/user/confirmed-two-factor-authentication` definido pelo Fortify.
 
 Se a requisição for bem-sucedida, o usuário será redirecionado de volta para a URL anterior e a variável de sessão `status` será definida como `two-factor-authentication-confirmed`:
 
@@ -465,7 +465,7 @@ await Passkeys.register({
 });
 ```
 
-O pacote também fornece auxiliares para React, Vue e Svelte por meio de `@laravel/passkeys/react`, `@laravel/passkeys/vue` e `@laravel/passkeys/svelte`.
+O pacote também fornece funções auxiliares para React, Vue e Svelte por meio de `@laravel/passkeys/react`, `@laravel/passkeys/vue` e `@laravel/passkeys/svelte`.
 
 <a name="authenticating-with-passkeys"></a>
 ### Autenticando com Passkeys
@@ -556,7 +556,7 @@ public function boot(): void
 
 O Fortify cuidará de definir a rota `/register` que retorna essa view. Seu template `register` deve incluir um formulário que faça uma requisição POST para o endpoint `/register` definido pelo Fortify.
 
-O endpoint `/register` espera uma string `name`, um endereço de e-mail / nome de usuário em string, e os campos `password` e `password_confirmation`. O nome do campo de e-mail / nome de usuário deve corresponder ao valor de configuração `username` definido dentro do arquivo de configuração `fortify` da sua aplicação.
+O endpoint `/register` espera uma string `name`, uma string de e-mail / nome de usuário, e os campos `password` e `password_confirmation`. O nome do campo de e-mail / nome de usuário deve corresponder ao valor de configuração `username` definido dentro do arquivo de configuração `fortify` da sua aplicação.
 
 Se a tentativa de registro for bem-sucedida, o Fortify redirecionará o usuário para a URI configurada por meio da opção de configuração `home` dentro do arquivo de configuração `fortify` da sua aplicação. Se a requisição foi uma requisição XHR, uma resposta HTTP 201 será retornada.
 
@@ -671,7 +671,7 @@ O processo de redefinição de senha pode ser personalizado modificando a action
 
 Depois do registro, talvez você queira que os usuários verifiquem seu endereço de e-mail antes de continuarem acessando a sua aplicação. Para começar, garanta que o recurso `emailVerification` esteja ativado no array `features` do arquivo de configuração `fortify`. Em seguida, você deve garantir que a classe `App\Models\User` implemente a interface `Illuminate\Contracts\Auth\MustVerifyEmail`.
 
-Depois que essas duas etapas de configuração forem concluídas, os usuários recém-registrados receberão um e-mail solicitando que verifiquem a propriedade do endereço de e-mail. No entanto, precisamos informar ao Fortify como exibir a tela de verificação de e-mail, que informa ao usuário que ele precisa ir clicar no link de verificação no e-mail.
+Depois que essas duas etapas de configuração forem concluídas, os usuários recém-registrados receberão um e-mail solicitando que verifiquem a propriedade do endereço de e-mail. No entanto, precisamos informar ao Fortify como exibir a tela de verificação de e-mail, que informa ao usuário que ele precisa clicar no link de verificação no e-mail.
 
 Toda a lógica de renderização da view do Fortify pode ser personalizada usando os métodos apropriados disponíveis por meio da classe `Laravel\Fortify\Fortify`. Normalmente, você deve chamar esse método a partir do método `boot` da classe `App\Providers\FortifyServiceProvider` da sua aplicação:
 

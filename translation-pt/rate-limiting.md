@@ -9,7 +9,7 @@
 <a name="introduction"></a>
 ## Introdução
 
-O Laravel inclui uma abstração simples de limitação de taxa que, em conjunto com o [cache](cache) da sua aplicação, oferece uma maneira fácil de limitar qualquer ação durante um período de tempo especificado.
+O Laravel inclui uma abstração de limitação de taxa simples de usar que, em conjunto com o [cache](cache) da sua aplicação, oferece uma maneira fácil de limitar qualquer ação durante um período de tempo especificado.
 
 > [!NOTE]
 > Se você estiver interessado na limitação de taxa de requisições HTTP recebidas, consulte a [documentação do middleware de limitação de taxa](/docs/{{version}}/routing#rate-limiting).
@@ -30,7 +30,7 @@ Normalmente, o limitador de taxa utiliza o cache padrão da sua aplicação, con
 
 A facade `Illuminate\Support\Facades\RateLimiter` pode ser usada para interagir com o limitador de taxa. O método mais simples oferecido pelo limitador de taxa é o método `attempt`, que aplica limitação de taxa a um determinado callback por um determinado número de segundos.
 
-O método `attempt` retorna `false` quando o callback não tem mais tentativas disponíveis; caso contrário, o método `attempt` retorna o resultado do callback ou `true`. O primeiro argumento aceito pelo método `attempt` é uma "chave" do limitador de taxa, que pode ser qualquer string de sua escolha que represente a ação à qual a limitação de taxa está sendo aplicada:
+O método `attempt` retorna `false` quando o callback não tem mais tentativas disponíveis; caso contrário, o método `attempt` retorna o resultado do callback ou `true`. O primeiro argumento aceito pelo método `attempt` é uma "chave" do limitador de taxa, que pode ser qualquer string de sua escolha que represente a ação que está sendo limitada:
 
 ```php
 use Illuminate\Support\Facades\RateLimiter;

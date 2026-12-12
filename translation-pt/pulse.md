@@ -33,7 +33,7 @@ Para uma depuração detalhada de eventos individuais, consulte o [Laravel Teles
 ## Instalação
 
 > [!WARNING]
-> A implementação de armazenamento first-party do Pulse atualmente requer um banco de dados MySQL, MariaDB ou PostgreSQL. Se você estiver usando um mecanismo de banco de dados diferente, precisará de um banco de dados MySQL, MariaDB ou PostgreSQL separado para os dados do Pulse.
+> A implementação de armazenamento first-party do Pulse atualmente requer um banco de dados MySQL, MariaDB ou PostgreSQL. Se você estiver usando um motor de banco de dados diferente, precisará de um banco de dados MySQL, MariaDB ou PostgreSQL separado para os dados do Pulse.
 
 Você pode instalar o Pulse usando o gerenciador de pacotes Composer:
 
@@ -189,7 +189,7 @@ Se você substituir um servidor na sua infraestrutura, talvez queira deixar de e
 <a name="application-usage-card"></a>
 #### Uso da Aplicação
 
-O cartão `<livewire:pulse.usage />` exibe os 10 usuários principais que fazem requisições à sua aplicação, despacham jobs e apresentam requisições lentas.
+O cartão `<livewire:pulse.usage />` exibe os 10 usuários principais que fazem requisições à sua aplicação, despacham jobs e têm requisições lentas.
 
 Se você quiser ver todas as métricas de uso na tela ao mesmo tempo, poderá incluir o cartão várias vezes e especificar o atributo `type`:
 
@@ -217,7 +217,7 @@ O cartão `<livewire:pulse.queues />` mostra o throughput das filas da sua aplic
 <a name="slow-requests-card"></a>
 #### Requisições Lentas
 
-O cartão `<livewire:pulse.slow-requests />` mostra as requisições recebidas pela sua aplicação que excedem o limiar configurado, que é de 1,000ms por padrão. Consulte a documentação do [recorder de requisições lentas](#slow-requests-recorder) para obter mais informações.
+O cartão `<livewire:pulse.slow-requests />` mostra as requisições recebidas pela sua aplicação que excedem o limiar configurado, que é de 1.000ms por padrão. Consulte a documentação do [recorder de requisições lentas](#slow-requests-recorder) para obter mais informações.
 
 <a name="slow-jobs-card"></a>
 #### Jobs Lentos
@@ -265,7 +265,7 @@ php artisan pulse:check
 > [!NOTE]
 > Para manter o processo `pulse:check` em execução permanentemente em segundo plano, você deve usar um monitor de processos como o Supervisor para garantir que o comando não pare de ser executado.
 
-Como o comando `pulse:check` é um processo de longa duração, ele não verá alterações no seu código sem ser reiniciado. Você deve reiniciar o comando graciosamente chamando o comando `pulse:restart` durante o processo de implantação da sua aplicação:
+Como o comando `pulse:check` é um processo de longa duração, ele não verá alterações no seu código sem ser reiniciado. Você deve reiniciar o comando de forma ordenada chamando o comando `pulse:restart` durante o processo de implantação da sua aplicação:
 
 ```shell
 php artisan pulse:restart
@@ -483,7 +483,7 @@ PULSE_DB_CONNECTION=pulse
 ### Ingestão via Redis
 
 > [!WARNING]
-> A ingestão via Redis requer Redis 6.2 ou superior e `phpredis` ou `predis` como o driver de cliente Redis configurado da aplicação.
+> A ingestão via Redis requer Redis 6.2 ou superior e `phpredis` ou `predis` como o driver de cliente Redis configurado na aplicação.
 
 Por padrão, o Pulse armazenará entradas diretamente na [conexão de banco de dados configurada](#using-a-different-database) depois que a resposta HTTP tiver sido enviada ao cliente ou um job tiver sido processado; no entanto, você pode usar o driver de ingestão via Redis do Pulse para enviar entradas a um stream do Redis. Isso pode ser habilitado configurando a variável de ambiente `PULSE_INGEST_DRIVER`:
 
@@ -509,7 +509,7 @@ php artisan pulse:work
 > [!NOTE]
 > Para manter o processo `pulse:work` em execução permanentemente em segundo plano, você deve usar um monitor de processos como o Supervisor para garantir que o worker do Pulse não pare de ser executado.
 
-Como o comando `pulse:work` é um processo de longa duração, ele não verá alterações no seu código sem ser reiniciado. Você deve reiniciar o comando graciosamente chamando o comando `pulse:restart` durante o processo de implantação da sua aplicação:
+Como o comando `pulse:work` é um processo de longa duração, ele não verá alterações no seu código sem ser reiniciado. Você deve reiniciar o comando de forma ordenada chamando o comando `pulse:restart` durante o processo de implantação da sua aplicação:
 
 ```shell
 php artisan pulse:restart
@@ -577,7 +577,7 @@ class TopSellers extends Card
 }
 ```
 
-Ao usar o recurso de [carregamento preguiçoso](https://livewire.laravel.com/docs/lazy) do Livewire, o componente `Card` fornecerá automaticamente um placeholder que respeita os atributos `cols` e `rows` passados para seu componente.
+Ao usar o recurso de [carregamento preguiçoso](https://livewire.laravel.com/docs/lazy) do Livewire, o componente `Card` fornecerá automaticamente um marcador de posição que respeita os atributos `cols` e `rows` passados para seu componente.
 
 Ao escrever a view correspondente do seu cartão do Pulse, você pode aproveitar os componentes Blade do Pulse para uma aparência consistente:
 
@@ -642,7 +642,7 @@ Em seguida, você pode usar a diretiva Blade `@vite` na sua [view do painel de a
 <a name="custom-card-styling-css"></a>
 #### Arquivos CSS
 
-Para outros casos de uso, incluindo cartões do Pulse contidos em um pacote, você pode instruir o Pulse a carregar folhas de estilo adicionais definindo um método `css` no seu componente Livewire que retorna o caminho do arquivo para seu arquivo CSS:
+Para outros casos de uso, incluindo cartões do Pulse contidos em um pacote, você pode instruir o Pulse a carregar folhas de estilo adicionais definindo um método `css` no seu componente Livewire que retorna o caminho do seu arquivo CSS:
 
 ```php
 class TopSellers extends Card

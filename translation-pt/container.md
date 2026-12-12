@@ -80,7 +80,7 @@ Route::get('/', function (Service $service) {
 
 Neste exemplo, acessar a rota `/` da sua aplicação resolverá automaticamente a classe `Service` e a injetará no manipulador da sua rota. Isso muda tudo. Significa que você pode desenvolver sua aplicação e aproveitar a injeção de dependências sem se preocupar com arquivos de configuração inchados.
 
-Felizmente, muitas das classes que você escreverá ao construir uma aplicação Laravel recebem suas dependências automaticamente pelo container, incluindo [controladores](/docs/{{version}}/controllers), [listeners de eventos](/docs/{{version}}/events), [middleware](/docs/{{version}}/middleware) e muito mais. Além disso, você pode declarar dependências com type-hint no método `handle` de [jobs em fila](/docs/{{version}}/queues). Depois de experimentar o poder da injeção de dependências automática e sem configuração, parece impossível desenvolver sem ela.
+Felizmente, muitas das classes que você escreverá ao construir uma aplicação Laravel recebem suas dependências automaticamente pelo container, incluindo [controladores](/docs/{{version}}/controllers), [listeners de eventos](/docs/{{version}}/events), [middleware](/docs/{{version}}/middleware) e muito mais. Além disso, você pode declarar dependências com type-hint no método `handle` de [jobs enfileirados](/docs/{{version}}/queues). Depois de experimentar o poder da injeção de dependências automática e sem configuração, parece impossível desenvolver sem ela.
 
 <a name="when-to-use-the-container"></a>
 ### Quando Utilizar o Container
@@ -144,7 +144,7 @@ $this->app->bindIf(Transistor::class, function (Application $app) {
 });
 ```
 
-Por conveniência, você pode omitir o fornecimento do nome da classe ou interface que deseja registrar como argumento separado e, em vez disso, permitir que o Laravel infira o tipo a partir do tipo de retorno do closure fornecido ao método `bind`:
+Por conveniência, você pode omitir o nome da classe ou interface que deseja registrar como argumento separado e, em vez disso, permitir que o Laravel infira o tipo a partir do tipo de retorno do closure fornecido ao método `bind`:
 
 ```php
 App::bind(function (Application $app): Transistor {
@@ -611,7 +611,7 @@ $this->app->bind(ReportAnalyzer::class, function (Application $app) {
 <a name="extending-bindings"></a>
 ### Estendendo Bindings
 
-O método `extend` permite a modificação de serviços resolvidos. Por exemplo, quando um serviço é resolvido, você pode executar código adicional para decorar ou configurar o serviço. O método `extend` aceita dois argumentos: a classe do serviço que você está estendendo e um closure que deve retornar o serviço modificado. O closure recebe o serviço sendo resolvido e a instância do container:
+O método `extend` permite modificar serviços resolvidos. Por exemplo, quando um serviço é resolvido, você pode executar código adicional para decorar ou configurar o serviço. O método `extend` aceita dois argumentos: a classe do serviço que você está estendendo e um closure que deve retornar o serviço modificado. O closure recebe o serviço sendo resolvido e a instância do container:
 
 ```php
 $this->app->extend(Service::class, function (Service $service, Application $app) {
@@ -649,7 +649,7 @@ if ($this->app->bound(Transistor::class)) {
 }
 ```
 
-Se você estiver fora de um service provider em um ponto do seu código que não tenha acesso à variável `$app`, poderá usar a [facade](/docs/{{version}}/facades) `App` ou o [helper](/docs/{{version}}/helpers#method-app) `app` para resolver uma instância de classe a partir do container:
+Se você estiver fora de um service provider em um ponto do seu código que não tenha acesso à variável `$app`, poderá usar a [facade](/docs/{{version}}/facades) `App` ou a [função auxiliar](/docs/{{version}}/helpers#method-app) `app` para resolver uma instância de classe a partir do container:
 
 ```php
 use App\Services\Transistor;
@@ -676,7 +676,7 @@ public function __construct(
 <a name="automatic-injection"></a>
 ### Injeção Automática
 
-Como alternativa, e o mais importante, você pode declarar a dependência com type-hint no construtor de uma classe resolvida pelo container, incluindo [controladores](/docs/{{version}}/controllers), [listeners de eventos](/docs/{{version}}/events), [middleware](/docs/{{version}}/middleware) e muito mais. Além disso, você pode declarar dependências com type-hint no método `handle` de [jobs em fila](/docs/{{version}}/queues). Na prática, é assim que a maioria dos seus objetos deve ser resolvida pelo container.
+Como alternativa, e o mais importante, você pode declarar a dependência com type-hint no construtor de uma classe resolvida pelo container, incluindo [controladores](/docs/{{version}}/controllers), [listeners de eventos](/docs/{{version}}/events), [middleware](/docs/{{version}}/middleware) e muito mais. Além disso, você pode declarar dependências com type-hint no método `handle` de [jobs enfileirados](/docs/{{version}}/queues). Na prática, é assim que a maioria dos seus objetos deve ser resolvida pelo container.
 
 Por exemplo, você pode declarar um serviço definido pela sua aplicação com type-hint no construtor de um controlador. O serviço será resolvido e injetado automaticamente na classe:
 
@@ -755,7 +755,7 @@ $result = App::call(function (AppleMusic $apple) {
 <a name="container-events"></a>
 ## Eventos do Container
 
-O service container dispara um evento cada vez que resolve um objeto. Você pode escutar esse evento usando o método `resolving`:
+O service container despacha um evento cada vez que resolve um objeto. Você pode escutar esse evento usando o método `resolving`:
 
 ```php
 use App\Services\Transistor;

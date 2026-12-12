@@ -212,7 +212,7 @@ Se você estiver importando seu CSS via JavaScript, só precisa incluir o ponto 
 </head>
 ```
 
-A diretiva `@vite` detectará automaticamente o servidor de desenvolvimento do Vite e injetará o cliente do Vite para habilitar o Hot Module Replacement. No modo de build, a diretiva carregará seus assets compilados e com versionamento, incluindo qualquer CSS importado.
+A diretiva `@vite` detectará automaticamente o servidor de desenvolvimento do Vite e injetará o cliente do Vite para habilitar o Hot Module Replacement. No modo de build, a diretiva carregará seus assets compilados e versionados, incluindo qualquer CSS importado.
 
 Se necessário, você também pode especificar o caminho de build dos seus assets compilados ao invocar a diretiva `@vite`:
 
@@ -304,7 +304,7 @@ Se você quiser criar seu frontend usando o framework [Vue](https://vuejs.org/),
 npm install --save-dev @vitejs/plugin-vue
 ```
 
-Em seguida, você pode incluir o plugin no seu arquivo de configuração `vite.config.js`. Existem algumas opções adicionais que você precisará ao usar o plugin Vue com o Laravel:
+Em seguida, você pode incluir o plugin no seu arquivo de configuração `vite.config.js`. Existem algumas opções adicionais de que você precisará ao usar o plugin Vue com o Laravel:
 
 ```js
 import { defineConfig } from 'vite';
@@ -411,7 +411,7 @@ export default defineConfig({
 <a name="inertia"></a>
 ### Inertia
 
-O plugin Vite do Laravel fornece uma função conveniente `resolvePageComponent` para ajudar você a resolver os componentes de página do Inertia. Abaixo está um exemplo do helper em uso com o Vue 3; no entanto, você também pode utilizar a função em outros frameworks, como React ou Svelte:
+O plugin Vite do Laravel fornece uma função conveniente `resolvePageComponent` para ajudar você a resolver os componentes de página do Inertia. Abaixo está um exemplo da função auxiliar em uso com o Vue 3; no entanto, você também pode utilizar a função em outros frameworks, como React ou Svelte:
 
 ```js
 import { createApp, h } from 'vue';
@@ -436,7 +436,7 @@ Se você estiver usando o recurso de code splitting do Vite com o Inertia, recom
 <a name="url-processing"></a>
 ### Processamento de URL
 
-Ao usar o Vite e referenciar assets no HTML, CSS ou JS da sua aplicação, há alguns detalhes a considerar. Primeiro, se você referenciar assets com um caminho absoluto, o Vite não incluirá o asset no build; portanto, você deve garantir que o asset esteja disponível no seu diretório público. Você deve evitar o uso de caminhos absolutos ao usar um [ponto de entrada de CSS dedicado](#configuring-vite), porque, durante o desenvolvimento, os navegadores tentarão carregar esses caminhos a partir do servidor de desenvolvimento do Vite, onde o CSS está hospedado, em vez do seu diretório público.
+Ao usar o Vite e referenciar assets no HTML, CSS ou JS da sua aplicação, há algumas ressalvas a considerar. Primeiro, se você referenciar assets com um caminho absoluto, o Vite não incluirá o asset no build; portanto, você deve garantir que o asset esteja disponível no seu diretório público. Você deve evitar o uso de caminhos absolutos ao usar um [ponto de entrada de CSS dedicado](#configuring-vite), porque, durante o desenvolvimento, os navegadores tentarão carregar esses caminhos a partir do servidor de desenvolvimento do Vite, onde o CSS está hospedado, em vez do seu diretório público.
 
 Ao referenciar caminhos relativos de assets, você deve lembrar que os caminhos são relativos ao arquivo onde são referenciados. Quaisquer assets referenciados por meio de um caminho relativo serão reescritos, versionados e empacotados pelo Vite.
 
@@ -480,9 +480,9 @@ O CSS da sua aplicação pode ser colocado dentro do arquivo `resources/css/app.
 <a name="working-with-fonts"></a>
 ## Trabalhando com Fontes
 
-O plugin Vite do Laravel pode servir fontes otimizadas e auto-hospedadas para sua aplicação. Quando as fontes são configuradas, o plugin resolve os arquivos de fonte solicitados, os emite como assets do Vite, gera o CSS das fontes e escreve um manifesto de fontes que pode ser consumido pela diretiva [`@fonts`](/docs/{{version}}/blade#fonts) do Blade.
+O plugin Vite do Laravel pode servir fontes otimizadas e hospedadas na própria aplicação. Quando as fontes são configuradas, o plugin resolve os arquivos de fonte solicitados, os emite como assets do Vite, gera o CSS das fontes e escreve um manifesto de fontes que pode ser consumido pela diretiva [`@fonts`](/docs/{{version}}/blade#fonts) do Blade.
 
-Para configurar fontes, importe um ou mais helpers de provedor de `laravel-vite-plugin/fonts` e adicione-os à opção `fonts` do plugin do Laravel:
+Para configurar fontes, importe uma ou mais funções auxiliares de provedor de `laravel-vite-plugin/fonts` e adicione-as à opção `fonts` do plugin do Laravel:
 
 ```js
 import { defineConfig } from 'vite';
@@ -517,7 +517,7 @@ Neste exemplo, a fonte `Inter` estará disponível por meio do alias `sans`. O p
 <a name="font-providers"></a>
 ### Provedores de Fonte
 
-O plugin Vite do Laravel inclui helpers de provedor para Google Fonts, Bunny Fonts, Fontsource e fontes locais:
+O plugin Vite do Laravel inclui funções auxiliares de provedor para Google Fonts, Bunny Fonts, Fontsource e fontes locais:
 
 ```js
 import { defineConfig } from 'vite';
@@ -606,7 +606,7 @@ As fontes locais são resolvidas a partir das opções `src` ou `variants` descr
 
 Ao referenciar assets no seu JavaScript ou CSS, o Vite os processa e versiona automaticamente. Além disso, ao criar aplicações baseadas em Blade, o Vite também pode processar e versionar assets estáticos que você referencia somente em templates Blade.
 
-No entanto, para isso, você precisa tornar o Vite ciente dos seus assets, especificando-os na opção `assets` do plugin. Esta opção é destinada a arquivos estáticos que você quer referenciar diretamente com `Vite::asset`. Se você quiser que o Laravel gere o CSS das fontes e links de pré-carregamento, use a [opção `fonts`](#working-with-fonts) em vez disso.
+No entanto, para isso, você precisa informar ao Vite sobre seus assets, especificando-os na opção `assets` do plugin. Esta opção destina-se a arquivos estáticos que você quer referenciar diretamente com `Vite::asset`. Se você quiser que o Laravel gere o CSS das fontes e links de pré-carregamento, use a [opção `fonts`](#working-with-fonts) em vez disso.
 
 Por exemplo, se você quiser processar e versionar todas as imagens armazenadas em `resources/images` e todas as fontes armazenadas em `resources/fonts`, você deve adicionar o seguinte à sua configuração do Vite:
 
@@ -645,7 +645,7 @@ export default defineConfig({
 });
 ```
 
-Quando a opção `refresh` é `true`, salvar arquivos nos seguintes diretórios acionará a atualização completa da página pelo navegador enquanto você executa `npm run dev`:
+Quando a opção `refresh` é `true`, salvar arquivos nos seguintes diretórios fará o navegador recarregar a página inteira enquanto você executa `npm run dev`:
 
 - `app/Livewire/**`
 - `app/View/Components/**`
@@ -654,9 +654,9 @@ Quando a opção `refresh` é `true`, salvar arquivos nos seguintes diretórios 
 - `resources/views/**`
 - `routes/**`
 
-Assistir ao diretório `routes/**` é útil se você estiver utilizando [Ziggy](https://github.com/tighten/ziggy) para gerar links de rota dentro do frontend da sua aplicação.
+Monitorar o diretório `routes/**` é útil se você estiver utilizando [Ziggy](https://github.com/tighten/ziggy) para gerar links de rota dentro do frontend da sua aplicação.
 
-Se esses caminhos padrão não atenderem às suas necessidades, você pode especificar sua própria lista de caminhos para assistir:
+Se esses caminhos padrão não atenderem às suas necessidades, você pode especificar sua própria lista de caminhos para monitorar:
 
 ```js
 import { defineConfig } from 'vite';
@@ -715,9 +715,9 @@ Depois que uma macro é definida, ela pode ser invocada dentro dos seus template
 <a name="asset-prefetching"></a>
 ## Pré-carregamento de Assets
 
-Ao criar um SPA usando o recurso de code splitting do Vite, os assets necessários são buscados em cada navegação de página. Esse comportamento pode levar a uma renderização de UI atrasada. Se isso for um problema para o framework de frontend da sua escolha, o Laravel oferece a capacidade de pré-carregar antecipadamente seus assets JavaScript e CSS na carga inicial da página.
+Ao criar um SPA usando o recurso de code splitting do Vite, os assets necessários são buscados em cada navegação de página. Esse comportamento pode levar a uma renderização de UI atrasada. Se isso for um problema para o framework de frontend da sua escolha, o Laravel oferece a capacidade de pré-carregar seus assets JavaScript e CSS na carga inicial da página.
 
-Você pode instruir o Laravel a pré-carregar seus assets antecipadamente invocando o método `Vite::prefetch` no método `boot` de um [service provider](/docs/{{version}}/providers):
+Você pode instruir o Laravel a pré-carregar seus assets invocando o método `Vite::prefetch` no método `boot` de um [service provider](/docs/{{version}}/providers):
 
 ```php
 <?php
@@ -747,7 +747,7 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-No exemplo acima, os assets serão pré-carregados com um máximo de `3` downloads simultâneos em cada carregamento de página. Você pode modificar a simultaneidade para atender às necessidades da sua aplicação ou especificar nenhum limite de simultaneidade se a aplicação deve baixar todos os assets de uma vez:
+No exemplo acima, os assets serão pré-carregados com um máximo de `3` downloads simultâneos em cada carregamento de página. Você pode modificar a simultaneidade para atender às necessidades da sua aplicação ou não especificar limite de simultaneidade, caso a aplicação deva baixar todos os assets de uma vez:
 
 ```php
 /**
@@ -816,7 +816,7 @@ import.meta.env.VITE_SENTRY_DSN_PUBLIC
 <a name="disabling-vite-in-tests"></a>
 ## Desativando o Vite nos Testes
 
-A integração do Vite com o Laravel tentará resolver seus assets enquanto seus testes são executados, o que exige que você execute o servidor de desenvolvimento do Vite ou construa seus assets.
+A integração do Vite com o Laravel tentará resolver seus assets enquanto seus testes são executados, o que exige que você execute o servidor de desenvolvimento do Vite ou compile seus assets.
 
 Se você preferir simular o Vite durante os testes, você pode chamar o método `withoutVite`, disponível para quaisquer testes que estendam a classe `TestCase` do Laravel:
 
@@ -865,7 +865,7 @@ abstract class TestCase extends BaseTestCase
 <a name="ssr"></a>
 ## Renderização no Lado do Servidor (SSR)
 
-O plugin Vite do Laravel torna indolor configurar a renderização no lado do servidor com o Vite. Para começar, crie um ponto de entrada SSR em `resources/js/ssr.js` e especifique o ponto de entrada passando uma opção de configuração para o plugin do Laravel:
+O plugin Vite do Laravel torna simples configurar a renderização no lado do servidor com o Vite. Para começar, crie um ponto de entrada SSR em `resources/js/ssr.js` e especifique o ponto de entrada passando uma opção de configuração para o plugin do Laravel:
 
 ```js
 import { defineConfig } from 'vite';
@@ -881,7 +881,7 @@ export default defineConfig({
 });
 ```
 
-Para garantir que você não esqueça de reconstruir o ponto de entrada SSR, recomendamos aumentar o script "build" no `package.json` da sua aplicação para criar seu build SSR:
+Para garantir que você não esqueça de reconstruir o ponto de entrada SSR, recomendamos complementar o script "build" no `package.json` da sua aplicação para criar seu build SSR:
 
 ```json
 "scripts": {
@@ -1078,7 +1078,7 @@ export default defineConfig({
 <a name="cors"></a>
 ### Cross-Origin Resource Sharing (CORS) do Servidor de Desenvolvimento
 
-Se você estiver enfrentando problemas de Cross-Origin Resource Sharing (CORS) no navegador ao buscar assets do servidor de desenvolvimento do Vite, talvez precise conceder acesso do seu origin personalizado ao servidor de desenvolvimento. O Vite combinado com o plugin do Laravel permite os seguintes origins sem nenhuma configuração adicional:
+Se você estiver enfrentando problemas de Cross-Origin Resource Sharing (CORS) no navegador ao buscar assets do servidor de desenvolvimento do Vite, talvez precise conceder ao seu origin personalizado acesso ao servidor de desenvolvimento. O Vite combinado com o plugin do Laravel permite os seguintes origins sem nenhuma configuração adicional:
 
 - `::1`
 - `127.0.0.1`
@@ -1172,7 +1172,7 @@ export default defineConfig({
 });
 ```
 
-Agora, enquanto o Vite estiver servindo Assets, ele gerará URLs que apontam para o servidor de desenvolvimento do Vite:
+Agora, enquanto o Vite estiver servindo assets, ele gerará URLs que apontam para o servidor de desenvolvimento do Vite:
 
 ```html
 - <img src="/@imagetools/f0b2f404b13f052c604e632f2fb60381bf61a520"><!-- [tl! remove] -->

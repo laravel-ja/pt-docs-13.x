@@ -6,7 +6,7 @@
 - [Executando Testes](#running-tests)
     - [Executando Testes em Paralelo](#running-tests-in-parallel)
     - [Relatando a Cobertura dos Testes](#reporting-test-coverage)
-    - [Criando o Perfil dos Testes](#profiling-tests)
+- [Profiling de Testes](#profiling-tests)
 - [Cache de Configuração](#configuration-caching)
 
 <a name="introduction"></a>
@@ -16,7 +16,7 @@ O Laravel foi criado pensando nos testes. Na verdade, o suporte para testes com 
 
 Por padrão, o diretório `tests` da sua aplicação contém dois diretórios: `Feature` e `Unit`. Testes unitários são testes focados em uma parte muito pequena e isolada do seu código. Na verdade, a maioria dos testes unitários provavelmente se concentra em um único método. Os testes dentro do diretório "Unit" não inicializam a sua aplicação Laravel e, portanto, não conseguem acessar o banco de dados da aplicação nem outros serviços do framework.
 
-Testes de recurso podem testar uma parte maior do seu código, incluindo como vários objetos interagem entre si ou até mesmo uma requisição HTTP completa para um endpoint JSON. **Geralmente, a maioria dos seus testes deve ser testes de recurso. Esse tipo de teste oferece a maior confiança de que o seu sistema como um todo está funcionando como esperado.**
+Testes de recurso podem testar uma parte maior do seu código, incluindo como vários objetos interagem entre si ou até mesmo uma requisição HTTP completa para um endpoint JSON. **Geralmente, a maioria dos seus testes deve ser testes de recurso. Esses tipos de teste oferecem a maior confiança de que o seu sistema como um todo está funcionando como esperado.**
 
 Um arquivo `ExampleTest.php` é fornecido tanto no diretório de testes `Feature` quanto no `Unit`. Após instalar uma nova aplicação Laravel, execute os comandos `vendor/bin/pest`, `vendor/bin/phpunit` ou `php artisan test` para executar seus testes.
 
@@ -214,7 +214,7 @@ class AppServiceProvider extends ServiceProvider
 <a name="accessing-the-parallel-testing-token"></a>
 #### Acessando o Token de Teste em Paralelo
 
-Se você quiser acessar o "token" do processo paralelo atual de qualquer outro local no código de teste da sua aplicação, pode usar o método `token`. Esse token é um identificador de string única para um processo de teste individual e pode ser usado para segmentar recursos entre processos de teste em paralelo. Por exemplo, o Laravel acrescenta automaticamente esse token ao final dos bancos de dados de teste criados por cada processo de teste em paralelo:
+Se você quiser acessar o "token" do processo paralelo atual de qualquer outro local no código de teste da sua aplicação, pode usar o método `token`. Esse token é um identificador de string único para um processo de teste individual e pode ser usado para segmentar recursos entre processos de teste em paralelo. Por exemplo, o Laravel acrescenta automaticamente esse token ao final dos bancos de dados de teste criados por cada processo de teste em paralelo:
 
     $token = ParallelTesting::token();
 
@@ -240,9 +240,9 @@ php artisan test --coverage --min=80.3
 ```
 
 <a name="profiling-tests"></a>
-### Criando o Perfil dos Testes
+### Profiling de Testes
 
-O executor de testes do Artisan também inclui um mecanismo conveniente para listar os testes mais lentos da sua aplicação. Invoque o comando `test` com a opção `--profile` para ser apresentado a uma lista dos seus dez testes mais lentos, permitindo investigar facilmente quais testes podem ser melhorados para acelerar seu conjunto de testes:
+O executor de testes do Artisan também inclui um mecanismo conveniente para listar os testes mais lentos da sua aplicação. Invoque o comando `test` com a opção `--profile` para ver uma lista dos seus dez testes mais lentos, permitindo investigar facilmente quais testes podem ser melhorados para acelerar seu conjunto de testes:
 
 ```shell
 php artisan test --profile

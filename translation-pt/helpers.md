@@ -691,7 +691,7 @@ $isAssoc = Arr::isAssoc([1, 2, 3]);
 <a name="method-array-islist"></a>
 #### `Arr::isList()` {.collection-method}
 
-O método `Arr::isList` retorna `true` se as chaves do array fornecido forem inteiros sequenciais começando do zero:
+O método `Arr::isList` retorna `true` se as chaves do array fornecido forem inteiros sequenciais começando em zero:
 
 ```php
 use Illuminate\Support\Arr;
@@ -727,7 +727,7 @@ $joined = Arr::join($array, ', ', ', and ');
 <a name="method-array-keyby"></a>
 #### `Arr::keyBy()` {.collection-method}
 
-O método `Arr::keyBy` usa a chave fornecida como chave do array. Se vários itens tiverem a mesma chave, apenas o último aparecerá no novo array:
+O método `Arr::keyBy` indexa o array pela chave fornecida. Se vários itens tiverem a mesma chave, apenas o último aparecerá no novo array:
 
 ```php
 use Illuminate\Support\Arr;
@@ -972,7 +972,7 @@ $array = Arr::prepend($array, 'Desk', 'name');
 <a name="method-array-prependkeyswith"></a>
 #### `Arr::prependKeysWith()` {.collection-method}
 
-O método `Arr::prependKeysWith` prefixa todos os nomes de chaves de um array associativo com o prefixo fornecido:
+O método `Arr::prependKeysWith` adiciona o prefixo fornecido a todos os nomes de chaves de um array associativo:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1501,7 +1501,7 @@ $discount = data_get($data, 'products.desk.discount', 0);
 // 0
 ```
 
-A função também aceita curingas usando asteriscos, que podem ter como destino qualquer chave do array ou objeto:
+A função também aceita curingas usando asteriscos, que podem apontar para qualquer chave do array ou objeto:
 
 ```php
 $data = [
@@ -1514,7 +1514,7 @@ data_get($data, '*.name');
 // ['Desk 1', 'Desk 2'];
 ```
 
-Os placeholders `{first}` e `{last}` podem ser usados para recuperar o primeiro ou o último itens de um array:
+Os marcadores de posição `{first}` e `{last}` podem ser usados para recuperar o primeiro ou o último item de um array:
 
 ```php
 $flight = [
@@ -1641,7 +1641,7 @@ $last = last($array);
 <a name="method-number-abbreviate"></a>
 #### `Number::abbreviate()` {.collection-method}
 
-O método `Number::abbreviate` retorna o formato legível do valor numérico fornecido, com uma abreviação para as unidades:
+O método `Number::abbreviate` retorna o formato legível por humanos do valor numérico fornecido, com uma abreviação para as unidades:
 
 ```php
 use Illuminate\Support\Number;
@@ -1860,7 +1860,7 @@ $result = Number::parse('10,123', locale: 'fr');
 <a name="method-number-parse-int"></a>
 #### `Number::parseInt()` {.collection-method}
 
-O método `Number::parseInt` analisa uma string em um inteiro de acordo com o locale especificado:
+O método `Number::parseInt` converte uma string em um inteiro de acordo com o locale especificado:
 
 ```php
 use Illuminate\Support\Number;
@@ -1877,7 +1877,7 @@ $result = Number::parseInt('10,123', locale: 'fr');
 <a name="method-number-parse-float"></a>
 #### `Number::parseFloat()` {.collection-method}
 
-O método `Number::parseFloat` analisa uma string em um float de acordo com o locale especificado:
+O método `Number::parseFloat` converte uma string em um float de acordo com o locale especificado:
 
 ```php
 use Illuminate\Support\Number;
@@ -1945,7 +1945,7 @@ $number = Number::spell(11, after: 10);
 // eleven
 ```
 
-O argumento `until` permite especificar um valor até o qual todos os números devem ser escritos por extenso:
+O argumento `until` permite especificar um valor antes do qual todos os números devem ser escritos por extenso:
 
 ```php
 $number = Number::spell(5, until: 10);
@@ -1981,7 +1981,7 @@ $number = Number::spellOrdinal(21);
 <a name="method-number-trim"></a>
 #### `Number::trim()` {.collection-method}
 
-O método `Number::trim` remove quaisquer dígitos zero finais após o ponto decimal do número fornecido:
+O método `Number::trim` remove quaisquer zeros finais após o ponto decimal do número fornecido:
 
 ```php
 use Illuminate\Support\Number;
@@ -2275,7 +2275,7 @@ $uri = uri('https://example.com')
     ->withQuery(['page' => 1]);
 ```
 
-Se a função `uri` receber um array contendo um par controlador invocável e método, a função criará uma instância de `Uri` para o caminho da rota do método do controlador:
+Se a função `uri` receber um array contendo um par de controlador invocável e método, a função criará uma instância de `Uri` para o caminho da rota do método do controlador:
 
 ```php
 use App\Http\Controllers\UserController;
@@ -2404,7 +2404,7 @@ return back();
 <a name="method-bcrypt"></a>
 #### `bcrypt()` {.collection-method}
 
-A função `bcrypt` [aplica hash](/docs/{{version}}/hashing) ao valor fornecido usando Bcrypt. Você pode usar esta função como alternativa à facade `Hash`:
+A função `bcrypt` [gera o hash](/docs/{{version}}/hashing) do valor fornecido usando Bcrypt. Você pode usar esta função como alternativa à facade `Hash`:
 
 ```php
 $password = bcrypt('my-secret-password');
@@ -2550,7 +2550,7 @@ $cookie = cookie('name', 'value', $minutes);
 <a name="method-csrf-field"></a>
 #### `csrf_field()` {.collection-method}
 
-A função `csrf_field` gera um campo de entrada `hidden` HTML contendo o valor do token CSRF. Por exemplo, usando a [sintaxe Blade](/docs/{{version}}/blade):
+A função `csrf_field` gera um campo de entrada HTML `hidden` contendo o valor do token CSRF. Por exemplo, usando a [sintaxe Blade](/docs/{{version}}/blade):
 
 ```blade
 {{ csrf_field() }}
@@ -2753,7 +2753,7 @@ logger()->error('You are not allowed here.');
 <a name="method-method-field"></a>
 #### `method_field()` {.collection-method}
 
-A função `method_field` gera um campo de entrada `hidden` HTML contendo o valor falsificado do verbo HTTP do formulário. Por exemplo, usando a [sintaxe Blade](/docs/{{version}}/blade):
+A função `method_field` gera um campo de entrada HTML `hidden` contendo o valor falsificado do verbo HTTP do formulário. Por exemplo, usando a [sintaxe Blade](/docs/{{version}}/blade):
 
 ```blade
 <form method="POST">
@@ -3166,7 +3166,7 @@ $validator = validator($data, $rules, $messages);
 <a name="method-value"></a>
 #### `value()` {.collection-method}
 
-A função `value` retorna o valor que recebe. No entanto, se você passar um closure para a função, o closure será executado e seu valor retornado será retornado:
+A função `value` retorna o valor que recebe. No entanto, se você passar um closure para a função, o closure será executado e o valor retornado por ele será devolvido:
 
 ```php
 $result = value(true);
@@ -3233,7 +3233,7 @@ $value = when(true, 'Hello World');
 $value = when(true, fn () => 'Hello World');
 ```
 
-A função `when` é principalmente útil para renderizar condicionalmente atributos HTML:
+A função `when` é útil principalmente para renderizar condicionalmente atributos HTML:
 
 ```blade
 <div {!! when($condition, 'wire:poll="calculate"') !!}>
@@ -3350,7 +3350,7 @@ defer(fn () => Metrics::reportOrder($order))->always();
 ```
 
 > [!WARNING]
-> Se tiver a [extensão PHP Swoole](https://www.php.net/manual/en/book.swoole.php) instalada, a função `defer` do Laravel pode entrar em conflito com a própria função global `defer` do Swoole, levando a erros no servidor web. Certifique-se de chamar o helper `defer` do Laravel especificando explicitamente o namespace: `use function Illuminate\Support\defer;`
+> Se tiver a [extensão PHP Swoole](https://www.php.net/manual/en/book.swoole.php) instalada, a função `defer` do Laravel pode entrar em conflito com a própria função global `defer` do Swoole, levando a erros no servidor web. Certifique-se de chamar a função auxiliar `defer` do Laravel especificando explicitamente o namespace: `use function Illuminate\Support\defer;`
 
 <a name="cancelling-deferred-functions"></a>
 #### Cancelando Funções Diferidas
@@ -3413,7 +3413,7 @@ abstract class TestCase extends BaseTestCase
 <a name="lottery"></a>
 ### Lottery
 
-A classe lottery do Laravel pode ser usada para executar callbacks com base em um conjunto de chances fornecido. Isso pode ser particularmente útil quando você deseja executar código apenas para uma porcentagem das suas requisições recebidas:
+A classe lottery do Laravel pode ser usada para executar callbacks com base em um conjunto de probabilidades fornecido. Isso pode ser particularmente útil quando você deseja executar código apenas para uma porcentagem das suas requisições recebidas:
 
 ```php
 use Illuminate\Support\Lottery;
@@ -3459,7 +3459,7 @@ Lottery::determineResultsNormally();
 <a name="pipeline"></a>
 ### Pipeline
 
-A facade `Pipeline` do Laravel fornece uma maneira conveniente de "canalizar" uma entrada fornecida por uma série de classes invocáveis, closures ou callables, dando a cada classe a oportunidade de inspecionar ou modificar a entrada e invocar o próximo callable no pipeline:
+A facade `Pipeline` do Laravel fornece uma maneira conveniente de "canalizar" uma entrada fornecida através de uma série de classes invocáveis, closures ou callables, dando a cada classe a oportunidade de inspecionar ou modificar a entrada e invocar o próximo callable no pipeline:
 
 ```php
 use Closure;
@@ -3486,7 +3486,7 @@ Como você pode ver, cada classe invocável ou closure no pipeline recebe a entr
 
 Quando o último callable no pipeline invoca o closure `$next`, o callable fornecido ao método `then` será invocado. Normalmente, esse callable simplesmente retornará a entrada fornecida. Para conveniência, se você simplesmente desejar retornar a entrada após ela ter sido processada, você pode usar o método `thenReturn`.
 
-Claro, como discutido anteriormente, você não está limitado a fornecer closures ao seu pipeline. Você também pode fornecer classes invocáveis. Se um nome de classe for fornecido, a classe será instanciada via o [service container](/docs/{{version}}/container) do Laravel, permitindo que dependências sejam injetadas na classe invocável:
+Claro, como discutido anteriormente, você não está limitado a fornecer closures ao seu pipeline. Você também pode fornecer classes invocáveis. Se um nome de classe for fornecido, a classe será instanciada por meio do [service container](/docs/{{version}}/container) do Laravel, permitindo que dependências sejam injetadas na classe invocável:
 
 ```php
 $user = Pipeline::send($user)
@@ -3498,7 +3498,7 @@ $user = Pipeline::send($user)
     ->thenReturn();
 ```
 
-O método `withinTransaction` pode ser invocado no pipeline para envolver automaticamente todas as etapas do pipeline dentro de uma única transação de banco de dados:
+O método `withinTransaction` pode ser invocado no pipeline para envolver automaticamente todas as etapas do pipeline em uma única transação de banco de dados:
 
 ```php
 $user = Pipeline::send($user)
@@ -3582,7 +3582,7 @@ while ($waiting) {
 }
 ```
 
-Normalmente, testar esse código levaria _pelo menos_ um segundo. Felizmente, a classe `Sleep` permite "falsificar" o sleep para que sua suíte de testes permaneça rápida:
+Normalmente, testar esse código levaria _pelo menos_ um segundo. Felizmente, a classe `Sleep` permite "simular" o sleep para que sua suíte de testes permaneça rápida:
 
 ```php tab=Pest
 it('waits until ready', function () {
@@ -3601,7 +3601,7 @@ public function test_it_waits_until_ready()
 }
 ```
 
-Ao falsificar a classe `Sleep`, a pausa real da execução é ignorada, levando a um teste substancialmente mais rápido.
+Ao simular a classe `Sleep`, a pausa real da execução é ignorada, levando a um teste substancialmente mais rápido.
 
 Depois que a classe `Sleep` tiver sido falsificada, é possível fazer afirmações sobre os "sleeps" esperados que deveriam ter ocorrido. Para ilustrar isso, vamos imaginar que estamos testando código que pausa a execução três vezes, com cada pausa aumentando em um segundo. Usando o método `assertSequence`, podemos afirmar que nosso código "dormiu" pelo tempo adequado, mantendo nosso teste rápido:
 
@@ -3634,7 +3634,7 @@ public function test_it_checks_if_ready_three_times()
 }
 ```
 
-Claro, a classe `Sleep` oferece uma variedade de outras afirmações que você pode usar ao testar:
+Claro, a classe `Sleep` oferece uma variedade de outras asserções que você pode usar ao testar:
 
 ```php
 use Carbon\CarbonInterval as Duration;
@@ -3682,7 +3682,7 @@ Sleep::for(1)->second();
 $start->diffForHumans(); // 1 second ago
 ```
 
-O Laravel usa a classe `Sleep` internamente sempre que pausa a execução. Por exemplo, o helper [retry](#method-retry) usa a classe `Sleep` ao dormir, permitindo maior testabilidade ao usar esse helper.
+O Laravel usa a classe `Sleep` internamente sempre que pausa a execução. Por exemplo, a função auxiliar [retry](#method-retry) usa a classe `Sleep` ao dormir, permitindo maior testabilidade ao usar essa função auxiliar.
 
 <a name="timebox"></a>
 ### Timebox
@@ -3780,7 +3780,7 @@ O método `replaceQuery` pode ser usado para substituir completamente a query st
 $uri = $uri->replaceQuery(['page' => 1]);
 ```
 
-O método `pushOntoQuery` pode ser usado para adicionar parâmetros adicionais a um parâmetro da query string que tenha um valor em array:
+O método `pushOntoQuery` pode ser usado para adicionar parâmetros adicionais a um parâmetro da query string cujo valor seja um array:
 
 ```php
 $uri = $uri->pushOntoQuery('filter', ['active', 'pending']);

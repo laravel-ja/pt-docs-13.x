@@ -73,7 +73,7 @@ Se você quiser que o Pint apenas inspecione seu código em busca de erros de es
 ./vendor/bin/pint --test
 ```
 
-Se você quiser que o Pint modifique apenas os arquivos que diferem da branch fornecida de acordo com o Git, você pode usar a opção `--diff=[branch]`. Isso pode ser usado de forma eficaz no seu ambiente de CI (como o GitHub Actions) para economizar tempo inspecionando apenas arquivos novos ou modificados:
+Se você quiser que o Pint modifique apenas os arquivos que diferem, de acordo com o Git, da branch informada, você pode usar a opção `--diff=[branch]`. Isso pode ser usado de forma eficaz no seu ambiente de CI (como o GitHub Actions) para economizar tempo inspecionando apenas arquivos novos ou modificados:
 
 ```shell
 ./vendor/bin/pint --diff=main
@@ -259,7 +259,7 @@ Se você quiser excluir um arquivo fornecendo um caminho exato para o arquivo, v
 <a name="running-tests-on-github-actions"></a>
 ### GitHub Actions
 
-Para automatizar a verificação de estilo do seu projeto com o Laravel Pint, você pode configurar o [GitHub Actions](https://github.com/features/actions) para executar o Pint sempre que um novo código for enviado ao GitHub. Primeiro, certifique-se de conceder "Permissões de leitura e escrita" aos workflows dentro do GitHub em **Configurações > Ações > Geral > Permissões de fluxo de trabalho**. Em seguida, crie um arquivo `.github/workflows/lint.yml` com o seguinte conteúdo:
+Para automatizar a verificação de estilo do seu projeto com o Laravel Pint, você pode configurar o [GitHub Actions](https://github.com/features/actions) para executar o Pint sempre que um novo código for enviado ao GitHub. Primeiro, certifique-se de conceder "Read and write permissions" aos workflows dentro do GitHub em **Settings > Actions > General > Workflow permissions**. Em seguida, crie um arquivo `.github/workflows/lint.yml` com o seguinte conteúdo:
 
 ```yaml
 name: Fix Code Style

@@ -15,7 +15,7 @@
 
 [Redis](https://redis.io) é um repositório chave-valor avançado de código aberto. Ele é frequentemente chamado de servidor de estruturas de dados, pois as chaves podem conter [strings](https://redis.io/docs/latest/develop/data-types/strings/), [hashes](https://redis.io/docs/latest/develop/data-types/hashes/), [listas](https://redis.io/docs/latest/develop/data-types/lists/), [conjuntos](https://redis.io/docs/latest/develop/data-types/sets/) e [conjuntos ordenados](https://redis.io/docs/latest/develop/data-types/sorted-sets/).
 
-Antes de usar o Redis com o Laravel, recomendamos instalar e usar a extensão PHP [PhpRedis](https://github.com/phpredis/phpredis) via PECL. A extensão é mais complexa de instalar em comparação com pacotes PHP de \"user-land\", mas pode oferecer melhor desempenho para aplicações que utilizam muito o Redis. Se você estiver usando [Laravel Sail](/docs/{{version}}/sail), esta extensão já está instalada no container Docker da sua aplicação.
+Antes de usar o Redis com o Laravel, recomendamos instalar e usar a extensão PHP [PhpRedis](https://github.com/phpredis/phpredis) via PECL. A extensão é mais complexa de instalar em comparação com pacotes PHP de "user-land", mas pode oferecer melhor desempenho para aplicações que utilizam muito o Redis. Se você estiver usando [Laravel Sail](/docs/{{version}}/sail), esta extensão já está instalada no contêiner Docker da sua aplicação.
 
 Se não conseguir instalar a extensão PhpRedis, você pode instalar o pacote `predis/predis` via Composer. O Predis é um cliente Redis escrito inteiramente em PHP e não requer nenhuma extensão adicional:
 
@@ -147,9 +147,9 @@ Se a sua aplicação estiver utilizando um cluster de servidores Redis, você de
 ],
 ```
 
-Por padrão, o Laravel usará o clustering nativo do Redis, pois o valor de configuração `options.cluster` está definido como `redis`. O clustering do Redis é uma ótima opção padrão, pois lida com failover de forma graciosa.
+Por padrão, o Laravel usará o clustering nativo do Redis, pois o valor de configuração `options.cluster` está definido como `redis`. O clustering do Redis é uma ótima opção padrão, pois lida com failover de forma transparente.
 
-O Laravel também suporta sharding no lado do cliente ao usar o Predis. No entanto, o sharding no lado do cliente não lida com failover; portanto, ele é adequado principalmente para dados de cache transitórios que estão disponíveis em outra store de dados primária.
+O Laravel também suporta sharding no lado do cliente ao usar o Predis. No entanto, o sharding no lado do cliente não lida com failover; portanto, ele é adequado principalmente para dados de cache transitórios disponíveis em outro store de dados primário.
 
 Se você quiser usar sharding no lado do cliente em vez do clustering nativo do Redis, você pode remover o valor de configuração `options.cluster` dentro do arquivo de configuração `config/database.php` da sua aplicação:
 
@@ -197,7 +197,7 @@ Além das opções de configuração padrão, o Predis suporta [parâmetros de c
 <a name="phpredis"></a>
 ### PhpRedis
 
-Por padrão, o Laravel usará a extensão PhpRedis para se comunicar com o Redis. O cliente que o Laravel usará para se comunicar com o Redis é ditado pelo valor da opção de configuração `redis.client`, que normalmente reflete o valor da variável de ambiente `REDIS_CLIENT`:
+Por padrão, o Laravel usará a extensão PhpRedis para se comunicar com o Redis. O cliente que o Laravel usará para se comunicar com o Redis é determinado pelo valor da opção de configuração `redis.client`, que normalmente reflete o valor da variável de ambiente `REDIS_CLIENT`:
 
 ```php
 'redis' => [
@@ -246,7 +246,7 @@ As opções `retry_interval`, `max_retries`, `backoff_algorithm`, `backoff_base`
 ],
 ```
 
-O Laravel tenta automaticamente novamente comandos de leitura seguros uma vez após uma falha transitória de conexão. Você pode usar a opção `command_retries` para configurar o número de novas tentativas para todos os comandos Redis:
+O Laravel repete automaticamente, uma vez, os comandos de leitura seguros após uma falha transitória de conexão. Você pode usar a opção `command_retries` para configurar o número de novas tentativas para todos os comandos Redis:
 
 ```php
 'default' => [
@@ -299,7 +299,7 @@ use Predis\Retry\Strategy\NoBackoff;
 <a name="unix-socket-connections"></a>
 #### Conexões via Socket Unix
 
-As conexões Redis também podem ser configuradas para usar sockets Unix em vez de TCP. Isso pode oferecer melhor desempenho ao eliminar a sobrecarga do TCP para conexões a instâncias Redis no mesmo servidor que a sua aplicação. Para configurar o Redis para usar um socket Unix, defina a sua variável de ambiente `REDIS_HOST` como o caminho do socket do Redis e a variável de ambiente `REDIS_PORT` como `0`:
+As conexões Redis também podem ser configuradas para usar sockets Unix em vez de TCP. Isso pode oferecer melhor desempenho ao eliminar a sobrecarga do TCP para conexões a instâncias Redis no mesmo servidor da sua aplicação. Para configurar o Redis para usar um socket Unix, defina a sua variável de ambiente `REDIS_HOST` como o caminho do socket do Redis e a variável de ambiente `REDIS_PORT` como `0`:
 
 ```env
 REDIS_HOST=/run/redis/redis.sock
@@ -433,7 +433,7 @@ LUA, 2, 'first-counter', 'second-counter');
 <a name="pipelining-commands"></a>
 ### Pipelining de Comandos
 
-Às vezes, você pode precisar executar dezenas de comandos Redis. Em vez de fazer uma viagem de rede ao seu servidor Redis para cada comando, você pode usar o método `pipeline`. O método `pipeline` aceita um argumento: uma closure que recebe uma instância Redis. Você pode emitir todos os seus comandos para essa instância Redis e eles serão todos enviados ao servidor Redis ao mesmo tempo para reduzir as viagens de rede ao servidor. Os comandos ainda serão executados na ordem em que foram emitidos:
+Às vezes, você pode precisar executar dezenas de comandos Redis. Em vez de fazer uma requisição de rede ao seu servidor Redis para cada comando, você pode usar o método `pipeline`. O método `pipeline` aceita um argumento: uma closure que recebe uma instância Redis. Você pode emitir todos os seus comandos para essa instância Redis e eles serão todos enviados ao servidor Redis ao mesmo tempo para reduzir as requisições de rede ao servidor. Os comandos ainda serão executados na ordem em que foram emitidos:
 
 ```php
 use Redis;

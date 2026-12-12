@@ -110,7 +110,7 @@ class InvalidOrderException extends Exception
 ```
 
 <a name="the-report-helper"></a>
-#### O Helper `report`
+#### A Função Auxiliar `report`
 
 Às vezes, você pode precisar relatar uma exceção mas continuar tratando a requisição atual. A função auxiliar `report` permite que você relate rapidamente uma exceção sem renderizar uma página de erro para o usuário:
 
@@ -178,7 +178,7 @@ use Psr\Log\LogLevel;
 <a name="ignoring-exceptions-by-type"></a>
 ### Ignorando Exceções por Tipo
 
-Ao construir sua aplicação, haverá alguns tipos de exceções que você nunca vai querer relatar. Para ignorar essas exceções, você pode usar o método `dontReport` no arquivo `bootstrap/app.php` da sua aplicação. Qualquer classe fornecida a esse método nunca será relatada; no entanto, elas ainda podem ter uma lógica de renderização personalizada:
+Ao construir sua aplicação, haverá alguns tipos de exceções que você nunca vai querer relatar. Para ignorar essas exceções, você pode usar o método `dontReport` no arquivo `bootstrap/app.php` da sua aplicação. Qualquer classe fornecida a esse método nunca será relatada; no entanto, essa classe ainda pode ter uma lógica de renderização personalizada:
 
 ```php
 use App\Exceptions\InvalidOrderException;
@@ -235,7 +235,7 @@ use Symfony\Component\HttpKernel\Exception\HttpException;
 
 Por padrão, o manipulador de exceções do Laravel converterá as exceções em uma resposta HTTP para você. No entanto, você pode registrar um closure de renderização personalizado para exceções de um determinado tipo. Você pode fazer isso usando o método `render` no arquivo `bootstrap/app.php` da sua aplicação.
 
-O closure passado ao método `render` deve retornar uma instância de `Illuminate\Http\Response`, que pode ser gerada por meio do helper `response`. O Laravel determinará qual tipo de exceção o closure renderiza examinando o type-hint do closure:
+O closure passado ao método `render` deve retornar uma instância de `Illuminate\Http\Response`, que pode ser gerada por meio da função auxiliar `response`. O Laravel determinará qual tipo de exceção o closure renderiza examinando o type-hint do closure:
 
 ```php
 use App\Exceptions\InvalidOrderException;
@@ -357,7 +357,7 @@ public function render(Request $request): Response|bool
 }
 ```
 
-Se sua exceção contiver uma lógica de relato personalizada que só seja necessária quando determinadas condições forem atendidas, você pode precisar instruir o Laravel a relatar a exceção usando a configuração padrão de tratamento de exceções às vezes. Para fazer isso, você pode retornar `false` do método `report` da exceção:
+Se sua exceção contiver uma lógica de relato personalizada que só seja necessária quando determinadas condições forem atendidas, às vezes, pode ser necessário instruir o Laravel a relatar a exceção usando a configuração padrão de tratamento de exceções. Para fazer isso, você pode retornar `false` do método `report` da exceção:
 
 ```php
 /**
@@ -377,7 +377,7 @@ public function report(): bool
 ```
 
 > [!NOTE]
-> Você pode usar type-hint em qualquer dependência necessária do método `report` e elas serão injetadas automaticamente no método pelo [service container](/docs/{{version}}/container) do Laravel.
+> Você pode declarar o type-hint de quaisquer dependências exigidas pelo método `report` e elas serão injetadas automaticamente no método pelo [service container](/docs/{{version}}/container) do Laravel.
 
 <a name="throttling-reported-exceptions"></a>
 ### Limitando a Taxa de Exceções Relatadas
@@ -468,7 +468,7 @@ use Throwable;
 <a name="http-exceptions"></a>
 ## Exceções HTTP
 
-Algumas exceções descrevem códigos de erro HTTP do servidor. Por exemplo, pode ser um erro de "página não encontrada" (404), um "erro de não autorizado" (401) ou até mesmo um erro 500 gerado pelo desenvolvedor. Para gerar tal resposta de qualquer lugar da sua aplicação, você pode usar o helper `abort`:
+Algumas exceções descrevem códigos de erro HTTP do servidor. Por exemplo, pode ser um erro de "página não encontrada" (404), um "erro de não autorizado" (401) ou até mesmo um erro 500 gerado pelo desenvolvedor. Para gerar tal resposta de qualquer lugar da sua aplicação, você pode usar a função auxiliar `abort`:
 
 ```php
 abort(404);
@@ -477,7 +477,7 @@ abort(404);
 <a name="custom-http-error-pages"></a>
 ### Páginas de Erro HTTP Personalizadas
 
-O Laravel facilita a exibição de páginas de erro personalizadas para vários códigos de status HTTP. Por exemplo, para personalizar a página de erro para códigos de status HTTP 404, crie um template de view `resources/views/errors/404.blade.php`. Essa view será renderizada para todos os erros 404 gerados pela sua aplicação. As views dentro desse diretório devem ser nomeadas para corresponder ao código de status HTTP ao qual correspondem. A instância de `Symfony\Component\HttpKernel\Exception\HttpException` lançada pela função `abort` será passada à view como uma variável `$exception`:
+O Laravel facilita a exibição de páginas de erro personalizadas para vários códigos de status HTTP. Por exemplo, para personalizar a página de erro para códigos de status HTTP 404, crie um template de view `resources/views/errors/404.blade.php`. Essa view será renderizada para todos os erros 404 gerados pela sua aplicação. As views dentro desse diretório devem ser nomeadas de acordo com o código de status HTTP a que correspondem. A instância de `Symfony\Component\HttpKernel\Exception\HttpException` lançada pela função `abort` será passada à view como uma variável `$exception`:
 
 ```blade
 <h2>{{ $exception->getMessage() }}</h2>

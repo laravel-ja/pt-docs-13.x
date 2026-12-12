@@ -33,7 +33,7 @@
 
 Os eventos do Laravel fornecem uma implementação simples do padrão observer, permitindo que você assine e escute vários eventos que ocorrem na sua aplicação. As classes de evento são normalmente armazenadas no diretório `app/Events`, enquanto seus listeners são armazenados em `app/Listeners`. Não se preocupe se você não vir esses diretórios na sua aplicação, pois eles serão criados para você quando você gerar eventos e listeners usando os comandos de console do Artisan.
 
-Os eventos servem como uma ótima maneira de desacoplar vários aspectos da sua aplicação, já que um único evento pode ter vários listeners que não dependem uns dos outros. Por exemplo, você pode querer enviar uma notificação do Slack ao seu usuário toda vez que um pedido for enviado. Em vez de acoplar seu código de processamento de pedidos ao seu código de notificação do Slack, você pode levantar um evento `App\Events\OrderShipped` que um listener pode receber e usar para despachar uma notificação do Slack.
+Os eventos servem como uma ótima maneira de desacoplar vários aspectos da sua aplicação, já que um único evento pode ter vários listeners que não dependem uns dos outros. Por exemplo, você pode querer enviar uma notificação do Slack ao seu usuário toda vez que um pedido for enviado. Em vez de acoplar seu código de processamento de pedidos ao seu código de notificação do Slack, você pode emitir um evento `App\Events\OrderShipped` que um listener pode receber e usar para despachar uma notificação do Slack.
 
 <a name="generating-events-and-listeners"></a>
 ## Gerando Eventos e Listeners
@@ -60,7 +60,7 @@ php artisan make:listener
 <a name="event-discovery"></a>
 ### Descoberta de Eventos
 
-Por padrão, o Laravel encontrará e registrará automaticamente seus event listeners examinando o diretório `Listeners` da sua aplicação. Quando o Laravel encontrar qualquer método de classe de listener que comece com `handle` ou `__invoke`, ele registrará esses métodos como event listeners do evento que está com type-hint na assinatura do método:
+Por padrão, o Laravel encontrará e registrará automaticamente seus event listeners examinando o diretório `Listeners` da sua aplicação. Quando o Laravel encontrar qualquer método da classe de listener que comece com `handle` ou `__invoke`, ele registrará esses métodos como event listeners do evento indicado pelo type-hint na assinatura do método:
 
 ```php
 use App\Events\PodcastProcessed;
@@ -275,7 +275,7 @@ class OrderShipped
 }
 ```
 
-Como você pode ver, essa classe de evento não contém nenhuma lógica. Ela é um contêiner para a instância de `App\Models\Order` que foi comprada. A trait `SerializesModels` usada pelo evento serializará graciosamente qualquer model Eloquent se o objeto do evento for serializado usando a função `serialize` do PHP, como ao utilizar [listeners enfileirados](#queued-event-listeners).
+Como você pode ver, essa classe de evento não contém nenhuma lógica. Ela é um contêiner para a instância de `App\Models\Order` que foi comprada. A trait `SerializesModels` usada pelo evento serializará de forma transparente qualquer model Eloquent se o objeto do evento for serializado usando a função `serialize` do PHP, como ao utilizar [listeners enfileirados](#queued-event-listeners).
 
 <a name="defining-listeners"></a>
 ## Definindo Listeners
@@ -481,7 +481,7 @@ class SendShipmentNotification implements ShouldQueueAfterCommit
 <a name="queued-listener-middleware"></a>
 ### Middleware de Listeners Enfileirados
 
-Os listeners enfileirados também podem utilizar [middleware de job](/docs/{{version}}/queues#job-middleware). O middleware de job permite que você envolva lógica personalizada em torno da execução de listeners enfileirados, reduzindo o código repetitivo (boilerplate) nos próprios listeners. Depois de criar o middleware de job, eles podem ser anexados a um listener retornando-os do método `middleware` do listener:
+Os listeners enfileirados também podem utilizar [middleware de job](/docs/{{version}}/queues#job-middleware). Os middlewares de job permitem que você envolva a execução de listeners enfileirados com lógica personalizada, reduzindo o código repetitivo (boilerplate) nos próprios listeners. Depois de criar os middlewares de job, eles podem ser anexados a um listener retornando-os do método `middleware` do listener:
 
 ```php
 <?php
@@ -562,7 +562,7 @@ class AcquireProductKey implements ShouldQueue, ShouldBeUnique
 
 No exemplo acima, o listener `AcquireProductKey` é único. Portanto, o listener não será enfileirado se outra instância do listener já estiver na fila e ainda não tiver concluído o processamento. Isso garante que apenas uma chave de produto seja adquirida para cada licença, mesmo se a licença for salva várias vezes em rápida sucessão.
 
-Em certos casos, você pode querer definir uma "key" específica que torna o listener único ou especificar um timeout além do qual o listener deixa de ser único. Para isso, você pode definir propriedades ou métodos `uniqueId` e `uniqueFor` na classe do seu listener. Os métodos recebem a instância do evento, permitindo que você use os dados do evento para construir o valor de retorno:
+Em certos casos, você pode querer definir uma "chave" específica que torna o listener único ou especificar um timeout além do qual o listener deixa de ser único. Para isso, você pode definir propriedades ou métodos `uniqueId` e `uniqueFor` na classe do seu listener. Os métodos recebem a instância do evento, permitindo que você use os dados do evento para construir o valor de retorno:
 
 ```php
 <?php
@@ -757,9 +757,9 @@ class SendShipmentNotification implements ShouldQueue
 <a name="specifying-queued-listener-maximum-attempts"></a>
 #### Especificando o Número Máximo de Tentativas de um Listener Enfileirado
 
-Se um dos seus listeners enfileirados estiver encontrando um erro, você provavelmente não quer que ele continue tentando indefinidamente. Portanto, o Laravel fornece várias maneiras de especificar quantas vezes ou por quanto tempo um listener pode ser tentado.
+Se um dos seus listeners enfileirados estiver encontrando um erro, você provavelmente não quer que ele continue tentando indefinidamente. Portanto, o Laravel fornece várias maneiras de especificar quantas vezes ou por quanto tempo a execução de um listener pode ser tentada.
 
-Você pode usar o atributo `Tries` na classe do seu listener para especificar quantas vezes o listener pode ser tentado antes de ser considerado como falho:
+Você pode usar o atributo `Tries` na classe do seu listener para especificar quantas vezes o listener pode ser tentado antes de ser considerado como tendo falhado:
 
 ```php
 <?php
@@ -909,7 +909,7 @@ class SendShipmentNotification implements ShouldQueue
 }
 ```
 
-Se você quiser indicar que um listener deve ser marcado como falho em caso de timeout, você pode usar o atributo `FailOnTimeout` na classe do listener:
+Se você quiser indicar que um listener deve ser marcado como tendo falhado em caso de timeout, você pode usar o atributo `FailOnTimeout` na classe do listener:
 
 ```php
 <?php
@@ -969,7 +969,7 @@ OrderShipped::dispatchUnless($condition, $order);
 ```
 
 > [!NOTE]
-> Ao testar, pode ser útil afirmar que certos eventos foram despachados sem realmente acionar seus listeners. Os [auxiliares de teste embutidos](#testing) do Laravel tornam isso muito fácil.
+> Ao testar, pode ser útil afirmar que certos eventos foram despachados sem realmente acionar seus listeners. As [funções auxiliares de teste embutidas](#testing) do Laravel tornam isso muito fácil.
 
 <a name="dispatching-events-after-database-transactions"></a>
 ### Despachando Eventos Após Transações de Banco de Dados
@@ -1149,7 +1149,7 @@ class AppServiceProvider extends ServiceProvider
 <a name="testing"></a>
 ## Testes
 
-Ao testar código que despacha eventos, você pode querer instruir o Laravel a não executar realmente os listeners do evento, já que o código do listener pode ser testado direta e separadamente do código que despacha o evento correspondente. É claro que, para testar o próprio listener, você pode instanciar uma instância de listener e invocar o método `handle` diretamente no seu teste.
+Ao testar código que despacha eventos, você pode querer instruir o Laravel a não executar realmente os listeners do evento, já que o código do listener pode ser testado direta e separadamente do código que despacha o evento correspondente. É claro que, para testar o próprio listener, você pode criar uma instância de listener e invocar o método `handle` diretamente no seu teste.
 
 Usando o método `fake` da facade `Event`, você pode impedir que os listeners sejam executados, executar o código em teste e, em seguida, afirmar quais eventos foram despachados pela sua aplicação usando os métodos `assertDispatched`, `assertNotDispatched` e `assertNothingDispatched`:
 
@@ -1221,7 +1221,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-Você pode passar uma closure aos métodos `assertDispatched` ou `assertNotDispatched` para afirmar que um evento foi despachado e passa em um determinado "teste de verdade". Se pelo menos um evento despachado passar no teste de verdade fornecido, a afirmação será bem-sucedida:
+Você pode passar uma closure aos métodos `assertDispatched` ou `assertNotDispatched` para afirmar que um evento foi despachado e passa em um determinado "teste de veracidade". Se pelo menos um evento despachado passar no teste de veracidade fornecido, a afirmação será bem-sucedida:
 
 ```php
 Event::assertDispatched(function (OrderShipped $event) use ($order) {

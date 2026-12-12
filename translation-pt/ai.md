@@ -18,7 +18,7 @@ O Laravel está em uma posição única para ser o melhor framework para desenvo
 <a name="why-laravel-for-ai-development"></a>
 ### Por que usar o Laravel para Desenvolvimento com IA?
 
-As convenções opinativas e a estrutura bem definida do Laravel o tornam um framework ideal para desenvolvimento assistido por IA. Quando você pede a um agente de IA para adicionar um controlador, ele sabe exatamente onde colocá-lo. Quando você precisa de uma nova migração, as convenções de nomenclatura e os locais dos arquivos são previsíveis. Essa consistência elimina as suposições que costumam atrapalhar ferramentas de IA em frameworks mais flexíveis.
+As convenções opinativas e a estrutura bem definida do Laravel o tornam um framework ideal para desenvolvimento assistido por IA. Quando você pede a um agente de IA para adicionar um controlador, ele sabe exatamente onde colocá-lo. Quando você precisa de uma nova migração, as convenções de nomenclatura e os locais dos arquivos são previsíveis. Essa consistência elimina o esforço de adivinhação que costuma atrapalhar ferramentas de IA em frameworks mais flexíveis.
 
 Além da organização de arquivos, a sintaxe expressiva e a documentação abrangente do Laravel oferecem aos agentes de IA o contexto necessário para gerar código preciso e idiomático. Recursos como relacionamentos do Eloquent, requisições de formulário e middleware seguem padrões que os agentes conseguem entender e replicar de forma confiável. O resultado é código gerado por IA que parece ter sido escrito por um desenvolvedor Laravel experiente, e não montado a partir de trechos genéricos de PHP.
 
@@ -27,7 +27,7 @@ Além da organização de arquivos, a sintaxe expressiva e a documentação abra
 
 [Laravel Boost](https://github.com/laravel/boost) encurta a distância entre agentes de codificação com IA e sua aplicação Laravel. O Boost é um servidor MCP (Model Context Protocol) equipado com mais de 15 ferramentas especializadas que fornecem aos agentes de IA um conhecimento profundo da estrutura, do banco de dados, das rotas e de outros aspectos da sua aplicação. Quando você instala o Boost, seu agente de IA se transforma de um assistente de código de uso geral em um especialista em Laravel que entende sua aplicação específica.
 
-O Boost oferece três capacidades principais: um conjunto de ferramentas MCP para inspecionar e interagir com sua aplicação, diretrizes de IA compostas criadas especificamente para o ecossistema Laravel e uma poderosa API de documentação contendo mais de 17.000 itens de conhecimento específicos do Laravel.
+O Boost oferece três capacidades principais: um conjunto de ferramentas MCP para inspecionar e interagir com sua aplicação, diretrizes de IA combináveis criadas especificamente para o ecossistema Laravel e uma poderosa API de documentação contendo mais de 17.000 itens de conhecimento específicos do Laravel.
 
 <a name="installation"></a>
 ### Instalação
@@ -70,7 +70,7 @@ O Boost expõe um conjunto abrangente de ferramentas aos agentes de IA por meio 
 <a name="ai-guidelines"></a>
 ### Diretrizes de IA
 
-O Boost inclui um conjunto abrangente de diretrizes de IA criadas especificamente para o ecossistema Laravel. Essas diretrizes ensinam os agentes de IA a escrever código Laravel idiomático, seguir as convenções do framework e evitar armadilhas comuns. As diretrizes são combináveis e cientes de versão, o que significa que os agentes recebem instruções apropriadas para suas versões exatas de pacotes.
+O Boost inclui um conjunto abrangente de diretrizes de IA criadas especificamente para o ecossistema Laravel. Essas diretrizes ensinam os agentes de IA a escrever código Laravel idiomático, seguir as convenções do framework e evitar armadilhas comuns. As diretrizes são combináveis e sensíveis à versão, o que significa que os agentes recebem instruções apropriadas para suas versões exatas de pacotes.
 
 Diretrizes estão disponíveis para o próprio Laravel e para mais de 16 pacotes no ecossistema Laravel, incluindo:
 

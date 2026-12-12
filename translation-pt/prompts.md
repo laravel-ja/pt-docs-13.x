@@ -33,7 +33,7 @@
 <a name="introduction"></a>
 ## Introdução
 
-[Laravel Prompts](https://github.com/laravel/prompts) é um pacote PHP para adicionar formulários bonitos e fáceis de usar às suas aplicações de linha de comando, com recursos semelhantes aos de um navegador, incluindo texto de placeholder e validação.
+[Laravel Prompts](https://github.com/laravel/prompts) é um pacote PHP para adicionar formulários bonitos e fáceis de usar às suas aplicações de linha de comando, com recursos semelhantes aos de um navegador, incluindo texto de marcador de posição e validação.
 
 <img src="https://laravel.com/img/docs/prompts-example.png">
 
@@ -67,7 +67,7 @@ use function Laravel\Prompts\text;
 $name = text('What is your name?');
 ```
 
-Você também pode incluir texto de placeholder, um valor padrão e uma dica informativa:
+Você também pode incluir texto de marcador de posição, um valor padrão e uma dica informativa:
 
 ```php
 $name = text(
@@ -137,7 +137,7 @@ use function Laravel\Prompts\textarea;
 $story = textarea('Tell me a story.');
 ```
 
-Você também pode incluir texto de placeholder, um valor padrão e uma dica informativa:
+Você também pode incluir texto de marcador de posição, um valor padrão e uma dica informativa:
 
 ```php
 $story = textarea(
@@ -206,7 +206,7 @@ use function Laravel\Prompts\number;
 $number = number('How many copies would you like?');
 ```
 
-Você também pode incluir texto de placeholder, um valor padrão e uma dica informativa:
+Você também pode incluir texto de marcador de posição, um valor padrão e uma dica informativa:
 
 ```php
 $name = number(
@@ -276,7 +276,7 @@ use function Laravel\Prompts\password;
 $password = password('What is your password?');
 ```
 
-Você também pode incluir texto de placeholder e uma dica informativa:
+Você também pode incluir texto de marcador de posição e uma dica informativa:
 
 ```php
 $password = password(
@@ -429,7 +429,7 @@ $role = select(
 <a name="select-info"></a>
 #### Informações Secundárias
 
-O argumento `info` pode ser usado para exibir informações adicionais sobre a opção destacada no momento. Quando uma closure é fornecida, ela receberá o valor da opção destacada no momento e deverá retornar uma string ou `null`:
+O argumento `info` pode ser usado para exibir informações adicionais sobre a opção em destaque. Quando uma closure é fornecida, ela receberá o valor da opção em destaque e deverá retornar uma string ou `null`:
 
 ```php
 $role = select(
@@ -461,7 +461,7 @@ $role = select(
 <a name="select-validation"></a>
 #### Validação Adicional
 
-Diferentemente de outras funções de prompt, a função `select` não aceita o argumento `required` porque não é possível não selecionar nada. No entanto, você pode passar uma closure para o argumento `validate` se precisar apresentar uma opção, mas impedir que ela seja selecionada:
+Diferentemente de outras funções de prompt, a função `select` não aceita o argumento `required` porque não é possível deixar a seleção vazia. No entanto, você pode passar uma closure para o argumento `validate` se precisar apresentar uma opção, mas impedir que ela seja selecionada:
 
 ```php
 $role = select(
@@ -559,7 +559,7 @@ $permissions = multiselect(
 <a name="multiselect-required"></a>
 #### Exigindo um Valor
 
-Por padrão, o usuário pode selecionar zero ou mais opções. Você pode passar o argumento `required` para exigir uma ou mais opções:
+Por padrão, o usuário pode selecionar zero ou mais opções. Você pode passar o argumento `required` para exigir a seleção de uma ou mais opções:
 
 ```php
 $categories = multiselect(
@@ -612,7 +612,7 @@ use function Laravel\Prompts\suggest;
 $name = suggest('What is your name?', ['Taylor', 'Dayle']);
 ```
 
-Como alternativa, você pode passar uma closure como segundo argumento para a função `suggest`. A closure será chamada cada vez que o usuário digitar um caractere de entrada. A closure deve aceitar um parâmetro de string contendo a entrada do usuário até o momento e retornar um array de opções para preenchimento automático:
+Como alternativa, você pode passar uma closure como segundo argumento para a função `suggest`. A closure será chamada a cada caractere digitado pelo usuário. A closure deve aceitar um parâmetro de string contendo a entrada do usuário até o momento e retornar um array de opções para preenchimento automático:
 
 ```php
 $name = suggest(
@@ -622,7 +622,7 @@ $name = suggest(
 );
 ```
 
-Você também pode incluir texto de placeholder, um valor padrão e uma dica informativa:
+Você também pode incluir texto de marcador de posição, um valor padrão e uma dica informativa:
 
 ```php
 $name = suggest(
@@ -735,7 +735,7 @@ $selected = search(
 );
 ```
 
-Você também pode incluir texto de placeholder e uma dica informativa:
+Você também pode incluir texto de marcador de posição e uma dica informativa:
 
 ```php
 $id = search(
@@ -830,7 +830,7 @@ $selected = multisearch(
 );
 ```
 
-Você também pode incluir texto de placeholder e uma dica informativa:
+Você também pode incluir texto de marcador de posição e uma dica informativa:
 
 ```php
 $ids = multisearch(
@@ -945,7 +945,7 @@ $name = autocomplete(
 );
 ```
 
-Você também pode incluir texto de placeholder, um valor padrão e uma dica informativa:
+Você também pode incluir texto de marcador de posição, um valor padrão e uma dica informativa:
 
 ```php
 $name = autocomplete(
@@ -1209,7 +1209,7 @@ table(
 <a name="spin"></a>
 ## Spin
 
-A função `spin` exibe um spinner junto com uma mensagem opcional enquanto executa um callback especificado. Ela serve para indicar processos em andamento e retorna os resultados do callback ao ser concluída:
+A função `spin` exibe um spinner junto com uma mensagem opcional enquanto executa um callback especificado. Ela serve para indicar processos em andamento e retorna os resultados do callback quando ele é concluído:
 
 ```php
 use function Laravel\Prompts\spin;
@@ -1299,7 +1299,7 @@ O callback recebe uma instância de `Logger` que você pode usar para exibir lin
 <a name="task-logging"></a>
 #### Linhas de Log
 
-O método `line` escreve uma única linha de log na área de saída rolável da tarefa:
+O método `line` escreve uma única linha de log na área de saída com rolagem da tarefa:
 
 ```php
 task(
@@ -1359,7 +1359,7 @@ task(
 <a name="task-sub-label"></a>
 #### Exibindo um Sub-Rótulo
 
-O método `subLabel` exibe uma linha discreta abaixo do rótulo principal da tarefa, o que é útil para comunicar um status efêmero, como a etapa em andamento no momento. Passe uma string vazia para limpar o sub-rótulo:
+O método `subLabel` exibe uma linha esmaecida abaixo do rótulo principal da tarefa, o que é útil para comunicar um status efêmero, como a etapa em andamento no momento. Passe uma string vazia para limpar o sub-rótulo:
 
 ```php
 task(
@@ -1439,7 +1439,7 @@ task(
 <a name="stream"></a>
 ## Stream
 
-A função `stream` exibe texto que flui para o terminal em streaming, ideal para exibir conteúdo gerado por IA ou qualquer texto que chegue de forma incremental:
+A função `stream` exibe texto que chega ao terminal em streaming, ideal para exibir conteúdo gerado por IA ou qualquer texto que chegue de forma incremental:
 
 ```php
 use function Laravel\Prompts\stream;
@@ -1459,7 +1459,7 @@ O método `append` adiciona texto ao stream, renderizando-o com um efeito gradua
 <a name="terminal-title"></a>
 ## Título do Terminal
 
-A função `title` atualiza o título da janela ou guia do terminal do usuário:
+A função `title` atualiza o título da janela ou aba do terminal do usuário:
 
 ```php
 use function Laravel\Prompts\title;
@@ -1490,7 +1490,7 @@ clear();
 <a name="terminal-width"></a>
 #### Largura do Terminal
 
-Se o comprimento de qualquer rótulo, opção ou mensagem de validação exceder o número de "colunas" no terminal do usuário, ele será truncado automaticamente para caber. Considere minimizar o comprimento dessas strings se seus usuários puderem estar usando terminais mais estreitos. Um comprimento máximo tipicamente seguro é de 74 caracteres para suportar um terminal de 80 caracteres.
+Se o comprimento de qualquer rótulo, opção ou mensagem de validação exceder o número de "colunas" no terminal do usuário, ele será truncado automaticamente para caber. Considere minimizar o comprimento dessas strings se seus usuários puderem estar usando terminais mais estreitos. Um comprimento máximo normalmente seguro é de 74 caracteres para suportar um terminal de 80 caracteres.
 
 <a name="terminal-height"></a>
 #### Altura do Terminal
@@ -1502,10 +1502,10 @@ Para qualquer prompt que aceite o argumento `scroll`, o valor configurado será 
 
 Laravel Prompts é compatível com macOS, Linux e Windows com WSL. Devido às limitações da versão Windows do PHP, atualmente não é possível usar o Laravel Prompts no Windows fora do WSL.
 
-Por esse motivo, o Laravel Prompts é compatível com o fallback para uma implementação alternativa, como o [Symfony Console Question Helper](https://symfony.com/doc/current/components/console/helpers/questionhelper.html).
+Por esse motivo, o Laravel Prompts permite recorrer a uma implementação alternativa, como o [Symfony Console Question Helper](https://symfony.com/doc/current/components/console/helpers/questionhelper.html).
 
 > [!NOTE]
-> Ao usar o Laravel Prompts com o framework Laravel, os fallbacks para cada prompt foram configurados para você e serão ativados automaticamente em ambientes não suportados.
+> Ao usar o Laravel Prompts com o framework Laravel, os fallbacks de cada prompt já vêm configurados e serão ativados automaticamente em ambientes não suportados.
 
 <a name="fallback-conditions"></a>
 #### Condições de Fallback

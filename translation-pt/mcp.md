@@ -62,7 +62,7 @@
 <a name="introduction"></a>
 ## Introdução
 
-O [Laravel MCP](https://github.com/laravel/mcp) fornece uma maneira simples e elegante para clientes de IA interagirem com sua aplicação Laravel por meio do [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro). Ele oferece uma interface expressiva e fluente para definir servidores, ferramentas, recursos e prompts que permitem interações potencializadas por IA com sua aplicação.
+O [Laravel MCP](https://github.com/laravel/mcp) fornece uma maneira simples e elegante para que os clientes de IA interajam com sua aplicação Laravel por meio do [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro). Ele oferece uma interface expressiva e fluente para definir servidores, ferramentas, recursos e prompts que permitem interações potencializadas por IA com sua aplicação.
 
 <a name="installation"></a>
 ## Instalação
@@ -147,7 +147,7 @@ Depois de criar um servidor, você deve registrá-lo no arquivo `routes/ai.php` 
 <a name="web-servers"></a>
 ### Servidores Web
 
-Servidores web são os tipos de servidor mais comuns e são acessíveis por requisições HTTP POST, o que os torna ideais para clientes de IA remotos ou integrações baseadas na web. Registre um servidor web usando o método `web`:
+Servidores web são os tipos de servidor mais comuns e podem ser acessados por meio de requisições HTTP POST, o que os torna ideais para clientes de IA remotos ou integrações baseadas na web. Registre um servidor web usando o método `web`:
 
 ```php
 use App\Mcp\Servers\WeatherServer;
@@ -205,7 +205,7 @@ class WeatherServer extends Server
 }
 ```
 
-O escopo `CacheScope::Private` limita as respostas armazenadas em cache ao mesmo contexto de autorização, enquanto `CacheScope::Public` permite que as respostas sejam compartilhadas entre usuários. As dicas de cache são consultivas; o cliente MCP ou o host determina se uma resposta é realmente armazenada em cache. As dicas específicas de método retornadas por `cacheHints` têm precedência sobre o atributo `Cacheable` do servidor.
+O escopo `CacheScope::Private` limita as respostas armazenadas em cache ao mesmo contexto de autorização, enquanto `CacheScope::Public` permite que as respostas sejam compartilhadas entre usuários. As dicas de cache são apenas indicativas; o cliente MCP ou o host determina se uma resposta é realmente armazenada em cache. As dicas específicas de método retornadas por `cacheHints` têm precedência sobre o atributo `Cacheable` do servidor.
 
 Você pode substituir a dica de cache do servidor para um recurso individual aplicando o atributo `Cacheable` à classe do recurso:
 
@@ -301,7 +301,7 @@ class WeatherServer extends Server
 <a name="searchable-tool-catalogs"></a>
 ### Catálogos de Ferramentas Pesquisáveis
 
-Servidores com muitas ferramentas podem colocar algumas ferramentas em um catálogo pesquisável em vez de anunciar todas as ferramentas para o cliente de IA. Um catálogo pesquisável expõe duas ferramentas: `search_tools`, que pesquisa o catálogo por nome da ferramenta, descrição e esquema de entrada; e `execute_tools`, que invoca uma ou mais ferramentas retornadas por uma pesquisa.
+Servidores com muitas ferramentas podem colocar algumas ferramentas em um catálogo pesquisável em vez de divulgar todas as ferramentas ao cliente de IA. Um catálogo pesquisável expõe duas ferramentas: `search_tools`, que pesquisa o catálogo por nome da ferramenta, descrição e esquema de entrada; e `execute_tools`, que invoca uma ou mais ferramentas retornadas por uma pesquisa.
 
 Para criar um catálogo pesquisável, use a classe `ToolSearch` como chave de array na propriedade `$tools` do seu servidor:
 
@@ -493,7 +493,7 @@ $validated = $request->validate([
 <a name="tool-dependency-injection"></a>
 #### Injeção de Dependência das Ferramentas
 
-O [service container](/docs/{{version}}/container) do Laravel é usado para resolver todas as ferramentas. Como resultado, você pode usar type-hint para quaisquer dependências de que a sua ferramenta possa precisar no construtor. As dependências declaradas serão resolvidas e injetadas automaticamente na instância da ferramenta:
+O [service container](/docs/{{version}}/container) do Laravel é usado para resolver todas as ferramentas. Como resultado, você pode declarar o type-hint de quaisquer dependências de que a sua ferramenta possa precisar no construtor. As dependências declaradas serão resolvidas e injetadas automaticamente na instância da ferramenta:
 
 ```php
 <?php
@@ -516,7 +516,7 @@ class CurrentWeatherTool extends Tool
 }
 ```
 
-Além da injeção por construtor, você também pode usar type-hint para dependências no método `handle()` da sua ferramenta. O service container resolverá e injetará as dependências automaticamente quando o método for chamado:
+Além da injeção por construtor, você também pode declarar o type-hint de dependências no método `handle()` da sua ferramenta. O service container resolverá e injetará as dependências automaticamente quando o método for chamado:
 
 ```php
 <?php
@@ -678,7 +678,7 @@ return Response::fromStorage('weather/radar.png', mimeType: 'image/webp');
 <a name="multiple-content-responses"></a>
 #### Respostas com Vários Conteúdos
 
-As ferramentas podem retornar vários conteúdos retornando um array de instâncias de `Response`:
+As ferramentas podem retornar vários conteúdos por meio de um array de instâncias de `Response`:
 
 ```php
 use Laravel\Mcp\Request;
@@ -703,7 +703,7 @@ public function handle(Request $request): array
 <a name="structured-responses"></a>
 #### Respostas Estruturadas
 
-As ferramentas podem retornar [conteúdo estruturado](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#structured-content) usando o método `structured`. Isso fornece dados analisáveis para clientes de IA ao mesmo tempo em que mantém a compatibilidade com uma representação de texto codificada em JSON:
+As ferramentas podem retornar [conteúdo estruturado](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#structured-content) usando o método `structured`. Isso fornece dados analisáveis para clientes de IA ao mesmo tempo em que mantém a compatibilidade retroativa com uma representação de texto codificada em JSON:
 
 ```php
 return Response::structured([
@@ -954,7 +954,7 @@ $validated = $request->validate([
 <a name="prompt-dependency-injection"></a>
 ### Injeção de Dependência do Prompt
 
-O [service container](/docs/{{version}}/container) do Laravel é usado para resolver todos os prompts. Como resultado, você pode usar type-hint para quaisquer dependências de que o seu prompt possa precisar no construtor. As dependências declaradas serão resolvidas e injetadas automaticamente na instância do prompt:
+O [service container](/docs/{{version}}/container) do Laravel é usado para resolver todos os prompts. Como resultado, você pode declarar o type-hint de quaisquer dependências de que o seu prompt possa precisar no construtor. As dependências declaradas serão resolvidas e injetadas automaticamente na instância do prompt:
 
 ```php
 <?php
@@ -977,7 +977,7 @@ class DescribeWeatherPrompt extends Prompt
 }
 ```
 
-Além da injeção por construtor, você também pode usar type-hint para dependências no método `handle` do seu prompt. O service container resolverá e injetará as dependências automaticamente quando o método for chamado:
+Além da injeção por construtor, você também pode declarar o type-hint de dependências no método `handle` do seu prompt. O service container resolverá e injetará as dependências automaticamente quando o método for chamado:
 
 ```php
 <?php
@@ -1072,7 +1072,7 @@ Você pode usar o método `asAssistant()` para indicar que uma mensagem de respo
 <a name="resources"></a>
 ## Recursos
 
-Os [Recursos](https://modelcontextprotocol.io/specification/2026-07-28/server/resources) permitem que o seu servidor exponha dados e conteúdo que os clientes de IA podem ler e usar como contexto ao interagir com modelos de linguagem. Eles fornecem uma maneira de compartilhar informações estáticas ou dinâmicas, como documentação, configuração ou quaisquer dados que ajudem a informar as respostas de IA.
+Os [Recursos](https://modelcontextprotocol.io/specification/2026-07-28/server/resources) permitem que o seu servidor exponha dados e conteúdo que os clientes de IA podem ler e usar como contexto ao interagir com modelos de linguagem. Eles fornecem uma maneira de compartilhar informações estáticas ou dinâmicas, como documentação, configuração ou quaisquer dados que ajudem a embasar as respostas de IA.
 
 <a name="creating-resources"></a>
 ## Criando Recursos
@@ -1193,7 +1193,7 @@ Quando um recurso implementa a interface `HasUriTemplate`, ele é registrado com
 <a name="uri-template-syntax"></a>
 #### Sintaxe do Template de URI
 
-Os templates de URI usam placeholders entre chaves para definir segmentos variáveis na URI:
+Os templates de URI usam marcadores de posição entre chaves para definir segmentos variáveis na URI:
 
 ```php
 new UriTemplate('file://users/{userId}');
@@ -1297,7 +1297,7 @@ class WeatherGuidelinesResource extends Resource
 <a name="resource-dependency-injection"></a>
 ### Injeção de Dependência do Recurso
 
-O [service container](/docs/{{version}}/container) do Laravel é usado para resolver todos os recursos. Como resultado, você pode usar type-hint para quaisquer dependências de que o seu recurso possa precisar no construtor. As dependências declaradas serão resolvidas e injetadas automaticamente na instância do recurso:
+O [service container](/docs/{{version}}/container) do Laravel é usado para resolver todos os recursos. Como resultado, você pode declarar o type-hint de quaisquer dependências de que o seu recurso possa precisar no construtor. As dependências declaradas serão resolvidas e injetadas automaticamente na instância do recurso:
 
 ```php
 <?php
@@ -1320,7 +1320,7 @@ class WeatherGuidelinesResource extends Resource
 }
 ```
 
-Além da injeção por construtor, você também pode usar type-hint para dependências no método `handle` do seu recurso. O service container resolverá e injetará as dependências automaticamente quando o método for chamado:
+Além da injeção por construtor, você também pode declarar o type-hint de dependências no método `handle` do seu recurso. O service container resolverá e injetará as dependências automaticamente quando o método for chamado:
 
 ```php
 <?php
@@ -1377,7 +1377,7 @@ As anotações disponíveis incluem:
 
 | Anotação        | Tipo          | Descrição                                                                 |
 | ----------------- | ------------- | --------------------------------------------------------------------------- |
-| `#[Audience]`     | Role or array | Especifica o público pretendido (`Role::User`, `Role::Assistant` ou ambos). |
+| `#[Audience]`     | Role ou array | Especifica o público pretendido (`Role::User`, `Role::Assistant` ou ambos). |
 | `#[Priority]`     | float         | Uma pontuação numérica entre 0.0 e 1.0 que indica a importância do recurso.       |
 | `#[LastModified]` | string        | Um timestamp ISO 8601 que mostra quando o recurso foi atualizado pela última vez.           |
 
@@ -1558,7 +1558,7 @@ A view Blade gerada usa o componente `<x-mcp::app>`, que renderiza um documento 
 </x-mcp::app>
 ```
 
-O global `createMcpApp` é fornecido pelo SDK incluído e lida com a conexão do iframe ao servidor, a aplicação do tema do host e a exposição de auxiliares como `callServerTool`, `sendMessage`, `openLink` e callbacks de eventos. Para a API completa do lado do cliente, consulte a [especificação de MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview).
+O global `createMcpApp` é fornecido pelo SDK incluído e lida com a conexão do iframe ao servidor, a aplicação do tema do host e a exposição de funções auxiliares como `callServerTool`, `sendMessage`, `openLink` e callbacks de eventos. Para a API completa do lado do cliente, consulte a [especificação de MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview).
 
 <a name="rendering-apps-from-tools"></a>
 ### Renderizando Apps a partir de Ferramentas
@@ -1632,7 +1632,7 @@ class WeatherDashboardApp extends AppResource
 
 O enum `Library` inclui scripts CDN pré-configurados para bibliotecas frontend comuns, como `Library::Tailwind` e `Library::Alpine`, e suas origens CDN são mescladas automaticamente ao CSP. O enum `Permission` abrange permissões do navegador como `Camera`, `Microphone`, `Geolocation` e `ClipboardWrite`.
 
-Para configuração calculada ou dinâmica, substitua o método `appMeta` no seu recurso usando os construtores fluentes `AppMeta`, `Csp` e `Permissions` do namespace `Laravel\Mcp\Server\Ui`.
+Para configuração calculada ou dinâmica, sobrescreva o método `appMeta` no seu recurso usando os construtores fluentes `AppMeta`, `Csp` e `Permissions` do namespace `Laravel\Mcp\Server\Ui`.
 
 <a name="building-apps-with-boost"></a>
 ### Criando Apps com o Boost
@@ -1784,7 +1784,7 @@ class WeatherServer extends Server
 
 O atributo `Icon` pode ser repetido, portanto você pode declarar vários ícones para fornecer tamanhos diferentes ou variantes de tema claro e escuro.
 
-Alternativamente, você pode definir ícones programaticamente substituindo o método `icons`, o que é útil quando um ícone depende de condições em tempo de execução:
+Alternativamente, você pode definir ícones programaticamente sobrescrevendo o método `icons`, o que é útil quando um ícone depende de condições em tempo de execução:
 
 ```php
 use Laravel\Mcp\Schema\Icon;
@@ -1810,14 +1810,14 @@ Os ícones definidos por meio do atributo e do método `icons` são combinados a
 <div class="content-list" markdown="1">
 
 - Caminhos com um esquema de URI, como `https:` ou `data:`, são usados como estão.
-- Caminhos relativos são resolvidos para uma URL usando o auxiliar `asset` do Laravel.
+- Caminhos relativos são resolvidos para uma URL usando a função auxiliar `asset` do Laravel.
 
 </div>
 
 <a name="client-capabilities"></a>
 ## Capacidades do Cliente
 
-Os clientes MCP anunciam suas capacidades durante a inicialização e as incluem nas requisições. Dentro de qualquer manipulador de ferramenta, prompt ou recurso, você pode verificar se o cliente conectado declarou uma capacidade usando o método `clientSupports` na instância de `Laravel\Mcp\Request`, usando a notação "dot" para capacidades aninhadas:
+Os clientes MCP anunciam suas capacidades durante a inicialização e as incluem nas requisições. Dentro de qualquer manipulador de ferramenta, prompt ou recurso, você pode verificar se o cliente conectado declarou uma capacidade por meio do método `clientSupports` na instância de `Laravel\Mcp\Request`, usando a notação "dot" para capacidades aninhadas:
 
 ```php
 use Laravel\Mcp\Request;
@@ -1867,7 +1867,7 @@ Mcp::web('/mcp/weather', WeatherExample::class)
 <a name="new-passport-installation"></a>
 #### Nova Instalação do Passport
 
-Se a sua aplicação ainda não estiver usando o Laravel Passport, siga o [guia de instalação e implantação do Passport](/docs/{{version}}/passport#installation) para adicionar o Passport à sua aplicação. Você deve ter um model `OAuthenticatable`, um novo guard de autenticação e as chaves do passport antes de continuar.
+Se a sua aplicação ainda não estiver usando o Laravel Passport, siga o [guia de instalação e implantação do Passport](/docs/{{version}}/passport#installation) para adicionar o Passport à sua aplicação. Você deve ter um model `OAuthenticatable`, um novo guard de autenticação e as chaves do Passport antes de continuar.
 
 Em seguida, você deve publicar a view de autorização do Passport fornecida pelo Laravel MCP:
 
@@ -1875,7 +1875,7 @@ Em seguida, você deve publicar a view de autorização do Passport fornecida pe
 php artisan vendor:publish --tag=mcp-views
 ```
 
-Depois, instrua o Passport a usar essa view usando o método `Passport::authorizationView`. Normalmente, esse método deve ser invocado no método `boot` do `AppServiceProvider` da sua aplicação:
+Depois, instrua o Passport a usar essa view por meio do método `Passport::authorizationView`. Normalmente, esse método deve ser invocado no método `boot` do `AppServiceProvider` da sua aplicação:
 
 ```php
 use Laravel\Passport\Passport;
@@ -1908,7 +1908,7 @@ O Laravel MCP, por meio do método `Mcp::oauthRoutes` discutido acima, adiciona,
 
 O OAuth2.1 é o mecanismo de autenticação documentado na especificação do Model Context Protocol e é o mais amplamente suportado entre os clientes MCP. Por esse motivo, recomendamos usar o Passport quando possível.
 
-Se a sua aplicação já estiver usando o [Sanctum](/docs/{{version}}/sanctum), adicionar o Passport pode ser trabalhoso. Nesse caso, recomendamos usar o Sanctum sem o Passport até você ter um requisito claro e necessário de usar um cliente MCP que suporte apenas OAuth.
+Se a sua aplicação já estiver usando o [Sanctum](/docs/{{version}}/sanctum), adicionar o Passport pode ser trabalhoso. Nesse caso, recomendamos usar o Sanctum sem o Passport até você ter uma necessidade clara e real de usar um cliente MCP que suporte apenas OAuth.
 
 <a name="rate-limiting-oauth-routes"></a>
 #### Limitação de Taxa das Rotas OAuth
@@ -2171,7 +2171,7 @@ foreach ($tools as $tool) {
 }
 ```
 
-O cliente pagina automaticamente por todas as ferramentas disponíveis. Você pode limitar o número de ferramentas retornadas usando o argumento `limit`:
+O cliente pagina automaticamente todas as ferramentas disponíveis. Você pode limitar o número de ferramentas retornadas usando o argumento `limit`:
 
 ```php
 $tools = Mcp::client('github')->tools(limit: 10);
@@ -2359,7 +2359,7 @@ Você também pode atuar como um usuário autenticado encadeando o método `acti
 $response = WeatherServer::actingAs($user)->tool(...);
 ```
 
-Para simular um cliente que anuncia [capacidades específicas do cliente](#client-capabilities), encadeie o método `withClientCapabilities` antes de invocar uma ferramenta, prompt, recurso ou conclusão. Por padrão, o cliente de teste não declara nenhuma capacidade:
+Para simular um cliente que anuncia [capacidades específicas do cliente](#client-capabilities), encadeie o método `withClientCapabilities` antes de invocar uma ferramenta, prompt, recurso ou completion. Por padrão, o cliente de teste não declara nenhuma capacidade:
 
 ```php
 $response = WeatherServer::withClientCapabilities([

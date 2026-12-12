@@ -22,7 +22,7 @@ Ao criar APIs usando o Laravel, você frequentemente precisará converter seus m
 <a name="serializing-to-arrays"></a>
 ### Serializando para Arrays
 
-Para converter um modelo e seus [relacionamentos](/docs/{{version}}/eloquent-relationships) carregados para um array, você deve usar o método `toArray`. Esse método é recursivo, portanto todos os atributos e todas as relações (incluindo as relações das relações) serão convertidos para arrays:
+Para converter um modelo e seus [relacionamentos](/docs/{{version}}/eloquent-relationships) carregados para um array, você deve usar o método `toArray`. Esse método é recursivo, portanto todos os atributos e todos os relacionamentos (incluindo os relacionamentos dos relacionamentos) serão convertidos para arrays:
 
 ```php
 use App\Models\User;
@@ -126,7 +126,7 @@ class User extends Model
 <a name="temporarily-modifying-attribute-visibility"></a>
 #### Modificando Temporariamente a Visibilidade dos Atributos
 
-Se você quiser tornar visíveis em uma determinada instância de modelo alguns atributos normalmente ocultos, você pode usar os métodos `makeVisible` ou `mergeVisible`. O método `makeVisible` retorna a instância do modelo:
+Se você quiser tornar alguns atributos normalmente ocultos visíveis em uma determinada instância de modelo, você pode usar os métodos `makeVisible` ou `mergeVisible`. O método `makeVisible` retorna a instância do modelo:
 
 ```php
 return $user->makeVisible('attribute')->toArray();

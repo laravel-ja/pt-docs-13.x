@@ -77,7 +77,7 @@ class Post extends Model
 <a name="queueing"></a>
 ### Enfileiramento
 
-Ao usar um motor que não seja o motor `database` ou `collection`, você deve considerar fortemente configurar um [driver de fila](/docs/{{version}}/queues) antes de usar a biblioteca. Executar um worker de fila permitirá que o Scout enfileire todas as operações que sincronizam as informações do seu modelo com seus índices de busca, fornecendo tempos de resposta muito melhores para a interface web da sua aplicação.
+Ao usar um motor que não seja o motor `database` ou `collection`, você deve considerar fortemente configurar um [driver de fila](/docs/{{version}}/queues) antes de usar a biblioteca. Executar um worker de fila permitirá que o Scout enfileire todas as operações que sincronizam as informações do seu modelo com seus índices de busca, proporcionando tempos de resposta muito melhores para a interface web da sua aplicação.
 
 Depois de configurar um driver de fila, defina o valor da opção `queue` no arquivo de configuração `config/scout.php` como `true`:
 
@@ -85,7 +85,7 @@ Depois de configurar um driver de fila, defina o valor da opção `queue` no arq
 'queue' => true,
 ```
 
-Mesmo quando a opção `queue` está definida como `false`, é importante lembrar que alguns drivers do Scout, como Algolia e Meilisearch, sempre indexam os registros de forma assíncrona. Em outras palavras, mesmo que a operação de indexação tenha sido concluída dentro da sua aplicação Laravel, o próprio mecanismo de busca pode não refletir imediatamente os registros novos e atualizados.
+Mesmo quando a opção `queue` está definida como `false`, é importante lembrar que alguns drivers do Scout, como Algolia e Meilisearch, sempre indexam os registros de forma assíncrona. Em outras palavras, mesmo que a operação de indexação tenha sido concluída dentro da sua aplicação Laravel, o próprio motor de busca pode não refletir imediatamente os registros novos e atualizados.
 
 Para especificar a conexão e a fila que seus jobs do Scout utilizam, você pode definir a opção de configuração `queue` como um array:
 
@@ -105,7 +105,7 @@ php artisan queue:work redis --queue=scout
 <a name="unique-jobs"></a>
 #### Jobs Únicos
 
-Em aplicações com muitas escritas, você pode querer impedir que o Scout enfileire jobs duplicados para os mesmos registros de modelo. Você pode optar por jobs de indexação únicos registrando as classes de job `MakeSearchableUniquely` e `RemoveFromSearchUniquely`, normalmente dentro do método `boot` de um service provider:
+Em aplicações com alto volume de escrita, você pode querer impedir que o Scout enfileire jobs duplicados para os mesmos registros de modelo. Você pode optar por jobs de indexação únicos registrando as classes de job `MakeSearchableUniquely` e `RemoveFromSearchUniquely`, normalmente dentro do método `boot` de um service provider:
 
 ```php
 use Laravel\Scout\Jobs\MakeSearchableUniquely;
@@ -133,7 +133,7 @@ composer require algolia/algoliasearch-client-php
 <a name="meilisearch"></a>
 ### Meilisearch
 
-[Meilisearch](https://www.meilisearch.com) é um mecanismo de busca de código aberto e rápido que suporta busca de texto completo, semântica e híbrida. Se você não tiver certeza de como instalar o Meilisearch na sua máquina local, pode usar o [Laravel Sail](/docs/{{version}}/sail#meilisearch), o ambiente de desenvolvimento Docker oficialmente suportado pelo Laravel. Para produção, você pode [hospedar por conta própria](https://www.meilisearch.com/docs/learn/self_hosted/getting_started_with_self_hosted_meilisearch) o Meilisearch ou usar o [Meilisearch Cloud](https://www.meilisearch.com/cloud).
+[Meilisearch](https://www.meilisearch.com) é um motor de busca rápido e de código aberto que suporta busca de texto completo, semântica e híbrida. Se você não tiver certeza de como instalar o Meilisearch na sua máquina local, pode usar o [Laravel Sail](/docs/{{version}}/sail#meilisearch), o ambiente de desenvolvimento Docker oficialmente suportado pelo Laravel. Para produção, você pode [hospedar por conta própria](https://www.meilisearch.com/docs/learn/self_hosted/getting_started_with_self_hosted_meilisearch) o Meilisearch ou usar o [Meilisearch Cloud](https://www.meilisearch.com/cloud).
 
 Ao usar o driver Meilisearch, você precisará instalar o SDK PHP do Meilisearch via o gerenciador de pacotes Composer:
 
@@ -234,7 +234,7 @@ class Post extends Model
 <a name="configuring-search-engines-per-model"></a>
 #### Configurando Motores de Modelos
 
-Ao buscar, o Scout normalmente usará o mecanismo de busca padrão especificado no arquivo de configuração `scout` da sua aplicação. No entanto, o mecanismo de busca de um determinado modelo pode ser alterado substituindo o método `searchableUsing` no modelo:
+Ao buscar, o Scout normalmente usará o motor de busca padrão especificado no arquivo de configuração `scout` da sua aplicação. No entanto, o motor de busca de um determinado modelo pode ser alterado substituindo o método `searchableUsing` no modelo:
 
 ```php
 <?php
@@ -267,7 +267,7 @@ class User extends Model
 ### Motor de Banco de Dados
 
 > [!WARNING]
-> O motor de banco de dados atualmente suporta MySQL e PostgreSQL, ambos os quais fornecem suporte para indexação de colunas de texto completo rápida.
+> O motor de banco de dados atualmente suporta MySQL e PostgreSQL, que oferecem suporte à indexação rápida de texto completo em colunas.
 
 O motor `database` usa índices de texto completo do MySQL / PostgreSQL e cláusulas `LIKE` para buscar diretamente no seu banco de dados existente. Para muitas aplicações, essa é a maneira mais simples e prática de adicionar busca — nenhum serviço externo ou infraestrutura adicional é necessário.
 
@@ -296,7 +296,7 @@ Schema::table('articles', function (Blueprint $table) {
 });
 ```
 
-Em seguida, defina um método `toSearchableEmbedding` no modelo. Este método pode retornar o texto de origem que o Scout deve incorporar ou um array de embedding pré-calculado. O Scout armazena embeddings na coluna `embedding` por padrão; para usar outra coluna, defina um método `searchableEmbeddingColumn` no modelo.
+Em seguida, defina um método `toSearchableEmbedding` no modelo. Este método pode retornar o texto de origem cujo embedding o Scout deve gerar ou um array de embedding pré-calculado. O Scout armazena embeddings na coluna `embedding` por padrão; para usar outra coluna, defina um método `searchableEmbeddingColumn` no modelo.
 
 #### Personalizando Estratégias de Busca no Banco de Dados
 
@@ -387,13 +387,13 @@ Schema::table('posts', function (Blueprint $table) {
 
 Você pode personalizar a busca de texto completo no PostgreSQL usando o segundo argumento do atributo `SearchUsingFullText`:
 
-| Option | Description | Default |
+| Opção | Descrição | Padrão |
 | --- | --- | --- |
 | `vector` | Se as colunas de texto completo são colunas `tsvector` armazenadas. | `false` |
 | `language` | A configuração de busca textual, como `english` ou `public.english_unaccent`. | `english` |
 | `mode` | A sintaxe da consulta: `plain`, `phrase`, `websearch` ou `raw`. | `plain` |
 | `rank` | A função de classificação: `ts_rank` ou `ts_rank_cd`. | `ts_rank` |
-| `trigram` | Um nome de coluna ou array de colunas para correspondência tolerante a erros de digitação. | None |
+| `trigram` | Um nome de coluna ou array de colunas para correspondência tolerante a erros de digitação. | Nenhum |
 | `trigram_mode` | Se a correspondência por trigrama é usada como `fallback` ou mesclada com correspondências de texto completo usando `blend`. | `fallback` |
 
 O modo `plain` busca todos os termos da consulta, enquanto `phrase` corresponde aos termos em ordem. O modo `websearch` suporta a sintaxe de busca web, como frases entre aspas e termos excluídos, e `raw` aceita a sintaxe `tsquery` do PostgreSQL. Ao buscar em uma coluna vetorial armazenada, o `language` deve corresponder à configuração de busca textual usada para gerar a coluna.
@@ -408,10 +408,10 @@ public function toSearchableArray(): array
 }
 ```
 
-Por padrão, o Scout tenta novamente as buscas usando correspondência por trigrama apenas quando a busca inicial não retorna resultados. Defina `trigram_mode` como `blend` para incluir correspondências por trigrama ao lado de correspondências de texto completo e incorporar a similaridade de trigrama na classificação por relevância.
+Por padrão, o Scout repete as buscas usando correspondência por trigrama apenas quando a busca inicial não retorna resultados. Defina `trigram_mode` como `blend` para incluir correspondências por trigrama ao lado de correspondências de texto completo e incorporar a similaridade de trigrama na classificação por relevância.
 
 > [!WARNING]
-> A correspondência por trigrama requer que a extensão `pg_trgm` esteja disponível no caminho de busca da conexão. Quando colunas de trigrama são fornecidas, o método de migração `searchable` cria a extensão, então o usuário do banco de dados que executa as migrações deve ter permissão para criá-la.
+> A correspondência por trigrama requer que a extensão `pg_trgm` esteja disponível no search_path da conexão. Quando colunas de trigrama são fornecidas, o método de migração `searchable` cria a extensão, então o usuário do banco de dados que executa as migrações deve ter permissão para criá-la.
 
 Você pode substituir as opções `mode`, `language`, `rank`, `trigram` e `trigram_mode` para uma busca individual usando o método `options`:
 
@@ -422,7 +422,7 @@ $posts = Post::search('"laravel scout"')->options(['mode' => 'websearch'])->get(
 <a name="collection-engine"></a>
 ### Motor de Coleção
 
-O motor "collection" é destinado a protótipos rápidos, conjuntos de dados extremamente pequenos (algumas centenas de registros) ou execução de testes. Ele recupera todos os registros possíveis do seu banco de dados e usa o helper `Str::is` do Laravel para filtrá-los em PHP, então não requer nenhuma indexação ou recursos específicos do banco de dados. Para qualquer coisa além de casos de uso triviais, você deve usar o [motor de banco de dados](#database-engine) em vez dele.
+O motor "collection" é destinado a protótipos rápidos, conjuntos de dados extremamente pequenos (algumas centenas de registros) ou execução de testes. Ele recupera todos os registros do seu banco de dados e usa a função auxiliar `Str::is` do Laravel para filtrá-los em PHP, portanto não requer indexação nem recursos específicos do banco de dados. Para usos além dos casos triviais, você deve usar o [motor de banco de dados](#database-engine) em vez dele.
 
 Para usar o motor de coleção, você pode simplesmente definir o valor da variável de ambiente `SCOUT_DRIVER` como `collection`, ou especificar o driver `collection` diretamente no arquivo de configuração `scout` da sua aplicação:
 
@@ -430,7 +430,7 @@ Para usar o motor de coleção, você pode simplesmente definir o valor da vari�
 SCOUT_DRIVER=collection
 ```
 
-Depois de especificar o driver de coleção como seu driver preferido, você pode começar a [executar consultas de busca](#searching) nos seus modelos. A indexação do mecanismo de busca, como a indexação necessária para popular índices do Algolia, Meilisearch ou Typesense, é desnecessária ao usar o motor de coleção.
+Depois de especificar o driver de coleção como seu driver preferido, você pode começar a [executar consultas de busca](#searching) nos seus modelos. A indexação do motor de busca, como a indexação necessária para popular índices do Algolia, Meilisearch ou Typesense, é desnecessária ao usar o motor de coleção.
 
 #### Diferenças do Motor de Banco de Dados
 
@@ -439,7 +439,7 @@ Enquanto o motor de banco de dados usa índices de texto completo e cláusulas `
 <a name="third-party-engine-configuration"></a>
 ## Configuração de Motores de Terceiros
 
-As seguintes opções de configuração são relevantes apenas ao usar um mecanismo de busca de terceiros como Algolia, Meilisearch ou Typesense. Se você estiver usando o [motor de banco de dados](#database-engine), pode pular esta seção.
+As seguintes opções de configuração são relevantes apenas ao usar um motor de busca de terceiros como Algolia, Meilisearch ou Typesense. Se você estiver usando o [motor de banco de dados](#database-engine), pode pular esta seção.
 
 <a name="configuring-model-indexes"></a>
 ### Configurando Índices de Modelos
@@ -468,7 +468,7 @@ class Post extends Model
 }
 ```
 
-Alternativamente, você pode especificar o índice do modelo usando o atributo `SearchableAs`. Ao usar este atributo, o `prefix` definido no arquivo de configuração `scout` da sua aplicação ainda será prefixado ao nome do índice:
+Alternativamente, você pode especificar o índice do modelo usando o atributo `SearchableAs`. Ao usar este atributo, o `prefix` definido no arquivo de configuração `scout` da sua aplicação ainda será adicionado como prefixo ao nome do índice:
 
 ```php
 <?php
@@ -538,7 +538,7 @@ class User extends Model
 <a name="algolia-index-settings"></a>
 #### Configurações do Índice
 
-Às vezes você pode querer configurar configurações adicionais nos seus índices do Algolia. Embora você possa gerenciar essas configurações pela interface do Algolia, às vezes é mais eficiente gerenciar o estado desejado da configuração do seu índice diretamente a partir do arquivo de configuração `config/scout.php` da sua aplicação.
+Às vezes você pode querer definir configurações adicionais nos seus índices do Algolia. Embora você possa gerenciar essas configurações pela interface do Algolia, às vezes é mais eficiente gerenciar o estado desejado da configuração do seu índice diretamente a partir do arquivo de configuração `config/scout.php` da sua aplicação.
 
 Essa abordagem permite implantar essas configurações através do pipeline de implantação automatizado da sua aplicação, evitando a configuração manual e garantindo consistência em vários ambientes. Você pode configurar atributos filtráveis, classificação, faceting ou [quaisquer outras configurações suportadas](https://www.algolia.com/doc/rest-api/search/#tag/Indices/operation/setSettings).
 
@@ -581,7 +581,7 @@ php artisan scout:sync-index-settings
 <a name="algolia-identifying-users"></a>
 #### Identificando Usuários
 
-O Scout permite identificar automaticamente os usuários ao usar o Algolia. Associar o usuário autenticado às operações de busca pode ser útil ao visualizar suas análises de busca dentro do painel do Algolia. Você pode habilitar a identificação de usuários definindo uma variável de ambiente `SCOUT_IDENTIFY` como `true` no arquivo `.env` da sua aplicação:
+O Scout permite identificar automaticamente os usuários ao usar o Algolia. Associar o usuário autenticado às operações de busca pode ser útil ao visualizar as métricas de busca no painel do Algolia. Você pode habilitar a identificação de usuários definindo uma variável de ambiente `SCOUT_IDENTIFY` como `true` no arquivo `.env` da sua aplicação:
 
 ```ini
 SCOUT_IDENTIFY=true
@@ -595,9 +595,9 @@ Habilitar esse recurso também passará o endereço IP da requisição e o ident
 <a name="meilisearch-index-settings"></a>
 #### Configurações do Índice
 
-O Meilisearch requer que você pré-defina configurações de busca do índice, como atributos filtráveis, atributos ordenáveis e [outros campos de configuração suportados](https://docs.meilisearch.com/reference/api/settings.html).
+O Meilisearch requer que você predefina configurações de busca do índice, como atributos filtráveis, atributos ordenáveis e [outros campos de configuração suportados](https://docs.meilisearch.com/reference/api/settings.html).
 
-Atributos filtráveis são quaisquer atributos nos quais você planeja filtrar ao invocar o método `where` do Scout, enquanto atributos ordenáveis são quaisquer atributos pelos quais você planeja ordenar ao invocar o método `orderBy` do Scout. Para definir suas configurações de índice, ajuste a parte `index-settings` da entrada de configuração `meilisearch` no arquivo de configuração `scout` da sua aplicação:
+Atributos filtráveis são quaisquer atributos pelos quais você planeja filtrar ao invocar o método `where` do Scout, enquanto atributos ordenáveis são quaisquer atributos pelos quais você planeja ordenar ao invocar o método `orderBy` do Scout. Para definir suas configurações de índice, ajuste a parte `index-settings` da entrada de configuração `meilisearch` no arquivo de configuração `scout` da sua aplicação:
 
 ```php
 use App\Models\User;
@@ -663,7 +663,7 @@ Para usar busca semântica ou híbrida com o Meilisearch, configure um embedder 
 ],
 ```
 
-O método `toSearchableEmbedding` do modelo pode retornar o texto de origem, que o Scout incorpora usando o [Laravel AI SDK](/docs/{{version}}/ai-sdk), ou um array de embedding pré-calculado. Após atualizar a configuração, execute o comando `scout:sync-index-settings`.
+O método `toSearchableEmbedding` do modelo pode retornar o texto de origem, cujo embedding o Scout gera usando o [Laravel AI SDK](/docs/{{version}}/ai-sdk), ou um array de embedding pré-calculado. Após atualizar a configuração, execute o comando `scout:sync-index-settings`.
 
 Alternativamente, você pode usar os embeddings nativos do Meilisearch definindo o `driver` de embedding como `meilisearch`. Neste modo, o Meilisearch gera embeddings de documentos e de consulta usando o embedder configurado, então a opção `dimensions` e o método `toSearchableEmbedding` não são necessários:
 
@@ -692,7 +692,7 @@ Alternativamente, você pode usar os embeddings nativos do Meilisearch definindo
 ],
 ```
 
-Ao usar embeddings nativos, o Scout não gerará nem adicionará vetores aos documentos indexados. Você ainda pode fornecer um vetor de consulta pré-calculado usando a opção de busca `vector`. Como com outras configurações de índice, execute o comando `scout:sync-index-settings` após atualizar a configuração do embedder.
+Ao usar embeddings nativos, o Scout não gerará nem adicionará vetores aos documentos indexados. Você ainda pode fornecer um vetor de consulta pré-calculado usando a opção de busca `vector`. Como nas demais configurações de índice, execute o comando `scout:sync-index-settings` após atualizar a configuração do embedder.
 
 Para mais informações sobre as fontes de embedder disponíveis e suas opções, consulte a [documentação de busca híbrida do Meilisearch](https://www.meilisearch.com/docs/capabilities/hybrid_search/getting_started).
 
@@ -735,11 +735,11 @@ public function toSearchableArray(): array
 }
 ```
 
-Você também deve definir os schemas de coleção do Typesense no arquivo `config/scout.php` da sua aplicação. Um schema de coleção descreve os tipos de dados de cada campo que é pesquisável via Typesense. Para mais informações sobre todas as opções de schema disponíveis, consulte a [documentação do Typesense](https://typesense.org/docs/latest/api/collections.html#schema-parameters).
+Você também deve definir os esquemas de coleção do Typesense no arquivo `config/scout.php` da sua aplicação. Um esquema de coleção descreve os tipos de dados de cada campo que é pesquisável via Typesense. Para mais informações sobre todas as opções de esquema disponíveis, consulte a [documentação do Typesense](https://typesense.org/docs/latest/api/collections.html#schema-parameters).
 
 Se você precisar alterar o schema da coleção do Typesense após ele ter sido definido, pode executar `scout:flush` e `scout:import`, que excluirão todos os dados indexados existentes e recriarão o schema. Ou pode usar a API do Typesense para modificar o schema da coleção sem remover nenhum dado indexado.
 
-Se o seu modelo pesquisável for excluível temporariamente, você deve definir um campo `__soft_deleted` no schema correspondente do Typesense do modelo dentro do arquivo de configuração `config/scout.php` da sua aplicação:
+Se o seu modelo pesquisável usar exclusão temporária, você deve definir um campo `__soft_deleted` no esquema do Typesense correspondente ao modelo dentro do arquivo de configuração `config/scout.php` da sua aplicação:
 
 ```php
 User::class => [
@@ -781,7 +781,7 @@ use App\Models\Article;
 ],
 ```
 
-O método `toSearchableEmbedding` do seu modelo deve retornar o texto de origem que o Scout deve incorporar ou um array de embedding pré-calculado:
+O método `toSearchableEmbedding` do seu modelo deve retornar o texto de origem cujo embedding o Scout deve gerar ou um array de embedding pré-calculado:
 
 ```php
 public function toSearchableEmbedding(): string|array
@@ -856,7 +856,7 @@ Para habilitar a busca semântica e híbrida, adicione uma configuração `embed
 ],
 ```
 
-O método `toSearchableEmbedding` do seu modelo deve retornar o texto de origem que o Scout deve incorporar ou um array de embedding pré-calculado. O Scout gera embeddings de texto de origem usando o [Laravel AI SDK](/docs/{{version}}/ai-sdk).
+O método `toSearchableEmbedding` do seu modelo deve retornar o texto de origem cujo embedding o Scout deve gerar ou um array de embedding pré-calculado. O Scout gera embeddings do texto de origem usando o [Laravel AI SDK](/docs/{{version}}/ai-sdk).
 
 Alternativamente, você pode usar os embeddings nativos do Turbopuffer sem instalar o Laravel AI SDK ou definir um método `toSearchableEmbedding`. Defina o driver de embedding como `turbopuffer` e configure um schema `embed` no atributo de origem pesquisável:
 
@@ -885,7 +885,7 @@ O atributo de origem deve ser incluído na saída de `toSearchableArray` do mode
 ## Indexação com Motores de Terceiros
 
 > [!NOTE]
-> Os recursos de indexação descritos nesta seção são principalmente relevantes ao usar um motor de terceiros (Algolia, Meilisearch, Typesense ou Turbopuffer). O motor de banco de dados busca diretamente nas tabelas do seu banco de dados, então não requer gerenciamento manual de índices.
+> Os recursos de indexação descritos nesta seção são relevantes principalmente ao usar um motor de terceiros (Algolia, Meilisearch, Typesense ou Turbopuffer). O motor de banco de dados busca diretamente nas tabelas do seu banco de dados, então não requer gerenciamento manual de índices.
 
 <a name="batch-import"></a>
 ### Importação em Lote
@@ -1218,7 +1218,7 @@ $orders = Order::search('Star Trek')->whereNotIn(
 <a name="customizing-the-eloquent-results-query"></a>
 #### Personalizando a Consulta de Resultados do Eloquent
 
-Depois que o Scout recupera uma lista de modelos Eloquent correspondentes do mecanismo de busca da sua aplicação, o Eloquent é usado para recuperar todos os modelos correspondentes por suas chaves primárias. Você pode personalizar essa consulta invocando o método `query`. O método `query` aceita uma closure que receberá a instância do construtor de consultas Eloquent como argumento:
+Depois que o Scout recupera uma lista de modelos Eloquent correspondentes do motor de busca da sua aplicação, o Eloquent é usado para recuperar todos os modelos correspondentes por suas chaves primárias. Você pode personalizar essa consulta invocando o método `query`. O método `query` aceita uma closure que receberá a instância do construtor de consultas Eloquent como argumento:
 
 ```php
 use App\Models\Order;
@@ -1229,7 +1229,7 @@ $orders = Order::search('Star Trek')
     ->get();
 ```
 
-Ao usar um motor de terceiros, esse callback é invocado depois que os modelos relevantes já foram recuperados do mecanismo de busca, então ele não deve ser usado para "filtrar" resultados — use [cláusulas where do Scout](#where-clauses) em vez disso. No entanto, ao usar o motor de banco de dados, as restrições do método `query` são aplicadas diretamente à consulta ao banco de dados, então você também pode usá-lo para filtragem.
+Ao usar um motor de terceiros, esse callback é invocado depois que os modelos relevantes já foram recuperados do motor de busca, então ele não deve ser usado para "filtrar" resultados — use [cláusulas where do Scout](#where-clauses) em vez disso. No entanto, ao usar o motor de banco de dados, as restrições do método `query` são aplicadas diretamente à consulta ao banco de dados, então você também pode usá-lo para filtragem.
 
 <a name="pagination"></a>
 ### Paginação
@@ -1278,12 +1278,12 @@ Route::get('/orders', function (Request $request) {
 ```
 
 > [!WARNING]
-> Como os mecanismos de busca não conhecem as definições de escopo global do seu modelo Eloquent, você não deve utilizar escopos globais em aplicações que utilizam a paginação do Scout. Ou você deve recriar as restrições do escopo global ao buscar via Scout.
+> Como os motores de busca não conhecem as definições de escopo global do seu modelo Eloquent, você não deve utilizar escopos globais em aplicações que utilizam a paginação do Scout. Ou você deve recriar as restrições do escopo global ao buscar via Scout.
 
 <a name="soft-deleting"></a>
-### Soft Deleting
+### Exclusão Temporária
 
-Se seus modelos indexados estiverem fazendo [soft delete](/docs/{{version}}/eloquent#soft-deleting) e você precisar buscar seus modelos excluídos temporariamente, defina a opção `soft_delete` do arquivo de configuração `config/scout.php` como `true`:
+Se seus modelos indexados estiverem usando [exclusão temporária](/docs/{{version}}/eloquent#soft-deleting) e você precisar buscar seus modelos excluídos temporariamente, defina a opção `soft_delete` do arquivo de configuração `config/scout.php` como `true`:
 
 ```php
 'soft_delete' => true,
@@ -1332,7 +1332,7 @@ Order::search(
 <a name="writing-the-engine"></a>
 #### Escrevendo o Motor
 
-Se um dos mecanismos de busca integrados do Scout não atender às suas necessidades, você pode escrever seu próprio motor personalizado e registrá-lo no Scout. Seu motor deve estender a classe abstrata `Laravel\Scout\Engines\Engine`. Esta classe abstrata contém oito métodos que seu motor personalizado deve implementar:
+Se um dos motores de busca integrados do Scout não atender às suas necessidades, você pode escrever seu próprio motor personalizado e registrá-lo no Scout. Seu motor deve estender a classe abstrata `Laravel\Scout\Engines\Engine`. Esta classe abstrata contém oito métodos que seu motor personalizado deve implementar:
 
 ```php
 use Laravel\Scout\Builder;

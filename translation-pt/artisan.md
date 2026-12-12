@@ -36,7 +36,7 @@ O Artisan é a interface de linha de comando incluída no Laravel. O Artisan fic
 php artisan list
 ```
 
-Cada comando também inclui uma tela de "ajuda" que exibe e descreve os argumentos e opções disponíveis do comando. Para ver uma tela de ajuda, preponha o nome do comando com `help`:
+Cada comando também inclui uma tela de "ajuda" que exibe e descreve os argumentos e opções disponíveis do comando. Para ver uma tela de ajuda, preceda o nome do comando com `help`:
 
 ```shell
 php artisan help migrate
@@ -59,7 +59,7 @@ Se você estiver usando [Laravel Sail](/docs/{{version}}/sail) como seu ambiente
 <a name="installation"></a>
 #### Instalação
 
-Todas as aplicações Laravel incluem o Tinker por padrão. No entanto, você pode instalar o Tinker usando o Composer se tiver removido ele anteriormente da sua aplicação:
+Todas as aplicações Laravel incluem o Tinker por padrão. No entanto, você pode instalar o Tinker usando o Composer se você o tiver removido anteriormente da sua aplicação:
 
 ```shell
 composer require laravel/tinker
@@ -155,7 +155,7 @@ class SendEmails extends Command
 ```
 
 > [!NOTE]
-> Para maior reutilização de código, é uma boa prática manter seus comandos de console leves e deixar que eles deleguem para os serviços da aplicação a realização de suas tarefas. No exemplo acima, note que injetamos uma classe de serviço para fazer o "trabalho pesado" de enviar os e-mails.
+> Para maior reutilização de código, é uma boa prática manter seus comandos de console leves e deixar que eles deleguem aos serviços da aplicação a realização de suas tarefas. No exemplo acima, note que injetamos uma classe de serviço para fazer o "trabalho pesado" de enviar os e-mails.
 
 <a name="exit-codes"></a>
 #### Códigos de Saída
@@ -168,7 +168,7 @@ $this->error('Something went wrong.');
 return 1;
 ```
 
-Se você quiser "falhar" o comando a partir de qualquer método dentro dele, você pode utilizar o método `fail`. O método `fail` encerrará imediatamente a execução do comando e retornará um código de saída de `1`:
+Se você quiser fazer o comando falhar a partir de qualquer método dentro dele, você pode utilizar o método `fail`. O método `fail` encerrará imediatamente a execução do comando e retornará um código de saída de `1`:
 
 ```php
 $this->fail('Something went wrong.');
@@ -187,12 +187,12 @@ Artisan::command('mail:send {user}', function (string $user) {
 });
 ```
 
-A closure é vinculada à instância subjacente do comando, então você tem acesso total a todos os métodos auxiliares que normalmente teria acesso em uma classe de comando completa.
+A closure é vinculada à instância subjacente do comando, então você tem acesso total a todos os métodos auxiliares aos quais normalmente teria acesso em uma classe de comando completa.
 
 <a name="type-hinting-dependencies"></a>
 #### Type-Hinting de Dependências
 
-Além de receber os argumentos e opções do seu comando, as closures de comando também podem usar type-hint para dependências adicionais que você queira resolver a partir do [service container](/docs/{{version}}/container):
+Além de receber os argumentos e opções do seu comando, as closures de comando também podem declarar o type-hint de dependências adicionais que você queira resolver a partir do [service container](/docs/{{version}}/container):
 
 ```php
 use App\Models\User;
@@ -237,7 +237,7 @@ class SendEmails extends Command implements Isolatable
 }
 ```
 
-Quando você marca um comando como `Isolatable`, o Laravel disponibiliza automaticamente a opção `--isolated` para o comando, sem que você precise defini-la explicitamente nas opções do comando. Quando o comando é invocado com essa opção, o Laravel garantirá que nenhuma outra instância dele já esteja em execução. O Laravel faz isso tentando adquirir um bloqueio atômico usando o driver de cache padrão da sua aplicação. Se outras instâncias do comando estiverem em execução, o comando não será executado; no entanto, o comando ainda sairá com um código de status de saída bem-sucedido:
+Quando você marca um comando como `Isolatable`, o Laravel disponibiliza automaticamente a opção `--isolated` para o comando, sem que você precise defini-la explicitamente nas opções do comando. Quando o comando é invocado com essa opção, o Laravel garantirá que nenhuma outra instância dele já esteja em execução. O Laravel faz isso tentando adquirir um bloqueio atômico usando o driver de cache padrão da sua aplicação. Se outras instâncias do comando estiverem em execução, o comando não será executado; no entanto, o comando ainda terminará com um código de status bem-sucedido:
 
 ```shell
 php artisan mail:send 1 --isolated
@@ -290,7 +290,7 @@ Ao escrever comandos de console, é comum coletar a entrada do usuário por meio
 <a name="arguments"></a>
 ### Argumentos
 
-Todos os argumentos e opções fornecidos pelo usuário são envolvidos por chaves. No exemplo a seguir, o comando define um argumento obrigatório: `user`:
+Todos os argumentos e opções fornecidos pelo usuário ficam entre chaves. No exemplo a seguir, o comando define um argumento obrigatório: `user`:
 
 ```php
 /**
@@ -334,7 +334,7 @@ php artisan mail:send 1 --queue
 <a name="options-with-values"></a>
 #### Opções com Valores
 
-Em seguida, vejamos uma opção que espera um valor. Se o usuário precisar especificar um valor para uma opção, você deve sufixar o nome da opção com um sinal de `=`:
+Em seguida, vejamos uma opção que espera um valor. Se o usuário precisar especificar um valor para uma opção, você deve acrescentar um sinal de `=` ao final do nome da opção:
 
 ```php
 /**
@@ -381,7 +381,7 @@ Se você quiser definir argumentos ou opções que esperam vários valores de en
 'mail:send {user*}'
 ```
 
-Ao executar esse comando, os argumentos `user` podem ser passados em ordem para a linha de comando. Por exemplo, o comando a seguir definirá o valor de `user` como um array com `1` e `2` como seus valores:
+Ao executar esse comando, os argumentos `user` podem ser passados, em sequência, na linha de comando. Por exemplo, o comando a seguir definirá o valor de `user` como um array com `1` e `2` como seus valores:
 
 ```shell
 php artisan mail:send 1 2
@@ -427,7 +427,7 @@ protected $signature = 'mail:send
 <a name="prompting-for-missing-input"></a>
 ### Solicitando Entrada Ausente
 
-Se o seu comando contiver argumentos obrigatórios, o usuário receberá uma mensagem de erro quando eles não forem fornecidos. Como alternativa, você pode configurar seu comando para solicitar automaticamente o usuário quando argumentos obrigatórios estiverem ausentes, implementando a interface `PromptsForMissingInput`:
+Se o seu comando contiver argumentos obrigatórios, o usuário receberá uma mensagem de erro quando eles não forem fornecidos. Como alternativa, você pode configurar seu comando para solicitar automaticamente ao usuário as informações que faltam quando argumentos obrigatórios estiverem ausentes, implementando a interface `PromptsForMissingInput`:
 
 ```php
 <?php
@@ -450,7 +450,7 @@ class SendEmails extends Command implements PromptsForMissingInput
 }
 ```
 
-Se o Laravel precisar coletar um argumento obrigatório do usuário, ele perguntará automaticamente o argumento ao usuário, formulando a pergunta de forma inteligente usando o nome ou a descrição do argumento. Se você quiser personalizar a pergunta usada para coletar o argumento obrigatório, você pode implementar o método `promptForMissingArgumentsUsing`, retornando um array de perguntas indexadas pelos nomes dos argumentos:
+Se o Laravel precisar coletar um argumento obrigatório do usuário, ele solicitará automaticamente ao usuário o argumento, formulando a pergunta de forma inteligente usando o nome ou a descrição do argumento. Se você quiser personalizar a pergunta usada para coletar o argumento obrigatório, você pode implementar o método `promptForMissingArgumentsUsing`, retornando um array de perguntas indexadas pelos nomes dos argumentos:
 
 ```php
 /**
@@ -466,7 +466,7 @@ protected function promptForMissingArgumentsUsing(): array
 }
 ```
 
-Você também pode fornecer texto de placeholder usando uma tupla contendo a pergunta e o placeholder:
+Você também pode fornecer um texto de marcador de posição usando uma tupla contendo a pergunta e o marcador de posição:
 
 ```php
 return [
@@ -474,7 +474,7 @@ return [
 ];
 ```
 
-Se você quiser controle completo sobre o prompt, você pode fornecer uma closure que deve solicitar o usuário e retornar sua resposta:
+Se você quiser controle completo sobre o prompt, você pode fornecer uma closure que deve solicitar ao usuário e retornar sua resposta:
 
 ```php
 use App\Models\User;
@@ -496,7 +496,7 @@ return [
 > [!NOTE]
 A documentação abrangente do [Laravel Prompts](/docs/{{version}}/prompts) inclui informações adicionais sobre os prompts disponíveis e seu uso.
 
-Se você quiser solicitar que o usuário selecione ou insira [opções](#options), você pode incluir prompts no método `handle` do seu comando. No entanto, se você quiser solicitar o usuário apenas quando ele também tiver sido solicitado automaticamente por argumentos ausentes, você pode implementar o método `afterPromptingForMissingArguments`:
+Se você quiser solicitar que o usuário selecione ou insira [opções](#options), pode incluir prompts no método `handle` do seu comando. No entanto, se quiser fazer uma solicitação apenas quando o usuário também tiver sido questionado automaticamente por causa de argumentos ausentes, pode implementar o método `afterPromptingForMissingArguments`:
 
 ```php
 use Symfony\Component\Console\Input\InputInterface;
@@ -579,7 +579,7 @@ $queue = $this->input('queue', 'default');
 > [!NOTE]
 > [Laravel Prompts](/docs/{{version}}/prompts) é um pacote PHP para adicionar formulários bonitos e fáceis de usar às suas aplicações de linha de comando, com recursos semelhantes aos de um navegador, incluindo texto de placeholder e validação.
 
-Além de exibir a saída, você também pode pedir ao usuário para fornecer entrada durante a execução do seu comando. O método `ask` solicitará ao usuário com a pergunta dada, aceitará sua entrada e então retornará a entrada do usuário de volta ao seu comando:
+Além de exibir a saída, você também pode pedir ao usuário para fornecer entrada durante a execução do seu comando. O método `ask` fará ao usuário a pergunta fornecida, aceitará sua entrada e então retornará a entrada do usuário de volta ao seu comando:
 
 ```php
 /**
@@ -649,7 +649,7 @@ $name = $this->anticipate('What is your address?', function (string $input) {
 <a name="multiple-choice-questions"></a>
 #### Perguntas de Múltipla Escolha
 
-Se você precisar fornecer ao usuário um conjunto predefinido de escolhas ao fazer uma pergunta, você pode usar o método `choice`. Você pode definir o índice do array do valor padrão a ser retornado caso nenhuma opção seja escolhida, passando o índice como o terceiro argumento do método:
+Se você precisar fornecer ao usuário um conjunto predefinido de escolhas ao fazer uma pergunta, você pode usar o método `choice`. Você pode passar o índice como terceiro argumento do método para definir o índice, no array, do valor padrão que deve ser retornado caso nenhuma opção seja escolhida:
 
 ```php
 $name = $this->choice(
@@ -674,7 +674,7 @@ $name = $this->choice(
 <a name="writing-output"></a>
 ### Escrevendo a Saída
 
-Para enviar saída para o console, você pode usar os métodos `line`, `newLine`, `info`, `comment`, `question`, `warn`, `alert` e `error`. Cada um desses métodos usará cores ANSI apropriadas para sua finalidade. Por exemplo, vamos exibir algumas informações gerais ao usuário. Normalmente, o método `info` exibirá no console texto de cor verde:
+Para enviar saída para o console, você pode usar os métodos `line`, `newLine`, `info`, `comment`, `question`, `warn`, `alert` e `error`. Cada um desses métodos usará cores ANSI apropriadas para sua finalidade. Por exemplo, vamos exibir algumas informações gerais ao usuário. Normalmente, o método `info` exibirá o texto na cor verde no console:
 
 ```php
 /**
@@ -888,7 +888,7 @@ $this->callSilently('mail:send', [
 <a name="signal-handling"></a>
 ## Tratamento de Sinais
 
-Como você já deve saber, os sistemas operacionais permitem que sinais sejam enviados para processos em execução. Por exemplo, o sinal `SIGTERM` é como os sistemas operacionais pedem a um programa para terminar de forma graciosa. Se você quiser ouvir sinais nos seus comandos de console do Artisan e executar código quando eles ocorrerem, você pode usar o método `trap`:
+Como você já deve saber, os sistemas operacionais permitem que sinais sejam enviados para processos em execução. Por exemplo, o sinal `SIGTERM` é como os sistemas operacionais pedem a um programa para terminar de forma ordenada. Se você quiser ouvir sinais nos seus comandos de console do Artisan e executar código quando eles ocorrerem, você pode usar o método `trap`:
 
 ```php
 /**
@@ -923,7 +923,7 @@ O comando Artisan `dev` inicia todos os processos necessários para o desenvolvi
 php artisan dev
 ```
 
-Por baixo dos panos, o comando `dev` usa o pacote npm `@laravel/multiplex` para gerenciar os processos, dando a cada processo sua própria aba com saída pesquisável e rolável. Cada processo é rotulado e codificado por cores para que você possa distingui-los facilmente. Se um processo falhar, ele será reiniciado automaticamente e, quando você sair, toda a saída será escrita de volta no seu terminal para que nada se perca.
+Por baixo dos panos, o comando `dev` usa o pacote npm `@laravel/multiplex` para gerenciar os processos, dando a cada processo sua própria aba com saída pesquisável e rolável. Cada processo recebe um rótulo e uma cor para que você possa distingui-los facilmente. Se um processo falhar, ele será reiniciado automaticamente e, quando você sair, toda a saída será escrita de volta no seu terminal para que nada se perca.
 
 > [!NOTE]
 > O comando `dev` requer o Node 22.13 ou posterior. No Windows, ele usa como fallback o pacote npm `concurrently` e a interface com abas não está disponível.
@@ -994,7 +994,7 @@ php artisan dev:list
 <a name="restarting-failed-processes"></a>
 #### Reiniciando Processos com Falha
 
-Se um processo falhar, o Laravel o reiniciará após um curto atraso, até cinco vezes, antes de marcá-lo como com falha. Um processo que morre dentro de um segundo após a inicialização não é reiniciado, pois provavelmente nunca foi iniciado com sucesso. Reiniciar um processo manualmente com `r` redefine o contador.
+Se um processo falhar, o Laravel o reiniciará após um curto atraso, até cinco vezes, antes de marcá-lo como tendo falhado. Um processo que encerra dentro de um segundo após iniciar não é reiniciado, pois provavelmente nunca foi iniciado com sucesso. Reiniciar um processo manualmente com `r` redefine o contador.
 
 Você pode desativar esse comportamento para uma única execução usando a opção `--no-restart`:
 

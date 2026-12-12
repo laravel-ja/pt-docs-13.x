@@ -108,7 +108,7 @@ Depois de terminar de desenvolver sua aplicação, você pode [solicitar uma con
 <a name="billable-model"></a>
 ### Modelo Billable
 
-Antes de usar o Cashier, você deve adicionar a trait `Billable` à definição do modelo de usuário. Esta trait fornece vários métodos para permitir que você execute tarefas comuns de cobrança, como criar assinaturas e atualizar as informações do método de pagamento:
+Antes de usar o Cashier, você deve adicionar a trait `Billable` à definição do modelo de usuário. Esta trait fornece vários métodos para permitir que você execute tarefas comuns de faturamento, como criar assinaturas e atualizar as informações do método de pagamento:
 
 ```php
 use Laravel\Paddle\Billable;
@@ -212,7 +212,7 @@ public function boot(): void
 > [!NOTE]
 > Antes de utilizar o Checkout do Paddle, você deve definir Produtos com preços fixos no seu painel do Paddle. Além disso, você deve [configurar o tratamento de webhooks do Paddle](#handling-paddle-webhooks).
 
-Oferecer cobrança de produtos e assinaturas por meio da sua aplicação pode ser intimidante. No entanto, graças ao Cashier e ao [Checkout Overlay do Paddle](https://developer.paddle.com/concepts/sell/overlay-checkout), você pode criar facilmente integrações de pagamento modernas e robustas.
+Oferecer cobrança de produtos e assinaturas por meio da sua aplicação pode parecer intimidador. No entanto, graças ao Cashier e ao [Checkout Overlay do Paddle](https://developer.paddle.com/concepts/sell/overlay-checkout), você pode criar facilmente integrações de pagamento modernas e robustas.
 
 Para cobrar clientes por produtos de cobrança única e não recorrente, utilizaremos o Cashier para cobrá-los com o Checkout Overlay do Paddle, no qual eles fornecerão seus dados de pagamento e confirmarão a compra. Depois que o pagamento for feito por meio do Checkout Overlay, o cliente será redirecionado para uma URL de sucesso de sua escolha dentro da sua aplicação:
 
@@ -231,7 +231,7 @@ Como você pode ver no exemplo acima, utilizaremos o método `checkout` fornecid
 
 Se necessário, o método `checkout` criará automaticamente um cliente no Paddle e conectará esse registro de cliente do Paddle ao usuário correspondente no banco de dados da sua aplicação. Após concluir a sessão de checkout, o cliente será redirecionado para uma página de sucesso dedicada, onde você pode exibir uma mensagem informativa ao cliente.
 
-Na view `buy`, incluiremos um botão para exibir o Checkout Overlay. O componente Blade `paddle-button` é incluído com o Cashier Paddle; no entanto, você também pode [renderizar manualmente um checkout em overlay](#manually-rendering-an-overlay-checkout):
+Na view `buy`, incluiremos um botão para exibir o Checkout Overlay. O componente Blade `paddle-button` faz parte do Cashier Paddle; no entanto, você também pode [renderizar manualmente um checkout em overlay](#manually-rendering-an-overlay-checkout):
 
 ```html
 <x-paddle-button :checkout="$checkout" class="px-8 py-4">
@@ -353,7 +353,7 @@ Agora que os clientes podem iniciar assinaturas, precisamos restringir certas pa
 @endif
 ```
 
-Podemos até determinar facilmente se um usuário está assinando um produto ou preço específico:
+Podemos até determinar facilmente se um usuário é assinante de um produto ou preço específico:
 
 ```blade
 @if ($user->subscribedToProduct('pro_basic'))
@@ -407,9 +407,9 @@ Route::get('/dashboard', function () {
 ```
 
 <a name="quickstart-allowing-customers-to-manage-their-billing-plan"></a>
-#### Permitindo que Clientes Gerenciem seu Plano de Cobrança
+#### Permitindo que Clientes Gerenciem seu Plano de Faturamento
 
-É claro que os clientes podem querer alterar seu plano de assinatura para outro produto ou "tier". No nosso exemplo acima, gostaríamos de permitir que o cliente altere seu plano de uma assinatura mensal para uma assinatura anual. Para isso, você precisará implementar algo como um botão que leve à rota abaixo:
+É claro que os clientes podem querer alterar seu plano de assinatura para outro produto ou "nível". No nosso exemplo acima, gostaríamos de permitir que o cliente altere seu plano de uma assinatura mensal para uma assinatura anual. Para isso, você precisará implementar algo como um botão que leve à rota abaixo:
 
 ```php
 use Illuminate\Http\Request;
@@ -436,7 +436,7 @@ Route::put('/subscription/cancel', function (Request $request, $price) {
 E agora sua assinatura será cancelada ao final do seu período de cobrança.
 
 > [!NOTE]
-> Enquanto você tiver configurado o tratamento de webhooks do Cashier, o Cashier manterá automaticamente as tabelas do banco de dados relacionadas ao Cashier da sua aplicação sincronizadas inspecionando os webhooks recebidos do Paddle. Assim, por exemplo, quando você cancela a assinatura de um cliente pelo painel do Paddle, o Cashier receberá o webhook correspondente e marcará a assinatura como "cancelada" no banco de dados da sua aplicação.
+> Desde que você tenha configurado o tratamento de webhooks do Cashier, o Cashier manterá automaticamente as tabelas do banco de dados relacionadas ao Cashier da sua aplicação sincronizadas inspecionando os webhooks recebidos do Paddle. Assim, por exemplo, quando você cancela a assinatura de um cliente pelo painel do Paddle, o Cashier receberá o webhook correspondente e marcará a assinatura como "cancelada" no banco de dados da sua aplicação.
 
 <a name="checkout-sessions"></a>
 ## Sessões de Checkout
@@ -477,7 +477,7 @@ Por padrão, isso exibirá o widget usando o estilo padrão do Paddle. Você pod
 </x-paddle-button>
 ```
 
-O widget de checkout do Paddle é assíncrono. Depois que o usuário cria uma assinatura dentro do widget, o Paddle enviará um webhook para sua aplicação para que você possa atualizar corretamente o estado da assinatura no banco de dados da sua aplicação. Portanto, é importante que você [configure os webhooks corretamente](#handling-paddle-webhooks) para acomodar mudanças de estado vindas do Paddle.
+O widget de checkout do Paddle é assíncrono. Depois que o usuário cria uma assinatura dentro do widget, o Paddle enviará um webhook para sua aplicação para que você possa atualizar corretamente o estado da assinatura no banco de dados da sua aplicação. Portanto, é importante que você [configure os webhooks corretamente](#handling-paddle-webhooks) para lidar com mudanças de estado vindas do Paddle.
 
 > [!WARNING]
 > Após uma mudança no estado da assinatura, o atraso para receber o webhook correspondente geralmente é mínimo, mas você deve considerar isso na sua aplicação, levando em conta que a assinatura do seu usuário pode não estar imediatamente disponível após a conclusão do checkout.
@@ -755,7 +755,7 @@ Route::get('/user/subscribe', function (Request $request) {
 });
 ```
 
-O primeiro argumento fornecido ao método `subscribe` é o preço específico ao qual o usuário está assinando. Esse valor deve corresponder ao identificador do preço no Paddle. O método `returnTo` aceita uma URL para onde seu usuário será redirecionado depois que concluir o checkout com sucesso. O segundo argumento passado ao método `subscribe` deve ser o "tipo" interno da assinatura. Se sua aplicação oferecer apenas uma única assinatura, você pode chamá-la de `default` ou `primary`. Esse tipo de assinatura é apenas para uso interno da aplicação e não deve ser exibido aos usuários. Além disso, ele não deve conter espaços e nunca deve ser alterado depois que a assinatura for criada.
+O primeiro argumento fornecido ao método `subscribe` é o preço específico que o usuário está assinando. Esse valor deve corresponder ao identificador do preço no Paddle. O método `returnTo` aceita uma URL para onde seu usuário será redirecionado depois que concluir o checkout com sucesso. O segundo argumento passado ao método `subscribe` deve ser o "tipo" interno da assinatura. Se sua aplicação oferecer apenas uma única assinatura, você pode chamá-la de `default` ou `primary`. Esse tipo de assinatura é apenas para uso interno da aplicação e não deve ser exibido aos usuários. Além disso, ele não deve conter espaços e nunca deve ser alterado depois que a assinatura for criada.
 
 Você também pode fornecer um array de metadados personalizados sobre a assinatura usando o método `customData`:
 
@@ -832,7 +832,7 @@ if ($user->subscription()->onTrial()) {
 }
 ```
 
-O método `subscribedToPrice` pode ser usado para determinar se o usuário está assinando um plano com base em um determinado ID de preço do Paddle. Neste exemplo, determinaremos se a assinatura `default` do usuário está assinando ativamente o preço mensal:
+O método `subscribedToPrice` pode ser usado para determinar se o usuário é assinante de um plano com base em um determinado ID de preço do Paddle. Neste exemplo, determinaremos se a assinatura `default` do usuário inclui o preço mensal:
 
 ```php
 if ($user->subscribedToPrice($monthly = 'pri_123', 'default')) {
@@ -840,7 +840,7 @@ if ($user->subscribedToPrice($monthly = 'pri_123', 'default')) {
 }
 ```
 
-O método `recurring` pode ser usado para determinar se o usuário está em uma assinatura ativa e não está mais no período de teste nem em um período de cortesia:
+O método `recurring` pode ser usado para determinar se o usuário tem uma assinatura ativa e não está mais no período de teste nem em um período de cortesia:
 
 ```php
 if ($user->subscription()->recurring()) {
@@ -1139,7 +1139,7 @@ Para pausar uma assinatura, chame o método `pause` na assinatura do usuário:
 $user->subscription()->pause();
 ```
 
-Quando uma assinatura é pausada, o Cashier definirá automaticamente a coluna `paused_at` no seu banco de dados. Essa coluna é usada para determinar quando o método `paused` deve começar a retornar `true`. Por exemplo, se um cliente pausar uma assinatura em 1º de março, mas a assinatura não estivesse agendada para recorrer até 5 de março, o método `paused` continuará retornando `false` até 5 de março. Isso ocorre porque geralmente um usuário pode continuar usando uma aplicação até o final do seu ciclo de cobrança.
+Quando uma assinatura é pausada, o Cashier definirá automaticamente a coluna `paused_at` no seu banco de dados. Essa coluna é usada para determinar quando o método `paused` deve começar a retornar `true`. Por exemplo, se um cliente pausar uma assinatura em 1º de março, mas a assinatura não estivesse agendada para renovar até 5 de março, o método `paused` continuará retornando `false` até 5 de março. Isso ocorre porque geralmente um usuário pode continuar usando uma aplicação até o final do seu ciclo de cobrança.
 
 Por padrão, a pausa acontece no próximo intervalo de cobrança para que o cliente possa usar o restante do período que pagou. Se quiser pausar uma assinatura imediatamente, poderá usar o método `pauseNow`:
 
@@ -1216,7 +1216,7 @@ $user->subscription()->stopCancelation();
 <a name="with-payment-method-up-front"></a>
 ### Com Método de Pagamento Informado Antecipadamente
 
-Se quiser oferecer períodos de teste aos seus clientes e ainda coletar as informações do método de pagamento antecipadamente, você deve definir um tempo de teste no painel do Paddle no preço ao qual seu cliente está assinando. Então, inicie a sessão de checkout como de costume:
+Se quiser oferecer períodos de teste aos seus clientes e ainda coletar as informações do método de pagamento antecipadamente, você deve definir um período de teste no painel do Paddle para o preço que seu cliente está assinando. Então, inicie a sessão de checkout como de costume:
 
 ```php
 use Illuminate\Http\Request;
@@ -1280,7 +1280,7 @@ $user->createAsCustomer([
 ]);
 ```
 
-O Cashier refere-se a esse tipo de teste como um "teste genérico" (generic trial), já que ele não está anexado a nenhuma assinatura existente. O método `onTrial` na instância do `User` retornará `true` se a data atual não tiver passado do valor de `trial_ends_at`:
+O Cashier refere-se a esse tipo de período de teste como um "período de teste genérico" (generic trial), já que ele não está anexado a nenhuma assinatura existente. O método `onTrial` na instância do `User` retornará `true` se a data atual não tiver passado do valor de `trial_ends_at`:
 
 ```php
 if ($user->onTrial()) {
@@ -1498,7 +1498,7 @@ Para mais informações sobre reembolsos, consulte [a documentação de reembols
 <a name="crediting-transactions"></a>
 ### Creditando Transações
 
-Assim como o reembolso, você também pode creditar transações. Creditar transações adicionará os fundos ao saldo do cliente para que possam ser usados em compras futuras. Creditar transações só pode ser feito para transações coletadas manualmente e não para transações coletadas automaticamente (como assinaturas), já que o Paddle trata os créditos de assinatura automaticamente:
+Assim como o reembolso, você também pode creditar transações. Creditar transações adicionará os fundos ao saldo do cliente para que possam ser usados em compras futuras. Creditar transações só pode ser feito para transações cobradas manualmente e não para transações cobradas automaticamente (como assinaturas), já que o Paddle trata os créditos de assinatura automaticamente:
 
 ```php
 $transaction = $user->transactions()->first();
@@ -1510,7 +1510,7 @@ $response = $transaction->credit('Compensation', 'pri_123');
 Para mais informações, [consulte a documentação do Paddle sobre crédito](https://developer.paddle.com/build/transactions/create-transaction-adjustments).
 
 > [!WARNING]
-> Créditos só podem ser aplicados a transações coletadas manualmente. Transações coletadas automaticamente são creditadas pelo próprio Paddle.
+> Créditos só podem ser aplicados a transações cobradas manualmente. Transações cobradas automaticamente são creditadas pelo próprio Paddle.
 
 <a name="transactions"></a>
 ## Transações

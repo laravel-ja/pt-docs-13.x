@@ -213,7 +213,7 @@ public function withDelay(object $notifiable): array
 <a name="customizing-the-notification-queue-connection"></a>
 #### Personalizando a Conexão da Fila de Notificação
 
-Por padrão, as notificações enfileiradas serão enfileiradas usando a conexão de fila padrão da sua aplicação. Se você gostaria de especificar uma conexão diferente para uma notificação específica, pode chamar o método `onConnection` a partir do construtor da sua notificação:
+Por padrão, as notificações enfileiradas serão enfileiradas usando a conexão de fila padrão da sua aplicação. Se você quiser especificar uma conexão diferente para uma notificação específica, pode chamar o método `onConnection` a partir do construtor da sua notificação:
 
 ```php
 <?php
@@ -417,9 +417,9 @@ class InvoicePaid extends Notification implements ShouldQueue
 <a name="determining-if-the-queued-notification-should-be-sent"></a>
 #### Determinando se uma Notificação Enfileirada Deve Ser Enviada
 
-Depois que uma notificação enfileirada tiver sido despachada para a fila para processamento em segundo plano, ela normalmente será aceita por um worker de fila e enviada ao seu destinatário pretendido.
+Depois que uma notificação enfileirada for despachada para processamento em segundo plano, normalmente um worker de fila a aceitará e a enviará ao destinatário.
 
-No entanto, se você gostaria de fazer a determinação final sobre se a notificação enfileirada deve ser enviada depois que ela estiver sendo processada por um worker de fila, pode definir um método `shouldSend` na classe de notificação. Se esse método retornar `false`, a notificação não será enviada:
+No entanto, se você quiser decidir em definitivo se a notificação enfileirada deve ser enviada durante o processamento por um worker de fila, pode definir um método `shouldSend` na classe de notificação. Se esse método retornar `false`, a notificação não será enviada:
 
 ```php
 /**
@@ -449,7 +449,7 @@ public function afterSending(object $notifiable, string $channel, mixed $respons
 <a name="on-demand-notifications"></a>
 ### Notificações Sob Demanda
 
-Às vezes, pode ser necessário enviar uma notificação para alguém que não está armazenado como "usuário" da sua aplicação. Usando o método `route` da facade `Notification`, você pode especificar informações de roteamento de notificação ad-hoc antes de enviar a notificação:
+Às vezes, pode ser necessário enviar uma notificação para alguém que não está registrado como "usuário" da sua aplicação. Usando o método `route` da facade `Notification`, você pode especificar informações de roteamento de notificação ad-hoc antes de enviar a notificação:
 
 ```php
 use Illuminate\Broadcasting\Channel;
@@ -507,9 +507,9 @@ public function toMail(object $notifiable): MailMessage
 ```
 
 > [!NOTE]
-> Observe que estamos usando `$this->invoice->id` no nosso método `toMail`. Você pode passar quaisquer dados que sua notificação precise para gerar sua mensagem para o construtor da notificação.
+> Observe que estamos usando `$this->invoice->id` no nosso método `toMail`. Você pode passar para o construtor da notificação quaisquer dados de que sua notificação precise para gerar sua mensagem.
 
-Neste exemplo, registramos uma saudação, uma linha de texto, uma chamada para ação e, em seguida, outra linha de texto. Esses métodos fornecidos pelo objeto `MailMessage` tornam simples e rápido formatar pequenos e-mails transacionais. O canal de e-mail então traduzirá os componentes da mensagem em um belo template HTML responsivo com um equivalente em texto simples. Aqui está um exemplo de um e-mail gerado pelo canal `mail`:
+Neste exemplo, registramos uma saudação, uma linha de texto, uma chamada para ação e, em seguida, outra linha de texto. Esses métodos fornecidos pelo objeto `MailMessage` tornam simples e rápido formatar pequenos e-mails transacionais. O canal de e-mail então converterá os componentes da mensagem em um template HTML responsivo e bem elaborado, com um equivalente em texto simples. Aqui está um exemplo de um e-mail gerado pelo canal `mail`:
 
 <img src="https://laravel.com/img/docs/notification-example-2.png">
 
@@ -1058,7 +1058,7 @@ public function initialDatabaseReadAtValue(): ?Carbon
 <a name="todatabase-vs-toarray"></a>
 #### `toDatabase` vs. `toArray`
 
-O método `toArray` também é usado pelo canal `broadcast` para determinar quais dados devem ser transmitidos (broadcast) para seu frontend alimentado por JavaScript. Se você gostaria de ter duas representações de array diferentes para os canais `database` e `broadcast`, deve definir um método `toDatabase` em vez de um método `toArray`.
+O método `toArray` também é usado pelo canal `broadcast` para determinar quais dados devem ser transmitidos (broadcast) para seu frontend com JavaScript. Se você gostaria de ter duas representações de array diferentes para os canais `database` e `broadcast`, deve definir um método `toDatabase` em vez de um método `toArray`.
 
 <a name="accessing-the-notifications"></a>
 ### Acessando as Notificações
@@ -1332,7 +1332,7 @@ class User extends Authenticatable
 <a name="sms-prerequisites"></a>
 ### Pré-requisitos
 
-O envio de notificações por SMS no Laravel é alimentado pelo [Vonage](https://www.vonage.com/) (anteriormente conhecido como Nexmo). Antes de poder enviar notificações pelo Vonage, você precisa instalar os pacotes `laravel/vonage-notification-channel` e `guzzlehttp/guzzle`:
+O envio de notificações por SMS no Laravel funciona com base no [Vonage](https://www.vonage.com/) (anteriormente conhecido como Nexmo). Antes de poder enviar notificações pelo Vonage, você precisa instalar os pacotes `laravel/vonage-notification-channel` e `guzzlehttp/guzzle`:
 
 ```shell
 composer require laravel/vonage-notification-channel guzzlehttp/guzzle
@@ -1463,7 +1463,7 @@ composer require laravel/slack-notification-channel
 
 Além disso, você deve criar um [Aplicativo do Slack](https://api.slack.com/apps?new_app=1) para o seu workspace do Slack.
 
-Se você só precisasse enviar notificações para o mesmo workspace do Slack em que o Aplicativo é criado, deve garantir que seu Aplicativo tenha os escopos `chat:write`, `chat:write.public` e `chat:write.customize`. Esses escopos podem ser adicionados a partir da aba "OAuth & Permissions" de gerenciamento do Aplicativo dentro do Slack.
+Se você só precisar enviar notificações para o mesmo workspace do Slack em que o Aplicativo é criado, deve garantir que seu Aplicativo tenha os escopos `chat:write`, `chat:write.public` e `chat:write.customize`. Esses escopos podem ser adicionados a partir da aba "OAuth & Permissions" de gerenciamento do Aplicativo dentro do Slack.
 
 Em seguida, copie o "Bot User OAuth Token" do Aplicativo e coloque-o dentro de um array de configuração `slack` no arquivo de configuração `services.php` da sua aplicação. Esse token pode ser encontrado na aba "OAuth & Permissions" dentro do Slack:
 
@@ -1517,7 +1517,7 @@ public function toSlack(object $notifiable): SlackMessage
 <a name="using-slacks-block-kit-builder-template"></a>
 #### Usando o Template do Block Kit Builder do Slack
 
-Em vez de usar os métodos fluent de construção de mensagem para construir sua mensagem Block Kit, você pode fornecer o payload JSON bruto gerado pelo Block Kit Builder do Slack ao método `usingBlockKitTemplate`:
+Em vez de usar os métodos fluentes de construção de mensagem para construir sua mensagem Block Kit, você pode fornecer o payload JSON bruto gerado pelo Block Kit Builder do Slack ao método `usingBlockKitTemplate`:
 
 ```php
 use Illuminate\Notifications\Slack\SlackMessage;
@@ -1685,7 +1685,7 @@ class User extends Authenticatable
 
 Claro, muitas vezes você vai querer enviar notificações para os workspaces do Slack pertencentes aos usuários da sua aplicação. Para isso, primeiro você precisará obter um token OAuth do Slack para o usuário. Felizmente, o [Laravel Socialite](/docs/{{version}}/socialite) inclui um driver do Slack que permitirá autenticar facilmente os usuários da sua aplicação com o Slack e [obter um token de bot](/docs/{{version}}/socialite#slack-bot-scopes).
 
-Depois que você tiver obtido o token de bot e o armazenado no banco de dados da sua aplicação, pode utilizar o método `SlackRoute::make` para rotear uma notificação para o workspace do usuário. Além disso, sua aplicação provavelmente precisará oferecer ao usuário a oportunidade de especificar para qual canal as notificações devem ser enviadas:
+Depois que você tiver obtido o token de bot e o tiver armazenado no banco de dados da sua aplicação, pode utilizar o método `SlackRoute::make` para rotear uma notificação para o workspace do usuário. Além disso, sua aplicação provavelmente precisará oferecer ao usuário a oportunidade de especificar para qual canal as notificações devem ser enviadas:
 
 ```php
 <?php
@@ -1716,13 +1716,13 @@ class User extends Authenticatable
 
 O Laravel permite enviar notificações em um locale diferente do locale atual da requisição HTTP, e lembrará esse locale mesmo se a notificação for enfileirada.
 
-Para conseguir isso, a classe `Illuminate\Notifications\Notification` oferece um método `locale` para definir o idioma desejado. A aplicação mudará para esse locale quando a notificação estiver sendo avaliada e depois voltará ao locale anterior quando a avaliação for concluída:
+Para conseguir isso, a classe `Illuminate\Notifications\Notification` oferece um método `locale` para definir o idioma desejado. A aplicação mudará para esse locale quando a notificação estiver sendo processada e depois voltará ao locale anterior quando a avaliação for concluída:
 
 ```php
 $user->notify((new InvoicePaid($invoice))->locale('es'));
 ```
 
-A localização de várias entradas notificáveis também pode ser obtida por meio da facade `Notification`:
+A localização de várias entidades notificáveis também pode ser obtida por meio da facade `Notification`:
 
 ```php
 Notification::locale('es')->send(
@@ -1759,9 +1759,9 @@ $user->notify(new InvoicePaid($invoice));
 <a name="testing"></a>
 ## Testes
 
-Você pode usar o método `fake` da facade `Notification` para impedir que notificações sejam enviadas. Normalmente, o envio de notificações não está relacionado ao código que você está realmente testando. Provavelmente, basta simplesmente afirmar que o Laravel foi instruído a enviar uma determinada notificação.
+Você pode usar o método `fake` da facade `Notification` para impedir que notificações sejam enviadas. Normalmente, o envio de notificações não está relacionado ao código que você está realmente testando. Provavelmente, basta afirmar que o Laravel foi instruído a enviar uma determinada notificação.
 
-Depois de chamar o método `fake` da facade `Notification`, você pode então afirmar que notificações foram instruídas a serem enviadas aos usuários e até inspecionar os dados que as notificações receberam:
+Depois de chamar o método `fake` da facade `Notification`, você pode então afirmar que o Laravel foi instruído a enviar notificações aos usuários e até inspecionar os dados que as notificações receberam:
 
 ```php tab=Pest
 <?php
@@ -1840,7 +1840,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-Você pode passar uma closure para os métodos `assertSentTo` ou `assertNotSentTo` para afirmar que uma notificação foi enviada que passa em um determinado "teste de veracidade". Se pelo menos uma notificação tiver sido enviada que passe no teste de veracidade fornecido, a asserção será bem-sucedida:
+Você pode passar uma closure para os métodos `assertSentTo` ou `assertNotSentTo` para afirmar que foi enviada uma notificação que passa em um determinado "teste de veracidade". Se pelo menos uma notificação tiver sido enviada que passe no teste de veracidade fornecido, a asserção será bem-sucedida:
 
 ```php
 Notification::assertSentTo(
@@ -1969,7 +1969,7 @@ public function handle(NotificationSent $event): void
 
 O Laravel inclui alguns canais de notificação, mas você pode querer escrever seus próprios drivers para entregar notificações por outros canais. O Laravel torna isso simples. Para começar, defina uma classe que contenha um método `send`. O método deve receber dois argumentos: um `$notifiable` e um `$notification`.
 
-Dentro do método `send`, você pode chamar métodos na notificação para recuperar um objeto de mensagem compreendido pelo seu canal e então enviar a notificação para a instância `$notifiable` como desejar:
+Dentro do método `send`, você pode chamar métodos na notificação para recuperar um objeto de mensagem que o seu canal entenda e então enviar a notificação para a instância `$notifiable` como desejar:
 
 ```php
 <?php

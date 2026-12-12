@@ -35,7 +35,7 @@
 <a name="introduction"></a>
 ## Introdução
 
-[Laravel Telescope](https://github.com/laravel/telescope) é um excelente companheiro para o seu ambiente de desenvolvimento Laravel local. O Telescope fornece informações sobre as requisições que chegam à sua aplicação, exceções, entradas de log, consultas ao banco de dados, jobs enfileirados, e-mails, notificações, operações de cache, tarefas agendadas, dumps de variáveis e muito mais.
+[Laravel Telescope](https://github.com/laravel/telescope) é um excelente complemento para o seu ambiente de desenvolvimento Laravel local. O Telescope fornece informações sobre as requisições que chegam à sua aplicação, exceções, entradas de log, consultas ao banco de dados, jobs enfileirados, e-mails, notificações, operações de cache, tarefas agendadas, dumps de variáveis e muito mais.
 
 <img src="https://laravel.com/img/docs/telescope-example.png">
 
@@ -71,7 +71,7 @@ php artisan telescope:install
 php artisan migrate
 ```
 
-Depois de executar `telescope:install`, você deve remover o registro do service provider `TelescopeServiceProvider` do arquivo de configuração `bootstrap/providers.php` da sua aplicação. Em vez disso, registre manualmente os service providers do Telescope no método `register` da sua classe `App\Providers\AppServiceProvider`. Garantiremos que o ambiente atual seja `local` antes de registrar os providers:
+Depois de executar `telescope:install`, você deve remover o registro do service provider `TelescopeServiceProvider` do arquivo de configuração `bootstrap/providers.php` da sua aplicação. Em vez disso, registre manualmente os service providers do Telescope no método `register` da sua classe `App\Providers\AppServiceProvider`. Verificaremos se o ambiente atual é `local` antes de registrar os providers:
 
 ```php
 /**
@@ -212,7 +212,7 @@ Para manter os assets atualizados e evitar problemas em atualizações futuras, 
 <a name="filtering-entries"></a>
 ### Entradas
 
-Você pode filtrar os dados registrados pelo Telescope por meio da closure `filter` definida na sua classe `App\Providers\TelescopeServiceProvider`. Por padrão, essa closure registra todos os dados no ambiente `local` e exceções, jobs com falha, tarefas agendadas e dados com tags monitoradas em todos os outros ambientes:
+Você pode filtrar os dados registrados pelo Telescope por meio da closure `filter` definida na sua classe `App\Providers\TelescopeServiceProvider`. Por padrão, essa closure registra todos os dados no ambiente `local` e, em todos os outros ambientes, exceções, jobs com falha, tarefas agendadas e dados com tags monitoradas:
 
 ```php
 use Laravel\Telescope\IncomingEntry;
@@ -330,7 +330,7 @@ O watcher de lote registra informações sobre [lotes](/docs/{{version}}/queues#
 <a name="cache-watcher"></a>
 ### Watcher de Cache
 
-O watcher de cache registra dados quando uma chave de cache sofre um hit, um miss, é atualizada e é esquecida.
+O watcher de cache registra dados quando uma chave de cache recebe um hit, sofre um miss, é atualizada e é esquecida.
 
 <a name="command-watcher"></a>
 ### Watcher de Comando
@@ -360,7 +360,7 @@ O watcher de eventos registra o payload, os listeners e os dados de broadcast de
 <a name="exception-watcher"></a>
 ### Watcher de Exceções
 
-O watcher de exceções registra os dados e o stack trace de qualquer exceção reportável lançada pela sua aplicação.
+O watcher de exceções registra os dados e o stack trace de qualquer exceção lançada pela sua aplicação que possa ser relatada.
 
 <a name="gate-watcher"></a>
 ### Watcher de Gate
@@ -408,7 +408,7 @@ Por padrão, o Telescope só registrará logs no nível `error` e acima. No enta
 <a name="mail-watcher"></a>
 ### Watcher de E-mail
 
-O watcher de e-mail permite visualizar uma pré-visualização no navegador dos [e-mails](/docs/{{version}}/mail) enviados pela sua aplicação, juntamente com seus dados associados. Você também pode baixar o e-mail como um arquivo `.eml`.
+O watcher de e-mail permite ver no navegador uma pré-visualização dos [e-mails](/docs/{{version}}/mail) enviados pela sua aplicação, juntamente com seus dados associados. Você também pode baixar o e-mail como um arquivo `.eml`.
 
 <a name="model-watcher"></a>
 ### Watcher de Model

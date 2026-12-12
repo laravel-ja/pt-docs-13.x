@@ -18,7 +18,7 @@ Antes de usar o encrypter do Laravel, você deve definir a opção de configura�
 <a name="gracefully-rotating-encryption-keys"></a>
 ### Rotação Gradual das Chaves de Criptografia
 
-Se você alterar a chave de criptografia da sua aplicação, todas as sessões de usuários autenticados serão encerradas na sua aplicação. Isso ocorre porque todos os cookies, incluindo os cookies de sessão, são criptografados pelo Laravel. Além disso, não será mais possível descriptografar nenhum dado que tenha sido criptografado com sua chave de criptografia anterior.
+Se você alterar a chave de criptografia da sua aplicação, todas as sessões de usuários autenticados serão desconectadas da sua aplicação. Isso ocorre porque todos os cookies, incluindo os cookies de sessão, são criptografados pelo Laravel. Além disso, não será mais possível descriptografar nenhum dado que tenha sido criptografado com sua chave de criptografia anterior.
 
 Para mitigar esse problema, o Laravel permite listar suas chaves de criptografia anteriores na variável de ambiente `APP_PREVIOUS_KEYS` da sua aplicação. Essa variável pode conter uma lista separada por vírgulas de todas as suas chaves de criptografia anteriores:
 

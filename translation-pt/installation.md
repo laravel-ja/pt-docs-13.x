@@ -66,7 +66,7 @@ O Laravel combina os melhores pacotes do ecossistema PHP para oferecer o framewo
 
 Se você estiver usando um agente de codificação com IA como o [Claude Code](https://docs.anthropic.com/en/docs/claude-code) ou o [OpenCode](https://opencode.ai), pode começar com um prompt que dá ao agente um manual específico para Laravel antes que ele mexa no seu projeto.
 
-O prompt abaixo diz ao agente onde encontrar as orientações de instalação do Laravel, o que priorizar e como tomar decisões padrão sensatas quando você ainda não fez uma escolha. Cole isso no seu agente para começar:
+O prompt abaixo diz ao agente onde encontrar as orientações de instalação do Laravel, o que priorizar e como aplicar padrões sensatos quando você ainda não fez uma escolha. Cole isso no seu agente para começar:
 
 ```text
 I'm building a new Laravel application.
@@ -105,7 +105,7 @@ composer global require laravel/installer
 ```
 
 > [!NOTE]
-> Para uma experiência completa e gráfica de instalação e gerenciamento do PHP, confira o [Laravel Herd](#installation-using-herd).
+> Para uma experiência completa e com interface gráfica de instalação e gerenciamento do PHP, confira o [Laravel Herd](#installation-using-herd).
 
 <a name="creating-an-application"></a>
 ### Criando uma Aplicação
@@ -116,7 +116,7 @@ Depois de instalar o PHP, o Composer e o instalador do Laravel, você está pron
 laravel new example-app
 ```
 
-Depois que a aplicação for criada, você pode iniciar o servidor de desenvolvimento local do Laravel, o trabalhador de fila e o servidor de desenvolvimento do Vite usando o script `dev` do Composer:
+Depois que a aplicação for criada, você pode iniciar o servidor de desenvolvimento local do Laravel, o worker de fila e o servidor de desenvolvimento do Vite usando o script `dev` do Composer:
 
 ```shell
 cd example-app
@@ -139,7 +139,7 @@ O Laravel precisa de quase nenhuma configuração adicional pronta para uso. Voc
 <a name="environment-based-configuration"></a>
 ### Configuração Baseada em Ambiente
 
-Como muitos valores de configuração do Laravel podem variar dependendo de a sua aplicação estar sendo executada na sua máquina local ou em um servidor web de produção, muitos valores importantes de configuração são definidos usando o arquivo `.env` que existe na raiz da sua aplicação.
+Como muitos valores de configuração do Laravel podem variar conforme sua aplicação esteja sendo executada na sua máquina local ou em um servidor web de produção, muitos valores importantes de configuração são definidos usando o arquivo `.env` que existe na raiz da sua aplicação.
 
 Seu arquivo `.env` não deve ser enviado para o controle de versão da sua aplicação, já que cada desenvolvedor / servidor que usa sua aplicação pode precisar de uma configuração de ambiente diferente. Além disso, isso seria um risco de segurança caso um invasor consiga acesso ao seu repositório de controle de versão, pois quaisquer credenciais sensíveis seriam expostas.
 
@@ -241,7 +241,7 @@ composer global require laravel/lsp
 
 Se você procura editores leves e extensíveis, o [VS Code](https://code.visualstudio.com) ou o [Cursor](https://cursor.com) combinados com a extensão oficial [Laravel VS Code Extension](https://marketplace.visualstudio.com/items?itemName=laravel.vscode-laravel) oferecem destaque de sintaxe, snippets, integração com comandos do Artisan e suporte automático ao Laravel LSP. Extensões oficiais do Laravel também estão disponíveis para [Sublime Text](https://github.com/laravel/sublime-extension) e [Zed](https://github.com/laravel/zed-extension). Consulte o [repositório do Laravel LSP](https://github.com/laravel/lsp) para instruções de configuração para outros editores compatíveis com servidor de linguagem, incluindo Neovim e OpenCode.
 
-Para suporte extenso e robusto ao Laravel, dê uma olhada no [PhpStorm](https://www.jetbrains.com/phpstorm/laravel/?utm_source=laravel.com&utm_medium=link&utm_campaign=laravel-2025&utm_content=partner&ref=laravel-2025), uma IDE da JetBrains. O suporte integrado ao framework Laravel do PhpStorm inclui templates Blade, autocompletação inteligente para modelos Eloquent, rotas, views, traduções e componentes, junto com geração de código poderosa e navegação por projetos Laravel.
+Para suporte extenso e robusto ao Laravel, dê uma olhada no [PhpStorm](https://www.jetbrains.com/phpstorm/laravel/?utm_source=laravel.com&utm_medium=link&utm_campaign=laravel-2025&utm_content=partner&ref=laravel-2025), uma IDE da JetBrains. O suporte integrado ao framework Laravel do PhpStorm inclui templates Blade, preenchimento automático inteligente para modelos Eloquent, rotas, views, traduções e componentes, junto com geração de código poderosa e navegação por projetos Laravel.
 
 Para quem procura uma experiência de desenvolvimento baseada na nuvem, o [Firebase Studio](https://firebase.studio/) oferece acesso instantâneo à criação com Laravel diretamente no navegador. Sem nenhuma configuração necessária, o Firebase Studio facilita começar a criar aplicações Laravel de qualquer dispositivo.
 

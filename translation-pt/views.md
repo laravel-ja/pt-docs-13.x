@@ -17,7 +17,7 @@
 
 Claro que não é prático retornar strings de documentos HTML inteiros diretamente das suas rotas e controladores. Felizmente, as views fornecem uma maneira conveniente de colocar todo o nosso HTML em arquivos separados.
 
-As views separam sua lógica de controlador / aplicação da sua lógica de apresentação e são armazenadas no diretório `resources/views`. Ao usar o Laravel, os templates de view geralmente são escritos usando a [linguagem de templates Blade](/docs/{{version}}/blade). Uma view simples pode ser algo assim:
+As views separam a lógica do seu controlador / da sua aplicação da lógica de apresentação e são armazenadas no diretório `resources/views`. Ao usar o Laravel, os templates de view geralmente são escritos usando a [linguagem de templates Blade](/docs/{{version}}/blade). Uma view simples pode ser algo assim:
 
 ```blade
 <!-- View stored in resources/views/greeting.blade.php -->
@@ -29,7 +29,7 @@ As views separam sua lógica de controlador / aplicação da sua lógica de apre
 </html>
 ```
 
-Como essa view é armazenada em `resources/views/greeting.blade.php`, podemos retorná-la usando o helper global `view` da seguinte forma:
+Como essa view é armazenada em `resources/views/greeting.blade.php`, podemos retorná-la usando a função auxiliar global `view` da seguinte forma:
 
 ```php
 Route::get('/', function () {
@@ -38,7 +38,7 @@ Route::get('/', function () {
 ```
 
 > [!NOTE]
-> Procurando mais informações sobre como escrever templates Blade? Confira a [documentação completa do Blade](/docs/{{version}}/blade) para começar.
+> Buscando mais informações sobre como escrever templates Blade? Confira a [documentação completa do Blade](/docs/{{version}}/blade) para começar.
 
 <a name="writing-views-in-react-svelte-or-vue"></a>
 ### Escrevendo Views em React / Svelte / Vue
@@ -58,7 +58,7 @@ php artisan make:view greeting
 
 A extensão `.blade.php` informa ao framework que o arquivo contém um [template Blade](/docs/{{version}}/blade). Os templates Blade contêm HTML, bem como diretivas Blade que permitem exibir facilmente valores, criar instruções "if", iterar sobre dados e muito mais.
 
-Depois de criar uma view, você pode retorná-la de uma das rotas ou controladores da sua aplicação usando o helper global `view`:
+Depois de criar uma view, você pode retorná-la de uma das rotas ou controladores da sua aplicação usando a função auxiliar global `view`:
 
 ```php
 Route::get('/', function () {
@@ -74,7 +74,7 @@ use Illuminate\Support\Facades\View;
 return View::make('greeting', ['name' => 'James']);
 ```
 
-Como você pode ver, o primeiro argumento passado ao helper `view` corresponde ao nome do arquivo da view no diretório `resources/views`. O segundo argumento é um array de dados que deve ser disponibilizado para a view. Neste caso, estamos passando a variável `name`, que é exibida na view usando a [sintaxe Blade](/docs/{{version}}/blade).
+Como você pode ver, o primeiro argumento passado à função auxiliar `view` corresponde ao nome do arquivo da view no diretório `resources/views`. O segundo argumento é um array de dados que deve ser disponibilizado para a view. Neste caso, estamos passando a variável `name`, que é exibida na view usando a [sintaxe Blade](/docs/{{version}}/blade).
 
 <a name="nested-view-directories"></a>
 ### Diretórios de Views Aninhados
@@ -134,7 +134,7 @@ return view('greeting')
 <a name="sharing-data-with-all-views"></a>
 ### Compartilhando Dados com Todas as Views
 
-Ocasionalmente, você pode precisar compartilhar dados com todas as views renderizadas pela sua aplicação. Você pode fazer isso usando o método `share` da facade `View`. Normalmente, você deve colocar as chamadas ao método `share` dentro do método `boot` de um service provider. Você pode adicioná-las à classe `App\Providers\AppServiceProvider` ou gerar um service provider separado para contê-las:
+Ocasionalmente, você pode precisar compartilhar dados com todas as views renderizadas pela sua aplicação. Você pode fazer isso usando o método `share` da facade `View`. Normalmente, você deve colocar as chamadas ao método `share` dentro do método `boot` de um service provider. Você pode adicioná-las à classe `App\Providers\AppServiceProvider` ou gerar um service provider separado para abrigá-las:
 
 ```php
 <?php
@@ -242,7 +242,7 @@ class ProfileComposer
 }
 ```
 
-Como você pode ver, todos os view composers são resolvidos via [service container](/docs/{{version}}/container), então você pode usar type-hint em quaisquer dependências de que precise dentro do construtor de um composer.
+Como você pode ver, todos os view composers são resolvidos via [service container](/docs/{{version}}/container), então você pode declarar o type-hint de quaisquer dependências de que precise dentro do construtor de um composer.
 
 <a name="attaching-a-composer-to-multiple-views"></a>
 #### Anexando um Composer a Várias Views
@@ -273,7 +273,7 @@ Facades\View::composer('*', function (View $view) {
 <a name="view-creators"></a>
 ### View Creators
 
-Os "creators" de view são muito semelhantes aos view composers; no entanto, eles são executados imediatamente após a instanciação da view, em vez de esperar até que a view esteja prestes a ser renderizada. Para registrar um view creator, use o método `creator`:
+Os "creators" de view são muito semelhantes aos view composers; no entanto, eles são executados imediatamente após a view ser instanciada, em vez de esperar até que a view esteja prestes a ser renderizada. Para registrar um view creator, use o método `creator`:
 
 ```php
 use App\View\Creators\ProfileCreator;
@@ -285,7 +285,7 @@ View::creator('profile', ProfileCreator::class);
 <a name="optimizing-views"></a>
 ## Otimizando Views
 
-Por padrão, as views com templates Blade são compiladas sob demanda. Quando uma requisição é executada e renderiza uma view, o Laravel determinará se uma versão compilada da view existe. Se o arquivo existir, o Laravel determinará então se a view não compilada foi modificada mais recentemente que a view compilada. Se a view compilada não existir, ou se a view não compilada tiver sido modificada, o Laravel recompilará a view.
+Por padrão, as views com templates Blade são compiladas sob demanda. Quando uma requisição é executada e renderiza uma view, o Laravel determinará se uma versão compilada da view existe. Se o arquivo existir, o Laravel determinará então se a view não compilada foi modificada mais recentemente do que a view compilada. Se a view compilada não existir, ou se a view não compilada tiver sido modificada, o Laravel recompilará a view.
 
 Compilar views durante a requisição pode ter um pequeno impacto negativo no desempenho, então o Laravel fornece o comando Artisan `view:cache` para pré-compilar todas as views utilizadas pela sua aplicação. Para um desempenho maior, você pode executar este comando como parte do seu processo de implantação:
 

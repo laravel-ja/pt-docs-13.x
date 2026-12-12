@@ -14,11 +14,11 @@
 <a name="how-it-works"></a>
 #### Como Funciona
 
-O Laravel alcança a concorrência serializando os closures fornecidos e despachando-os para um comando Artisan CLI oculto, que deserializa os closures e os invoca dentro de seu próprio processo PHP. Após o closure ser invocado, o valor resultante é serializado de volta para o processo pai.
+O Laravel obtém concorrência serializando os closures fornecidos e despachando-os para um comando Artisan CLI oculto, que deserializa os closures e os invoca dentro de seu próprio processo PHP. Após o closure ser invocado, o valor resultante é serializado de volta para o processo pai.
 
 A facade `Concurrency` suporta três drivers: `process` (o padrão), `fork` e `sync`.
 
-O driver `fork` oferece desempenho melhorado em comparação com o driver `process` padrão, mas só pode ser usado no contexto CLI do PHP, já que o PHP não suporta fork durante requisições web. Antes de usar o driver `fork`, você precisa instalar o pacote `spatie/fork`:
+O driver `fork` oferece melhor desempenho em comparação com o driver `process` padrão, mas só pode ser usado no contexto CLI do PHP, já que o PHP não suporta fork durante requisições web. Antes de usar o driver `fork`, você precisa instalar o pacote `spatie/fork`:
 
 ```shell
 composer require spatie/fork
@@ -74,7 +74,7 @@ $orderCount = $results['orders'];
 <a name="task-timeouts"></a>
 ### Timeouts das Tarefas
 
-Ao usar o driver `process` (o padrão), você pode especificar um número máximo de segundos que uma tarefa concorrente pode executar antes de ser encerrada, fornecendo um timeout para o método `run`:
+Ao usar o driver `process` (o padrão), você pode especificar um número máximo de segundos que uma tarefa concorrente pode ser executada antes de ser encerrada, fornecendo um timeout para o método `run`:
 
 ```php
 use Illuminate\Support\Facades\Concurrency;

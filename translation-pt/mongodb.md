@@ -54,7 +54,7 @@ MONGODB_DATABASE="laravel_app"
 ```
 
 Para hospedar o MongoDB na nuvem, considere usar o [MongoDB Atlas](https://www.mongodb.com/cloud/atlas).
-Para acessar um cluster do MongoDB Atlas localmente a partir da sua aplicação, você precisará [adicionar seu próprio endereço IP nas configurações de rede do cluster](https://www.mongodb.com/docs/atlas/security/add-ip-address-to-list/) à IP Access List do projeto.
+Para acessar um cluster do MongoDB Atlas localmente a partir da sua aplicação, você precisará adicionar seu próprio endereço IP à IP Access List do projeto, [nas configurações de rede do cluster](https://www.mongodb.com/docs/atlas/security/add-ip-address-to-list/).
 
 A string de conexão com o MongoDB Atlas também pode ser definida no seu arquivo `.env`:
 
@@ -100,8 +100,8 @@ Depois que sua configuração estiver concluída, você pode usar o pacote `mong
 - [Busca por similaridade / vetorial](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/fundamentals/vector-search/) usando embeddings vetoriais e o método Eloquent `vectorSearch`.
 - O [driver de cache](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/cache/) `mongodb` é otimizado para usar recursos do MongoDB, como índices TTL, para limpar automaticamente entradas de cache expiradas.
 - [Despachando e processando jobs enfileirados](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/queues/) com o driver de fila `mongodb`.
-- [Armazenando arquivos no GridFS](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/filesystems/), via o [Adaptador GridFS para Flysystem](https://flysystem.thephpleague.com/docs/adapter/gridfs/).
-- [Busca de Texto Completo](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/scout/) usando o engine Scout `mongodb`.
+- [Armazenando arquivos no GridFS](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/filesystems/), por meio do [Adaptador GridFS para Flysystem](https://flysystem.thephpleague.com/docs/adapter/gridfs/).
+- [Busca de Texto Completo](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/scout/) usando o motor Scout `mongodb`.
 - A maioria dos pacotes de terceiros que usam uma conexão com o banco de dados ou o Eloquent pode ser usada com o MongoDB.
 
 Para continuar aprendendo como usar o MongoDB e o Laravel, consulte o [Guia de Início Rápido](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/quick-start/) do MongoDB.

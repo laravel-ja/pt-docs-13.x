@@ -50,7 +50,7 @@ O Laravel inclui o Eloquent, um mapeador objeto-relacional (ORM) que torna agrad
 > Antes de começar, certifique-se de configurar uma conexão com o banco de dados no arquivo de configuração `config/database.php` da sua aplicação. Para saber mais sobre como configurar o seu banco de dados, consulte [a documentação de configuração do banco de dados](/docs/{{version}}/database#configuration).
 
 <a name="generating-model-classes"></a>
-## Gerando Classes de Model
+## Gerando Classes de Modelo
 
 Para começar, vamos criar um model do Eloquent. Os models geralmente ficam no diretório `app\Models` e estendem a classe `Illuminate\Database\Eloquent\Model`. Você pode usar o [comando Artisan](/docs/{{version}}/artisan) `make:model` para gerar um novo model:
 
@@ -101,7 +101,7 @@ php artisan make:model Member -p
 <a name="inspecting-models"></a>
 #### Inspecionando Models
 
-Às vezes, pode ser difícil determinar todos os atributos e relacionamentos disponíveis de um model apenas examinando rapidamente o seu código. Em vez disso, tente o comando Artisan `model:show`, que oferece uma visão geral prática de todos os atributos e relações do model:
+Às vezes, pode ser difícil determinar todos os atributos e relacionamentos disponíveis de um model apenas examinando rapidamente o seu código. Em vez disso, tente o comando Artisan `model:show`, que oferece uma visão geral prática de todos os atributos e relacionamentos do model:
 
 ```shell
 php artisan model:show Flight
@@ -185,7 +185,7 @@ class Flight extends Model
 }
 ```
 
-Se você só precisasse desativar os IDs com auto-incremento, poderia usar o atributo `WithoutIncrementing`:
+Se você só precisar desativar os IDs com auto-incremento, pode usar o atributo `WithoutIncrementing`:
 
 ```php
 <?php
@@ -205,14 +205,14 @@ class Flight extends Model
 <a name="composite-primary-keys"></a>
 #### Chaves Primárias "Compostas"
 
-O Eloquent exige que cada model tenha pelo menos um "ID" que o identifique de forma única e possa servir como sua chave primária. Chaves primárias "compostas" não são suportadas pelos models do Eloquent. No entanto, você pode adicionar índices únicos adicionais de várias colunas às suas tabelas do banco de dados, além da chave primária que identifica a tabela de forma única.
+O Eloquent exige que cada model tenha pelo menos um "ID" que o identifique de forma única e possa servir como sua chave primária. Chaves primárias "compostas" não são suportadas pelos models do Eloquent. No entanto, você pode adicionar índices únicos adicionais de várias colunas às suas tabelas do banco de dados, além da chave primária que identifica os registros da tabela de forma única.
 
 <a name="uuid-and-ulid-keys"></a>
 ### Chaves UUID e ULID
 
 Em vez de usar inteiros com auto-incremento como chaves primárias do seu model do Eloquent, você pode usar UUIDs. UUIDs são identificadores alfanuméricos universalmente únicos com 36 caracteres.
 
-Se você quiser que um model use uma chave UUID em vez de uma chave inteira com auto-incremento, pode usar a trait `Illuminate\Database\Eloquent\Concerns\HasUuids` no model. É claro que você deve garantir que o model tenha uma [coluna de chave primária equivalente em UUID](/docs/{{version}}/migrations#column-method-uuid):
+Se você quiser que um model use uma chave UUID em vez de uma chave inteira com auto-incremento, pode usar a trait `Illuminate\Database\Eloquent\Concerns\HasUuids` no model. É claro que você deve garantir que o model tenha uma [coluna de chave primária do tipo UUID](/docs/{{version}}/migrations#column-method-uuid):
 
 ```php
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -397,7 +397,7 @@ class Flight extends Model
 <a name="default-attribute-values"></a>
 ### Valores Padrão de Atributos
 
-Por padrão, uma instância de model recém-instanciada não conterá nenhum valor de atributo. Se você quiser definir os valores padrão para alguns atributos do seu model, pode definir uma propriedade `$attributes` no seu model. Os valores de atributos colocados no array `$attributes` devem estar no seu formato bruto e "armazenável", como se acabassem de ser lidos do banco de dados:
+Por padrão, um model recém-criado não conterá nenhum valor de atributo. Se você quiser definir os valores padrão para alguns atributos do seu model, pode definir uma propriedade `$attributes` no seu model. Os valores de atributos colocados no array `$attributes` devem estar no seu formato bruto e "armazenável", como se acabassem de ser lidos do banco de dados:
 
 ```php
 <?php
@@ -627,7 +627,7 @@ De forma semelhante ao método `lazy`, o método `cursor` pode ser usado para re
 O método `cursor` executará apenas uma única consulta ao banco de dados; no entanto, os models individuais do Eloquent não serão hidratados até que sejam realmente percorridos. Portanto, apenas um model do Eloquent é mantido em memória por vez enquanto você percorre o cursor.
 
 > [!WARNING]
-> Como o método `cursor` mantém apenas um único model do Eloquent em memória por vez, ele não pode carregar relacionamentos de forma ansiosa (eager load). Se você precisar carregar relacionamentos de forma ansiosa, considere usar [o método `lazy`](#chunking-using-lazy-collections) em vez disso.
+> Como o método `cursor` mantém apenas um único model do Eloquent em memória por vez, ele não pode carregar relacionamentos antecipadamente (eager loading). Se você precisar carregar relacionamentos antecipadamente, considere usar [o método `lazy`](#chunking-using-lazy-collections) em vez disso.
 
 Internamente, o método `cursor` usa [generators](https://www.php.net/manual/en/language.generators.overview.php) do PHP para implementar essa funcionalidade:
 
@@ -661,7 +661,7 @@ Embora o método `cursor` use muito menos memória do que uma consulta normal (m
 <a name="subquery-selects"></a>
 #### Seleções em Subconsultas
 
-O Eloquent também oferece suporte avançado a subconsultas, que permite recuperar informações de tabelas relacionadas em uma única consulta. Por exemplo, vamos imaginar que temos uma tabela de `destinations` de voos e uma tabela de `flights` para destinos. A tabela `flights` contém uma coluna `arrived_at` que indica quando o voo chegou ao destino.
+O Eloquent também oferece suporte avançado a subconsultas, que permite recuperar informações de tabelas relacionadas em uma única consulta. Por exemplo, vamos imaginar que temos uma tabela de destinos de voos (`destinations`) e uma tabela de voos (`flights`) para esses destinos. A tabela `flights` contém uma coluna `arrived_at` que indica quando o voo chegou ao destino.
 
 Usando a funcionalidade de subconsultas disponível nos métodos `select` e `addSelect` do construtor de consultas, podemos selecionar todos os `destinations` e o nome do voo que chegou mais recentemente àquele destino usando uma única consulta:
 
@@ -798,7 +798,7 @@ $flight = Flight::firstOrNew(
 <a name="retrieving-aggregates"></a>
 ### Recuperando Agregados
 
-Ao interagir com models do Eloquent, você também pode usar os métodos de agregação `count`, `sum`, `max` e outros [métodos agregados](/docs/{{version}}/queries#aggregates) fornecidos pelo [construtor de consultas](/docs/{{version}}/queries) do Laravel. Como você pode imaginar, esses métodos retornam um valor escalar em vez de uma instância de model do Eloquent:
+Ao interagir com models do Eloquent, você também pode usar os métodos `count`, `sum`, `max` e outros [métodos de agregação](/docs/{{version}}/queries#aggregates) fornecidos pelo [construtor de consultas](/docs/{{version}}/queries) do Laravel. Como você pode imaginar, esses métodos retornam um valor escalar em vez de uma instância de model do Eloquent:
 
 ```php
 $count = Flight::where('active', 1)->count();
@@ -812,7 +812,7 @@ $max = Flight::where('active', 1)->max('price');
 <a name="inserts"></a>
 ### Inserções
 
-É claro que, ao usar o Eloquent, não precisamos apenas recuperar models do banco de dados. Também precisamos inserir novos registros. Felizmente, o Eloquent torna isso simples. Para inserir um novo registro no banco de dados, você deve instanciar uma nova instância de model e definir atributos no model. Em seguida, chame o método `save` na instância do model:
+É claro que, ao usar o Eloquent, não precisamos apenas recuperar models do banco de dados. Também precisamos inserir novos registros. Felizmente, o Eloquent torna isso simples. Para inserir um novo registro no banco de dados, você deve criar uma nova instância de model e definir atributos no model. Em seguida, chame o método `save` na instância do model:
 
 ```php
 <?php
@@ -921,7 +921,7 @@ Flight::where('active', 1)
 O método `update` espera um array de pares coluna/valor que representam as colunas que devem ser atualizadas. O método `update` retorna o número de linhas afetadas.
 
 > [!WARNING]
-> Ao emitir uma atualização em massa via Eloquent, os eventos de model `saving`, `saved`, `updating` e `updated` não serão disparados para os models atualizados. Isso ocorre porque os models nunca são realmente recuperados ao emitir uma atualização em massa.
+> Ao executar uma atualização em massa via Eloquent, os eventos de model `saving`, `saved`, `updating` e `updated` não serão despachados para os models atualizados. Isso ocorre porque os models nunca são realmente recuperados ao executar uma atualização em massa.
 
 <a name="examining-attribute-changes"></a>
 #### Examinando Alterações de Atributos
@@ -1025,7 +1025,7 @@ $user->getPrevious();
 ```
 
 <a name="mass-assignment"></a>
-### Mass Assignment
+### Atribuição em Massa
 
 Você pode usar o método `create` para "salvar" um novo model usando uma única instrução PHP. A instância do model inserido será retornada a você pelo método:
 
@@ -1039,7 +1039,7 @@ $flight = Flight::create([
 
 No entanto, antes de usar o método `create`, você precisará especificar um atributo `Fillable` ou `Guarded` na sua classe de model. Esses atributos são necessários porque todos os models do Eloquent são protegidos contra vulnerabilidades de mass assignment por padrão.
 
-Uma vulnerabilidade de mass assignment ocorre quando um usuário passa um campo inesperado de uma requisição HTTP e esse campo altera uma coluna no seu banco de dados que você não esperava. Por exemplo, um usuário malicioso pode enviar um parâmetro `is_admin` por meio de uma requisição HTTP, que então é passado para o método `create` do seu model, permitindo que o usuário se eleve a administrador.
+Uma vulnerabilidade de atribuição em massa ocorre quando um usuário passa um campo inesperado de uma requisição HTTP e esse campo altera uma coluna no seu banco de dados que você não esperava. Por exemplo, um usuário malicioso pode enviar um parâmetro `is_admin` por meio de uma requisição HTTP, que então é passado para o método `create` do seu model, permitindo que o usuário se eleve a administrador.
 
 Assim, para começar, você deve definir quais atributos do model deseja tornar atribuíveis em massa. Você pode fazer isso usando o atributo `Fillable` no model. Por exemplo, vamos tornar o atributo `name` do nosso model `Flight` atribuível em massa:
 
@@ -1239,7 +1239,7 @@ Schema::table('flights', function (Blueprint $table) {
 
 Agora, quando você chama o método `delete` no model, a coluna `deleted_at` será definida com a data e a hora atuais. No entanto, o registro do model no banco de dados permanecerá na tabela. Ao consultar um model que usa soft deletes, os models excluídos temporariamente serão excluídos automaticamente de todos os resultados de consulta.
 
-Para determinar se uma determinada instância de model sofreu soft delete, você pode usar o método `trashed`:
+Para determinar se um determinado model foi excluído temporariamente, você pode usar o método `trashed`:
 
 ```php
 if ($flight->trashed()) {
@@ -1321,7 +1321,7 @@ $flights = Flight::onlyTrashed()
 <a name="pruning-models"></a>
 ## Poda de Models
 
-Às vezes, você pode querer excluir periodicamente models que não são mais necessários. Para isso, você pode adicionar a trait `Illuminate\Database\Eloquent\Prunable` ou `Illuminate\Database\Eloquent\MassPrunable` aos models que deseja podar periodicamente. Depois de adicionar uma das traits ao model, implemente um método `prunable` que retorna um construtor de consultas (query builder) do Eloquent que resolve os models que não são mais necessários:
+Às vezes, você pode querer excluir periodicamente models que não são mais necessários. Para isso, você pode adicionar a trait `Illuminate\Database\Eloquent\Prunable` ou `Illuminate\Database\Eloquent\MassPrunable` aos models que deseja podar periodicamente. Depois de adicionar uma das traits ao model, implemente um método `prunable` que retorna um construtor de consultas (query builder) do Eloquent que determina os models que não são mais necessários:
 
 ```php
 <?php
@@ -1442,7 +1442,7 @@ $billing = $shipping->replicate()->fill([
 $billing->save();
 ```
 
-Para excluir um ou mais atributos da replicação para o novo model, você pode passar um array para o método `replicate`:
+Para excluir um ou mais atributos de serem replicados no novo model, você pode passar um array para o método `replicate`:
 
 ```php
 $flight = Flight::create([
@@ -1785,7 +1785,7 @@ if ($post->isNot($anotherPost)) {
 }
 ```
 
-Os métodos `is` e `isNot` também estão disponíveis ao usar os [relacionamentos](/docs/{{version}}/eloquent-relationships) `belongsTo`, `hasOne`, `morphTo` e `morphOne`. Este método é particularmente útil quando você gostaria de comparar um model relacionado sem emitir uma consulta para recuperar aquele model:
+Os métodos `is` e `isNot` também estão disponíveis ao usar os [relacionamentos](/docs/{{version}}/eloquent-relationships) `belongsTo`, `hasOne`, `morphTo` e `morphOne`. Este método é particularmente útil quando você gostaria de comparar um model relacionado sem executar uma consulta para recuperar aquele model:
 
 ```php
 if ($post->author()->is($user)) {
@@ -1834,7 +1834,7 @@ class User extends Authenticatable
 Depois de definir e mapear seus eventos do Eloquent, você pode usar [listeners de evento](/docs/{{version}}/events#defining-listeners) para tratar os eventos.
 
 > [!WARNING]
-> Ao emitir uma consulta de atualização ou exclusão em massa via Eloquent, os eventos de model `saved`, `updated`, `deleting` e `deleted` serão despachados? Não serão despachados para os models afetados. Isso ocorre porque os models nunca são realmente recuperados ao realizar atualizações ou exclusões em massa.
+> Ao emitir uma consulta de atualização ou exclusão em massa via Eloquent, os eventos de model `saved`, `updated`, `deleting` e `deleted` não serão despachados para os models afetados. Isso ocorre porque os models nunca são realmente recuperados ao realizar atualizações ou exclusões em massa.
 
 <a name="events-using-closures"></a>
 ### Usando Closures
@@ -1971,7 +1971,7 @@ public function boot(): void
 <a name="observers-and-database-transactions"></a>
 #### Observers e Transações de Banco de Dados
 
-Quando os models estão sendo criados dentro de uma transação do banco de dados, você pode querer instruir um observer a executar seus tratadores de evento apenas depois que a transação do banco de dados for confirmada (committed). Você pode fazer isso implementando a interface `ShouldHandleEventsAfterCommit` no seu observer. Se uma transação do banco de dados não estiver em andamento, os tratadores de evento serão executados imediatamente:
+Quando os models estão sendo criados dentro de uma transação do banco de dados, você pode querer instruir um observer a executar seus manipuladores de evento apenas depois que a transação do banco de dados for confirmada (committed). Você pode fazer isso implementando a interface `ShouldHandleEventsAfterCommit` no seu observer. Se uma transação do banco de dados não estiver em andamento, os manipuladores de evento serão executados imediatamente:
 
 ```php
 <?php
@@ -1996,7 +1996,7 @@ class UserObserver implements ShouldHandleEventsAfterCommit
 <a name="muting-events"></a>
 ### Silenciando Eventos
 
-Você ocasionalmente pode precisar "silenciar" temporariamente todos os eventos disparados por um model. Você pode fazer isso usando o método `withoutEvents`. O método `withoutEvents` aceita uma closure como seu único argumento. Qualquer código executado dentro dessa closure não despachará eventos de model, e qualquer valor retornado pela closure será retornado pelo método `withoutEvents`:
+Você ocasionalmente pode precisar "silenciar" temporariamente todos os eventos despachados por um model. Você pode fazer isso usando o método `withoutEvents`. O método `withoutEvents` aceita uma closure como seu único argumento. Qualquer código executado dentro dessa closure não despachará eventos de model, e qualquer valor retornado pela closure será retornado pelo método `withoutEvents`:
 
 ```php
 use App\Models\User;

@@ -159,7 +159,7 @@ Route::singleton('profile', ProfileController::class)->withHead(
 
 O método `withHead` armazena arrays simples por meio da API nativa de metadados de rota do Laravel. Ele equivale a chamar o método `metadata` com os atributos aninhados sob uma chave `head`, de modo que os metadados permaneçam compatíveis com rotas em cache.
 
-Os argumentos nomeados são intencionalmente limitados às propriedades de rota integradas do Laravel Head para que editores e análise estática possam detectar nomes com erros de ortografia. Os atributos de rota registrados por builders de tags personalizadas podem ser passados por meio de `extensions`:
+Os argumentos nomeados são intencionalmente limitados às propriedades de rota integradas do Laravel Head para que editores e ferramentas de análise estática possam detectar nomes digitados incorretamente. Os atributos de rota registrados por construtores de tags personalizadas podem ser passados por meio de `extensions`:
 
 ```php
 Route::get('/article', ArticleController::class)->withHead(
@@ -190,7 +190,7 @@ Propriedades repetíveis, como `ogImage`, `preload`, `feed`, `schema`, `icon` e 
 <a name="runtime-metadata"></a>
 ### Metadados em Tempo de Execução
 
-Quando um valor só é conhecido quando uma requisição chega, como o título de um post sendo visualizado, você pode defini-lo em tempo de execução:
+Quando um valor só é conhecido no momento em que uma requisição chega, como o título de um post sendo visualizado, você pode defini-lo em tempo de execução:
 
 ```php
 use Laravel\Head\Facades\Head;
@@ -491,7 +491,7 @@ Você pode usar o método `pwa` em padrões ou em metadados em tempo de execuç�
 <a name="performance-and-discovery"></a>
 ## Desempenho e Descoberta
 
-O Laravel Head renderiza dicas de desempenho, links de paginação, alternates de locale e descoberta de feed:
+O Laravel Head renderiza dicas de desempenho, links de paginação, alternativas de locale e descoberta de feed:
 
 ```php
 Head::preload(asset('fonts/inter.woff2'), as: 'font', crossorigin: true)
@@ -563,7 +563,7 @@ Você pode passar `property: true` ou `property: false` para selecionar explicit
 <a name="schemas"></a>
 ## Esquemas
 
-Os builders de esquema integrados cobrem os tipos JSON-LD comuns:
+Os construtores de esquema integrados cobrem os tipos JSON-LD comuns:
 
 ```php
 use Laravel\Head\Enums\OfferAvailability;
@@ -588,7 +588,7 @@ Quando os dados de esquema JSON-LD são inválidos, o Laravel Head lança uma ex
 <a name="breadcrumbs"></a>
 ### Migalhas de Navegação
 
-Os itens de breadcrumb podem ser adicionados um por um ou em massa. As posições são atribuídas automaticamente na ordem em que os itens são adicionados:
+Os itens de migalha de navegação podem ser adicionados um por um ou em massa. As posições são atribuídas automaticamente na ordem em que os itens são adicionados:
 
 ```php
 Head::schema(
@@ -661,7 +661,7 @@ Head::schema(
 
 O Laravel Head resolve os metadados da página em tags para a resposta atual. Como essas tags são renderizadas depende da stack da sua aplicação.
 
-O renderizador HTML alimenta a diretiva `@head` e os elementos renderizados que o Laravel Head compartilha com o Inertia por meio da prop `head`. O renderizador em array alimenta `Head::toArray()` para aplicações que precisam dos metadados resolvidos como dados estruturados.
+O renderizador HTML é responsável pela diretiva `@head` e os elementos renderizados que o Laravel Head compartilha com o Inertia por meio da prop `head`. O renderizador em array é responsável por `Head::toArray()` para aplicações que precisam dos metadados resolvidos como dados estruturados.
 
 <a name="blade"></a>
 ### Blade
@@ -762,7 +762,7 @@ Em seguida, aponte o Inertia para a mesma prop com `serverHead: '_head'`.
 <a name="static-inertia-tags"></a>
 #### Tags Estáticas do Inertia
 
-A maioria das tags deve ficar nos padrões, nos metadados de rota ou nos metadados em tempo de execução para que o Laravel Head possa resolver o valor certo para cada página. Use globais do Inertia apenas para tags do documento renderizadas na primeira resposta HTML e mantidas inalteradas pelo Inertia pelo resto da sessão.
+A maioria das tags deve ficar nos padrões, nos metadados de rota ou nos metadados em tempo de execução para que o Laravel Head possa resolver o valor certo para cada página. Use globais do Inertia apenas para tags do documento renderizadas na primeira resposta HTML e mantidas inalteradas pelo Inertia durante o resto da sessão.
 
 Registre-as em um service provider com `Head::inertiaGlobals()`:
 

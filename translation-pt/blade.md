@@ -1,7 +1,7 @@
 # Templates Blade
 
 - [Introdução](#introduction)
-    - [Supercharging o Blade com o Livewire](#supercharging-blade-with-livewire)
+- [Potencializando o Blade com o Livewire](#supercharging-blade-with-livewire)
 - [Exibindo Dados](#displaying-data)
     - [Codificação de Entidades HTML](#html-entity-encoding)
     - [Blade e Frameworks JavaScript](#blade-and-javascript-frameworks)
@@ -50,9 +50,9 @@
 <a name="introduction"></a>
 ## Introdução
 
-O Blade é o mecanismo de templates simples, porém poderoso, incluído no Laravel. Diferentemente de alguns mecanismos de templates em PHP, o Blade não restringe o uso de código PHP puro nos seus templates. Na verdade, todos os templates Blade são compilados para código PHP puro e mantidos em cache até serem modificados, o que significa que o Blade adiciona essencialmente zero de sobrecarga à sua aplicação. Os arquivos de template Blade usam a extensão `.blade.php` e normalmente são armazenados no diretório `resources/views`.
+O Blade é o mecanismo de templates simples, porém poderoso, incluído no Laravel. Diferentemente de alguns mecanismos de templates em PHP, o Blade não restringe o uso de código PHP puro nos seus templates. Na verdade, todos os templates Blade são compilados para código PHP puro e mantidos em cache até serem modificados, o que significa que o Blade praticamente não adiciona sobrecarga à sua aplicação. Os arquivos de template Blade usam a extensão `.blade.php` e normalmente são armazenados no diretório `resources/views`.
 
-As views Blade podem ser retornadas de rotas ou controladores usando o helper global `view`. É claro que, como mencionado na documentação sobre [views](/docs/{{version}}/views), os dados podem ser passados para a view Blade usando o segundo argumento do helper `view`:
+As views Blade podem ser retornadas de rotas ou controladores usando a função auxiliar global `view`. É claro que, como mencionado na documentação sobre [views](/docs/{{version}}/views), os dados podem ser passados para a view Blade usando o segundo argumento da função auxiliar `view`:
 
 ```php
 Route::get('/', function () {
@@ -61,7 +61,7 @@ Route::get('/', function () {
 ```
 
 <a name="supercharging-blade-with-livewire"></a>
-### Supercharging o Blade com o Livewire
+### Potencializando o Blade com o Livewire
 
 Quer levar seus templates Blade para o próximo nível e criar interfaces dinâmicas com facilidade? Confira o [Laravel Livewire](https://livewire.laravel.com). O Livewire permite escrever componentes Blade aprimorados com funcionalidade dinâmica que, normalmente, só seria possível por meio de frameworks de frontend como React, Svelte ou Vue, oferecendo uma ótima abordagem para criar frontends modernos e reativos, sem as complexidades, a renderização no lado do cliente ou as etapas de build de muitos frameworks JavaScript.
 
@@ -151,7 +151,7 @@ Como muitos frameworks JavaScript também usam chaves "curly" para indicar que u
 Hello, @{{ name }}.
 ```
 
-Neste exemplo, o símbolo `@` será removido pelo Blade; no entanto, a expressão `{{ name }}` permanecerá intacta pelo mecanismo do Blade, permitindo que ela seja renderizada pelo seu framework JavaScript.
+Neste exemplo, o símbolo `@` será removido pelo Blade; no entanto, a expressão `{{ name }}` não será alterada pelo mecanismo do Blade, permitindo que ela seja renderizada pelo seu framework JavaScript.
 
 O símbolo `@` também pode ser usado para escapar diretivas do Blade:
 
@@ -174,7 +174,7 @@ O símbolo `@` também pode ser usado para escapar diretivas do Blade:
 </script>
 ```
 
-No entanto, em vez de chamar `json_encode` manualmente, você pode usar o método `Illuminate\Support\Js::from`. O método `from` aceita os mesmos argumentos da função `json_encode` do PHP; no entanto, ele garante que o JSON resultante seja escapado corretamente para inclusão em aspas HTML. O método `from` retorna uma instrução JavaScript em formato de string `JSON.parse` que converterá o objeto ou array fornecido em um objeto JavaScript válido:
+No entanto, em vez de chamar `json_encode` manualmente, você pode usar o método `Illuminate\Support\Js::from`. O método `from` aceita os mesmos argumentos da função `json_encode` do PHP; no entanto, ele garante que o JSON resultante seja escapado corretamente para inclusão em aspas HTML. O método `from` retorna uma string com uma instrução JavaScript `JSON.parse` que converterá o objeto ou array fornecido em um objeto JavaScript válido:
 
 ```blade
 <script>
@@ -209,7 +209,7 @@ Se você estiver exibindo variáveis JavaScript em uma parte grande do seu templ
 <a name="blade-directives"></a>
 ## Diretivas do Blade
 
-Além da herança de templates e da exibição de dados, o Blade também fornece atalhos convenientes para estruturas de controle comuns do PHP, como instruções condicionais e loops. Esses atalhos oferecem uma maneira muito limpa e concisa de trabalhar com estruturas de controle do PHP, ao mesmo tempo em que permanecem familiares em relação às suas contrapartes em PHP.
+Além da herança de template e da exibição de dados, o Blade também fornece atalhos convenientes para estruturas de controle comuns do PHP, como instruções condicionais e loops. Esses atalhos oferecem uma maneira muito limpa e concisa de trabalhar com estruturas de controle do PHP, ao mesmo tempo em que permanecem familiares em relação às suas contrapartes em PHP.
 
 <a name="if-statements"></a>
 ### Instruções If
@@ -510,7 +510,7 @@ Da mesma forma, a diretiva `@style` pode ser usada para adicionar estilos CSS in
 <a name="additional-attributes"></a>
 ### Atributos Adicionais
 
-Por conveniência, você pode usar a diretiva `@checked` para indicar facilmente se um determinado input de checkbox HTML está "marcado". Essa diretiva exibirá `checked` se a condição fornecida for avaliada como `true`:
+Por conveniência, você pode usar a diretiva `@checked` para indicar facilmente se uma determinada caixa de seleção HTML está "marcada". Essa diretiva exibirá `checked` se a condição fornecida for avaliada como `true`:
 
 ```blade
 <input
@@ -565,7 +565,7 @@ Além disso, a diretiva `@required` pode ser usada para indicar se um determinad
 ### Incluindo Subviews
 
 > [!NOTE]
-> Embora você tenha liberdade para usar a diretiva `@include`, os [componentes](#components) do Blade fornecem funcionalidade semelhante e oferecem diversos benefícios em relação à diretiva `@include`, como vinculação de dados e de atributos.
+> Embora você tenha liberdade para usar a diretiva `@include`, os [componentes](#components) do Blade fornecem funcionalidade semelhante e oferecem diversos benefícios em relação à diretiva `@include`, como binding de dados e de atributos.
 
 A diretiva `@include` do Blade permite incluir uma view Blade dentro de outra view. Todas as variáveis disponíveis para a view pai serão disponibilizadas para a view incluída:
 
@@ -825,7 +825,7 @@ public function boot(): void
 }
 ```
 
-Isso permitirá o uso de componentes de pacote pelo namespace do fornecedor usando a sintaxe `package-name::`:
+Isso permitirá o uso de componentes de pacote pelo namespace do vendor usando a sintaxe `package-name::`:
 
 ```blade
 <x-nightshade::calendar />
@@ -876,7 +876,7 @@ App\View\Components\Card\Header
 App\View\Components\Card\Body
 ```
 
-Como o componente raiz `Card` está aninhado dentro de um diretório `Card`, você pode esperar que precisasse renderizar o componente via `<x-card.card>`. No entanto, quando o nome do arquivo de um componente corresponde ao nome do diretório do componente, o Laravel assume automaticamente que esse componente é o componente "raiz" e permite renderizá-lo sem repetir o nome do diretório:
+Como o componente raiz `Card` está aninhado dentro de um diretório `Card`, você poderia esperar precisar renderizar o componente via `<x-card.card>`. No entanto, quando o nome do arquivo de um componente corresponde ao nome do diretório do componente, o Laravel assume automaticamente que esse componente é o componente "raiz" e permite renderizá-lo sem repetir o nome do diretório:
 
 ```blade
 <x-card>
@@ -924,7 +924,7 @@ class Alert extends Component
 }
 ```
 
-Quando seu componente for renderizado, você pode exibir o conteúdo das variáveis públicas do seu componente exibindo as variáveis pelo nome:
+Quando seu componente for renderizado, você pode exibir o conteúdo das variáveis públicas do seu componente referenciando as variáveis pelo nome:
 
 ```blade
 <div class="alert alert-{{ $type }}">
@@ -955,7 +955,7 @@ O argumento `$alertType` pode ser fornecido ao componente da seguinte forma:
 <a name="short-attribute-syntax"></a>
 #### Sintaxe de Atributo Curto
 
-Ao passar atributos para componentes, você também pode usar uma sintaxe de "atributo curto". Isso é frequentemente conveniente, pois os nomes dos atributos frequentemente correspondem aos nomes das variáveis às quais correspondem:
+Ao passar atributos para componentes, você também pode usar uma sintaxe de "atributo curto". Isso costuma ser conveniente, pois os nomes dos atributos frequentemente coincidem com os nomes das variáveis correspondentes:
 
 ```blade
 {{-- Short attribute syntax... --}}
@@ -968,7 +968,7 @@ Ao passar atributos para componentes, você também pode usar uma sintaxe de "at
 <a name="escaping-attribute-rendering"></a>
 #### Escapando a Renderização de Atributos
 
-Como alguns frameworks JavaScript, como o Alpine.js, também usam atributos com prefixo de dois-pontos, você pode usar um prefixo de dois-pontos duplos (`::`) para informar ao Blade que o atributo não é uma expressão PHP. Por exemplo, dado o seguinte componente:
+Já que alguns frameworks JavaScript, como o Alpine.js, também usam atributos com prefixo de dois-pontos, você pode usar um prefixo de dois-pontos duplos (`::`) para informar ao Blade que o atributo não é uma expressão PHP. Por exemplo, dado o seguinte componente:
 
 ```blade
 <x-button ::class="{ danger: isDeleting }">
@@ -1172,7 +1172,7 @@ Por conveniência, você pode usar o método `whereStartsWith` para recuperar to
 {{ $attributes->whereStartsWith('wire:model') }}
 ```
 
-Conversamente, o método `whereDoesntStartWith` pode ser usado para excluir todos os atributos cujas chaves começam com uma determinada string:
+Por outro lado, o método `whereDoesntStartWith` pode ser usado para excluir todos os atributos cujas chaves começam com uma determinada string:
 
 ```blade
 {{ $attributes->whereDoesntStartWith('wire:model') }}
@@ -1184,7 +1184,7 @@ Usando o método `first`, você pode renderizar o primeiro atributo em um determ
 {{ $attributes->whereStartsWith('wire:model')->first() }}
 ```
 
-Se você quiser verificar se um atributo está presente no componente, pode usar o método `has`. Esse método aceita o nome do atributo como seu único argumento e retorna um booleano indicando se o atributo está presente ou não:
+Se você quiser verificar se um atributo está presente no componente, pode usar o método `has`. Esse método aceita o nome do atributo como único argumento e retorna um booleano indicando se o atributo está presente ou não:
 
 ```blade
 @if ($attributes->has('class'))
@@ -1329,7 +1329,7 @@ Se você tiver usado um framework JavaScript como o Vue, pode estar familiarizad
 <a name="slot-attributes"></a>
 #### Atributos de Slot
 
-Como os componentes Blade, você pode atribuir [atributos](#component-attributes) adicionais aos slots, como nomes de classes CSS:
+Assim como nos componentes Blade, você pode atribuir [atributos](#component-attributes) adicionais aos slots, como nomes de classes CSS:
 
 ```xml
 <x-card class="shadow-sm">
@@ -1437,7 +1437,7 @@ O closure deve retornar o nome de uma view ou uma instância de `RawTemplate`.
 <a name="dynamic-components"></a>
 ### Componentes Dinâmicos
 
-Às vezes, você pode precisar renderizar um componente, mas não saber qual componente deve ser renderizado até o runtime. Nessa situação, você pode usar o componente interno `dynamic-component` do Laravel para renderizar o componente com base em um valor ou variável de runtime:
+Às vezes, você pode precisar renderizar um componente, mas não saber qual componente deve ser renderizado até o momento da execução. Nessa situação, você pode usar o componente interno `dynamic-component` do Laravel para renderizar o componente com base em um valor ou variável de tempo de execução:
 
 ```blade
 // $componentName = "secondary-button";
@@ -1577,7 +1577,7 @@ Dada a definição de componente acima, podemos renderizar o componente da segui
 <a name="accessing-parent-data"></a>
 ### Acessando Dados do Pai
 
-Às vezes, você pode querer acessar dados de um componente pai dentro de um componente filho. Nesses casos, você pode usar a diretiva `@aware`. Por exemplo, imagine que estamos construindo um componente de menu complexo, consistindo de um pai `<x-menu>` e um filho `<x-menu.item>`:
+Às vezes, você pode querer acessar dados de um componente pai dentro de um componente filho. Nesses casos, você pode usar a diretiva `@aware`. Por exemplo, imagine que estamos construindo um componente de menu complexo, composto por um pai `<x-menu>` e um filho `<x-menu.item>`:
 
 ```blade
 <x-menu color="purple">
@@ -1691,7 +1691,7 @@ Depois que o componente `layout` for definido, podemos criar uma view Blade que 
 </x-layout>
 ```
 
-Lembre-se: o conteúdo injetado em um componente será fornecido à variável `$slot` padrão dentro do nosso componente `layout`. Como você pode ter notado, nosso `layout` também respeita um slot `$title` se um for fornecido; caso contrário, um título padrão é exibido. Podemos injetar um título personalizado a partir da nossa view de lista de tarefas usando a sintaxe padrão de slot discutida na [documentação de componentes](#components):
+Lembre-se: o conteúdo injetado em um componente será fornecido à variável `$slot` padrão dentro do nosso componente `layout`. Como você pode ter notado, nosso `layout` também aceita um slot `$title`, se fornecido; caso contrário, um título padrão é exibido. Podemos injetar um título personalizado a partir da nossa view de lista de tarefas usando a sintaxe padrão de slot discutida na [documentação de componentes](#components):
 
 ```blade
 <!-- resources/views/tasks.blade.php -->
@@ -1776,7 +1776,7 @@ Ao definir uma view filha, use a diretiva Blade `@extends` para especificar qual
 Neste exemplo, a seção `sidebar` está utilizando a diretiva `@@parent` para anexar (em vez de sobrescrever) conteúdo à barra lateral do layout. A diretiva `@@parent` será substituída pelo conteúdo do layout quando a view for renderizada.
 
 > [!NOTE]
-> Contrariamente ao exemplo anterior, esta seção `sidebar` termina com `@endsection`, em vez de `@show`. A diretiva `@endsection` definirá apenas uma seção, enquanto `@show` definirá e **renderizará imediatamente** a seção.
+> Ao contrário do exemplo anterior, esta seção `sidebar` termina com `@endsection`, em vez de `@show`. A diretiva `@endsection` definirá apenas uma seção, enquanto `@show` definirá e **renderizará imediatamente** a seção.
 
 A diretiva `@yield` também aceita um valor padrão como seu segundo parâmetro. Esse valor será renderizado se a seção que está sendo exibida for indefinida:
 
@@ -1877,7 +1877,7 @@ O Blade permite enviar conteúdo para pilhas nomeadas que podem ser renderizadas
 @endpush
 ```
 
-Se você quiser usar `@push` para enviar conteúdo se uma determinada expressão booleana for avaliada como `true`, pode usar a diretiva `@pushIf`:
+Se você quiser enviar conteúdo com `@push` quando uma determinada expressão booleana for avaliada como `true`, pode usar a diretiva `@pushIf`:
 
 ```blade
 @pushIf($shouldPush, 'scripts')
@@ -1895,9 +1895,9 @@ Você pode enviar conteúdo para uma pilha quantas vezes forem necessárias. Par
 </head>
 ```
 
-A diretiva `@stack` renderiza o conteúdo que foi enviado no momento em que é alcançada. O conteúdo enviado posteriormente, como a partir de um componente renderizado abaixo da diretiva `@stack` no mesmo componente de layout, não será incluído. Se você precisar enviar conteúdo a partir desses componentes, coloque a diretiva `@stack` depois deles, por exemplo, no final da tag `<body>`.
+A diretiva `@stack` renderiza o conteúdo que foi enviado no momento em que é alcançada. O conteúdo enviado posteriormente, como o de um componente renderizado abaixo da diretiva `@stack` no mesmo componente de layout, não será incluído. Se você precisar enviar conteúdo a partir desses componentes, coloque a diretiva `@stack` depois deles, por exemplo, no final da tag `<body>`.
 
-Se você quiser prepend (inserir no início) conteúdo no começo de uma pilha, use a diretiva `@prepend`:
+Se você quiser inserir conteúdo no início de uma pilha, use a diretiva `@prepend`:
 
 ```blade
 @push('scripts')
@@ -2050,7 +2050,7 @@ Como você pode ver, encadearemos o método `format` a qualquer expressão passa
 
 Se você tentar "exibir" um objeto usando o Blade, o método `__toString` do objeto será invocado. O método [__toString](https://www.php.net/manual/en/language.oop5.magic.php#object.tostring) é um dos "métodos mágicos" incorporados ao PHP. No entanto, às vezes você pode não ter controle sobre o método `__toString` de uma determinada classe, como quando a classe com a qual você está interagindo pertence a uma biblioteca de terceiros.
 
-Nesses casos, o Blade permite registrar um manipulador de echo personalizado para esse tipo específico de objeto. Para isso, você deve invocar o método `stringable` do Blade. O método `stringable` aceita um closure. Esse closure deve usar type-hint para o tipo de objeto pelo qual é responsável renderizar. Normalmente, o método `stringable` deve ser invocado dentro do método `boot` da classe `AppServiceProvider` da sua aplicação:
+Nesses casos, o Blade permite registrar um manipulador de echo personalizado para esse tipo específico de objeto. Para isso, você deve invocar o método `stringable` do Blade. O método `stringable` aceita um closure. Esse closure deve declarar o type-hint do tipo de objeto que ele é responsável por renderizar. Normalmente, o método `stringable` deve ser invocado dentro do método `boot` da classe `AppServiceProvider` da sua aplicação:
 
 ```php
 use Illuminate\Support\Facades\Blade;

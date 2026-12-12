@@ -31,13 +31,13 @@ public function test_console_command(): void
 }
 ```
 
-Você pode usar o método `assertNotExitCode` para afirmar que o comando não saiu com um determinado código de saída:
+Você pode usar o método `assertNotExitCode` para afirmar que o comando não encerrou com um determinado código de saída:
 
 ```php
 $this->artisan('inspire')->assertNotExitCode(1);
 ```
 
-É claro que todos os comandos de terminal normalmente saem com um código de status `0` quando são bem-sucedidos e com um código de saída diferente de zero quando não são bem-sucedidos. Portanto, por conveniência, você pode usar as asserções `assertSuccessful` e `assertFailed` para afirmar que um determinado comando saiu com um código de saída bem-sucedido ou não:
+É claro que todos os comandos de terminal normalmente encerram com um código de status `0` quando são bem-sucedidos e com um código de saída diferente de zero quando não são bem-sucedidos. Portanto, por conveniência, você pode usar as asserções `assertSuccessful` e `assertFailed` para afirmar se um determinado comando encerrou com um código de saída de sucesso ou não:
 
 ```php
 $this->artisan('inspire')->assertSuccessful();

@@ -151,7 +151,7 @@ php artisan reverb:start --debug
 
 Como o Reverb é um processo de longa duração, as alterações no seu código não serão refletidas sem reiniciar o servidor por meio do comando Artisan `reverb:restart`.
 
-O comando `reverb:restart` garante que todas as conexões sejam encerradas de forma elegante antes de parar o servidor. Se você estiver executando o Reverb com um gerenciador de processos como o Supervisor, o servidor será reiniciado automaticamente pelo gerenciador de processos depois que todas as conexões tiverem sido encerradas:
+O comando `reverb:restart` garante que todas as conexões sejam encerradas de forma ordenada antes de parar o servidor. Se você estiver executando o Reverb com um gerenciador de processos como o Supervisor, o servidor será reiniciado automaticamente pelo gerenciador de processos depois que todas as conexões tiverem sido encerradas:
 
 ```shell
 php artisan reverb:restart
@@ -191,7 +191,7 @@ Em seguida, adicione os cartões do Pulse para cada recorder ao seu [painel do P
 </x-pulse>
 ```
 
-A atividade de conexão é registrada por polling em busca de novas atualizações periodicamente. Para garantir que essas informações sejam renderizadas corretamente no painel do Pulse, você deve executar o daemon `pulse:check` no seu servidor Reverb. Se você estiver executando o Reverb em uma configuração de [escalonamento horizontal](#scaling), deverá executar esse daemon apenas em um dos seus servidores.
+A atividade de conexão é registrada por meio de polling periódico em busca de novas atualizações. Para garantir que essas informações sejam renderizadas corretamente no painel do Pulse, você deve executar o daemon `pulse:check` no seu servidor Reverb. Se você estiver executando o Reverb em uma configuração de [escalonamento horizontal](#scaling), deverá executar esse daemon apenas em um dos seus servidores.
 
 <a name="production"></a>
 ## Executando o Reverb em Produção
@@ -199,7 +199,7 @@ A atividade de conexão é registrada por polling em busca de novas atualizaçõ
 Devido à natureza de longa duração dos servidores WebSocket, você pode precisar fazer algumas otimizações no seu servidor e no ambiente de hospedagem para garantir que seu servidor Reverb possa lidar efetivamente com o número ideal de conexões para os recursos disponíveis no seu servidor.
 
 > [!NOTE]
-> O [Laravel Cloud](https://cloud.laravel.com) oferece infraestrutura WebSocket totalmente gerenciada, alimentada por clusters do Laravel Reverb, permitindo que você escale e envie aplicações habilitadas para o Reverb sem gerenciar a infraestrutura.
+> O [Laravel Cloud](https://cloud.laravel.com) oferece infraestrutura WebSocket totalmente gerenciada, potencializada por clusters do Laravel Reverb, permitindo que você escale e publique aplicações habilitadas para o Reverb sem gerenciar a infraestrutura.
 
 <a name="open-files"></a>
 ### Arquivos Abertos
@@ -226,9 +226,9 @@ forge        hard  nofile  10000
 <a name="event-loop"></a>
 ### Loop de Eventos
 
-Internamente, o Reverb usa um loop de eventos do ReactPHP para gerenciar conexões WebSocket no servidor. Por padrão, esse loop de eventos é alimentado pelo `stream_select`, que não requer extensões adicionais. No entanto, o `stream_select` normalmente está limitado a 1,024 arquivos abertos. Portanto, se você planeja lidar com mais de 1,000 conexões simultâneas, precisará usar um loop de eventos alternativo que não esteja sujeito às mesmas restrições.
+Internamente, o Reverb usa um loop de eventos do ReactPHP para gerenciar conexões WebSocket no servidor. Por padrão, esse loop de eventos funciona com base no `stream_select`, que não requer extensões adicionais. No entanto, o `stream_select` normalmente está limitado a 1,024 arquivos abertos. Portanto, se você planeja lidar com mais de 1,000 conexões simultâneas, precisará usar um loop de eventos alternativo que não esteja sujeito às mesmas restrições.
 
-O Reverb alternará automaticamente para um loop alimentado por `ext-uv` quando disponível. Essa extensão PHP está disponível para instalação via PECL:
+O Reverb alternará automaticamente para um loop que funciona com base em `ext-uv` quando disponível. Essa extensão PHP está disponível para instalação via PECL:
 
 ```shell
 pecl install uv
@@ -261,7 +261,7 @@ server {
 ```
 
 > [!WARNING]
-> O Reverb escuta conexões WebSocket em `/app` e trata requisições de API em `/apps`. Você deve garantir que o servidor web que trata as requisições do Reverb possa atender a ambos esses URIs. Se você estiver usando o [Laravel Forge](https://forge.laravel.com) para gerenciar seus servidores, seu servidor Reverb será configurado corretamente por padrão.
+> O Reverb escuta conexões WebSocket em `/app` e trata requisições de API em `/apps`. Você deve garantir que o servidor web que trata as requisições do Reverb possa atender a ambos os URIs. Se você estiver usando o [Laravel Forge](https://forge.laravel.com) para gerenciar seus servidores, seu servidor Reverb será configurado corretamente por padrão.
 
 Normalmente, os servidores web são configurados para limitar o número de conexões permitidas a fim de evitar sobrecarregar o servidor. Para aumentar o número de conexões permitidas em um servidor web Nginx para 10,000, os valores `worker_rlimit_nofile` e `worker_connections` do arquivo `nginx.conf` devem ser atualizados:
 

@@ -31,7 +31,7 @@
 
 O Laravel Boost acelera o desenvolvimento assistido por IA ao fornecer as diretrizes essenciais e as skills de agente que ajudam os agentes de IA a escrever aplicações Laravel de alta qualidade que seguem as práticas recomendadas do Laravel.
 
-O Boost também oferece uma poderosa API de documentação do ecossistema Laravel que combina uma ferramenta MCP integrada a uma extensa base de conhecimento contendo mais de 17.000 itens de informações específicas do Laravel, aprimorados com recursos de busca semântica usando embeddings para resultados precisos e sensíveis ao contexto. O Boost instrui agentes de IA como o Claude Code e o Cursor a usar esta API para conhecer os recursos e as práticas recomendadas mais recentes do Laravel.
+O Boost também oferece uma poderosa API de documentação do ecossistema Laravel que combina uma ferramenta MCP integrada a uma extensa base de conhecimento contendo mais de 17.000 informações específicas do Laravel, aprimorada com recursos de busca semântica usando embeddings para resultados precisos e sensíveis ao contexto. O Boost instrui agentes de IA como o Claude Code e o Cursor a usar esta API para conhecer os recursos e as práticas recomendadas mais recentes do Laravel.
 
 <a name="installation"></a>
 ## Instalação
@@ -111,7 +111,7 @@ Você também pode automatizar esse processo adicionando-o aos scripts "post-upd
 }
 ```
 
-Por padrão, o comando `boost:update` também verifica sua aplicação em busca de pacotes recém-instalados e oferece publicar as diretrizes e skills correspondentes. Esse prompt é ignorado quando o comando é executado de forma não interativa, como em um script do Composer. Se você quiser que o Boost atualize apenas os recursos do Boost já publicados na sua aplicação, pode usar a opção `--no-discover`:
+Por padrão, o comando `boost:update` também verifica sua aplicação em busca de pacotes recém-instalados e oferece a opção de publicar as diretrizes e skills correspondentes. Esse prompt é ignorado quando o comando é executado de forma não interativa, como em um script do Composer. Se você quiser que o Boost atualize apenas os recursos do Boost já publicados na sua aplicação, pode usar a opção `--no-discover`:
 
 ```shell
 php artisan boost:update --no-discover
@@ -168,7 +168,7 @@ Exemplo em JSON:
 <a name="ai-guidelines"></a>
 ## Diretrizes de IA
 
-As diretrizes de IA são arquivos de instruções compostos carregados antecipadamente para fornecer aos agentes de IA o contexto essencial sobre os pacotes do ecossistema Laravel. Essas diretrizes contêm convenções principais, práticas recomendadas e padrões específicos do framework que ajudam os agentes a gerar código consistente e de alta qualidade.
+As diretrizes de IA são arquivos de instruções combináveis, carregados antecipadamente para fornecer aos agentes de IA o contexto essencial sobre os pacotes do ecossistema Laravel. Essas diretrizes contêm convenções principais, práticas recomendadas e padrões específicos do framework que ajudam os agentes a gerar código consistente e de alta qualidade.
 
 <a name="available-ai-guidelines"></a>
 ### Diretrizes de IA Disponíveis
@@ -221,7 +221,7 @@ Por exemplo, para sobrescrever as diretrizes "Inertia React v2 Form Guidance" do
 
 Se você mantém um pacote de terceiros e gostaria que o Boost incluísse diretrizes de IA para ele, pode fazer isso adicionando um arquivo `resources/boost/guidelines/core.blade.php` ao seu pacote. Quando os usuários do seu pacote executarem `php artisan boost:install`, o Boost carregará suas diretrizes automaticamente.
 
-As diretrizes de IA devem fornecer uma breve visão geral do que seu pacote faz, descrever qualquer estrutura de arquivos ou convenções necessárias e explicar como criar ou usar seus principais recursos (com comandos de exemplo ou trechos de código). Mantenha-as concisas, práticas e focadas em práticas recomendadas para que a IA possa gerar código correto para seus usuários. Aqui está um exemplo:
+As diretrizes de IA devem fornecer uma breve visão geral do que seu pacote faz, descrever qualquer estrutura de arquivos ou convenções necessárias e explicar como criar ou usar seus principais recursos (com comandos de exemplo ou trechos de código). Mantenha-as concisas, acionáveis e focadas nas práticas recomendadas para que a IA possa gerar código correto para seus usuários. Aqui está um exemplo:
 
 ```markdown
 ## Package Name
@@ -297,7 +297,7 @@ Se você mantém um pacote de terceiros e gostaria que o Boost incluísse skills
 
 As Boost Skills oferecem suporte ao [formato Agent Skills](https://agentskills.io/what-are-skills) e devem ser estruturadas como uma pasta contendo um arquivo `SKILL.md` com frontmatter YAML e instruções em Markdown. O arquivo `SKILL.md` deve incluir o frontmatter obrigatório (`name` e `description`) e pode incluir opcionalmente scripts, templates e materiais de referência.
 
-As skills devem descrever qualquer estrutura de arquivos ou convenções necessárias e explicar como criar ou usar seus principais recursos (com comandos de exemplo ou trechos de código). Mantenha-as concisas, práticas e focadas em práticas recomendadas para que a IA possa gerar código correto para seus usuários:
+As skills devem descrever qualquer estrutura de arquivos ou convenções necessárias e explicar como criar ou usar seus principais recursos (com comandos de exemplo ou trechos de código). Mantenha-as concisas, acionáveis e focadas nas práticas recomendadas para que a IA possa gerar código correto para seus usuários:
 
 ```markdown
 ---
@@ -325,7 +325,7 @@ O Laravel Boost oferece duas formas distintas de fornecer contexto sobre sua apl
 
 **Diretrizes** são carregadas antecipadamente quando o agente de IA é iniciado, fornecendo o contexto essencial sobre as convenções e práticas recomendadas do Laravel aplicáveis a toda a sua base de código.
 
-**Skills** são ativadas sob demanda ao trabalhar em tarefas específicas, contendo padrões detalhados para domínios particulares (como componentes Livewire ou testes Pest). Carregar skills apenas quando relevantes reduz o excesso de contexto e melhora a qualidade do código.
+**Skills** são ativadas sob demanda ao trabalhar em tarefas específicas, contendo padrões detalhados para domínios específicos (como componentes Livewire ou testes Pest). Carregar skills apenas quando relevantes reduz o excesso de contexto e melhora a qualidade do código.
 
 <div class="overflow-auto">
 
@@ -347,7 +347,7 @@ Enquanto as diretrizes e as skills ensinam os agentes a escrever Laravel, as reg
 <div class="content-list" markdown="1">
 
 - Decisões tomadas ao longo do desenvolvimento por você, seus agentes ou seus colegas de equipe.
-- Diretrizes de estilo e preferências difíceis de fazer um agente seguir.
+- Diretrizes de estilo e preferências que um agente tem dificuldade de seguir.
 - Armadilhas e restrições que não podem ser inferidas a partir do código ao redor.
 
 </div>
@@ -409,9 +409,9 @@ Registrar regras uma de cada vez funciona bem daqui em diante; no entanto, uma a
 Use the infer-conventions skill
 ```
 
-A skill percorrerá sua aplicação usando uma lista de verificação de dimensões de convenções do Laravel, incluindo validação, controladores, autorização, models, arquitetura, testes, frontend, banco de dados e console, seguida de uma passagem aberta em busca de padrões como classes base, traits compartilhadas e layouts de módulos.
+A skill percorrerá sua aplicação usando uma lista de verificação de dimensões de convenções do Laravel, incluindo validação, controladores, autorização, models, arquitetura, testes, frontend, banco de dados e console, seguida de uma varredura aberta em busca de padrões como classes base, traits compartilhadas e layouts de módulos.
 
-A skill documenta o que seu código realmente faz, em vez do que ele deveria fazer. Ela registra apenas convenções bem fundamentadas e não padrão, ignora padrões do framework e qualquer coisa que o Pint ou o Rector já impuserem, e relata padrões genuinamente mistos em vez de registrá-los. Antes de escrever qualquer regra, a skill apresentará cada convenção descoberta, juntamente com as evidências que a sustentam, para sua aprovação. Se você quiser que a skill registre todas as convenções descobertas sem confirmação, pode dizer "yolo" para ela.
+A skill documenta o que seu código realmente faz, em vez do que ele deveria fazer. Ela registra apenas convenções bem fundamentadas e não padrão, ignora padrões do framework e qualquer coisa que o Pint ou o Rector já imponha, e relata padrões genuinamente mistos em vez de registrá-los. Antes de escrever qualquer regra, a skill apresentará cada convenção descoberta, juntamente com as evidências que a sustentam, para sua aprovação. Se você quiser que a skill registre todas as convenções descobertas sem confirmação, pode dizer "yolo" para ela.
 
 <a name="disabling-project-rules"></a>
 ### Desativando as Regras do Projeto
@@ -425,7 +425,7 @@ BOOST_RULES_ENABLED=false
 <a name="documentation-api"></a>
 ## API de Documentação
 
-O Laravel Boost inclui uma API de Documentação que fornece aos agentes de IA acesso a uma extensa base de conhecimento contendo mais de 17.000 itens de informações específicas do Laravel. A API usa busca semântica com embeddings para entregar resultados precisos e sensíveis ao contexto.
+O Laravel Boost inclui uma API de Documentação que fornece aos agentes de IA acesso a uma extensa base de conhecimento contendo mais de 17.000 informações específicas do Laravel. A API usa busca semântica com embeddings para entregar resultados precisos e sensíveis ao contexto.
 
 A ferramenta MCP `Search Docs` permite que os agentes consultem o serviço de API de documentação hospedado pelo Laravel para recuperar a documentação com base nos seus pacotes instalados. As diretrizes de IA e as skills do Boost instruirão automaticamente seu agente de codificação a usar essa API.
 
@@ -447,7 +447,7 @@ A ferramenta MCP `Search Docs` permite que os agentes consultem o serviço de AP
 <a name="extending-boost"></a>
 ## Estendendo o Boost
 
-O Boost funciona com muitas IDEs e agentes de IA populares pronto para uso. Se sua ferramenta de codificação ainda não for compatível, você pode criar seu próprio agente e integrá-lo ao Boost.
+O Boost funciona com muitas IDEs e agentes de IA populares prontos para uso. Se sua ferramenta de codificação ainda não for compatível, você pode criar seu próprio agente e integrá-lo ao Boost.
 
 <a name="adding-support-for-other-ides-ai-agents"></a>
 ### Adicionando Suporte a Outras IDEs / Agentes de IA

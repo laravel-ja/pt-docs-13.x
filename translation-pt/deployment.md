@@ -128,7 +128,7 @@ O [FrankenPHP](https://frankenphp.dev/) também pode ser usado para servir suas 
 frankenphp php-server -r public/
 ```
 
-Para aproveitar recursos mais poderosos compatíveis com o FrankenPHP, como sua integração com o [Laravel Octane](/docs/{{version}}/octane), HTTP/3, compactação moderna ou a capacidade de empacotar aplicações Laravel como binários independentes, consulte a [documentação do FrankenPHP para Laravel](https://frankenphp.dev/docs/laravel/).
+Para aproveitar recursos mais poderosos suportados pelo FrankenPHP, como sua integração com o [Laravel Octane](/docs/{{version}}/octane), HTTP/3, compactação moderna ou a capacidade de empacotar aplicações Laravel como binários independentes, consulte a [documentação do FrankenPHP para Laravel](https://frankenphp.dev/docs/laravel/).
 
 <a name="directory-permissions"></a>
 ### Permissões de Diretório
@@ -169,7 +169,7 @@ Esse comando combinará todos os arquivos de configuração do Laravel em um ún
 <a name="caching-events"></a>
 ### Armazenando Eventos em Cache
 
-Você deve armazenar em cache os mapeamentos de eventos para listeners descobertos automaticamente da sua aplicação durante o processo de implantação. Isso pode ser feito invocando o comando Artisan `event:cache` durante a implantação:
+Você deve armazenar em cache os mapeamentos entre eventos e listeners descobertos automaticamente na sua aplicação durante o processo de implantação. Isso pode ser feito invocando o comando Artisan `event:cache` durante a implantação:
 
 ```shell
 php artisan event:cache
@@ -203,7 +203,7 @@ Esse comando pré-compila todas as suas views Blade para que não sejam compilad
 > [!NOTE]
 > Ao implantar no [Laravel Cloud](https://cloud.laravel.com), não é necessário usar o comando `reload`, pois o recarregamento suave de todos os serviços é tratado automaticamente.
 
-Após implantar uma nova versão da sua aplicação, quaisquer serviços de longa execução, como workers de fila, Laravel Reverb ou Laravel Octane, devem ser recarregados/reiniciados para usar o novo código. O Laravel fornece um único comando Artisan `reload` que encerrará esses serviços:
+Após implantar uma nova versão da sua aplicação, quaisquer serviços de longa duração, como workers de fila, Laravel Reverb ou Laravel Octane, devem ser recarregados/reiniciados para usar o novo código. O Laravel fornece um único comando Artisan `reload` que encerrará esses serviços:
 
 ```shell
 php artisan reload
@@ -214,7 +214,7 @@ Se você não estiver usando o [Laravel Cloud](https://cloud.laravel.com), você
 <a name="debug-mode"></a>
 ## Modo de Depuração
 
-A opção de depuração no seu arquivo de configuração `config/app.php` determina quantas informações sobre um erro são realmente exibidas ao usuário. Por padrão, essa opção é definida para respeitar o valor da variável de ambiente `APP_DEBUG`, armazenada no arquivo `.env` da sua aplicação.
+A opção de depuração no seu arquivo de configuração `config/app.php` determina quanta informação sobre um erro é realmente exibida ao usuário. Por padrão, essa opção é definida para respeitar o valor da variável de ambiente `APP_DEBUG`, armazenada no arquivo `.env` da sua aplicação.
 
 > [!WARNING]
 > **No seu ambiente de produção, esse valor deve ser sempre `false`. Se a variável `APP_DEBUG` estiver definida como `true` em produção, você corre o risco de expor valores de configuração confidenciais aos usuários finais da sua aplicação.**
@@ -235,7 +235,7 @@ Por padrão, a rota de verificação de integridade é servida em `/up` e retorn
 )
 ```
 
-Quando requisições HTTP são feitas a essa rota, o Laravel também disparará um evento `Illuminate\Foundation\Events\DiagnosingHealth`, permitindo que você execute verificações de integridade adicionais relevantes para sua aplicação. Dentro de um [listener](/docs/{{version}}/events) para esse evento, você pode verificar o status do banco de dados ou do cache da sua aplicação. Se você detectar um problema na sua aplicação, basta lançar uma exceção a partir do listener.
+Quando requisições HTTP são feitas a essa rota, o Laravel também despachará um evento `Illuminate\Foundation\Events\DiagnosingHealth`, permitindo que você execute verificações de integridade adicionais relevantes para sua aplicação. Dentro de um [listener](/docs/{{version}}/events) para esse evento, você pode verificar o status do banco de dados ou do cache da sua aplicação. Se você detectar um problema na sua aplicação, basta lançar uma exceção a partir do listener.
 
 <a name="deploying-with-cloud-or-forge"></a>
 ## Implantação com o Laravel Cloud ou o Forge

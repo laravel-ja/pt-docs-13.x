@@ -47,7 +47,7 @@
 <a name="introduction"></a>
 ## Introdução
 
-Em muitas aplicações web modernas, WebSockets são usados para implementar interfaces de usuário em tempo real, que são atualizadas continuamente. Quando alguns dados são atualizados no servidor, uma mensagem é normalmente enviada por uma conexão WebSocket para ser tratada pelo cliente. Os WebSockets oferecem uma alternativa mais eficiente a consultar continuamente o servidor da sua aplicação por mudanças nos dados que devem ser refletidas na sua interface.
+Em muitas aplicações web modernas, WebSockets são usados para implementar interfaces de usuário em tempo real, que são atualizadas continuamente. Quando alguns dados são atualizados no servidor, uma mensagem é normalmente enviada por uma conexão WebSocket para ser tratada pelo cliente. Os WebSockets oferecem uma alternativa mais eficiente a consultar continuamente o servidor da sua aplicação em busca de mudanças nos dados que devem ser refletidas na sua interface.
 
 Por exemplo, imagine que a sua aplicação consiga exportar os dados de um usuário para um arquivo CSV e enviá-lo por e-mail para ele. No entanto, criar esse arquivo CSV leva vários minutos, então você opta por criar e enviar o CSV dentro de um [job enfileirado](/docs/{{version}}/queues). Quando o CSV tiver sido criado e enviado por e-mail ao usuário, podemos usar o broadcasting de eventos para despachar um evento `App\Events\UserDataExported` que será recebido pelo JavaScript da nossa aplicação. Assim que o evento for recebido, podemos exibir uma mensagem ao usuário de que seu CSV foi enviado por e-mail, sem que ele precise atualizar a página.
 
@@ -72,7 +72,7 @@ Por padrão, o broadcasting não está habilitado em novas aplicações Laravel.
 php artisan install:broadcasting
 ```
 
-O comando `install:broadcasting` solicitará qual serviço de broadcasting de eventos você gostaria de usar. Além disso, ele criará o arquivo de configuração `config/broadcasting.php` e o arquivo `routes/channels.php`, onde você pode registrar as rotas e callbacks de autorização de broadcast da sua aplicação.
+O comando `install:broadcasting` solicitará o serviço de broadcasting de eventos que você gostaria de usar. Além disso, ele criará o arquivo de configuração `config/broadcasting.php` e o arquivo `routes/channels.php`, onde você pode registrar as rotas e callbacks de autorização de broadcast da sua aplicação.
 
 O Laravel suporta vários drivers de broadcast prontos para uso: [Laravel Reverb](/docs/{{version}}/reverb), [Pusher Channels](https://pusher.com/channels), [Ably](https://ably.com), [Mercure](https://mercure.rocks) e um driver `log` para desenvolvimento local e depuração. Além disso, um driver `null` é incluído, o que permite desabilitar o broadcasting durante os testes. Um exemplo de configuração é incluído para cada um desses drivers no arquivo de configuração `config/broadcasting.php`.
 
@@ -96,7 +96,7 @@ O broadcasting de eventos é realizado por um driver de broadcasting no lado do 
 <a name="reverb"></a>
 ### Reverb
 
-Para habilitar rapidamente o suporte aos recursos de broadcasting do Laravel usando o Reverb como seu transmissor de eventos, invoque o comando Artisan `install:broadcasting` com a opção `--reverb`. Esse comando Artisan instalará os pacotes Composer e NPM necessários do Reverb e atualizará o arquivo `.env` da sua aplicação com as variáveis apropriadas:
+Para habilitar rapidamente o suporte aos recursos de broadcasting do Laravel usando o Reverb como seu broadcaster de eventos, invoque o comando Artisan `install:broadcasting` com a opção `--reverb`. Esse comando Artisan instalará os pacotes Composer e NPM necessários do Reverb e atualizará o arquivo `.env` da sua aplicação com as variáveis apropriadas:
 
 ```shell
 php artisan install:broadcasting --reverb
@@ -283,7 +283,7 @@ Como os workers de fila publicam atualizações por HTTP, o `MERCURE_ASYNC` requ
 <a name="client-reverb"></a>
 ### Reverb
 
-O [Laravel Echo](https://github.com/laravel/echo) é uma biblioteca JavaScript que torna indolor assinar canais e escutar eventos transmitidos pelo seu driver de broadcasting no lado do servidor.
+O [Laravel Echo](https://github.com/laravel/echo) é uma biblioteca JavaScript que torna simples assinar canais e escutar eventos transmitidos pelo seu driver de broadcasting no lado do servidor.
 
 Ao instalar o Laravel Reverb por meio do comando Artisan `install:broadcasting`, a estrutura e a configuração do Reverb e do Echo serão injetadas automaticamente na sua aplicação. No entanto, se você quiser configurar o Laravel Echo manualmente, pode fazê-lo seguindo as instruções abaixo.
 
@@ -569,7 +569,7 @@ configureEcho({
 });
 ```
 
-Você pode ter notado que nossa configuração do Echo do Ably faz referência a uma variável de ambiente `VITE_ABLY_PUBLIC_KEY`. O valor dessa variável deve ser sua chave pública do Ably. Sua chave pública é a parte da sua chave do Ably que ocorre antes do caractere `:`.
+Você pode ter notado que nossa configuração do Echo do Ably faz referência a uma variável de ambiente `VITE_ABLY_PUBLIC_KEY`. O valor dessa variável deve ser sua chave pública do Ably. Sua chave pública é a parte da sua chave do Ably que vem antes do caractere `:`.
 
 Assim que você tiver ajustado a configuração do Echo de acordo com as suas necessidades, você pode compilar os assets da sua aplicação:
 
@@ -642,7 +642,7 @@ Os eventos são transmitidos por "canais", que podem ser especificados como púb
 
 Antes de mergulhar em cada componente do broadcasting de eventos, vamos fazer uma visão geral de alto nível usando uma loja de e-commerce como exemplo.
 
-Na nossa aplicação, vamos supor que temos uma página que permite aos usuários ver o status de envio dos seus pedidos. Vamos também supor que um evento `OrderShipmentStatusUpdated` é disparado quando uma atualização do status de envio é processada pela aplicação:
+Na nossa aplicação, vamos supor que temos uma página que permite aos usuários ver o status de envio dos seus pedidos. Vamos também supor que um evento `OrderShipmentStatusUpdated` é despachado quando uma atualização do status de envio é processada pela aplicação:
 
 ```php
 use App\Events\OrderShipmentStatusUpdated;
@@ -728,7 +728,7 @@ Broadcast::channel('orders.{orderId}', function (User $user, int $orderId) {
 
 O método `channel` aceita dois argumentos: o nome do canal e um callback que retorna `true` ou `false` indicando se o usuário está autorizado a escutar no canal.
 
-Todos os callbacks de autorização recebem o usuário atualmente autenticado como primeiro argumento e quaisquer parâmetros curinga adicionais como argumentos subsequentes. Neste exemplo, estamos usando o placeholder `{orderId}` para indicar que a parte "ID" do nome do canal é um curinga.
+Todos os callbacks de autorização recebem o usuário atualmente autenticado como primeiro argumento e quaisquer parâmetros curinga adicionais como argumentos subsequentes. Neste exemplo, estamos usando o marcador de posição `{orderId}` para indicar que a parte "ID" do nome do canal é um curinga.
 
 <a name="listening-for-event-broadcasts"></a>
 #### Escutando Broadcasts de Eventos
@@ -820,7 +820,7 @@ class ServerCreated implements ShouldBroadcast
 }
 ```
 
-Depois de implementar a interface `ShouldBroadcast`, você só precisa [disparar o evento](/docs/{{version}}/events) como normalmente faria. Assim que o evento tiver sido disparado, um [job enfileirado](/docs/{{version}}/queues) fará broadcast automático do evento usando o driver de broadcast que você especificou.
+Depois de implementar a interface `ShouldBroadcast`, você só precisa [despachar o evento](/docs/{{version}}/events) como normalmente faria. Assim que o evento tiver sido despachado, um [job enfileirado](/docs/{{version}}/queues) fará o broadcast do evento automaticamente usando o driver de broadcast que você especificou.
 
 <a name="broadcast-name"></a>
 ### Nome do Broadcast
@@ -903,9 +903,9 @@ public function broadcastQueue(): string
 }
 ```
 
-Se você gostaria que todos os seus eventos de broadcast usassem a mesma fila sem personalizar cada classe de evento, você pode [encaminhar o contrato `ShouldBroadcast` para uma fila](/docs/{{version}}/queues#queue-routing) em vez disso.
+Se você quiser que todos os seus eventos de broadcast usem a mesma fila sem personalizar cada classe de evento, você pode [encaminhar o contrato `ShouldBroadcast` para uma fila](/docs/{{version}}/queues#queue-routing) em vez disso.
 
-Se você gostaria de fazer broadcast do seu evento usando a fila `sync` em vez do driver de fila padrão, você pode implementar a interface `ShouldBroadcastNow` em vez de `ShouldBroadcast`:
+Se você quiser fazer broadcast do seu evento usando a fila `sync` em vez do driver de fila padrão, você pode implementar a interface `ShouldBroadcastNow` em vez de `ShouldBroadcast`:
 
 ```php
 <?php
@@ -963,7 +963,7 @@ class ServerCreated implements ShouldBroadcast, ShouldDispatchAfterCommit
 <a name="authorizing-channels"></a>
 ## Autorizando Canais
 
-Canais privados requerem que você autorize que o usuário atualmente autenticado pode realmente escutar no canal. Isso é realizado fazendo uma requisição HTTP à sua aplicação Laravel com o nome do canal e permitindo que a sua aplicação determine se o usuário pode escutar nesse canal. Ao usar o [Laravel Echo](#client-side-installation), a requisição HTTP para autorizar assinaturas em canais privados será feita automaticamente.
+Canais privados requerem que você autorize que o usuário atualmente autenticado possa realmente escutar no canal. Isso é realizado fazendo uma requisição HTTP à sua aplicação Laravel com o nome do canal e permitindo que a sua aplicação determine se o usuário pode escutar nesse canal. Ao usar o [Laravel Echo](#client-side-installation), a requisição HTTP para autorizar assinaturas em canais privados será feita automaticamente.
 
 Quando o broadcasting é instalado, o Laravel tenta registrar automaticamente a rota `/broadcasting/auth` para lidar com requisições de autorização. Se o Laravel não registrar essas rotas automaticamente, você pode registrá-las manualmente no arquivo `/bootstrap/app.php` da sua aplicação:
 
@@ -990,7 +990,7 @@ Broadcast::channel('orders.{orderId}', function (User $user, int $orderId) {
 
 O método `channel` aceita dois argumentos: o nome do canal e um callback que retorna `true` ou `false` indicando se o usuário está autorizado a escutar no canal.
 
-Todos os callbacks de autorização recebem o usuário atualmente autenticado como primeiro argumento e quaisquer parâmetros curinga adicionais como argumentos subsequentes. Neste exemplo, estamos usando o placeholder `{orderId}` para indicar que a parte "ID" do nome do canal é um curinga.
+Todos os callbacks de autorização recebem o usuário atualmente autenticado como primeiro argumento e quaisquer parâmetros curinga adicionais como argumentos subsequentes. Neste exemplo, estamos usando o marcador de posição `{orderId}` para indicar que a parte "ID" do nome do canal é um curinga.
 
 Você pode ver uma lista dos callbacks de autorização de broadcast da sua aplicação usando o comando Artisan `channel:list`:
 
@@ -1013,7 +1013,7 @@ Broadcast::channel('orders.{order}', function (User $user, Order $order) {
 ```
 
 > [!WARNING]
-> Ao contrário do binding de modelo de rota HTTP, o binding de modelo de canal não suporta a [escopo implícito de binding de modelo](/docs/{{version}}/routing#implicit-model-binding-scoping) automático. No entanto, isso raramente é um problema, porque a maioria dos canais pode ser delimitada com base na chave primária exclusiva de um único modelo.
+> Ao contrário do binding de modelo de rota HTTP, o binding de modelo de canal não suporta o [escopo implícito de binding de modelo](/docs/{{version}}/routing#implicit-model-binding-scoping) automático. No entanto, isso raramente é um problema, porque a maioria dos canais pode ter escopo com base na chave primária exclusiva de um único modelo.
 
 <a name="authorization-callback-authentication"></a>
 #### Autenticação do Callback de Autorização
@@ -1071,12 +1071,12 @@ class OrderChannel
 ```
 
 > [!NOTE]
-> Como muitas outras classes do Laravel, as classes de canal serão resolvidas automaticamente pelo [service container](/docs/{{version}}/container). Assim, você pode usar type-hint em quaisquer dependências necessárias ao seu canal no seu construtor.
+> Como muitas outras classes do Laravel, as classes de canal serão resolvidas automaticamente pelo [service container](/docs/{{version}}/container). Assim, você pode declarar o type-hint de quaisquer dependências necessárias ao seu canal no seu construtor.
 
 <a name="broadcasting-events"></a>
-## Transmitindo Eventos
+## Broadcasting de Eventos
 
-Assim que você tiver definido um evento e o marcado com a interface `ShouldBroadcast`, só precisará disparar o evento usando o método dispatch do evento. O dispatcher de eventos notará que o evento está marcado com a interface `ShouldBroadcast` e enfileirará o evento para broadcasting:
+Assim que você tiver definido um evento e o marcado com a interface `ShouldBroadcast`, só precisará despachar o evento usando o método dispatch do evento. O dispatcher de eventos notará que o evento está marcado com a interface `ShouldBroadcast` e enfileirará o evento para broadcasting:
 
 ```php
 use App\Events\OrderShipmentStatusUpdated;
@@ -1087,7 +1087,7 @@ OrderShipmentStatusUpdated::dispatch($order);
 <a name="only-to-others"></a>
 ### Somente para Outros
 
-Ao construir uma aplicação que utiliza broadcasting de eventos, você pode ocasionalmente precisar fazer broadcast de um evento para todos os assinantes de um determinado canal, exceto o usuário atual. Você pode conseguir isso usando o helper `broadcast` e o método `toOthers`:
+Ao construir uma aplicação que utiliza broadcasting de eventos, você pode ocasionalmente precisar fazer broadcast de um evento para todos os assinantes de um determinado canal, exceto o usuário atual. Você pode conseguir isso usando a função auxiliar `broadcast` e o método `toOthers`:
 
 ```php
 use App\Events\OrderShipmentStatusUpdated;
@@ -1224,7 +1224,7 @@ Broadcast::on('orders.'.$order->id)
 
 Quando o servidor de fila da sua aplicação está indisponível ou o Laravel encontra um erro ao fazer broadcast de um evento, uma exceção é lançada e normalmente faz com que o usuário final veja um erro da aplicação. Como o broadcasting de eventos geralmente é complementar à funcionalidade central da sua aplicação, você pode impedir que essas exceções atrapalhem a experiência do usuário implementando a interface `ShouldRescue` nos seus eventos.
 
-Eventos que implementam a interface `ShouldRescue` utilizam automaticamente a [função auxiliar `rescue`](/docs/{{version}}/helpers#method-rescue) do Laravel durante as tentativas de broadcast. Esse helper captura quaisquer exceções, relata-as ao manipulador de exceções da sua aplicação para logging e permite que a aplicação continue executando normalmente sem interromper o fluxo de trabalho do usuário:
+Eventos que implementam a interface `ShouldRescue` utilizam automaticamente a [função auxiliar `rescue`](/docs/{{version}}/helpers#method-rescue) do Laravel durante as tentativas de broadcast. Essa função auxiliar captura quaisquer exceções, relata-as ao manipulador de exceções da sua aplicação para logging e permite que a aplicação continue executando normalmente sem interromper o fluxo de trabalho do usuário:
 
 ```php
 <?php
@@ -1313,7 +1313,7 @@ Echo.channel('orders')
 <a name="using-react-or-vue"></a>
 ### Usando React, Vue ou Svelte
 
-O Laravel Echo inclui hooks para React, Vue e Svelte que tornam indolor escutar eventos. Para começar, invoque o hook `useEcho`, que é usado para escutar eventos privados. O hook `useEcho` sairá automaticamente dos canais quando o componente consumidor for desmontado:
+O Laravel Echo inclui hooks para React, Vue e Svelte que tornam simples escutar eventos. Para começar, invoque o hook `useEcho`, que é usado para escutar eventos privados. O hook `useEcho` sairá automaticamente dos canais quando o componente consumidor for desmontado:
 
 ```js tab=React
 import { useEcho } from "@laravel/echo-react";
@@ -1660,10 +1660,10 @@ Echo.join(`chat.${roomId}`)
     });
 ```
 
-O callback `here` será executado imediatamente assim que o canal for assinado com sucesso e receberá um array contendo as informações do usuário para todos os outros usuários atualmente assinados no canal. O método `joining` será executado quando um novo usuário entrar em um canal, enquanto o método `leaving` será executado quando um usuário sair do canal. O método `error` será executado quando o endpoint de autenticação retornar um código de status HTTP diferente de 200 ou se houver um problema ao interpretar o JSON retornado.
+O callback `here` será executado imediatamente assim que você entrar no canal com sucesso e receberá um array contendo as informações do usuário para todos os outros usuários atualmente assinados no canal. O método `joining` será executado quando um novo usuário entrar em um canal, enquanto o método `leaving` será executado quando um usuário sair do canal. O método `error` será executado quando o endpoint de autenticação retornar um código de status HTTP diferente de 200 ou se houver um problema ao interpretar o JSON retornado.
 
 <a name="broadcasting-to-presence-channels"></a>
-### Transmitindo para Canais de Presença
+### Fazendo Broadcast para Canais de Presença
 
 Canais de presença podem receber eventos assim como canais públicos ou privados. Usando o exemplo de uma sala de chat, podemos querer fazer broadcast de eventos `NewMessage` para o canal de presença da sala. Para isso, retornaremos uma instância de `PresenceChannel` a partir do método `broadcastOn` do evento:
 
@@ -1681,7 +1681,7 @@ public function broadcastOn(): array
 }
 ```
 
-Como nos outros eventos, você pode usar o helper `broadcast` e o método `toOthers` para excluir o usuário atual do recebimento do broadcast:
+Como nos outros eventos, você pode usar a função auxiliar `broadcast` e o método `toOthers` para excluir o usuário atual do recebimento do broadcast:
 
 ```php
 broadcast(new NewMessage($message));
@@ -1746,7 +1746,7 @@ window.Pusher = Pusher;
 ## Broadcast de Modelos
 
 > [!NOTE]
-> Antes de ler a documentação a seguir sobre broadcasting de modelos, recomendamos que você se familiarize com os conceitos gerais dos serviços de broadcasting de modelos do Laravel, bem como com como criar e escutar eventos de broadcast manualmente.
+> Antes de ler a documentação a seguir sobre broadcasting de modelos, recomendamos que você se familiarize com os conceitos gerais dos serviços de broadcasting de modelos do Laravel, bem como com a criação e a escuta manual de eventos de broadcast.
 
 É comum fazer broadcast de eventos quando os [modelos Eloquent](/docs/{{version}}/eloquent) da sua aplicação são criados, atualizados ou excluídos. É claro que isso pode ser facilmente realizado [definindo eventos personalizados para mudanças de estado de modelo Eloquent](/docs/{{version}}/eloquent#events) manualmente e marcando esses eventos com a interface `ShouldBroadcast`.
 
@@ -1790,7 +1790,7 @@ class Post extends Model
 }
 ```
 
-Assim que seu modelo incluir essa trait e definir seus canais de broadcast, ele começará automaticamente a fazer broadcast de eventos quando uma instância do modelo for criada, atualizada, excluída, movida para a lixeira ou restaurada.
+Assim que seu modelo incluir essa trait e definir seus canais de broadcast, ele começará automaticamente a fazer broadcast de eventos quando uma instância do modelo for criada, atualizada, excluída, enviada para a lixeira ou restaurada.
 
 Além disso, você pode ter notado que o método `broadcastOn` recebe um argumento string `$event`. Esse argumento contém o tipo de evento que ocorreu no modelo e terá um valor de `created`, `updated`, `deleted`, `trashed` ou `restored`. Ao inspecionar o valor dessa variável, você pode determinar para quais canais (se houver) o modelo deve fazer broadcast em um determinado evento:
 
@@ -1834,7 +1834,7 @@ protected function newBroadcastableEvent(string $event): BroadcastableModelEvent
 <a name="model-broadcasting-channel-conventions"></a>
 #### Convenções de Canal
 
-Como você pode ter notado, o método `broadcastOn` no exemplo de modelo acima não retornou instâncias de `Channel`. Em vez disso, modelos Eloquent foram retornados diretamente. Se uma instância de modelo Eloquent for retornada pelo método `broadcastOn` do seu modelo (ou estiver contida em um array retornado pelo método), o Laravel instanciará automaticamente uma instância de canal privado para o modelo usando o nome da classe do modelo e o identificador da chave primária como nome do canal.
+Como você pode ter notado, o método `broadcastOn` no exemplo de modelo acima não retornou instâncias de `Channel`. Em vez disso, modelos Eloquent foram retornados diretamente. Se uma instância de modelo Eloquent for retornada pelo método `broadcastOn` do seu modelo (ou estiver contida em um array retornado pelo método), o Laravel criará automaticamente uma instância de canal privado para o modelo usando o nome da classe do modelo e o identificador da chave primária como nome do canal.
 
 Assim, um modelo `App\Models\User` com um `id` de `1` seria convertido em uma instância de `Illuminate\Broadcasting\PrivateChannel` com um nome `App.Models.User.1`. É claro que, além de retornar instâncias de modelos Eloquent a partir do método `broadcastOn` do seu modelo, você pode retornar instâncias completas de `Channel` para ter controle total sobre os nomes dos canais do modelo:
 

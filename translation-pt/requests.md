@@ -229,7 +229,7 @@ Em geral, os endereços IP devem ser considerados entrada não confiável e cont
 <a name="content-negotiation"></a>
 ### Negociação de Conteúdo
 
-O Laravel fornece vários métodos para inspecionar os tipos de conteúdo solicitados da requisição recebida por meio do cabeçalho `Accept`. Primeiro, o método `getAcceptableContentTypes` retornará um array contendo todos os tipos de conteúdo aceitos pela requisição:
+O Laravel fornece vários métodos para inspecionar os tipos de conteúdo solicitados pela requisição recebida por meio do cabeçalho `Accept`. Primeiro, o método `getAcceptableContentTypes` retornará um array contendo todos os tipos de conteúdo aceitos pela requisição:
 
 ```php
 $contentTypes = $request->getAcceptableContentTypes();
@@ -243,7 +243,7 @@ if ($request->accepts(['text/html', 'application/json'])) {
 }
 ```
 
-Você pode usar o método `prefers` para determinar qual tipo de conteúdo, dentre um determinado array de tipos de conteúdo, é mais preferido pela requisição. Se nenhum dos tipos de conteúdo informados for aceito pela requisição, `null` será retornado:
+Você pode usar o método `prefers` para determinar qual tipo de conteúdo, dentre um determinado array de tipos de conteúdo, a requisição prefere mais. Se nenhum dos tipos de conteúdo informados for aceito pela requisição, `null` será retornado:
 
 ```php
 $preferred = $request->prefers(['text/html', 'application/json']);
@@ -359,7 +359,7 @@ Embora o método `input` recupere valores de todo o payload da requisição (inc
 $name = $request->query('name');
 ```
 
-Se os dados do valor da query string solicitado não estiverem presentes, o segundo argumento deste método será retornado:
+Se o valor solicitado da query string não estiver presente, o segundo argumento deste método será retornado:
 
 ```php
 $name = $request->query('name', 'Helen');
@@ -410,7 +410,7 @@ $archived = $request->boolean('archived');
 <a name="retrieving-input-values-strictly"></a>
 #### Obtendo Valores de Entrada de Forma Estrita
 
-Os métodos `string`, `integer`, `float` e `boolean` convertem qualquer entrada que recebam. Por exemplo, `?count=abc` é convertido para `0` pelo método `integer`, enquanto `?name[]=taylor` faz com que o método `string` dispare um erro "Array to string conversion". Se você preferir receber o valor padrão quando a entrada não tiver o tipo esperado, você pode passar `strict: true` para esses métodos:
+Os métodos `string`, `integer`, `float` e `boolean` convertem qualquer entrada que recebam. Por exemplo, `?count=abc` é convertido para `0` pelo método `integer`, enquanto `?name[]=taylor` faz com que o método `string` lance um erro "Array to string conversion". Se você preferir receber o valor padrão quando a entrada não tiver o tipo esperado, você pode passar `strict: true` para esses métodos:
 
 ```php
 $count = $request->integer('count', 5, strict: true);
@@ -512,7 +512,7 @@ $products = $request->enums('products', Product::class);
 <a name="retrieving-model-input-values"></a>
 #### Obtendo Valores de Entrada de Modelo
 
-Ao usar [form requests](/docs/{{version}}/validation#form-request-validation), você pode recuperar modelos Eloquent usando os identificadores presentes na entrada da requisição. O método `model` retorna `null` se a entrada estiver vazia ou se nenhum registro correspondente existir, enquanto o método `modelOrFail` lança uma `Illuminate\Database\Eloquent\ModelNotFoundException`. Se o valor de entrada for um array de identificadores, você pode usar o método `models` para recuperar uma coleção Eloquent dos registros correspondentes:
+Ao usar [requisições de formulário](/docs/{{version}}/validation#form-request-validation), você pode recuperar modelos Eloquent usando os identificadores presentes na entrada da requisição. O método `model` retorna `null` se a entrada estiver vazia ou se nenhum registro correspondente existir, enquanto o método `modelOrFail` lança uma `Illuminate\Database\Eloquent\ModelNotFoundException`. Se o valor de entrada for um array de identificadores, você pode usar o método `models` para recuperar uma coleção Eloquent dos registros correspondentes:
 
 ```php
 use App\Models\User;
@@ -725,7 +725,7 @@ $request->flashExcept('password');
 <a name="flashing-input-then-redirecting"></a>
 #### Enviando a Entrada e Redirecionando
 
-Como muitas vezes você vai querer enviar a entrada para a sessão e depois redirecionar para a página anterior, você pode facilmente encadear o envio da entrada em um redirecionamento usando o método `withInput`:
+Como muitas vezes você vai querer enviar a entrada para a sessão e depois redirecionar para a página anterior, você pode facilmente encadear o envio da entrada a um redirecionamento usando o método `withInput`:
 
 ```php
 return redirect('/form')->withInput();
@@ -746,7 +746,7 @@ Para recuperar a entrada enviada da requisição anterior, invoque o método `ol
 $username = $request->old('username');
 ```
 
-O Laravel também fornece um helper global `old`. Se você estiver exibindo a entrada antiga dentro de um [template Blade](/docs/{{version}}/blade), é mais conveniente usar o helper `old` para repopular o formulário. Se não existir entrada antiga para o campo informado, `null` será retornado:
+O Laravel também fornece uma função auxiliar global `old`. Se você estiver exibindo a entrada antiga dentro de um [template Blade](/docs/{{version}}/blade), é mais conveniente usar a função auxiliar `old` para repopular o formulário. Se não existir entrada antiga para o campo informado, `null` será retornado:
 
 ```blade
 <input type="text" name="username" value="{{ old('username') }}">
@@ -830,7 +830,7 @@ $image = $request->image('photo');
 Para mais informações sobre como manipular imagens, consulte a [documentação completa de manipulação de imagens](/docs/{{version}}/images).
 
 <a name="validating-successful-uploads"></a>
-#### Validando Envios Bem-Sucedidos
+#### Validando Uploads Bem-Sucedidos
 
 Além de verificar se o arquivo está presente, você pode verificar se não houve problemas no envio do arquivo por meio do método `isValid`:
 
@@ -861,7 +861,7 @@ Há vários outros métodos disponíveis em instâncias de `UploadedFile`. Confi
 
 Para armazenar um arquivo enviado, você normalmente usará um dos seus [sistemas de arquivos](/docs/{{version}}/filesystem) configurados. A classe `UploadedFile` tem um método `store` que moverá um arquivo enviado para um dos seus discos, que pode ser um local no seu sistema de arquivos local ou um local de armazenamento em nuvem como o Amazon S3.
 
-O método `store` aceita o caminho onde o arquivo deve ser armazenado em relação ao diretório raiz configurado do sistema de arquivos. Esse caminho não deve conter um nome de arquivo, pois um ID exclusivo será gerado automaticamente para servir como nome de arquivo.
+O método `store` aceita o caminho onde o arquivo deve ser armazenado em relação ao diretório raiz configurado do sistema de arquivos. Esse caminho não deve conter um nome de arquivo, pois um ID único será gerado automaticamente para servir como nome de arquivo.
 
 O método `store` também aceita um segundo argumento opcional para o nome do disco que deve ser usado para armazenar o arquivo. O método retornará o caminho do arquivo em relação à raiz do disco:
 
@@ -885,7 +885,7 @@ $path = $request->photo->storeAs('images', 'filename.jpg', 's3');
 <a name="configuring-trusted-proxies"></a>
 ## Configurando Proxies Confiáveis
 
-Ao executar suas aplicações atrás de um balanceador de carga que encerra certificados TLS / SSL, você pode perceber que sua aplicação às vezes não gera links HTTPS ao usar o helper `url`. Normalmente, isso acontece porque sua aplicação está recebendo tráfego do seu balanceador de carga na porta 80 e não sabe que deve gerar links seguros.
+Ao executar suas aplicações atrás de um balanceador de carga que encerra certificados TLS / SSL, você pode perceber que sua aplicação às vezes não gera links HTTPS ao usar a função auxiliar `url`. Normalmente, isso acontece porque sua aplicação está recebendo tráfego do seu balanceador de carga na porta 80 e não sabe que deve gerar links seguros.
 
 Para resolver isso, você pode ativar o middleware `Illuminate\Http\Middleware\TrustProxies` incluído na sua aplicação Laravel, que permite personalizar rapidamente os balanceadores de carga ou proxies que devem ser confiáveis pela sua aplicação. Seus proxies confiáveis devem ser especificados usando o método de middleware `trustProxies` no arquivo `bootstrap/app.php` da sua aplicação:
 

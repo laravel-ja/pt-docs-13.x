@@ -14,7 +14,7 @@
 
 Ao usar qualquer ferramenta no "mundo real", você se sente mais confiante quando entende como essa ferramenta funciona. O desenvolvimento de aplicações não é diferente. Quando você entende como suas ferramentas de desenvolvimento funcionam, você se sente mais confortável e confiante ao usá-las.
 
-O objetivo deste documento é oferecer uma visão geral boa e de alto nível de como o framework Laravel funciona. Ao conhecer melhor o framework como um todo, tudo parece menos "mágico" e você terá mais confiança para construir suas aplicações. Se você não entender todos os termos de imediato, não desanime! Apenas tente ter uma compreensão básica do que está acontecendo, e seu conhecimento crescerá conforme você explora outras seções da documentação.
+O objetivo deste documento é oferecer uma boa visão geral de alto nível de como o framework Laravel funciona. Ao conhecer melhor o framework como um todo, tudo parece menos "mágico" e você terá mais confiança para construir suas aplicações. Se você não entender todos os termos de imediato, não desanime! Apenas tente ter uma compreensão básica do que está acontecendo, e seu conhecimento crescerá conforme você explora outras seções da documentação.
 
 <a name="lifecycle-overview"></a>
 ## Visão Geral do Ciclo de Vida

@@ -36,14 +36,14 @@
 <a name="introduction"></a>
 ## Introdução
 
-Enviar e-mails não precisa ser complicado. O Laravel fornece uma API de e-mail simples e limpa, impulsionada pelo popular componente [Symfony Mailer](https://symfony.com/doc/current/mailer.html). Laravel e Symfony Mailer fornecem drivers para enviar e-mails via SMTP, Cloudflare, Mailgun, Postmark, Resend, Amazon SES e `sendmail`, permitindo que você comece rapidamente a enviar e-mails por um serviço local ou baseado em nuvem de sua escolha.
+Enviar e-mails não precisa ser complicado. O Laravel fornece uma API de e-mail simples e limpa, potencializada pelo popular componente [Symfony Mailer](https://symfony.com/doc/current/mailer.html). Laravel e Symfony Mailer fornecem drivers para enviar e-mails via SMTP, Cloudflare, Mailgun, Postmark, Resend, Amazon SES e `sendmail`, permitindo que você comece rapidamente a enviar e-mails por um serviço local ou baseado em nuvem de sua escolha.
 
 <a name="configuration"></a>
 ### Configuração
 
 Os serviços de e-mail do Laravel podem ser configurados por meio do arquivo de configuração `config/mail.php` da sua aplicação. Cada mailer configurado dentro desse arquivo pode ter sua própria configuração exclusiva e até mesmo seu próprio "transporte" exclusivo, permitindo que sua aplicação use diferentes serviços de e-mail para enviar determinadas mensagens de e-mail. Por exemplo, sua aplicação pode usar o Postmark para enviar e-mails transacionais enquanto usa o Amazon SES para enviar e-mails em massa.
 
-Dentro do seu arquivo de configuração `mail`, você encontrará um array de configuração `mailers`. Esse array contém uma entrada de configuração de exemplo para cada um dos principais drivers / transportes de e-mail com suporte do Laravel, enquanto o valor de configuração `default` determina qual mailer será usado por padrão quando sua aplicação precisar enviar uma mensagem de e-mail.
+Dentro do seu arquivo de configuração `mail`, você encontrará um array de configuração `mailers`. Esse array contém uma entrada de configuração de exemplo para cada um dos principais drivers / transportes de e-mail suportados pelo Laravel, enquanto o valor de configuração `default` determina qual mailer será usado por padrão quando sua aplicação precisar enviar uma mensagem de e-mail.
 
 <a name="driver-prerequisites"></a>
 ### Pré-requisitos de Driver / Transporte
@@ -258,7 +258,7 @@ Se você quiser definir [opções adicionais](https://docs.aws.amazon.com/aws-sd
 
 Às vezes, um serviço externo que você configurou para enviar os e-mails da sua aplicação pode estar fora do ar. Nesses casos, pode ser útil definir uma ou mais configurações de entrega de e-mail de backup que serão usadas caso seu driver de entrega principal esteja fora do ar.
 
-Para isso, você deve definir um mailer dentro do arquivo de configuração `mail` da sua aplicação que use o transporte `failover`. O array de configuração do mailer `failover` da sua aplicação deve conter um array de `mailers` que referencie a ordem em que os mailers configurados devem ser escolhidos para entrega:
+Para isso, você deve definir um mailer dentro do arquivo de configuração `mail` da sua aplicação que use o transporte `failover`. O array de configuração do mailer `failover` da sua aplicação deve conter um array de `mailers` que indique a ordem em que os mailers configurados devem ser escolhidos para entrega:
 
 ```php
 'mailers' => [
@@ -285,7 +285,7 @@ MAIL_MAILER=failover
 <a name="round-robin-configuration"></a>
 ### Configuração Round Robin
 
-O transporte `roundrobin` permite distribuir sua carga de trabalho de envio de e-mails entre vários mailers. Para começar, defina um mailer dentro do arquivo de configuração `mail` da sua aplicação que use o transporte `roundrobin`. O array de configuração do mailer `roundrobin` da sua aplicação deve conter um array de `mailers` que referencie quais mailers configurados devem ser usados para entrega:
+O transporte `roundrobin` permite distribuir sua carga de trabalho de envio de e-mails entre vários mailers. Para começar, defina um mailer dentro do arquivo de configuração `mail` da sua aplicação que use o transporte `roundrobin`. O array de configuração do mailer `roundrobin` da sua aplicação deve conter um array de `mailers` que indique quais mailers configurados devem ser usados para entrega:
 
 ```php
 'mailers' => [
@@ -332,7 +332,7 @@ O método `envelope` retorna um objeto `Illuminate\Mail\Mailables\Envelope` que 
 <a name="using-the-envelope"></a>
 #### Usando o Envelope
 
-Primeiro, vamos explorar como configurar o remetente do e-mail. Ou, em outras palavras, quem é o e-mail "de". Existem duas maneiras de configurar o remetente. Primeiro, você pode especificar o endereço "from" no envelope da sua mensagem:
+Primeiro, vamos explorar como configurar o remetente do e-mail. Ou, em outras palavras, quem é o remetente ("from") do e-mail. Existem duas maneiras de configurar o remetente. Primeiro, você pode especificar o endereço "from" no envelope da sua mensagem:
 
 ```php
 use Illuminate\Mail\Mailables\Address;
@@ -434,9 +434,9 @@ return new Content(
 ### Dados da View
 
 <a name="via-public-properties"></a>
-#### Via Propriedades Públicas
+#### Por Meio de Propriedades Públicas
 
-Normalmente, você vai querer passar alguns dados para sua view que possa utilizar ao renderizar o HTML do e-mail. Existem duas maneiras de disponibilizar dados para sua view. Primeiro, qualquer propriedade pública definida na sua classe mailable ficará automaticamente disponível para a view. Por exemplo, você pode passar dados para o construtor da sua classe mailable e definir esses dados em propriedades públicas definidas na classe:
+Normalmente, você vai querer passar alguns dados para sua view que você possa utilizar ao renderizar o HTML do e-mail. Existem duas maneiras de disponibilizar dados para sua view. Primeiro, qualquer propriedade pública definida na sua classe mailable ficará automaticamente disponível para a view. Por exemplo, você pode passar dados para o construtor da sua classe mailable e definir esses dados em propriedades públicas definidas na classe:
 
 ```php
 <?php
@@ -481,7 +481,7 @@ Depois que os dados forem definidos em uma propriedade pública, eles ficarão a
 ```
 
 <a name="via-the-with-parameter"></a>
-#### Via o Parâmetro `with`:
+#### Por Meio do Parâmetro `with`:
 
 Se você quiser personalizar o formato dos dados do seu e-mail antes de eles serem enviados para o template, poderá passar manualmente seus dados para a view por meio do parâmetro `with` da definição `Content`. Normalmente, você ainda passará dados pelo construtor da classe mailable; no entanto, você deve definir esses dados em propriedades `protected` ou `private` para que os dados não fiquem automaticamente disponíveis para o template:
 
@@ -679,7 +679,7 @@ Se você já tiver uma string de dados de imagem brutos que deseja incorporar a 
 
 Embora anexar arquivos a mensagens por meio de caminhos de string simples geralmente seja suficiente, em muitos casos as entidades anexáveis dentro da sua aplicação são representadas por classes. Por exemplo, se sua aplicação estiver anexando uma foto a uma mensagem, sua aplicação também pode ter um modelo `Photo` que representa essa foto. Nesse caso, não seria conveniente simplesmente passar o modelo `Photo` para o método `attach`? Os objetos anexáveis permitem que você faça exatamente isso.
 
-Para começar, implemente a interface `Illuminate\Contracts\Mail\Attachable` no objeto que será anexável a mensagens. Essa interface determina que sua classe define um método `toMailAttachment` que retorna uma instância de `Illuminate\Mail\Attachment`:
+Para começar, implemente a interface `Illuminate\Contracts\Mail\Attachable` no objeto que será anexável a mensagens. Essa interface determina que sua classe defina um método `toMailAttachment` que retorna uma instância de `Illuminate\Mail\Attachment`:
 
 ```php
 <?php
@@ -797,7 +797,7 @@ Se sua aplicação estiver usando o Amazon SES para enviar e-mails, você deve u
 <a name="customizing-the-symfony-message"></a>
 ### Personalizando a Mensagem do Symfony
 
-Os recursos de e-mail do Laravel são impulsionados pelo Symfony Mailer. O Laravel permite registrar callbacks personalizados que serão invocados com a instância da Mensagem do Symfony antes do envio da mensagem. Isso lhe dá a oportunidade de personalizar profundamente a mensagem antes de ela ser enviada. Para isso, defina um parâmetro `using` na sua definição `Envelope`:
+Os recursos de e-mail do Laravel funcionam com base no Symfony Mailer. O Laravel permite registrar callbacks personalizados que serão invocados com a instância da Mensagem do Symfony antes do envio da mensagem. Isso lhe dá a oportunidade de personalizar profundamente a mensagem antes de ela ser enviada. Para isso, defina um parâmetro `using` na sua definição `Envelope`:
 
 ```php
 use Illuminate\Mail\Mailables\Envelope;
@@ -1019,7 +1019,7 @@ Esse método cuidará automaticamente de enviar um job para a fila para que a me
 <a name="delayed-message-queueing"></a>
 #### Enfileirando Mensagens com Atraso
 
-Se você quiser atrasar a entrega de uma mensagem de e-mail enfileirada, poderá usar o método `later`. Como seu primeiro argumento, o método `later` aceita uma instância `DateTime` indicando quando a mensagem deve ser enviada:
+Se você quiser atrasar a entrega de uma mensagem de e-mail enfileirada, poderá usar o método `later`. Como primeiro argumento, o método `later` aceita uma instância `DateTime` indicando quando a mensagem deve ser enviada:
 
 ```php
 Mail::to($request->user())
@@ -1075,7 +1075,7 @@ class OrderShipped extends Mailable implements ShouldQueue
 <a name="queued-mailables-and-database-transactions"></a>
 #### Mailables Enfileirados e Transações do Banco de Dados
 
-Quando mailables enfileirados são despachados dentro de transações do banco de dados, eles podem ser processados pela fila antes que a transação do banco de dados seja confirmada. Quando isso acontece, quaisquer atualizações que você tenha feito em modelos ou registros do banco de dados durante a transação do banco de dados podem ainda não estar refletidas no banco de dados. Além disso, quaisquer modelos ou registros do banco de dados criados dentro da transação podem não existir no banco de dados. Se seu mailable depender desses modelos, erros inesperados poderão ocorrer quando o job que envia o mailable enfileirado for processado.
+Quando mailables enfileirados são despachados dentro de transações do banco de dados, a fila pode processá-los antes da confirmação da transação. Nesse caso, as atualizações feitas em models ou registros durante a transação talvez ainda não estejam refletidas no banco de dados, e models ou registros criados nela talvez ainda não existam. Se o mailable depender desses models, o job que o envia poderá gerar erros inesperados ao ser processado.
 
 Se a opção de configuração `after_commit` da sua conexão de fila estiver definida como `false`, você ainda pode indicar que um determinado mailable enfileirado deve ser despachado depois que todas as transações abertas do banco de dados forem confirmadas, chamando o método `afterCommit` ao enviar a mensagem de e-mail:
 
@@ -1398,7 +1398,7 @@ Você também pode afirmar o número total de mailables que foram enviados ou co
 Mail::assertOutgoingCount(3);
 ```
 
-Você pode passar um closure para os métodos `assertSent`, `assertNotSent`, `assertQueued` ou `assertNotQueued` para afirmar que um mailable foi enviado e passa em um determinado "teste de veracidade". Se pelo menos um mailable foi enviado que passa no teste de veracidade fornecido, então a asserção será bem-sucedida:
+Você pode passar um closure para os métodos `assertSent`, `assertNotSent`, `assertQueued` ou `assertNotQueued` para afirmar que um mailable foi enviado e passa em um determinado "teste de veracidade". Se pelo menos um mailable que atenda ao teste de veracidade fornecido tiver sido enviado, então a asserção será bem-sucedida:
 
 ```php
 Mail::assertSent(function (OrderShipped $mail) use ($order) {
@@ -1470,7 +1470,7 @@ Em vez de enviar seus e-mails, o driver de e-mail `log` gravará todas as mensag
 <a name="mailtrap"></a>
 #### HELO / Mailtrap Email Sandbox / Mailpit
 
-Alternativamente, você pode usar um serviço como [HELO](https://usehelo.com) ou [Mailtrap Email Sandbox](https://mailtrap.io/email-sandbox/) e o driver `smtp` para enviar suas mensagens de e-mail para uma caixa de correio "simulada" onde você pode visualizá-las em um cliente de e-mail real. Essa abordagem tem o benefício de permitir que você realmente inspecione os e-mails finais no visualizador de mensagens do Mailtrap Email Sandbox.
+Alternativamente, você pode usar um serviço como [HELO](https://usehelo.com) ou [Mailtrap Email Sandbox](https://mailtrap.io/email-sandbox/) e o driver `smtp` para enviar suas mensagens de e-mail para uma caixa de entrada "simulada" onde você pode visualizá-las em um cliente de e-mail real. Essa abordagem tem o benefício de permitir que você realmente inspecione os e-mails finais no visualizador de mensagens do Mailtrap Email Sandbox.
 
 Se você estiver usando o [Laravel Sail](/docs/{{version}}/sail), poderá visualizar suas mensagens usando o [Mailpit](https://github.com/axllent/mailpit). Quando o Sail estiver em execução, você pode acessar a interface do Mailpit em: `http://localhost:8025`.
 

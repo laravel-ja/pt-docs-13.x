@@ -24,7 +24,7 @@ $collection = collect(['Taylor', 'Abigail', null])->map(function (?string $name)
 });
 ```
 
-Como você pode ver, a classe `Collection` permite encadear seus métodos para realizar o mapeamento e a redução fluentes do array subjacente. Em geral, as coleções são imutáveis, o que significa que cada método `Collection` retorna uma instância `Collection` totalmente nova.
+Como você pode ver, a classe `Collection` permite encadear seus métodos para realizar o mapeamento e a redução do array subjacente de forma fluente. Em geral, as coleções são imutáveis, o que significa que cada método `Collection` retorna uma instância `Collection` totalmente nova.
 
 <a name="creating-collections"></a>
 ### Criando Coleções
@@ -296,7 +296,7 @@ $collection->after(5);
 // null
 ```
 
-Este método procura o item fornecido usando comparação "frouxa", o que significa que uma string contendo um valor inteiro será considerada igual a um inteiro de mesmo valor. Para usar comparação "estrita", você pode fornecer o argumento `strict` ao método:
+Este método procura o item fornecido usando comparação "flexível", o que significa que uma string contendo um valor inteiro será considerada igual a um inteiro de mesmo valor. Para usar comparação "estrita", você pode fornecer o argumento `strict` ao método:
 
 ```php
 collect([2, 4, 6, 8])->after('4', strict: true);
@@ -304,7 +304,7 @@ collect([2, 4, 6, 8])->after('4', strict: true);
 // null
 ```
 
-Como alternativa, você pode fornecer seu próprio closure para procurar o primeiro item que passe em um determinado teste de verdade:
+Como alternativa, você pode fornecer seu próprio closure para procurar o primeiro item que passe em um determinado teste de veracidade:
 
 ```php
 collect([2, 4, 6, 8])->after(function (int $item, int $key) {
@@ -445,7 +445,7 @@ $chunks->all();
 <a name="method-collapse"></a>
 #### `collapse()` {.collection-method}
 
-O método `collapse` colapsa uma coleção de arrays ou coleções em uma única coleção plana:
+O método `collapse` achata uma coleção de arrays ou coleções em uma única coleção plana:
 
 ```php
 $collection = collect([
@@ -557,7 +557,7 @@ O método `concat` reindexa numericamente as chaves dos itens concatenados à co
 <a name="method-contains"></a>
 #### `contains()` {.collection-method}
 
-O método `contains` determina se a coleção contém um determinado item. Você pode passar um closure ao método `contains` para determinar se existe um elemento na coleção que corresponda a um determinado teste de verdade:
+O método `contains` determina se a coleção contém um determinado item. Você pode passar um closure ao método `contains` para determinar se existe um elemento na coleção que corresponda a um determinado teste de veracidade:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -596,7 +596,7 @@ $collection->contains('product', 'Bookcase');
 // false
 ```
 
-O método `contains` usa comparações "frouxas" ao verificar os valores dos itens, o que significa que uma string com um valor inteiro será considerada igual a um inteiro de mesmo valor. Use o método [containsStrict](#method-containsstrict) para filtrar usando comparações "estritas".
+O método `contains` usa comparações "flexíveis" ao verificar os valores dos itens, o que significa que uma string com um valor inteiro será considerada igual a um inteiro de mesmo valor. Use o método [containsStrict](#method-containsstrict) para filtrar usando comparações "estritas".
 
 Para o inverso de `contains`, consulte o método [doesntContain](#method-doesntcontain).
 
@@ -653,7 +653,7 @@ $counted->all();
 <a name="method-crossjoin"></a>
 #### `crossJoin()` {.collection-method}
 
-O método `crossJoin` faz a junção cruzada dos valores da coleção entre os arrays ou coleções fornecidos, retornando um produto cartesiano com todas as combinações possíveis:
+O método `crossJoin` combina os valores da coleção com os arrays ou coleções fornecidos, retornando um produto cartesiano com todas as combinações possíveis:
 
 ```php
 $collection = collect([1, 2]);
@@ -807,7 +807,7 @@ $diff->all();
 <a name="method-doesntcontain"></a>
 #### `doesntContain()` {.collection-method}
 
-O método `doesntContain` determina se a coleção não contém um determinado item. Você pode passar um closure ao método `doesntContain` para determinar se não existe um elemento na coleção correspondente a um determinado teste de verdade:
+O método `doesntContain` determina se a coleção não contém um determinado item. Você pode passar um closure ao método `doesntContain` para determinar se não existe um elemento na coleção que corresponda a um determinado teste de veracidade:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -846,7 +846,7 @@ $collection->doesntContain('product', 'Bookcase');
 // true
 ```
 
-O método `doesntContain` usa comparações "frouxas" ao verificar os valores dos itens, o que significa que uma string com um valor inteiro será considerada igual a um inteiro de mesmo valor.
+O método `doesntContain` usa comparações "flexíveis" ao verificar os valores dos itens, o que significa que uma string com um valor inteiro será considerada igual a um inteiro de mesmo valor.
 
 <a name="method-doesntcontainstrict"></a>
 #### `doesntContainStrict()` {.collection-method}
@@ -901,7 +901,7 @@ $collection->duplicates();
 // [2 => 'a', 4 => 'b']
 ```
 
-Se a coleção contém arrays ou objetos, você pode passar a chave dos atributos que deseja verificar quanto a valores duplicados:
+Se a coleção contiver arrays ou objetos, você pode passar a chave dos atributos que deseja verificar quanto a valores duplicados:
 
 ```php
 $employees = collect([
@@ -987,7 +987,7 @@ return $collection->ensure('int');
 <a name="method-every"></a>
 #### `every()` {.collection-method}
 
-O método `every` pode ser usado para verificar se todos os elementos de uma coleção passam em um determinado teste de verdade:
+O método `every` pode ser usado para verificar se todos os elementos de uma coleção passam em um determinado teste de veracidade:
 
 ```php
 collect([1, 2, 3, 4])->every(function (int $value, int $key) {
@@ -1032,7 +1032,7 @@ Para o inverso de `except`, consulte o método [only](#method-only).
 <a name="method-filter"></a>
 #### `filter()` {.collection-method}
 
-O método `filter` filtra a coleção usando o callback fornecido, mantendo apenas os itens que passam em um determinado teste de verdade:
+O método `filter` filtra a coleção usando o callback fornecido, mantendo apenas os itens que passam em um determinado teste de veracidade:
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -1061,7 +1061,7 @@ Para o inverso de `filter`, consulte o método [reject](#method-reject).
 <a name="method-first"></a>
 #### `first()` {.collection-method}
 
-O método `first` retorna o primeiro elemento da coleção que passa em um determinado teste de verdade:
+O método `first` retorna o primeiro elemento da coleção que passa em um determinado teste de veracidade:
 
 ```php
 collect([1, 2, 3, 4])->first(function (int $value, int $key) {
@@ -1247,7 +1247,7 @@ $collection->forget(['name', 'framework']);
 <a name="method-forpage"></a>
 #### `forPage()` {.collection-method}
 
-O método `forPage` retorna uma nova coleção contendo os itens que estariam presentes em um determinado número de página. O método aceita o número da página como primeiro argumento e o número de itens a exibir por página como segundo argumento:
+O método `forPage` retorna uma nova coleção contendo os itens que estariam presentes em uma determinada página. O método aceita o número da página como primeiro argumento e o número de itens a exibir por página como segundo argumento:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5, 6, 7, 8, 9]);
@@ -1279,7 +1279,7 @@ $collection = Collection::fromJson($json);
 <a name="method-get"></a>
 #### `get()` {.collection-method}
 
-O método `get` retorna o item em uma determinada chave. Se a chave não existir, `null` será retornado:
+O método `get` retorna o item na chave informada. Se a chave não existir, `null` será retornado:
 
 ```php
 $collection = collect(['name' => 'Taylor', 'framework' => 'Laravel']);
@@ -1338,7 +1338,7 @@ $grouped->all();
 */
 ```
 
-Em vez de passar uma string `key`, você pode passar um callback. O callback deve retornar o valor pelo qual você deseja agrupar:
+Em vez de passar uma string `key`, você pode passar um callback. O callback deve retornar o valor a ser usado como chave do agrupamento:
 
 ```php
 $grouped = $collection->groupBy(function (array $item, int $key) {
@@ -1467,7 +1467,7 @@ collect([
 <a name="method-hassole"></a>
 #### `hasSole()` {.collection-method}
 
-O método `hasSole` determina se a coleção contém um único item, opcionalmente correspondendo aos critérios fornecidos:
+O método `hasSole` determina se a coleção contém um único item que, opcionalmente, corresponda aos critérios fornecidos:
 
 ```php
 collect([])->hasSole();
@@ -1486,7 +1486,7 @@ collect([1, 2, 3])->hasSole(fn (int $item) => $item === 2);
 <a name="method-implode"></a>
 #### `implode()` {.collection-method}
 
-O método `implode` junta itens em uma coleção. Seus argumentos dependem do tipo de itens na coleção. Se a coleção contém arrays ou objetos, você deve passar a chave dos atributos que deseja juntar e a string "glue" que deseja colocar entre os valores:
+O método `implode` junta itens em uma coleção. Seus argumentos dependem do tipo de itens na coleção. Se a coleção contiver arrays ou objetos, você deve passar a chave dos atributos que deseja juntar e a string "glue" que deseja colocar entre os valores:
 
 ```php
 $collection = collect([
@@ -1499,7 +1499,7 @@ $collection->implode('product', ', ');
 // 'Desk, Chair'
 ```
 
-Se a coleção contém strings simples ou valores numéricos, você deve passar o "glue" como único argumento do método:
+Se a coleção contiver strings simples ou valores numéricos, você deve passar o "glue" como único argumento do método:
 
 ```php
 collect([1, 2, 3, 4, 5])->implode('-');
@@ -1657,7 +1657,7 @@ collect([])->join(', ', ' and '); // ''
 <a name="method-keyby"></a>
 #### `keyBy()` {.collection-method}
 
-O método `keyBy` define as chaves da coleção pela chave fornecida. Se vários itens tiverem a mesma chave, apenas o último aparecerá na nova coleção:
+O método `keyBy` indexa a coleção pela chave fornecida. Se vários itens tiverem a mesma chave, apenas o último aparecerá na nova coleção:
 
 ```php
 $collection = collect([
@@ -1677,7 +1677,7 @@ $keyed->all();
 */
 ```
 
-Você também pode passar um callback ao método. O callback deve retornar o valor pelo qual definir as chaves da coleção:
+Você também pode passar um callback ao método. O callback deve retornar o valor a ser usado como chave da coleção:
 
 ```php
 $keyed = $collection->keyBy(function (array $item, int $key) {
@@ -1715,7 +1715,7 @@ $keys->all();
 <a name="method-last"></a>
 #### `last()` {.collection-method}
 
-O método `last` retorna o último elemento da coleção que passa em um determinado teste de verdade:
+O método `last` retorna o último elemento da coleção que passa em um determinado teste de veracidade:
 
 ```php
 collect([1, 2, 3, 4])->last(function (int $value, int $key) {
@@ -1955,7 +1955,7 @@ $median = collect([1, 1, 2, 4])->median();
 <a name="method-merge"></a>
 #### `merge()` {.collection-method}
 
-O método `merge` mescla o array ou coleção fornecida com a coleção original. Se uma chave string nos itens fornecidos corresponder a uma chave string na coleção original, o valor do item fornecido substituirá o valor na coleção original:
+O método `merge` mescla o array ou a coleção fornecidos com a coleção original. Se uma chave do tipo string nos itens fornecidos corresponder a uma chave do tipo string na coleção original, o valor do item fornecido substituirá o valor na coleção original:
 
 ```php
 $collection = collect(['product_id' => 1, 'price' => 100]);
@@ -1982,7 +1982,7 @@ $merged->all();
 <a name="method-mergerecursive"></a>
 #### `mergeRecursive()` {.collection-method}
 
-O método `mergeRecursive` mescla o array ou coleção fornecida recursivamente com a coleção original. Se uma chave string nos itens fornecidos corresponder a uma chave string na coleção original, os valores dessas chaves serão mesclados em um array, e isso é feito recursivamente:
+O método `mergeRecursive` mescla o array ou a coleção fornecidos recursivamente com a coleção original. Se uma chave do tipo string nos itens fornecidos corresponder a uma chave do tipo string na coleção original, os valores dessas chaves serão mesclados em um array, e isso é feito recursivamente:
 
 ```php
 $collection = collect(['product_id' => 1, 'price' => 100]);
@@ -2135,7 +2135,7 @@ $filtered->all();
 <a name="method-partition"></a>
 #### `partition()` {.collection-method}
 
-O método `partition` pode ser combinado com a desestruturação de arrays do PHP para separar elementos que passam em um determinado teste de verdade daqueles que não passam:
+O método `partition` pode ser combinado com a desestruturação de arrays do PHP para separar elementos que passam em um determinado teste de veracidade daqueles que não passam:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5, 6]);
@@ -2159,7 +2159,7 @@ $equalOrAboveThree->all();
 <a name="method-percentage"></a>
 #### `percentage()` {.collection-method}
 
-O método `percentage` pode ser usado para determinar rapidamente a porcentagem de itens na coleção que passam em um determinado teste de verdade:
+O método `percentage` pode ser usado para determinar rapidamente a porcentagem de itens na coleção que passam em um determinado teste de veracidade:
 
 ```php
 $collection = collect([1, 1, 2, 2, 2, 3]);
@@ -2355,7 +2355,7 @@ $collection->all();
 // [0, 1, 2, 3, 4, 5]
 ```
 
-Você também pode passar um segundo argumento para especificar a chave do item prependado:
+Você também pode passar um segundo argumento para especificar a chave do item inserido no início:
 
 ```php
 $collection = collect(['one' => 1, 'two' => 2]);
@@ -2466,7 +2466,7 @@ $random->all();
 <a name="method-range"></a>
 #### `range()` {.collection-method}
 
-O método `range` retorna uma coleção contendo inteiros entre o intervalo especificado:
+O método `range` retorna uma coleção contendo inteiros dentro do intervalo especificado:
 
 ```php
 $collection = collect()->range(3, 6);
@@ -2526,7 +2526,7 @@ $collection->reduce(function (int $carry, int $value, string $key) use ($ratio) 
 <a name="method-reduce-into"></a>
 #### `reduceInto()` {.collection-method}
 
-O método `reduceInto` reduz a coleção a um único valor ao mutar o valor inicial fornecido. Ao contrário do método `reduce`, o callback fornecido não precisa retornar o valor acumulado:
+O método `reduceInto` reduz a coleção a um único valor ao modificar o valor inicial fornecido. Ao contrário do método `reduce`, o callback fornecido não precisa retornar o valor acumulado:
 
 ```php
 class OrderStats
@@ -2622,7 +2622,7 @@ $replaced->all();
 <a name="method-replacerecursive"></a>
 #### `replaceRecursive()` {.collection-method}
 
-O método `replaceRecursive` se comporta de forma semelhante a `replace`, mas ele entrará em arrays e aplicará o mesmo processo de substituição aos valores internos:
+O método `replaceRecursive` se comporta de forma semelhante a `replace`, mas ele descerá recursivamente nos arrays e aplicará o mesmo processo de substituição aos valores internos:
 
 ```php
 $collection = collect([
@@ -2689,7 +2689,7 @@ collect([2, 4, 6, 8])->search('4', strict: true);
 // false
 ```
 
-Como alternativa, você pode fornecer seu próprio closure para procurar o primeiro item que passe em um determinado teste de verdade:
+Como alternativa, você pode fornecer seu próprio closure para procurar o primeiro item que passe em um determinado teste de veracidade:
 
 ```php
 collect([2, 4, 6, 8])->search(function (int $item, int $key) {
@@ -2898,7 +2898,7 @@ $chunks->toArray();
 <a name="method-sole"></a>
 #### `sole()` {.collection-method}
 
-O método `sole` retorna o primeiro elemento da coleção que passa em um determinado teste de verdade, mas apenas se o teste de verdade corresponder exatamente a um elemento:
+O método `sole` retorna o primeiro elemento da coleção que passa em um determinado teste de veracidade, mas apenas se o teste de veracidade corresponder exatamente a um elemento:
 
 ```php
 collect([1, 2, 3, 4])->sole(function (int $value, int $key) {
@@ -3218,7 +3218,7 @@ $collection->all();
 <a name="method-split"></a>
 #### `split()` {.collection-method}
 
-O método `split` divide uma coleção no número fornecido de grupos:
+O método `split` divide uma coleção em um número fornecido de grupos:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -3233,7 +3233,7 @@ $groups->all();
 <a name="method-splitin"></a>
 #### `splitIn()` {.collection-method}
 
-O método `splitIn` divide uma coleção no número fornecido de grupos, preenchendo grupos não terminais completamente antes de alocar o restante ao grupo final:
+O método `splitIn` divide uma coleção em um número fornecido de grupos, preenchendo grupos não terminais completamente antes de alocar o restante ao grupo final:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
@@ -3256,7 +3256,7 @@ collect([1, 2, 3, 4, 5])->sum();
 // 15
 ```
 
-Se a coleção contém arrays ou objetos aninhados, você deve passar uma chave que será usada para determinar quais valores somar:
+Se a coleção contiver arrays ou objetos aninhados, você deve passar uma chave que será usada para determinar quais valores somar:
 
 ```php
 $collection = collect([
@@ -3367,7 +3367,7 @@ $subset->all();
 <a name="method-tap"></a>
 #### `tap()` {.collection-method}
 
-O método `tap` passa a coleção ao callback fornecido, permitindo que você "toque" na coleção em um ponto específico e faça algo com os itens sem afetar a própria coleção. A coleção é então retornada pelo método `tap`:
+O método `tap` passa a coleção ao callback fornecido, permitindo que você interaja com a coleção em um ponto específico e faça algo com os itens sem afetar a própria coleção. A coleção é então retornada pelo método `tap`:
 
 ```php
 collect([2, 4, 3, 1, 5])
@@ -3866,7 +3866,7 @@ Este método tem a mesma assinatura do método [where](#method-where); no entant
 <a name="method-wherebetween"></a>
 #### `whereBetween()` {.collection-method}
 
-O método `whereBetween` filtra a coleção determinando se um determinado valor de item está dentro de um intervalo fornecido:
+O método `whereBetween` filtra a coleção verificando se o valor de um item está dentro de um intervalo fornecido:
 
 ```php
 $collection = collect([
@@ -3893,7 +3893,7 @@ $filtered->all();
 <a name="method-wherein"></a>
 #### `whereIn()` {.collection-method}
 
-O método `whereIn` remove elementos da coleção que não têm um determinado valor de item contido dentro do array fornecido:
+O método `whereIn` remove elementos da coleção que não têm um determinado valor de item contido no array fornecido:
 
 ```php
 $collection = collect([
@@ -3947,7 +3947,7 @@ $filtered->all();
 <a name="method-wherenotbetween"></a>
 #### `whereNotBetween()` {.collection-method}
 
-O método `whereNotBetween` filtra a coleção determinando se um determinado valor de item está fora de um intervalo fornecido:
+O método `whereNotBetween` filtra a coleção verificando se o valor de um item está fora de um intervalo fornecido:
 
 ```php
 $collection = collect([
@@ -3973,7 +3973,7 @@ $filtered->all();
 <a name="method-wherenotin"></a>
 #### `whereNotIn()` {.collection-method}
 
-O método `whereNotIn` remove elementos da coleção que têm um determinado valor de item contido dentro do array fornecido:
+O método `whereNotIn` remove elementos da coleção que têm um determinado valor de item contido no array fornecido:
 
 ```php
 $collection = collect([
@@ -4162,7 +4162,7 @@ $users = User::all()->filter(function (User $user) {
 });
 ```
 
-No entanto, o método `cursor` do query builder retorna uma instância `LazyCollection`. Isso permite que você ainda execute apenas uma única consulta no banco de dados, mas também mantenha apenas um modelo Eloquent carregado na memória por vez. Neste exemplo, o callback `filter` não é executado até que realmente iteremos por cada usuário individualmente, permitindo uma redução drástica no uso de memória:
+No entanto, o método `cursor` do construtor de consultas retorna uma instância de `LazyCollection`. Isso permite que você continue executando apenas uma única consulta no banco de dados e mantenha apenas um modelo Eloquent carregado na memória por vez. Neste exemplo, o callback `filter` não é executado até que realmente iteremos por cada usuário individualmente, permitindo uma redução drástica no uso de memória:
 
 ```php
 use App\Models\User;
@@ -4357,7 +4357,7 @@ Quase todos os métodos disponíveis na classe `Collection` também estão dispo
 </div>
 
 > [!WARNING]
-> Métodos que mutam a coleção (como `shift`, `pop`, `prepend` etc.) **não** estão disponíveis na classe `LazyCollection`.
+> Métodos que modificam a coleção (como `shift`, `pop`, `prepend` etc.) **não** estão disponíveis na classe `LazyCollection`.
 
 <a name="lazy-collection-methods"></a>
 ### Métodos de Coleções Preguiçosas
@@ -4421,7 +4421,7 @@ $array = $lazyCollection->take(3)->all();
 <a name="method-throttle"></a>
 #### `throttle()` {.collection-method}
 
-O método `throttle` limitará a taxa da coleção preguiçosa de modo que cada valor seja retornado após o número especificado de segundos. Este método é especialmente útil em situações em que você pode estar interagindo com APIs externas que limitam a taxa de requisições recebidas:
+O método `throttle` aplicará limitação de taxa à coleção preguiçosa de modo que cada valor seja retornado após o número especificado de segundos. Este método é especialmente útil em situações em que você pode estar interagindo com APIs externas que limitam a taxa de requisições recebidas:
 
 ```php
 use App\Models\User;

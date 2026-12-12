@@ -117,7 +117,7 @@ Por padrão, as tarefas serão executadas em cada servidor em série. Em outras 
 @endsetup
 ```
 
-Se você precisar exigir outros arquivos PHP antes que sua tarefa seja executada, você pode usar a diretiva `@include` no topo do seu arquivo `Envoy.blade.php`:
+Se você precisar carregar outros arquivos PHP antes que sua tarefa seja executada, você pode usar a diretiva `@include` no topo do seu arquivo `Envoy.blade.php`:
 
 ```blade
 @include('vendor/autoload.php')
@@ -218,7 +218,7 @@ Após cada execução de tarefa, todos os hooks `@after` registrados no seu scri
 <a name="completion-error"></a>
 #### `@error`
 
-Após cada falha de tarefa (termina com um código de status maior que `0`), todos os hooks `@error` registrados no seu script do Envoy serão executados. Os hooks `@error` recebem o nome da tarefa que foi executada:
+Após cada falha de tarefa (encerrada com um código de status maior que `0`), todos os hooks `@error` registrados no seu script do Envoy serão executados. Os hooks `@error` recebem o nome da tarefa que foi executada:
 
 ```blade
 @error

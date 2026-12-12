@@ -10,7 +10,7 @@
     - [Estendendo o Tempo de Vida do Item](#extending-item-lifetime)
     - [Removendo Itens do Cache](#removing-items-from-the-cache)
     - [Memoização do Cache](#cache-memoization)
-    - [O Helper de Cache](#the-cache-helper)
+- [A Função Auxiliar de Cache](#the-cache-helper)
 - [Tags de Cache](#cache-tags)
     - [Armazenando Itens de Cache com Tags](#storing-tagged-cache-items)
     - [Acessando Itens de Cache com Tags](#accessing-tagged-cache-items)
@@ -36,7 +36,7 @@ Felizmente, o Laravel fornece uma API expressiva e unificada para vários backen
 <a name="configuration"></a>
 ## Configuração
 
-O arquivo de configuração de cache da sua aplicação está localizado em `config/cache.php`. Nesse arquivo, você pode especificar qual store de cache você gostaria que fosse usado por padrão em toda a sua aplicação. O Laravel suporta backends de cache populares como [Memcached](https://memcached.org), [Redis](https://redis.io), [DynamoDB](https://aws.amazon.com/dynamodb), bancos de dados relacionais e discos de filesystem prontos para uso. Além disso, um driver de cache baseado em arquivo está disponível, enquanto os drivers de cache `array` e `null` fornecem backends de cache convenientes para seus testes automatizados.
+O arquivo de configuração de cache da sua aplicação está localizado em `config/cache.php`. Nesse arquivo, você pode especificar qual store de cache você gostaria que fosse usado por padrão em toda a sua aplicação. O Laravel suporta, de fábrica, backends de cache populares como [Memcached](https://memcached.org), [Redis](https://redis.io), [DynamoDB](https://aws.amazon.com/dynamodb), bancos de dados relacionais e discos de filesystem. Além disso, um driver de cache baseado em arquivo está disponível, enquanto os drivers de cache `array` e `null` fornecem backends de cache convenientes para seus testes automatizados.
 
 O arquivo de configuração de cache também contém uma variedade de outras opções que você pode revisar. Por padrão, o Laravel está configurado para usar o driver de cache `database`, que armazena os objetos serializados em cache no banco de dados da sua aplicação.
 
@@ -116,7 +116,7 @@ Antes de usar o driver de cache [DynamoDB](https://aws.amazon.com/dynamodb), voc
 
 Essa tabela também deve ter uma chave de partição do tipo string com um nome que corresponda ao valor do item de configuração `stores.dynamodb.attributes.key` dentro do arquivo de configuração `cache` da sua aplicação. Por padrão, a chave de partição deve ser chamada `key`.
 
-Normalmente, o DynamoDB não remove itens expirados de uma tabela de forma proativa. Portanto, você deve [habilitar o Time to Live (TTL)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html) na tabela. Ao configurar as configurações de TTL da tabela, você deve definir o nome do atributo TTL como `expires_at`.
+Normalmente, o DynamoDB não remove itens expirados de uma tabela de forma proativa. Portanto, você deve [habilitar o Time to Live (TTL)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html) na tabela. Ao configurar as opções de TTL da tabela, você deve definir o nome do atributo TTL como `expires_at`.
 
 Em seguida, instale o AWS SDK para que sua aplicação Laravel possa se comunicar com o DynamoDB:
 
@@ -150,7 +150,7 @@ Para obter mais informações sobre como configurar o MongoDB, consulte a [docum
 <a name="obtaining-a-cache-instance"></a>
 ### Obtendo uma Instância de Cache
 
-Para obter uma instância de um store de cache, você pode usar a facade `Cache`, que é a que usaremos em toda esta documentação. A facade `Cache` fornece acesso conveniente e conciso às implementações subjacentes dos contratos de cache do Laravel:
+Para obter uma instância de um store de cache, você pode usar a facade `Cache`, que usaremos em toda esta documentação. A facade `Cache` fornece acesso conveniente e conciso às implementações subjacentes dos contratos de cache do Laravel:
 
 ```php
 <?php
@@ -264,7 +264,7 @@ $value = Cache::rememberForever('users', function () {
 <a name="swr"></a>
 #### Stale While Revalidate
 
-Ao usar o método `Cache::remember`, alguns usuários podem experimentar tempos de resposta lentos se o valor em cache tiver expirado. Para certos tipos de dados, pode ser útil permitir que dados parcialmente desatualizados sejam servidos enquanto o valor em cache é recalculado em segundo plano, evitando que alguns usuários experimentem tempos de resposta lentos enquanto os valores em cache são calculados. Isso é frequentemente chamado de padrão "stale-while-revalidate", e o método `Cache::flexible` fornece uma implementação desse padrão.
+Ao usar o método `Cache::remember`, alguns usuários podem ter tempos de resposta lentos se o valor em cache tiver expirado. Para certos tipos de dados, pode ser útil permitir que dados parcialmente desatualizados sejam servidos enquanto o valor em cache é recalculado em segundo plano, evitando que alguns usuários tenham tempos de resposta lentos enquanto os valores em cache são calculados. Isso é frequentemente chamado de padrão "stale-while-revalidate", e o método `Cache::flexible` fornece uma implementação desse padrão.
 
 O método flexible aceita um array que especifica por quanto tempo o valor em cache é considerado "fresh" e quando ele se torna "stale". O primeiro valor no array representa o número de segundos durante os quais o cache é considerado fresh, enquanto o segundo valor define por quanto tempo ele pode ser servido como dados desatualizados antes que o recálculo seja necessário.
 
@@ -353,7 +353,7 @@ Você pode remover itens do cache usando o método `forget`:
 Cache::forget('key');
 ```
 
-Você também pode remover itens fornecendo um número zero ou negativo de segundos de expiração:
+Você também pode remover itens fornecendo zero ou um número negativo de segundos de expiração:
 
 ```php
 Cache::put('key', 'value', 0);
@@ -409,7 +409,7 @@ $value = Cache::memo()->get('key');
 $value = Cache::memo()->get('key');
 ```
 
-Ao chamar métodos que modificam valores de cache (como `put`, `increment`, `remember`, etc.), o cache memoizado esquece automaticamente o valor memoizado e delega a chamada do método de alteração ao store de cache subjacente:
+Ao chamar métodos que modificam valores de cache (como `put`, `increment`, `remember`, etc.), o cache memoizado descarta automaticamente o valor memoizado e delega a chamada do método de alteração ao store de cache subjacente:
 
 ```php
 Cache::memo()->put('name', 'Taylor'); // Writes to underlying cache...
@@ -421,7 +421,7 @@ Cache::memo()->get('name');           // Hits underlying cache again...
 ```
 
 <a name="the-cache-helper"></a>
-### O Helper de Cache
+### A Função Auxiliar de Cache
 
 Além de usar a facade `Cache`, você também pode usar a função global `cache` para recuperar e armazenar dados por meio do cache. Quando a função `cache` é chamada com um único argumento do tipo string, ela retornará o valor da chave fornecida:
 
@@ -486,7 +486,7 @@ Você pode limpar todos os itens que receberam uma tag ou uma lista de tags. Por
 Cache::tags(['people', 'authors'])->flush();
 ```
 
-Em contraste, o código abaixo removeria apenas valores em cache marcados com `authors`, então `Anne` seria removida, mas não `John`:
+Em contrapartida, o código abaixo removeria apenas valores em cache marcados com `authors`, então `Anne` seria removida, mas não `John`:
 
 ```php
 Cache::tags('authors')->flush();
@@ -541,7 +541,7 @@ try {
 }
 ```
 
-O exemplo acima pode ser simplificado passando um closure para o método `block`. Quando um closure é passado para esse método, o Laravel tentará adquirir o lock pelo número especificado de segundos e liberará automaticamente o lock assim que o closure for executado:
+O exemplo acima pode ser simplificado passando um closure para o método `block`. Quando um closure é passado para esse método, o Laravel tentará adquirir o lock durante o número de segundos especificado e liberará automaticamente o lock assim que o closure for executado:
 
 ```php
 Cache::lock('foo', 10)->block(5, function () {
@@ -552,7 +552,7 @@ Cache::lock('foo', 10)->block(5, function () {
 <a name="managing-locks-across-processes"></a>
 ### Gerenciando Locks entre Processos
 
-Às vezes, você pode querer adquirir um lock em um processo e liberá-lo em outro processo. Por exemplo, você pode adquirir um lock durante uma requisição web e querer liberar o lock no final de um job enfileirado que é acionado por essa requisição. Nesse cenário, você deve passar o "owner token" do lock para o job enfileirado, para que o job possa reinstanciar o lock usando o token fornecido.
+Às vezes, você pode querer adquirir um lock em um processo e liberá-lo em outro processo. Por exemplo, você pode adquirir um lock durante uma requisição web e querer liberar o lock no final de um job enfileirado que é acionado por essa requisição. Nesse cenário, você deve passar o "owner token" do lock para o job enfileirado, para que o job possa recriar o lock usando o token fornecido.
 
 No exemplo abaixo, despacharemos um job enfileirado se um lock for adquirido com êxito. Além disso, passaremos o owner token do lock para o job enfileirado por meio do método `owner` do lock:
 
@@ -609,7 +609,7 @@ Cache::withoutOverlapping('foo', function () {
 });
 ```
 
-Por padrão, o lock é mantido até que o closure termine de executar, e o método aguarda até 10 segundos para adquirir o lock. Você pode personalizar esses valores usando argumentos adicionais:
+Por padrão, o lock é mantido até que o closure termine a execução, e o método aguarda até 10 segundos para adquirir o lock. Você pode personalizar esses valores usando argumentos adicionais:
 
 ```php
 Cache::withoutOverlapping('foo', function () {
@@ -670,7 +670,7 @@ Cache::store('redis')->funnel('foo')
 <a name="cache-failover"></a>
 ## Failover de Cache
 
-O driver de cache `failover` fornece funcionalidade de failover automático ao interagir com o cache. Se o store de cache primário do store `failover` falhar por qualquer motivo, o Laravel tentará automaticamente usar o próximo store configurado na lista. Isso é particularmente útil para garantir alta disponibilidade em ambientes de produção onde a confiabilidade do cache é crítica.
+O driver de cache `failover` oferece failover automático. Se o store de cache principal usado pelo store `failover` falhar por qualquer motivo, o Laravel tentará automaticamente usar o próximo store configurado na lista. Isso é particularmente útil para garantir alta disponibilidade em ambientes de produção, onde a confiabilidade do cache é fundamental.
 
 Para configurar um store de cache de failover, especifique o driver `failover` e forneça um array de nomes de stores a serem tentados em ordem. Por padrão, o Laravel inclui uma configuração de exemplo de failover no arquivo de configuração `config/cache.php` da sua aplicação:
 
@@ -773,7 +773,7 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-O primeiro argumento passado para o método `extend` é o nome do driver. Isso corresponderá à sua opção `driver` no arquivo de configuração `config/cache.php`. O segundo argumento é um closure que deve retornar uma instância de `Illuminate\Cache\Repository`. O closure receberá uma instância de `$app`, que é uma instância do [service container](/docs/{{version}}/container).
+O primeiro argumento passado para o método `extend` é o nome do driver. Isso corresponderá à sua opção `driver` no arquivo de configuração `config/cache.php`. O segundo argumento é um closure que deve retornar uma instância de `Illuminate\Cache\Repository`. O closure receberá como argumento uma instância de `$app`, que é uma instância do [service container](/docs/{{version}}/container).
 
 Depois que sua extensão for registrada, atualize a variável de ambiente `CACHE_STORE` ou a opção `default` dentro do arquivo de configuração `config/cache.php` da sua aplicação para o nome da sua extensão.
 

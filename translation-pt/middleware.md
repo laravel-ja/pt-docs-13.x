@@ -14,7 +14,7 @@
 <a name="introduction"></a>
 ## Introdução
 
-Middleware fornecem um mecanismo conveniente para inspecionar e filtrar requisições HTTP que entram na sua aplicação. Por exemplo, o Laravel inclui um middleware que verifica se o usuário da sua aplicação está autenticado. Se o usuário não estiver autenticado, o middleware o redirecionará para a tela de login da sua aplicação. No entanto, se o usuário estiver autenticado, o middleware permitirá que a requisição continue avançando na aplicação.
+Middlewares fornecem um mecanismo conveniente para inspecionar e filtrar requisições HTTP que entram na sua aplicação. Por exemplo, o Laravel inclui um middleware que verifica se o usuário da sua aplicação está autenticado. Se o usuário não estiver autenticado, o middleware o redirecionará para a tela de login da sua aplicação. No entanto, se o usuário estiver autenticado, o middleware permitirá que a requisição continue avançando na aplicação.
 
 Middlewares adicionais podem ser escritos para executar diversas tarefas além da autenticação. Por exemplo, um middleware de log pode registrar todas as requisições que chegam à sua aplicação. Vários middlewares estão incluídos no Laravel, incluindo middlewares para autenticação e proteção CSRF; no entanto, todos os middlewares definidos pelo usuário geralmente ficam localizados no diretório `app/Http/Middleware` da sua aplicação.
 
@@ -61,7 +61,7 @@ Como você pode ver, se o `token` fornecido não corresponder ao nosso token sec
 É melhor imaginar os middlewares como uma série de "camadas" pelas quais as requisições HTTP devem passar antes de chegar à sua aplicação. Cada camada pode examinar a requisição e até mesmo rejeitá-la completamente.
 
 > [!NOTE]
-> Todos os middlewares são resolvidos por meio do [service container](/docs/{{version}}/container), portanto você pode usar type-hinting para quaisquer dependências de que precise dentro do construtor de um middleware.
+> Todos os middlewares são resolvidos por meio do [service container](/docs/{{version}}/container), portanto você pode declarar o type-hint de quaisquer dependências de que precise dentro do construtor de um middleware.
 
 <a name="middleware-and-responses"></a>
 #### Middleware e Respostas
@@ -532,7 +532,7 @@ class TerminatingMiddleware
 }
 ```
 
-O método `terminate` deve receber ambos: a requisição e a resposta. Depois de definir um middleware terminável, você deve adicioná-lo à lista de rotas ou ao middleware global no arquivo `bootstrap/app.php` da sua aplicação.
+O método `terminate` deve receber tanto a requisição quanto a resposta. Depois de definir um middleware terminável, você deve adicioná-lo à lista de rotas ou ao middleware global no arquivo `bootstrap/app.php` da sua aplicação.
 
 Ao chamar o método `terminate` no seu middleware, o Laravel resolverá uma nova instância do middleware a partir do [service container](/docs/{{version}}/container). Se você quiser usar a mesma instância do middleware quando os métodos `handle` e `terminate` forem chamados, registre o middleware no container usando o método `singleton` do container. Normalmente, isso deve ser feito no método `register` do seu `AppServiceProvider`:
 

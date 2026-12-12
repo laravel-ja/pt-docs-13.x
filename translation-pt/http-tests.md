@@ -185,7 +185,7 @@ class ExampleTest extends TestCase
 <a name="session-and-authentication"></a>
 ### Sessão / Autenticação
 
-O Laravel fornece vários helpers para interagir com a sessão durante os testes HTTP. Primeiro, você pode definir os dados da sessão como um array informado usando o método `withSession`. Isso é útil para carregar a sessão com dados antes de emitir uma requisição para a sua aplicação:
+O Laravel fornece várias funções auxiliares para interagir com a sessão durante os testes HTTP. Primeiro, você pode definir os dados da sessão como um array fornecido usando o método `withSession`. Isso é útil para carregar a sessão com dados antes de emitir uma requisição para a sua aplicação:
 
 ```php tab=Pest
 <?php
@@ -308,7 +308,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-Alternativamente, você pode usar os métodos `dd`, `ddHeaders`, `ddBody`, `ddJson` e `ddSession` para despejar informações sobre a resposta e então interromper a execução:
+Alternativamente, você pode usar os métodos `dd`, `ddHeaders`, `ddBody`, `ddJson` e `ddSession` para exibir informações sobre a resposta e então interromper a execução:
 
 ```php tab=Pest
 <?php
@@ -352,7 +352,7 @@ class ExampleTest extends TestCase
 <a name="exception-handling"></a>
 ### Tratamento de Exceções
 
-Às vezes, você pode precisar testar que a sua aplicação está lançando uma exceção específica. Para isso, você pode "simular" o manipulador de exceções por meio da facade `Exceptions`. Depois que o manipulador de exceções for simulado, você pode utilizar os métodos `assertReported` e `assertNotReported` para fazer asserções sobre as exceções lançadas durante a requisição:
+Às vezes, você pode precisar testar se a sua aplicação lança uma exceção específica. Para isso, você pode "simular" o manipulador de exceções por meio da facade `Exceptions`. Depois que o manipulador de exceções for simulado, você pode utilizar os métodos `assertReported` e `assertNotReported` para fazer asserções sobre as exceções lançadas durante a requisição:
 
 ```php tab=Pest
 <?php
@@ -453,7 +453,7 @@ $this->assertDoesntThrow(fn () => (new ProcessOrder)->execute());
 <a name="testing-json-apis"></a>
 ## Testando APIs JSON
 
-O Laravel também fornece vários helpers para testar APIs JSON e suas respostas. Por exemplo, os métodos `json`, `getJson`, `postJson`, `putJson`, `patchJson`, `deleteJson` e `optionsJson` podem ser usados para emitir requisições JSON com vários verbos HTTP. Você também pode passar facilmente dados e cabeçalhos para esses métodos. Para começar, vamos escrever um teste para fazer uma requisição `POST` para `/api/user` e afirmar que os dados JSON esperados foram retornados:
+O Laravel também fornece várias funções auxiliares para testar APIs JSON e suas respostas. Por exemplo, os métodos `json`, `getJson`, `postJson`, `putJson`, `patchJson`, `deleteJson` e `optionsJson` podem ser usados para emitir requisições JSON com vários verbos HTTP. Você também pode passar facilmente dados e cabeçalhos para esses métodos. Para começar, vamos escrever um teste para fazer uma requisição `POST` para `/api/user` e afirmar que os dados JSON esperados foram retornados:
 
 ```php tab=Pest
 <?php
@@ -494,7 +494,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-Além disso, os dados da resposta JSON podem ser acessados como variáveis de array na resposta, tornando conveniente inspecionar os valores individuais retornados dentro de uma resposta JSON:
+Além disso, os dados da resposta JSON podem ser acessados como variáveis de array na resposta, o que torna conveniente inspecionar os valores individuais retornados dentro de uma resposta JSON:
 
 ```php tab=Pest
 expect($response['created'])->toBeTrue();
@@ -663,9 +663,9 @@ public function test_fluent_json(): void
 
 #### Compreendendo o Método `etc`
 
-No exemplo acima, você pode ter notado que invocamos o método `etc` no final da nossa cadeia de asserções. Esse método informa ao Laravel que pode haver outros atributos presentes no objeto JSON. Se o método `etc` não for usado, o teste falhará se outros atributos sobre os quais você não fez asserções existirem no objeto JSON.
+No exemplo acima, você pode ter notado que invocamos o método `etc` no final da nossa cadeia de asserções. Esse método informa ao Laravel que pode haver outros atributos presentes no objeto JSON. Se o método `etc` não for usado, o teste falhará caso existam no objeto JSON outros atributos sobre os quais você não fez asserções.
 
-A intenção por trás desse comportamento é proteger você de expor involuntariamente informações confidenciais nas suas respostas JSON, forçando você a fazer explicitamente uma asserção sobre o atributo ou a permitir explicitamente atributos adicionais por meio do método `etc`.
+A intenção por trás desse comportamento é proteger você contra a exposição involuntária de informações confidenciais nas suas respostas JSON, forçando você a fazer explicitamente uma asserção sobre o atributo ou a permitir explicitamente atributos adicionais por meio do método `etc`.
 
 No entanto, você deve estar ciente de que não incluir o método `etc` na sua cadeia de asserções não garante que atributos adicionais não estejam sendo adicionados a arrays aninhados dentro do seu objeto JSON. O método `etc` apenas garante que nenhum atributo adicional exista no nível de aninhamento em que o método `etc` é invocado.
 
@@ -690,7 +690,7 @@ $response->assertJson(fn (AssertableJson $json) =>
 );
 ```
 
-Você pode usar o método `hasAny` para determinar se pelo menos um de uma lista de atributos informada está presente:
+Você pode usar o método `hasAny` para determinar se pelo menos um atributo de uma determinada lista está presente:
 
 ```php
 $response->assertJson(fn (AssertableJson $json) =>
@@ -743,7 +743,7 @@ $response
 ```
 
 <a name="scoping-json-collection-assertions"></a>
-#### Delimitando Asserções de Coleções JSON
+#### Aplicando Escopo a Asserções de Coleções JSON
 
 Às vezes, as rotas da sua aplicação retornarão coleções JSON atribuídas a chaves nomeadas:
 
@@ -756,7 +756,7 @@ Route::get('/users', function () {
 });
 ```
 
-Ao testar essas rotas, você pode usar o método `has` para fazer asserções sobre o número de itens na coleção. Além disso, você pode usar o método `has` para delimitar uma cadeia de asserções:
+Ao testar essas rotas, você pode usar o método `has` para fazer asserções sobre o número de itens na coleção. Além disso, você pode usar o método `has` para aplicar escopo a uma cadeia de asserções:
 
 ```php
 $response
@@ -901,7 +901,7 @@ UploadedFile::fake()->create(
 <a name="testing-views"></a>
 ## Testando Views
 
-O Laravel também permite renderizar uma view sem fazer uma requisição HTTP simulada para a aplicação. Para isso, você pode chamar o método `view` dentro do seu teste. O método `view` aceita o nome da view e um array opcional de dados. O método retorna uma instância de `Illuminate\Testing\TestView`, que oferece vários métodos para fazer asserções convenientes sobre o conteúdo da view:
+O Laravel também permite renderizar uma view sem fazer uma requisição HTTP simulada para a aplicação. Para isso, você pode chamar o método `view` dentro do seu teste. O método `view` aceita o nome da view e um array opcional de dados. O método retorna uma instância de `Illuminate\Testing\TestView`, que oferece vários métodos para fazer asserções sobre o conteúdo da view de forma conveniente:
 
 ```php tab=Pest
 <?php
@@ -1134,7 +1134,7 @@ A classe `Illuminate\Testing\TestResponse` do Laravel fornece uma variedade de m
 <a name="assert-accepted"></a>
 #### assertAccepted
 
-Afirme que a resposta tem um código de status HTTP accepted (202):
+Afirme que a resposta tem um código de status HTTP 202 (Accepted):
 
 ```php
 $response->assertAccepted();
@@ -1272,7 +1272,7 @@ Afirme que a resposta contém uma correspondência exata da estrutura JSON infor
 $response->assertExactJsonStructure(array $data);
 ```
 
-Este método é uma variante mais rigorosa de [assertJsonStructure](#assert-json-structure). Em contraste com `assertJsonStructure`, este método falhará se a resposta contiver qualquer chave que não esteja explicitamente incluída na estrutura JSON esperada.
+Este método é uma variante mais rigorosa de [assertJsonStructure](#assert-json-structure). Diferentemente de `assertJsonStructure`, este método falhará se a resposta contiver qualquer chave que não esteja explicitamente incluída na estrutura JSON esperada.
 
 <a name="assert-failed-dependency"></a>
 #### assertFailedDependency
@@ -1322,7 +1322,7 @@ $response->assertHeader($headerName, $value = null);
 <a name="assert-header-contains"></a>
 #### assertHeaderContains
 
-Afirme que o cabeçalho informado contém um valor de substring informado:
+Afirme que o cabeçalho informado contém um determinado valor de substring:
 
 ```php
 $response->assertHeaderContains($headerName, $value);
@@ -1650,7 +1650,7 @@ $response->assertNoContent($status = 204);
 <a name="assert-streamed"></a>
 #### assertStreamed
 
-Afirme que a resposta foi uma resposta em streaming:
+Afirme que a resposta foi enviada em streaming:
 
     $response->assertStreamed();
 
@@ -1785,7 +1785,7 @@ $response->assertSee($value, $escape = true);
 <a name="assert-see-html"></a>
 #### assertSeeHtml
 
-Afirme que a string HTML informada ou um array de strings HTML informadas estão contidos na resposta. Essa asserção é um alias de `assertSee` com seu argumento de escape definido como `false`:
+Afirme que a string HTML informada ou um array de strings HTML estão contidos na resposta. Essa asserção é um alias de `assertSee` com seu argumento de escape definido como `false`:
 
 ```php
 $response->assertSeeHtml($value);
@@ -1830,7 +1830,7 @@ $response->assertSeeTextInOrder(array $values, $escape = true);
 <a name="assert-server-error"></a>
 #### assertServerError
 
-Afirme que a resposta tem um código de status HTTP de erro do servidor (>= 500 , < 600):
+Afirme que a resposta tem um código de status HTTP de erro do servidor (>= 500, < 600):
 
 ```php
 $response->assertServerError();
@@ -1987,7 +1987,7 @@ $response->assertStatus($code);
 <a name="assert-successful"></a>
 #### assertSuccessful
 
-Afirme que a resposta tem um código de status HTTP bem-sucedido (>= 200 e < 300):
+Afirme que a resposta tem um código de status HTTP de sucesso (>= 200 e < 300):
 
 ```php
 $response->assertSuccessful();
@@ -2083,7 +2083,7 @@ $response->assertViewHas('user', function (User $user) {
 });
 ```
 
-Além disso, os dados da view podem ser acessados como variáveis de array na resposta, permitindo que você os inspecione convenientemente:
+Além disso, os dados da view podem ser acessados como variáveis de array na resposta, permitindo que você os inspecione com facilidade:
 
 ```php tab=Pest
 expect($response['name'])->toBe('Taylor');
@@ -2096,7 +2096,7 @@ $this->assertEquals('Taylor', $response['name']);
 <a name="assert-view-has-all"></a>
 #### assertViewHasAll
 
-Afirme que a view da resposta tem uma lista informada de dados:
+Afirme que a view da resposta tem uma determinada lista de dados:
 
 ```php
 $response->assertViewHasAll(array $data);

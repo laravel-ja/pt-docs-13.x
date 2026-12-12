@@ -49,7 +49,7 @@ Para facilitar isso, o Laravel utiliza a biblioteca PHP [DotEnv](https://github.
 
 O arquivo `.env` padrão do Laravel contém alguns valores de configuração comuns que podem diferir dependendo de a sua aplicação estar sendo executada localmente ou em um servidor web de produção. Esses valores são então lidos pelos arquivos de configuração dentro do diretório `config` usando a função `env` do Laravel.
 
-Se você estiver desenvolvendo com uma equipe, talvez queira continuar incluindo e atualizando o arquivo `.env.example` junto com a sua aplicação. Ao colocar valores fictícios no arquivo de configuração de exemplo, outros desenvolvedores da sua equipe conseguem ver claramente quais variáveis de ambiente são necessárias para executar a sua aplicação.
+Se você estiver desenvolvendo com uma equipe, talvez queira continuar incluindo e atualizando o arquivo `.env.example` junto com a sua aplicação. Ao colocar valores provisórios no arquivo de configuração de exemplo, outros desenvolvedores da sua equipe conseguem ver claramente quais variáveis de ambiente são necessárias para executar a sua aplicação.
 
 > [!NOTE]
 > Qualquer variável no seu arquivo `.env` pode ser substituída por variáveis de ambiente externas, como variáveis de ambiente em nível de servidor ou em nível de sistema.
@@ -57,7 +57,7 @@ Se você estiver desenvolvendo com uma equipe, talvez queira continuar incluindo
 <a name="environment-file-security"></a>
 #### Segurança do Arquivo de Ambiente
 
-Seu arquivo `.env` não deve ser confirmado no controle de versão da sua aplicação, já que cada desenvolvedor / servidor que usa a sua aplicação pode precisar de uma configuração de ambiente diferente. Além disso, isso seria um risco de segurança caso um invasor consiga acesso ao seu repositório de controle de versão, pois quaisquer credenciais sensíveis seriam expostas.
+Seu arquivo `.env` não deve ser enviado ao controle de versão da sua aplicação, já que cada desenvolvedor / servidor que usa a sua aplicação pode precisar de uma configuração de ambiente diferente. Além disso, isso seria um risco de segurança caso um invasor obtenha acesso ao seu repositório de controle de versão, pois quaisquer credenciais sensíveis seriam expostas.
 
 No entanto, é possível criptografar o seu arquivo de ambiente usando a [criptografia de ambiente](#encrypting-environment-files) integrada do Laravel. Arquivos de ambiente criptografados podem ser colocados com segurança no controle de versão.
 
@@ -106,7 +106,7 @@ O segundo valor passado para a função `env` é o "valor padrão". Esse valor s
 <a name="determining-the-current-environment"></a>
 ### Determinando o Ambiente Atual
 
-O ambiente atual da aplicação é determinado por meio da variável `APP_ENV` do seu arquivo `.env`. Você pode acessar esse valor por meio do método `environment` na facade `App` [facade](/docs/{{version}}/facades):
+O ambiente atual da aplicação é determinado por meio da variável `APP_ENV` do seu arquivo `.env`. Você pode acessar esse valor por meio do método `environment` na [facade](/docs/{{version}}/facades) `App`:
 
 ```php
 use Illuminate\Support\Facades\App;
@@ -239,7 +239,7 @@ php artisan env:decrypt --force
 <a name="accessing-configuration-values"></a>
 ## Acessando Valores de Configuração
 
-Você pode acessar facilmente os seus valores de configuração usando a facade `Config` ou a função global `config` de qualquer lugar da sua aplicação. Os valores de configuração podem ser acessados usando a sintaxe de "ponto", que inclui o nome do arquivo e a opção que você deseja acessar. Um valor padrão também pode ser especificado e será retornado se a opção de configuração não existir:
+Você pode acessar facilmente os seus valores de configuração usando a facade `Config` ou a função global `config` de qualquer lugar da sua aplicação. Os valores de configuração podem ser acessados usando a sintaxe de ponto, que inclui o nome do arquivo e a opção que você deseja acessar. Um valor padrão também pode ser especificado e será retornado se a opção de configuração não existir:
 
 ```php
 use Illuminate\Support\Facades\Config;
@@ -274,7 +274,7 @@ Config::collection('config-key');
 <a name="configuration-caching"></a>
 ## Cache de Configuração
 
-Para dar um impulso de velocidade à sua aplicação, você deve armazenar em cache todos os seus arquivos de configuração em um único arquivo usando o comando Artisan `config:cache`. Isso combinará todas as opções de configuração da sua aplicação em um único arquivo que pode ser carregado rapidamente pelo framework.
+Para acelerar a sua aplicação, você deve armazenar em cache todos os seus arquivos de configuração em um único arquivo usando o comando Artisan `config:cache`. Isso combinará todas as opções de configuração da sua aplicação em um único arquivo que pode ser carregado rapidamente pelo framework.
 
 Normalmente, você deve executar o comando `php artisan config:cache` como parte do processo de implantação em produção. O comando não deve ser executado durante o desenvolvimento local, pois as opções de configuração precisarão ser alteradas frequentemente durante o desenvolvimento da sua aplicação.
 

@@ -18,14 +18,14 @@
 <a name="introduction"></a>
 ## Introdução
 
-Em outros frameworks, a paginação pode ser muito dolorosa. Esperamos que a abordagem do Laravel para paginação seja um sopro de ar fresco. O paginador do Laravel é integrado ao [query builder](/docs/{{version}}/queries) e ao [Eloquent ORM](/docs/{{version}}/eloquent) e oferece paginação de registros do banco de dados conveniente e fácil de usar, sem nenhuma configuração.
+Em outros frameworks, a paginação pode ser muito dolorosa. Esperamos que a abordagem do Laravel para paginação seja um sopro de ar fresco. O paginador do Laravel é integrado ao [construtor de consultas](/docs/{{version}}/queries) e ao [Eloquent ORM](/docs/{{version}}/eloquent) e oferece paginação de registros do banco de dados conveniente e fácil de usar, sem nenhuma configuração.
 
 Por padrão, o HTML gerado pelo paginador é compatível com o [framework Tailwind CSS](https://tailwindcss.com/); no entanto, o suporte à paginação do Bootstrap também está disponível.
 
 <a name="tailwind"></a>
 #### Tailwind
 
-Se você estiver usando as views de paginação padrão do Tailwind do Laravel com o Tailwind 4.x, o arquivo`resources/css/app.css` da sua aplicação já estará configurado corretamente com `@source` para as views de paginação do Laravel:
+Se você estiver usando as views de paginação padrão do Tailwind do Laravel com o Tailwind 4.x, o arquivo `resources/css/app.css` da sua aplicação já estará configurado corretamente com `@source` para as views de paginação do Laravel:
 
 ```css
 @import 'tailwindcss';
@@ -39,7 +39,7 @@ Se você estiver usando as views de paginação padrão do Tailwind do Laravel c
 <a name="paginating-query-builder-results"></a>
 ### Paginando Resultados do Query Builder
 
-Há várias maneiras de paginar itens. A mais simples é usar o método `paginate` no [query builder](/docs/{{version}}/queries) ou em uma [query do Eloquent](/docs/{{version}}/eloquent). O método `paginate` cuida automaticamente de definir o "limit" e o "offset" da query com base na página atual que o usuário está visualizando. Por padrão, a página atual é detectada pelo valor do argumento `page` da query string na requisição HTTP. Esse valor é detectado automaticamente pelo Laravel e também é inserido automaticamente nos links gerados pelo paginador.
+Há várias maneiras de paginar itens. A mais simples é usar o método `paginate` no [construtor de consultas](/docs/{{version}}/queries) ou em uma [query do Eloquent](/docs/{{version}}/eloquent). O método `paginate` cuida automaticamente de definir o "limit" e o "offset" da query com base na página atual que o usuário está visualizando. Por padrão, a página atual é detectada pelo valor do argumento `page` da query string na requisição HTTP. Esse valor é detectado automaticamente pelo Laravel e também é inserido automaticamente nos links gerados pelo paginador.
 
 Neste exemplo, o único argumento passado ao método `paginate` é o número de itens que você gostaria de exibir "por página". Neste caso, vamos especificar que gostaríamos de exibir `15` itens por página:
 
@@ -79,7 +79,7 @@ $users = DB::table('users')->simplePaginate(15);
 <a name="paginating-eloquent-results"></a>
 ### Paginando Resultados do Eloquent
 
-Você também pode paginar queries do [Eloquent](/docs/{{version}}/eloquent). Neste exemplo, vamos paginar o modelo `App\Models\User` e indicar que planejamos exibir 15 registros por página. Como você pode ver, a sintaxe é quase idêntica à de paginar resultados do query builder:
+Você também pode paginar consultas do [Eloquent](/docs/{{version}}/eloquent). Neste exemplo, vamos paginar o modelo `App\Models\User` e indicar que planejamos exibir 15 registros por página. Como você pode ver, a sintaxe é quase idêntica à de paginar resultados do construtor de consultas:
 
 ```php
 use App\Models\User;
@@ -121,15 +121,15 @@ $users = User::where('votes', '>', 100)->paginate(
 <a name="cursor-pagination"></a>
 ### Paginação por Cursor
 
-Enquanto `paginate` e `simplePaginate` criam queries usando a cláusula SQL "offset", a paginação por cursor funciona construindo cláusulas "where" que comparam os valores das colunas ordenadas contidas na query, proporcionando o desempenho de banco de dados mais eficiente disponível entre todos os métodos de paginação do Laravel. Esse método de paginação é especialmente adequado para grandes conjuntos de dados e interfaces de usuário com rolagem "infinita".
+Enquanto `paginate` e `simplePaginate` criam queries usando a cláusula SQL "offset", a paginação por cursor funciona construindo cláusulas "where" que comparam os valores das colunas ordenadas contidas na query, proporcionando o melhor desempenho de banco de dados entre todos os métodos de paginação do Laravel. Esse método de paginação é especialmente adequado para grandes conjuntos de dados e interfaces de usuário com rolagem "infinita".
 
-Diferentemente da paginação baseada em offset, que inclui um número de página na query string das URLs geradas pelo paginador, a paginação baseada em cursor coloca uma string "cursor" na query string. O cursor é uma string codificada que contém o local onde a próxima query paginada deve começar a paginar e a direção em que deve paginar:
+Diferentemente da paginação baseada em offset, que inclui um número de página na query string das URLs geradas pelo paginador, a paginação baseada em cursor coloca uma string "cursor" na query string. O cursor é uma string codificada que contém o local a partir do qual a próxima query paginada deve começar e a direção da paginação:
 
 ```text
 http://localhost/users?cursor=eyJpZCI6MTUsIl9wb2ludHNUb05leHRJdGVtcyI6dHJ1ZX0
 ```
 
-Você pode criar uma instância de paginador baseada em cursor por meio do método `cursorPaginate` oferecido pelo query builder. Esse método retorna uma instância de `Illuminate\Pagination\CursorPaginator`:
+Você pode criar uma instância de paginador baseada em cursor por meio do método `cursorPaginate` oferecido pelo construtor de consultas. Esse método retorna uma instância de `Illuminate\Pagination\CursorPaginator`:
 
 ```php
 $users = DB::table('users')->orderBy('id')->cursorPaginate(15);
@@ -143,7 +143,7 @@ Depois de recuperar uma instância do paginador por cursor, você pode [exibir o
 <a name="cursor-vs-offset-pagination"></a>
 #### Paginação por Cursor vs. Offset
 
-Para ilustrar as diferenças entre a paginação por offset e a paginação por cursor, vamos examinar algumas queries SQL de exemplo. Ambas as queries a seguir exibirão a "segunda página" de resultados de uma tabela `users` ordenada por `id`:
+Para ilustrar as diferenças entre a paginação por offset e a paginação por cursor, vamos examinar algumas consultas SQL de exemplo. Ambas as consultas a seguir exibirão a "segunda página" de resultados de uma tabela `users` ordenada por `id`:
 
 ```sql
 # Offset Pagination...
@@ -172,7 +172,7 @@ No entanto, a paginação por cursor tem as seguintes limitações:
 
 As classes `Paginator` e `CursorPaginator` não precisam saber o número total de itens no conjunto de resultados; no entanto, por causa disso, essas classes não possuem métodos para recuperar o índice da última página. O `LengthAwarePaginator` aceita quase os mesmos argumentos que o `Paginator`; no entanto, ele exige uma contagem do número total de itens no conjunto de resultados.
 
-Em outras palavras, o `Paginator` corresponde ao método `simplePaginate` do query builder, o `CursorPaginator` corresponde ao método `cursorPaginate` e o `LengthAwarePaginator` corresponde ao método `paginate`.
+Em outras palavras, o `Paginator` corresponde ao método `simplePaginate` do construtor de consultas, o `CursorPaginator` corresponde ao método `cursorPaginate` e o `LengthAwarePaginator` corresponde ao método `paginate`.
 
 > [!WARNING]
 > Ao criar manualmente uma instância de paginador, você deve "fatiar" manualmente o array de resultados que passa para o paginador. Se você não tiver certeza de como fazer isso, confira a função PHP [array_slice](https://secure.php.net/manual/en/function.array-slice.php).
@@ -267,7 +267,7 @@ Route::get('/users', function () {
 });
 ```
 
-O JSON do paginador incluirá informações meta como `total`, `current_page`, `last_page` e mais. Os registros de resultados estão disponíveis pela chave `data` no array JSON. Aqui está um exemplo do JSON criado ao retornar uma instância de paginador de uma rota:
+O JSON do paginador incluirá metadados como `total`, `current_page`, `last_page` e mais. Os registros de resultados estão disponíveis pela chave `data` no array JSON. Aqui está um exemplo do JSON criado ao retornar uma instância de paginador de uma rota:
 
 ```json
 {

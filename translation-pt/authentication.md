@@ -64,20 +64,20 @@ Além disso, você deve verificar se a sua tabela `users` (ou equivalente) cont�
 <a name="ecosystem-overview"></a>
 ### Visão Geral do Ecossistema
 
-O Laravel oferece vários pacotes relacionados à autenticação. Antes de continuar, revisaremos o ecossistema geral de autenticação no Laravel e discutiremos o propósito pretendido de cada pacote.
+O Laravel oferece vários pacotes relacionados à autenticação. Antes de continuar, revisaremos o ecossistema geral de autenticação no Laravel e discutiremos a finalidade de cada pacote.
 
 Primeiro, considere como a autenticação funciona. Ao usar um navegador web, um usuário fornece seu nome de usuário e senha por meio de um formulário de login. Se essas credenciais estiverem corretas, a aplicação armazenará informações sobre o usuário autenticado na [sessão](/docs/{{version}}/session) do usuário. Um cookie emitido para o navegador contém o ID da sessão para que requisições subsequentes à aplicação possam associar o usuário à sessão correta. Depois que o cookie de sessão é recebido, a aplicação recuperará os dados da sessão com base no ID da sessão, observará que as informações de autenticação foram armazenadas na sessão e considerará o usuário como "autenticado".
 
-Quando um serviço remoto precisa se autenticar para acessar uma API, cookies normalmente não são usados para autenticação porque não há um navegador web. Em vez disso, o serviço remoto envia um token de API para a API em cada requisição. A aplicação pode validar o token recebido em relação a uma tabela de tokens de API válidos e "autenticar" a requisição como sendo realizada pelo usuário associado àquele token de API.
+Quando um serviço remoto precisa se autenticar para acessar uma API, cookies normalmente não são usados para autenticação porque não há um navegador web. Em vez disso, o serviço remoto envia um token de API para a API em cada requisição. A aplicação pode validar o token recebido comparando-o com uma tabela de tokens de API válidos e "autenticar" a requisição como sendo realizada pelo usuário associado àquele token de API.
 
 <a name="laravels-built-in-browser-authentication-services"></a>
 #### Serviços de Autenticação de Navegador Integrados ao Laravel
 
-O Laravel inclui serviços integrados de autenticação e sessão, geralmente acessados por meio das facades `Auth` e `Session`. Esses recursos fornecem autenticação baseada em cookies para requisições iniciadas a partir de navegadores web. Eles fornecem métodos que permitem verificar as credenciais de um usuário e autenticar o usuário. Além disso, esses serviços armazenarão automaticamente os dados de autenticação adequados na sessão do usuário e emitirão o cookie de sessão do usuário. Uma discussão sobre como usar esses serviços está contida nesta documentação.
+O Laravel inclui serviços integrados de autenticação e sessão, geralmente acessados por meio das facades `Auth` e `Session`. Esses recursos fornecem autenticação baseada em cookies para requisições iniciadas a partir de navegadores web. Eles fornecem métodos que permitem verificar as credenciais de um usuário e autenticar o usuário. Além disso, esses serviços armazenarão automaticamente os dados de autenticação adequados na sessão do usuário e emitirão o cookie de sessão do usuário. Como usar esses serviços é abordado ao longo desta documentação.
 
 **Kits Iniciais de Aplicação**
 
-Como discutido nesta documentação, você pode interagir com esses serviços de autenticação manualmente para construir a camada de autenticação da sua própria aplicação. No entanto, para ajudar você a começar mais rapidamente, lançamos [kits iniciais gratuitos](/docs/{{version}}/starter-kits) que fornecem uma criação de estrutura robusta e moderna de toda a camada de autenticação.
+Como discutido nesta documentação, você pode interagir com esses serviços de autenticação manualmente para construir a camada de autenticação da sua própria aplicação. No entanto, para ajudar você a começar mais rapidamente, lançamos [kits iniciais gratuitos](/docs/{{version}}/starter-kits) que fornecem uma estrutura robusta e moderna para toda a camada de autenticação.
 
 <a name="laravels-api-authentication-services"></a>
 #### Serviços de Autenticação de API do Laravel
@@ -90,33 +90,33 @@ O Passport é um provider de autenticação OAuth2, oferecendo uma variedade de 
 
 **Sanctum**
 
-Em resposta à complexidade do OAuth2 e à confusão dos desenvolvedores, nos propusemos a construir um pacote de autenticação mais simples e direto que pudesse tratar tanto requisições web first-party de um navegador web quanto requisições de API via tokens. Esse objetivo foi alcançado com o lançamento do [Laravel Sanctum](/docs/{{version}}/sanctum), que deve ser considerado o pacote de autenticação preferido e recomendado para aplicações que oferecerão uma interface web first-party além de uma API, ou que serão impulsionadas por uma aplicação de página única (SPA) que existe separadamente da aplicação Laravel de backend, ou aplicações que oferecem um cliente móvel.
+Em resposta à complexidade do OAuth2 e à confusão dos desenvolvedores, nos propusemos a construir um pacote de autenticação mais simples e direto que pudesse tratar tanto requisições web first-party de um navegador web quanto requisições de API via tokens. Esse objetivo foi alcançado com o lançamento do [Laravel Sanctum](/docs/{{version}}/sanctum), que deve ser considerado o pacote de autenticação preferido e recomendado para aplicações que oferecerão uma interface web first-party além de uma API, ou que serão potencializadas por uma aplicação de página única (SPA) que existe separadamente da aplicação Laravel de backend, ou aplicações que oferecem um cliente móvel.
 
 O Laravel Sanctum é um pacote híbrido de autenticação web / API que pode gerenciar todo o processo de autenticação da sua aplicação. Isso é possível porque, quando aplicações baseadas no Sanctum recebem uma requisição, o Sanctum determinará primeiro se a requisição inclui um cookie de sessão que faz referência a uma sessão autenticada. O Sanctum realiza isso chamando os serviços integrados de autenticação do Laravel que discutimos anteriormente. Se a requisição não estiver sendo autenticada por meio de um cookie de sessão, o Sanctum inspecionará a requisição em busca de um token de API. Se um token de API estiver presente, o Sanctum autenticará a requisição usando esse token. Para saber mais sobre esse processo, consulte a documentação ["como funciona"](/docs/{{version}}/sanctum#how-it-works) do Sanctum.
 
 <a name="summary-choosing-your-stack"></a>
 #### Resumo e Escolha do Seu Stack
 
-Em resumo, se a sua aplicação será acessada usando um navegador e você está construindo uma aplicação Laravel monolítica, a sua aplicação usará os serviços integrados de autenticação do Laravel.
+Em resumo, se a sua aplicação for acessada usando um navegador e você estiver construindo uma aplicação Laravel monolítica, a sua aplicação usará os serviços integrados de autenticação do Laravel.
 
-Em seguida, se a sua aplicação oferece uma API que será consumida por terceiros, você escolherá entre [Passport](/docs/{{version}}/passport) ou [Sanctum](/docs/{{version}}/sanctum) para fornecer autenticação por token de API para a sua aplicação. Em geral, o Sanctum deve ser preferido quando possível, pois é uma solução simples e completa para autenticação de API, autenticação de SPA e autenticação móvel, incluindo suporte a "scopes" ou "abilities".
+Em seguida, se a sua aplicação oferece uma API que será consumida por terceiros, você escolherá entre [Passport](/docs/{{version}}/passport) ou [Sanctum](/docs/{{version}}/sanctum) para fornecer autenticação por token de API para a sua aplicação. Em geral, o Sanctum deve ser preferido quando possível, pois é uma solução simples e completa para autenticação de API, autenticação de SPA e autenticação móvel, incluindo suporte a "scopes" ou "habilidades".
 
-Se você está construindo uma aplicação de página única (SPA) que será impulsionada por um backend Laravel, você deve usar o [Laravel Sanctum](/docs/{{version}}/sanctum). Ao usar o Sanctum, você precisará [implementar manualmente suas próprias rotas de autenticação de backend](#authenticating-users) ou utilizar o [Laravel Fortify](/docs/{{version}}/fortify) como um serviço de backend de autenticação headless que fornece rotas e controladores para recursos como registro, redefinição de senha, verificação de e-mail e muito mais.
+Se você está construindo uma aplicação de página única (SPA) que será potencializada por um backend Laravel, você deve usar o [Laravel Sanctum](/docs/{{version}}/sanctum). Ao usar o Sanctum, você precisará [implementar manualmente suas próprias rotas de autenticação de backend](#authenticating-users) ou utilizar o [Laravel Fortify](/docs/{{version}}/fortify) como um serviço de backend de autenticação headless que fornece rotas e controladores para recursos como registro, redefinição de senha, verificação de e-mail e muito mais.
 
 O Passport pode ser escolhido quando a sua aplicação realmente precisa de todos os recursos fornecidos pela especificação OAuth2. Além disso, se você está construindo um [servidor MCP](/docs/{{version}}/mcp) que será acessado por clientes de IA, você deve usar o Passport, pois os clientes MCP normalmente esperam [autenticar usando OAuth](/docs/{{version}}/mcp#oauth).
 
-E, se você gostaria de começar rapidamente, temos o prazer de recomendar [nossos kits iniciais de aplicação](/docs/{{version}}/starter-kits) como uma maneira rápida de iniciar uma nova aplicação Laravel que já usa nosso stack de autenticação preferido, composto pelos serviços integrados de autenticação do Laravel.
+E, se quiser começar rapidamente, temos o prazer de recomendar [nossos kits iniciais de aplicação](/docs/{{version}}/starter-kits) como uma maneira rápida de iniciar uma nova aplicação Laravel que já usa nosso stack de autenticação preferido, composto pelos serviços integrados de autenticação do Laravel.
 
 <a name="authentication-quickstart"></a>
 ## Início Rápido da Autenticação
 
 > [!NOTE]
-> Esta parte da documentação discute a autenticação de usuários por meio dos [kits iniciais de aplicação Laravel](/docs/{{version}}/starter-kits), que incluem a criação da estrutura da interface para ajudar você a começar rapidamente. Se você gostaria de se integrar diretamente aos sistemas de autenticação do Laravel, consulte a documentação sobre [autenticar usuários manualmente](#authenticating-users).
+> Esta parte da documentação discute a autenticação de usuários por meio dos [kits iniciais de aplicação Laravel](/docs/{{version}}/starter-kits), que incluem a estrutura de interface para ajudar você a começar rapidamente. Se você gostaria de se integrar diretamente aos sistemas de autenticação do Laravel, consulte a documentação sobre [autenticar usuários manualmente](#authenticating-users).
 
 <a name="install-a-starter-kit"></a>
 ### Instalar um Kit Inicial
 
-Primeiro, você deve [instalar um kit inicial de aplicação Laravel](/docs/{{version}}/starter-kits). Nossos kits iniciais oferecem pontos de partida lindamente projetados para incorporar a autenticação à sua aplicação Laravel nova.
+Primeiro, você deve [instalar um kit inicial de aplicação Laravel](/docs/{{version}}/starter-kits). Nossos kits iniciais oferecem pontos de partida projetados com esmero para incorporar a autenticação à sua aplicação Laravel nova.
 
 <a name="retrieving-the-authenticated-user"></a>
 ### Recuperando o Usuário Autenticado
@@ -178,7 +178,7 @@ if (Auth::check()) {
 <a name="protecting-routes"></a>
 ### Protegendo Rotas
 
-[Middleware de rota](/docs/{{version}}/middleware) pode ser usado para permitir apenas que usuários autenticados acessem uma determinada rota. O Laravel vem com um middleware `auth`, que é um [alias de middleware](/docs/{{version}}/middleware#middleware-aliases) para a classe `Illuminate\Auth\Middleware\Authenticate`. Como esse middleware já é alias internamente pelo Laravel, tudo o que você precisa fazer é anexar o middleware a uma definição de rota:
+[Middleware de rota](/docs/{{version}}/middleware) pode ser usado para permitir apenas que usuários autenticados acessem uma determinada rota. O Laravel vem com um middleware `auth`, que é um [alias de middleware](/docs/{{version}}/middleware#middleware-aliases) para a classe `Illuminate\Auth\Middleware\Authenticate`. Como esse middleware já é registrado como alias internamente pelo Laravel, tudo o que você precisa fazer é anexar o middleware a uma definição de rota:
 
 ```php
 Route::get('/flights', function () {
@@ -232,10 +232,10 @@ Route::get('/flights', function () {
 <a name="login-throttling"></a>
 ### Limitação de Taxa de Login
 
-Se você estiver usando um dos nossos [kits iniciais de aplicação](/docs/{{version}}/starter-kits), a limitação de taxa será aplicada automaticamente às tentativas de login. Por padrão, o usuário não poderá fazer login por um minuto se falhar ao fornecer as credenciais corretas após várias tentativas. A limitação de taxa é exclusiva para o nome de usuário / endereço de e-mail do usuário e o endereço IP dele.
+Se você estiver usando um dos nossos [kits iniciais de aplicação](/docs/{{version}}/starter-kits), a limitação de taxa será aplicada automaticamente às tentativas de login. Por padrão, o usuário não poderá fazer login por um minuto se falhar ao fornecer as credenciais corretas após várias tentativas. A limitação de taxa é específica do nome de usuário / endereço de e-mail e do endereço IP do usuário.
 
 > [!NOTE]
-> Se você gostaria de aplicar limitação de taxa a outras rotas na sua aplicação, consulte a [documentação de limitação de taxa](/docs/{{version}}/routing#rate-limiting).
+> Se quiser aplicar limitação de taxa a outras rotas na sua aplicação, consulte a [documentação de limitação de taxa](/docs/{{version}}/routing#rate-limiting).
 
 <a name="authenticating-users"></a>
 ## Autenticando Usuários Manualmente
@@ -443,7 +443,7 @@ RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 <a name="stateless-http-basic-authentication"></a>
 ### Autenticação HTTP Basic Sem Estado
 
-Você também pode usar a Autenticação HTTP Basic sem definir um cookie de identificador de usuário na sessão. Isso é principalmente útil se você optar por usar a Autenticação HTTP para autenticar requisições à API da sua aplicação. Para isso, [defina um middleware](/docs/{{version}}/middleware) que chama o método `onceBasic`. Se nenhum response for retornado pelo método `onceBasic`, a requisição pode ser repassada à aplicação:
+Você também pode usar a Autenticação HTTP Basic sem definir um cookie de identificador de usuário na sessão. Isso é principalmente útil se você optar por usar a Autenticação HTTP para autenticar requisições à API da sua aplicação. Para isso, [defina um middleware](/docs/{{version}}/middleware) que chama o método `onceBasic`. Se nenhuma resposta for retornada pelo método `onceBasic`, a requisição pode ser repassada à aplicação:
 
 ```php
 <?php
@@ -520,7 +520,7 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
 });
 ```
 
-Em seguida, você pode usar o método `logoutOtherDevices` fornecido pela facade `Auth`. Esse método exige que o usuário confirme sua senha atual, que a sua aplicação deve aceitar por meio de um formulário de entrada:
+Em seguida, você pode usar o método `logoutOtherDevices` fornecido pela facade `Auth`. Esse método exige que o usuário confirme sua senha atual, que a sua aplicação deve aceitar por meio de um formulário:
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -536,12 +536,12 @@ Quando o método `logoutOtherDevices` é invocado, as outras sessões do usuári
 Ao construir a sua aplicação, você pode ocasionalmente ter ações que devem exigir que o usuário confirme sua senha antes que a ação seja executada ou antes que o usuário seja redirecionado para uma área sensível da aplicação. O Laravel inclui middleware integrado para tornar esse processo muito fácil. Implementar esse recurso exigirá que você defina duas rotas: uma rota para exibir uma view que solicita que o usuário confirme sua senha e outra rota para confirmar que a senha é válida e redirecionar o usuário para seu destino pretendido.
 
 > [!NOTE]
-> A documentação seguinte discute como se integrar diretamente aos recursos de confirmação de senha do Laravel; no entanto, se você gostaria de começar mais rapidamente, os [kits iniciais de aplicação Laravel](/docs/{{version}}/starter-kits) incluem suporte para esse recurso!
+> A documentação seguinte discute como se integrar diretamente aos recursos de confirmação de senha do Laravel; no entanto, se quiser começar mais rapidamente, os [kits iniciais de aplicação Laravel](/docs/{{version}}/starter-kits) incluem suporte para esse recurso!
 
 <a name="password-confirmation-configuration"></a>
 ### Configuração
 
-Depois de confirmar sua senha, um usuário não será solicitado a confirmá-la novamente por três horas. No entanto, você pode configurar o tempo antes que o usuário seja solicitado novamente pela sua senha alterando o valor da configuração `password_timeout` dentro do arquivo de configuração `config/auth.php` da sua aplicação.
+Depois de confirmar sua senha, um usuário não será solicitado a confirmá-la novamente por três horas. No entanto, você pode configurar o tempo até a senha do usuário ser solicitada novamente alterando o valor da configuração `password_timeout` dentro do arquivo de configuração `config/auth.php` da sua aplicação.
 
 <a name="password-confirmation-routing"></a>
 ### Roteamento
@@ -586,7 +586,7 @@ Antes de continuar, vamos examinar essa rota mais detalhadamente. Primeiro, dete
 <a name="password-confirmation-protecting-routes"></a>
 ### Protegendo Rotas
 
-Você deve garantir que qualquer rota que execute uma ação que exige confirmação recente de senha seja atribuída ao middleware `password.confirm`. Esse middleware está incluído na instalação padrão do Laravel e armazenará automaticamente o destino pretendido do usuário na sessão para que o usuário possa ser redirecionado para esse local depois de confirmar sua senha. Depois de armazenar o destino pretendido do usuário na sessão, o middleware redirecionará o usuário para a [rota nomeada](/docs/{{version}}/routing#named-routes) `password.confirm`:
+Você deve garantir que qualquer rota que execute uma ação que exige confirmação recente de senha receba o middleware `password.confirm`. Esse middleware está incluído na instalação padrão do Laravel e armazenará automaticamente o destino pretendido do usuário na sessão para que o usuário possa ser redirecionado para esse local depois de confirmar sua senha. Depois de armazenar o destino pretendido do usuário na sessão, o middleware redirecionará o usuário para a [rota nomeada](/docs/{{version}}/routing#named-routes) `password.confirm`:
 
 ```php
 Route::get('/settings', function () {
@@ -803,7 +803,7 @@ Essa interface permite que o sistema de autenticação trabalhe com qualquer cla
 
 O algoritmo padrão de hashing de senha do Laravel é o bcrypt. O "fator de trabalho" para hashes bcrypt pode ser ajustado por meio do arquivo de configuração `config/hashing.php` da sua aplicação ou da variável de ambiente `BCRYPT_ROUNDS`.
 
-Normalmente, o fator de trabalho do bcrypt deve ser aumentado ao longo do tempo conforme a capacidade de processamento da CPU / GPU aumenta. Se você aumentar o fator de trabalho do bcrypt para a sua aplicação, o Laravel gerará novamente os hashes das senhas dos usuários de forma graciosa e automática conforme os usuários se autenticam na sua aplicação por meio dos kits iniciais do Laravel ou quando você [autentica usuários manualmente](#authenticating-users) por meio do método `attempt`.
+Normalmente, o fator de trabalho do bcrypt deve ser aumentado ao longo do tempo conforme a capacidade de processamento da CPU / GPU aumenta. Se você aumentar o fator de trabalho do bcrypt para a sua aplicação, o Laravel gerará novamente os hashes das senhas dos usuários de forma transparente e automática conforme os usuários se autenticam na sua aplicação por meio dos kits iniciais do Laravel ou quando você [autentica usuários manualmente](#authenticating-users) por meio do método `attempt`.
 
 Normalmente, o rehash automático de senha não deve interromper a sua aplicação; no entanto, você pode desativar esse comportamento publicando o arquivo de configuração `hashing`:
 
@@ -824,7 +824,7 @@ O Laravel despacha uma variedade de [eventos](/docs/{{version}}/events) durante 
 
 <div class="overflow-auto">
 
-| Event Name                                     |
+| Nome do Evento                                     |
 | ---------------------------------------------- |
 | `Illuminate\Auth\Events\Registered`            |
 | `Illuminate\Auth\Events\Attempting`            |

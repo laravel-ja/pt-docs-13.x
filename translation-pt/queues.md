@@ -78,7 +78,7 @@ As opções de configuração de fila do Laravel ficam armazenadas no arquivo de
 <a name="connections-vs-queues"></a>
 ### Conexões vs. Filas
 
-Antes de começar a usar as filas do Laravel, é importante entender a distinção entre "conexões" e "filas". No arquivo de configuração `config/queue.php`, existe um array de configuração `connections`. Essa opção define as conexões com serviços de fila de backend, como Amazon SQS, Beanstalk ou Redis. No entanto, uma determinada conexão de fila pode ter várias "filas", que podem ser entendidas como diferentes pilhas ou montes de jobs enfileirados.
+Antes de começar a usar as filas do Laravel, é importante entender a distinção entre "conexões" e "filas". No arquivo de configuração `config/queue.php`, existe um array de configuração `connections`. Essa opção define as conexões com serviços de fila de backend, como Amazon SQS, Beanstalk ou Redis. No entanto, uma determinada conexão de fila pode ter várias "filas", que podem ser entendidas como diferentes pilhas de jobs enfileirados.
 
 Observe que cada exemplo de configuração de conexão no arquivo de configuração `queue` contém um atributo `queue`. Essa é a fila padrão para a qual os jobs serão despachados quando enviados a uma determinada conexão. Em outras palavras, se você despachar um job sem definir explicitamente para qual fila ele deve ser despachado, o job será colocado na fila definida no atributo `queue` da configuração de conexão:
 
@@ -92,7 +92,7 @@ ProcessPodcast::dispatch();
 ProcessPodcast::dispatch()->onQueue('emails');
 ```
 
-Alguns aplicativos podem nunca precisar enviar jobs para várias filas, preferindo ter apenas uma fila simples. No entanto, enviar jobs para várias filas pode ser especialmente útil para aplicativos que desejam priorizar ou segmentar como os jobs são processados, já que o worker de fila do Laravel permite especificar quais filas ele deve processar por prioridade. Por exemplo, se você enviar jobs para uma fila `high`, poderá executar um worker que lhes dê maior prioridade de processamento:
+Algumas aplicações podem nunca precisar enviar jobs para várias filas, preferindo ter apenas uma fila simples. No entanto, enviar jobs para várias filas pode ser especialmente útil para aplicações que desejam priorizar ou segmentar como os jobs são processados, já que o worker de fila do Laravel permite especificar quais filas ele deve processar por prioridade. Por exemplo, se você enviar jobs para uma fila `high`, poderá executar um worker que lhes dê maior prioridade de processamento:
 
 ```shell
 php artisan queue:work --queue=high,default
@@ -162,7 +162,7 @@ Ajustar esse valor de acordo com a carga da sua fila pode ser mais eficiente do 
 <a name="sqs-overflow-storage"></a>
 #### Armazenamento de Overflow do SQS
 
-O Amazon SQS limita o tamanho máximo do payload de uma mensagem enfileirada. Se você precisar despachar jobs com payloads que possam exceder esse limite, poderá configurar o Laravel para armazenar payloads do SQS que excedam o tamanho em um store de cache e enviar um ponteiro pelo SQS. Para habilitar esse recurso, adicione um array `overflow` à configuração da sua conexão de fila SQS:
+O Amazon SQS limita o tamanho máximo do payload de uma mensagem enfileirada. Se você precisar despachar jobs com payloads que possam exceder esse limite, poderá configurar o Laravel para armazenar payloads do SQS que excedam esse limite em um store de cache e enviar um ponteiro pelo SQS. Para habilitar esse recurso, adicione um array `overflow` à configuração da sua conexão de fila SQS:
 
 ```php
 'sqs' => [
@@ -255,7 +255,7 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
-Neste exemplo, observe que pudemos passar um [model Eloquent](/docs/{{version}}/eloquent) diretamente para o construtor do job enfileirado. Por causa da trait `Queueable` usada pelo job, os models Eloquent e seus relacionamentos carregados serão graciosamente serializados e desserializados durante o processamento do job.
+Neste exemplo, observe que pudemos passar um [model Eloquent](/docs/{{version}}/eloquent) diretamente para o construtor do job enfileirado. Por causa da trait `Queueable` usada pelo job, os models Eloquent e seus relacionamentos carregados serão serializados e desserializados de forma transparente durante o processamento do job.
 
 Se seu job enfileirado aceitar um model Eloquent no construtor, apenas o identificador do model será serializado na fila. Quando o job for realmente tratado, o sistema de filas recuperará automaticamente a instância completa do model e seus relacionamentos carregados do banco de dados. Essa abordagem de serialização de models permite enviar payloads de job muito menores ao seu driver de fila.
 
@@ -405,12 +405,12 @@ class UpdateSearchIndex implements ShouldQueue, ShouldBeUnique
 No exemplo acima, o job `UpdateSearchIndex` é único por um ID de produto. Portanto, qualquer novo despacho do job com o mesmo ID de produto será ignorado até que o job existente conclua o processamento. Além disso, se o job existente não for processado dentro de uma hora, o lock único será liberado e outro job com a mesma chave única poderá ser despachado para a fila.
 
 > [!WARNING]
-> Se sua aplicação despachar jobs de vários servidores web ou containers, você deve garantir que todos os seus servidores estejam se comunicando com o mesmo servidor de cache central para que o Laravel possa determinar com precisão se um job é único.
+> Se sua aplicação despachar jobs de vários servidores web ou contêineres, você deve garantir que todos os seus servidores estejam se comunicando com o mesmo servidor de cache central para que o Laravel possa determinar com precisão se um job é único.
 
 <a name="keeping-jobs-unique-until-processing-begins"></a>
 #### Mantendo Jobs Únicos Até o Processamento Começar
 
-Por padrão, jobs únicos são "desbloqueados" após um job concluir o processamento ou falhar em todas as suas tentativas de nova tentativa. No entanto, pode haver situações em que você gostaria que seu job fosse desbloqueado imediatamente antes de ser processado. Para isso, seu job deve implementar o contrato `ShouldBeUniqueUntilProcessing` em vez do contrato `ShouldBeUnique`:
+Por padrão, jobs únicos são "desbloqueados" após um job concluir o processamento ou falhar em todas as suas novas tentativas. No entanto, pode haver situações em que você gostaria que seu job fosse desbloqueado imediatamente antes de ser processado. Para isso, seu job deve implementar o contrato `ShouldBeUniqueUntilProcessing` em vez do contrato `ShouldBeUnique`:
 
 ```php
 <?php
@@ -427,7 +427,7 @@ class UpdateSearchIndex implements ShouldQueue, ShouldBeUniqueUntilProcessing
 <a name="unique-job-locks"></a>
 #### Locks de Jobs Únicos
 
-Nos bastidores, quando um job `ShouldBeUnique` é despachado, o Laravel tenta adquirir um [lock](/docs/{{version}}/cache#atomic-locks) com a chave `uniqueId`. Se o lock já estiver mantido, o job não será despachado. Esse lock é liberado quando o job conclui o processamento ou falha em todas as suas tentativas de nova tentativa. Por padrão, o Laravel usará o driver de cache padrão para obter esse lock. No entanto, se você quiser usar outro driver para adquirir o lock, pode definir um método `uniqueVia` que retorna o driver de cache que deve ser usado:
+Nos bastidores, quando um job `ShouldBeUnique` é despachado, o Laravel tenta adquirir um [lock](/docs/{{version}}/cache#atomic-locks) com a chave `uniqueId`. Se o lock já estiver mantido, o job não será despachado. Esse lock é liberado quando o job conclui o processamento ou falha em todas as suas novas tentativas. Por padrão, o Laravel usará o driver de cache padrão para obter esse lock. No entanto, se você quiser usar outro driver para adquirir o lock, pode definir um método `uniqueVia` que retorna o driver de cache que deve ser usado:
 
 ```php
 use Illuminate\Contracts\Cache\Repository;
@@ -518,7 +518,7 @@ Se um job com debounce for substituído por um despacho mais recente, o Laravel 
 > Jobs com debounce e jobs únicos são mutuamente exclusivos. Um job que usa o atributo `DebounceFor` não deve implementar `ShouldBeUnique`.
 
 > [!WARNING]
-> Se sua aplicação despachar jobs com debounce de vários servidores web ou containers, você deve garantir que todos os seus servidores estejam se comunicando com o mesmo servidor de cache central.
+> Se sua aplicação despachar jobs com debounce de vários servidores web ou contêineres, você deve garantir que todos os seus servidores estejam se comunicando com o mesmo servidor de cache central.
 
 <a name="encrypted-jobs"></a>
 ### Jobs Criptografados
@@ -540,7 +540,7 @@ class UpdateSearchIndex implements ShouldQueue, ShouldBeEncrypted
 <a name="job-middleware"></a>
 ## Middleware de Jobs
 
-Os job middleware permitem envolver lógica personalizada em torno da execução de jobs enfileirados, reduzindo o código repetitivo nos próprios jobs. Por exemplo, considere o método `handle` a seguir, que usa os recursos de limitação de taxa do Redis do Laravel para permitir que apenas um job seja processado a cada cinco segundos:
+Os job middleware permitem envolver a execução de jobs enfileirados com lógica personalizada, reduzindo o código repetitivo nos próprios jobs. Por exemplo, considere o método `handle` a seguir, que usa os recursos de limitação de taxa do Redis do Laravel para permitir que apenas um job seja processado a cada cinco segundos:
 
 ```php
 use Illuminate\Support\Facades\Redis;
@@ -562,7 +562,7 @@ public function handle(): void
 }
 ```
 
-Embora esse código seja válido, a implementação do método `handle` fica ruidosa, pois está sobrecarregada com lógica de limitação de taxa do Redis. Além disso, essa lógica de limitação de taxa deve ser duplicada para qualquer outro jobs que queiramos limitar. Em vez de limitar a taxa no método handle, poderíamos definir um job middleware que trata da limitação de taxa:
+Embora esse código seja válido, a implementação do método `handle` fica ruidosa, pois está sobrecarregada com lógica de limitação de taxa do Redis. Além disso, essa lógica de limitação de taxa deve ser duplicada para quaisquer outros jobs que queiramos limitar. Em vez de limitar a taxa no método handle, poderíamos definir um job middleware que trata da limitação de taxa:
 
 ```php
 <?php
@@ -596,7 +596,7 @@ class RateLimited
 }
 ```
 
-Como você pode ver, como os [middleware de rotas](/docs/{{version}}/middleware), os job middleware recebem o job sendo processado e um callback que deve ser invocado para continuar o processamento do job.
+Como você pode ver, assim como os [middlewares de rotas](/docs/{{version}}/middleware), os job middleware recebem o job sendo processado e um callback que deve ser invocado para continuar o processamento do job.
 
 Você pode gerar uma nova classe de job middleware usando o comando Artisan `make:job-middleware`. Depois de criar job middleware, eles podem ser anexados a um job retornando-os do método `middleware` do job. Esse método não existe em jobs gerados pelo comando Artisan `make:job`, então você precisará adicioná-lo manualmente à sua classe de job:
 
@@ -764,7 +764,7 @@ public function middleware(): array
 }
 ```
 
-O middleware `WithoutOverlapping` é alimentado pelo recurso de lock atômico do Laravel. Às vezes, seu job pode falhar ou ter timeout inesperadamente de forma que o lock não seja liberado. Portanto, você pode definir explicitamente um tempo de expiração do lock usando o método `expireAfter`. Por exemplo, o exemplo abaixo instruirá o Laravel a liberar o lock `WithoutOverlapping` três minutos após o início do processamento do job:
+O middleware `WithoutOverlapping` funciona com base no recurso de lock atômico do Laravel. Às vezes, seu job pode falhar ou ter timeout inesperadamente de forma que o lock não seja liberado. Portanto, você pode definir explicitamente um tempo de expiração do lock usando o método `expireAfter`. Por exemplo, o exemplo abaixo instruirá o Laravel a liberar o lock `WithoutOverlapping` três minutos após o início do processamento do job:
 
 ```php
 /**
@@ -1242,7 +1242,7 @@ class SyncPodcasts implements PreparesForDispatch, ShouldQueue
 <a name="jobs-and-database-transactions"></a>
 ### Jobs e Transações de Banco de Dados
 
-Embora seja perfeitamente aceitável despachar jobs dentro de transações de banco de dados, você deve tomar cuidado especial para garantir que seu job realmente possa ser executado com sucesso. Ao despachar um job dentro de uma transação, é possível que o job seja processado por um worker antes que a transação principal tenha sido confirmada. Quando isso acontece, quaisquer atualizações feitas em models ou registros de banco de dados durante a(s) transação(ões) de banco de dados podem ainda não estar refletidas no banco de dados. Além disso, quaisquer models ou registros de banco de dados criados dentro da(s) transação(ões) podem não existir no banco de dados.
+Embora seja perfeitamente aceitável despachar jobs dentro de transações de banco de dados, você deve tomar cuidado especial para garantir que seu job realmente possa ser executado com sucesso. Ao despachar um job dentro de uma transação, é possível que o job seja processado por um worker antes que a transação principal tenha sido confirmada. Quando isso acontece, quaisquer atualizações feitas em models ou registros de banco de dados durante as transações de banco de dados podem ainda não estar refletidas no banco de dados. Além disso, quaisquer models ou registros de banco de dados criados dentro das transações podem não existir no banco de dados.
 
 Felizmente, o Laravel fornece vários métodos para contornar esse problema. Primeiro, você pode definir a opção de conexão `after_commit` no array de configuração da sua conexão de fila:
 
@@ -1534,9 +1534,9 @@ Queue::route([
 ```
 
 > [!NOTE]
-> O roteamento de filas ainda pode ser sobrescrito pelo job em uma base per-job.
+> O roteamento de filas ainda pode ser sobrescrito pelo job caso a caso.
 
-Você pode usar o método `forward` para encaminhar jobs de uma fila para outra fila e / ou conexão. Isso é útil quando você precisa alterar a infraestrutura da fila sem modificar jobs individuais ou locais de despacho:
+Você pode usar o método `forward` para encaminhar jobs de uma fila para outra fila e / ou conexão. Isso é útil quando você precisa alterar a infraestrutura da fila sem modificar jobs individuais ou pontos de despacho:
 
 ```php
 Queue::forward('reports', 'reports.fifo', 'sqs');
@@ -1563,7 +1563,7 @@ Uma conexão explícita configurada em um job tem precedência sobre uma conexã
 
 As tentativas de jobs são um conceito central do sistema de filas do Laravel e sustentam muitos recursos avançados. Embora possam parecer confusas no início, é importante entender como elas funcionam antes de modificar a configuração padrão.
 
-Quando um job é despachado, ele é enviado para a fila. Um worker então o pega e tenta executá-lo. Isso é uma tentativa de job.
+Quando um job é despachado, ele é enviado para a fila. Um worker então o pega e tenta executá-lo. Isso é uma tentativa de execução do job.
 
 No entanto, uma tentativa não significa necessariamente que o método `handle` do job tenha sido executado. As tentativas também podem ser "consumidas" de várias maneiras:
 
@@ -1729,7 +1729,7 @@ Quando esse atributo está presente, o worker armazena um marcador no cache da s
 <a name="stopping-retries-by-exception"></a>
 #### Parando Novas Tentativas por Exceção
 
-Às vezes, uma exceção indica que um job enfileirado deve falhar imediatamente em vez de ser liberado para outra tentativa. Você pode configurar tipos de exceção que devem parar as novas tentativas de jobs usando o método `dontRetry` de exceções no arquivo `bootstrap/app.php` da sua aplicação:
+Às vezes, uma exceção indica que um job enfileirado deve falhar imediatamente em vez de ser liberado para outra tentativa. Você pode configurar tipos de exceção que devem parar as novas tentativas de jobs usando o método de exceções `dontRetry` no arquivo `bootstrap/app.php` da sua aplicação:
 
 ```php
 use App\Exceptions\InvalidPodcastSourceException;
@@ -1742,7 +1742,7 @@ use Illuminate\Foundation\Configuration\Exceptions;
 })
 ```
 
-Se você precisar de mais controle sobre quando as novas tentativas devem parar, pode fornecer uma closure ao método `dontRetryWhen`. Quando a closure retorna `true`, o job será marcado como com falha e não será tentado novamente:
+Se você precisar de mais controle sobre quando as novas tentativas devem parar, pode fornecer uma closure ao método `dontRetryWhen`. Quando a closure retorna `true`, o job será marcado como tendo falhado e não será tentado novamente:
 
 ```php
 use App\Exceptions\PodcastProcessingException;
@@ -1766,7 +1766,7 @@ O número máximo de segundos que os jobs podem ser executados pode ser especifi
 php artisan queue:work --timeout=30
 ```
 
-Se o job exceder seu número máximo de tentativas ao estourar continuamente o timeout, ele será marcado como com falha.
+Se o job exceder seu número máximo de tentativas ao estourar continuamente o timeout, ele será marcado como tendo falhado.
 
 Você também pode definir o número máximo de segundos que um job deve poder ser executado usando o atributo `Timeout` na classe do job. Se o timeout for especificado no job, ele terá precedência sobre qualquer timeout especificado na linha de comando:
 
@@ -1814,7 +1814,7 @@ class ProcessPodcast implements ShouldQueue
 <a name="sqs-fifo-and-fair-queues"></a>
 ### SQS FIFO e Filas Fair
 
-O Laravel suporta filas [Amazon SQS FIFO (First-In-First-Out)](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html) e [fair](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fair-queues.html). As filas FIFO permitem processar jobs exatamente na ordem em que foram enviados, garantindo processamento exactly-once por meio da deduplicação de mensagens.
+O Laravel suporta filas [Amazon SQS FIFO (First-In-First-Out)](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html) e [fair](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fair-queues.html). As filas FIFO permitem processar jobs exatamente na ordem em que foram enviados, garantindo processamento exatamente uma vez por meio da deduplicação de mensagens.
 
 As filas FIFO requerem um ID de grupo de mensagens para determinar quais jobs podem ser processados em paralelo. Jobs com o mesmo ID de grupo são processados sequencialmente, enquanto mensagens com IDs de grupo diferentes podem ser processadas simultaneamente.
 
@@ -1827,7 +1827,7 @@ ProcessOrder::dispatch($order)
 
 Se você despachar um job para uma fila SQS FIFO sem especificar um grupo de mensagens, o Laravel usará o nome da fila como ID do grupo de mensagens.
 
-As filas SQS FIFO suportam deduplicação de mensagens para garantir processamento exactly-once. Implemente um método `deduplicationId` na sua classe de job para fornecer um ID de deduplicação personalizado:
+As filas SQS FIFO suportam deduplicação de mensagens para garantir processamento exatamente uma vez. Implemente um método `deduplicationId` na sua classe de job para fornecer um ID de deduplicação personalizado:
 
 ```php
 <?php
@@ -1856,7 +1856,7 @@ class ProcessSubscriptionRenewal implements ShouldQueue
 <a name="fair-queues"></a>
 #### Filas Fair
 
-Se você estiver usando uma fila padrão do SQS, definir um grupo de mensagens habilita o enfileiramento fair. Em outras palavras, depois que você atribui grupos, o SQS os usará para manter uma entrega justa entre tenants / cargas de trabalho. Nenhuma configuração adicional do Laravel é necessária.
+Se você estiver usando uma fila padrão do SQS, definir um grupo de mensagens habilita o enfileiramento justo. Em outras palavras, depois que você atribui grupos, o SQS os usará para manter uma entrega equilibrada entre tenants / cargas de trabalho. Nenhuma configuração adicional do Laravel é necessária.
 
 Em vez de chamar `onGroup` no momento do despacho, você também pode definir um método `messageGroup` diretamente no job:
 
@@ -2040,7 +2040,7 @@ class CheckPaymentStatus implements ShouldQueue
 ```
 
 <a name="manually-failing-a-job"></a>
-#### Marcando um Job como Falho Manualmente
+#### Falhando um Job Manualmente
 
 Ocasionalmente, você pode precisar marcar um job como "com falha" manualmente. Para isso, você pode chamar o método `fail`:
 
@@ -2056,7 +2056,7 @@ public function handle(): void
 }
 ```
 
-Se você quiser marcar seu job como com falha por causa de uma exceção que capturou, pode passar a exceção ao método `fail`. Ou, por conveniência, você pode passar uma string de mensagem de erro que será convertida em uma exceção para você:
+Se você quiser marcar seu job como tendo falhado por causa de uma exceção que capturou, pode passar a exceção ao método `fail`. Ou, por conveniência, você pode passar uma string de mensagem de erro que será convertida em uma exceção para você:
 
 ```php
 $this->fail($exception);
@@ -2128,7 +2128,7 @@ class SyncChatHistory implements ShouldQueue
 
 O recurso de lotes de jobs do Laravel permite executar facilmente um grupo de jobs em paralelo e depois realizar alguma ação quando o lote de jobs conclui a execução.
 
-Antes de começar, você deve criar uma migração de banco de dados para construir uma tabela que conterá meta informações sobre seus lotes de jobs, como o percentual de conclusão deles. Essa migração pode ser gerada usando o comando Artisan `make:queue-batches-table`:
+Antes de começar, você deve criar uma migração de banco de dados para construir uma tabela que conterá metadados sobre seus lotes de jobs, como o percentual de conclusão deles. Essa migração pode ser gerada usando o comando Artisan `make:queue-batches-table`:
 
 ```shell
 php artisan make:queue-batches-table
@@ -2325,7 +2325,7 @@ public function handle(): void
 <a name="inspecting-batches"></a>
 ### Inspecionando Lotes
 
-A instância `Illuminate\Bus\Batch` fornecida aos callbacks de conclusão do lote tem uma variedade de propriedades e métodos para ajudar você a interagir com e inspecionar um determinado lote de jobs:
+A instância `Illuminate\Bus\Batch` fornecida aos callbacks de conclusão do lote tem uma variedade de propriedades e métodos para ajudar você a interagir com um determinado lote de jobs e inspecioná-lo:
 
 ```php
 // The UUID of the batch...
@@ -2487,7 +2487,7 @@ Schedule::command('queue:prune-batches --hours=48 --cancelled=72')->daily();
 <a name="storing-batches-in-dynamodb"></a>
 ### Armazenando Lotes no DynamoDB
 
-O Laravel também fornece suporte para armazenar meta informações de lotes em [DynamoDB](https://aws.amazon.com/dynamodb) em vez de em um banco de dados relacional. No entanto, você precisará criar manualmente uma tabela DynamoDB para armazenar todos os registros de lotes.
+O Laravel também fornece suporte para armazenar metadados de lotes em [DynamoDB](https://aws.amazon.com/dynamodb) em vez de em um banco de dados relacional. No entanto, você precisará criar manualmente uma tabela DynamoDB para armazenar todos os registros de lotes.
 
 Normalmente, essa tabela deve ser chamada `job_batches`, mas você deve nomear a tabela com base no valor da configuração `queue.batching.table` dentro do arquivo de configuração `queue` da sua aplicação.
 
@@ -2561,7 +2561,7 @@ dispatch(function () {
 })->name('Publish Podcast');
 ```
 
-Usando o método `catch`, você pode fornecer uma closure que deve ser executada se a closure enfileirada falhar em concluir com sucesso após esgotar todas as [tentativas de nova tentativa configuradas](#max-job-attempts-and-timeout) da sua fila:
+Usando o método `catch`, você pode fornecer uma closure que deve ser executada se a closure enfileirada falhar em concluir com sucesso após esgotar todas as [novas tentativas configuradas](#max-job-attempts-and-timeout) da sua fila:
 
 ```php
 use Throwable;
@@ -2634,7 +2634,7 @@ A opção `--once` pode ser usada para instruir o worker a processar apenas um �
 php artisan queue:work --once
 ```
 
-A opção `--max-jobs` pode ser usada para instruir o worker a processar o número dado de jobs e depois sair. Essa opção pode ser útil quando combinada com [Supervisor](#supervisor-configuration) para que seus workers sejam reiniciados automaticamente após processarem um determinado número de jobs, liberando qualquer memória que possam ter acumulado:
+A opção `--max-jobs` pode ser usada para instruir o worker a processar o número especificado de jobs e depois sair. Essa opção pode ser útil quando combinada com [Supervisor](#supervisor-configuration) para que seus workers sejam reiniciados automaticamente após processarem um determinado número de jobs, liberando qualquer memória que possam ter acumulado:
 
 ```shell
 php artisan queue:work --max-jobs=1000
@@ -2643,7 +2643,7 @@ php artisan queue:work --max-jobs=1000
 <a name="processing-all-queued-jobs-then-exiting"></a>
 #### Processando Todos os Jobs Enfileirados e Depois Saindo
 
-A opção `--stop-when-empty` pode ser usada para instruir o worker a processar todos os jobs e depois sair graciosamente. Essa opção pode ser útil ao processar filas do Laravel dentro de um container Docker, se você quiser encerrar o container depois que a fila estiver vazia:
+A opção `--stop-when-empty` pode ser usada para instruir o worker a processar todos os jobs e depois sair de forma ordenada. Essa opção pode ser útil ao processar filas do Laravel dentro de um container Docker, se você quiser encerrar o container depois que a fila estiver vazia:
 
 ```shell
 php artisan queue:work --stop-when-empty
@@ -2710,13 +2710,13 @@ php artisan queue:work --queue=high,low
 <a name="queue-workers-and-deployment"></a>
 ### Workers de Fila e Implantação
 
-Como os workers de fila são processos de longa duração, eles não perceberão alterações no seu código sem serem reiniciados. Portanto, a maneira mais simples de implantar uma aplicação que usa workers de fila é reiniciar os workers durante o processo de implantação. Você pode reiniciar graciosamente todos os workers emitindo o comando `queue:restart`:
+Como os workers de fila são processos de longa duração, eles não perceberão alterações no seu código sem serem reiniciados. Portanto, a maneira mais simples de implantar uma aplicação que usa workers de fila é reiniciar os workers durante o processo de implantação. Você pode reiniciar todos os workers de forma transparente emitindo o comando `queue:restart`:
 
 ```shell
 php artisan queue:restart
 ```
 
-Este comando instruirá todos os workers de fila a sair graciosamente depois de concluírem o processamento do job atual, para que nenhum job existente seja perdido. Como os workers de fila sairão quando o comando `queue:restart` for executado, você deve estar executando um gerenciador de processos como [Supervisor](#supervisor-configuration) para reiniciar automaticamente os workers de fila.
+Este comando instruirá todos os workers de fila a sair de forma ordenada depois de concluírem o processamento do job atual, para que nenhum job existente seja perdido. Como os workers de fila sairão quando o comando `queue:restart` for executado, você deve estar executando um gerenciador de processos como [Supervisor](#supervisor-configuration) para reiniciar automaticamente os workers de fila.
 
 > [!NOTE]
 > A fila usa o [cache](/docs/{{version}}/cache) para armazenar sinais de reinício, então você deve verificar se um driver de cache está configurado corretamente para sua aplicação antes de usar esse recurso.
@@ -2724,7 +2724,7 @@ Este comando instruirá todos os workers de fila a sair graciosamente depois de 
 <a name="reacting-to-worker-signals"></a>
 ### Reagindo a Sinais do Worker
 
-Quando um worker de fila recebe um sinal de término como `SIGQUIT`, `SIGTERM` ou `SIGINT` enquanto processa um job, o worker concluirá seu job atual antes de sair. No entanto, seu job pode precisar reagir ao sinal antes que o processo seja interrompido pelo seu servidor ou orquestrador de containers. Por exemplo, um job de importação de longa duração pode precisar parar de puxar novos registros e salvar seu progresso atual.
+Quando um worker de fila recebe um sinal de término como `SIGQUIT`, `SIGTERM` ou `SIGINT` enquanto processa um job, o worker concluirá seu job atual antes de sair. No entanto, seu job pode precisar reagir ao sinal antes que o processo seja interrompido pelo seu servidor ou orquestrador de contêineres. Por exemplo, um job de importação de longa duração pode precisar parar de puxar novos registros e salvar seu progresso atual.
 
 Para reagir a sinais do worker a partir de um job, implemente a interface `Illuminate\Contracts\Queue\Interruptible` e defina um método `interrupted` no seu job. O número do sinal recebido pelo worker será passado ao método `interrupted`:
 
@@ -2877,7 +2877,7 @@ public function boot(): void
 <a name="supervisor-configuration"></a>
 ## Configuração do Supervisor
 
-Em produção, você precisa de uma maneira de manter seus processos `queue:work` executando. Um processo `queue:work` pode parar de executar por vários motivos, como um timeout do worker excedido ou a execução do comando `queue:restart`.
+Em produção, você precisa de uma maneira de manter seus processos `queue:work` executando. Um processo `queue:work` pode parar de executar por vários motivos, como o estouro do timeout do worker ou a execução do comando `queue:restart`.
 
 Por esse motivo, você precisa configurar um monitor de processos capaz de detectar quando seus processos `queue:work` saem e reiniciá-los automaticamente. Além disso, os monitores de processos permitem especificar quantos processos `queue:work` você quer executar simultaneamente. O Supervisor é um monitor de processos comumente usado em ambientes Linux e discutiremos como configurá-lo na documentação a seguir.
 
@@ -2891,7 +2891,7 @@ sudo apt-get install supervisor
 ```
 
 > [!NOTE]
-> Se configurar e gerenciar o Supervisor por conta própria parecer esmagador, considere usar o [Laravel Cloud](https://cloud.laravel.com), que fornece uma plataforma totalmente gerenciada para executar workers de fila do Laravel.
+> Se configurar e gerenciar o Supervisor por conta própria parecer demais para você, considere usar o [Laravel Cloud](https://cloud.laravel.com), que fornece uma plataforma totalmente gerenciada para executar workers de fila do Laravel.
 
 <a name="configuring-supervisor"></a>
 #### Configurando o Supervisor
@@ -2916,7 +2916,7 @@ stopwaitsecs=3600
 Neste exemplo, a diretiva `numprocs` instruirá o Supervisor a executar oito processos `queue:work` e monitorar todos eles, reiniciando-os automaticamente se falharem. Você deve alterar a diretiva `command` da configuração para refletir a conexão de fila e as opções de worker desejadas.
 
 > [!WARNING]
-> Você deve garantir que o valor de `stopwaitsecs` seja maior do que o número de segundos consumidos pelo seu job de execução mais longa. Caso contrário, o Supervisor pode encerrar o job antes que ele termine o processamento.
+> Você deve garantir que o valor de `stopwaitsecs` seja maior do que o número de segundos consumidos pelo seu job mais demorado. Caso contrário, o Supervisor pode encerrar o job antes que ele termine o processamento.
 
 <a name="starting-supervisor"></a>
 #### Iniciando o Supervisor
@@ -2958,7 +2958,7 @@ Usando a opção `--backoff`, você pode especificar por quantos segundos o Lara
 php artisan queue:work redis --tries=3 --backoff=3
 ```
 
-Se você quiser configurar quantos segundos o Laravel deve aguardar antes de tentar novamente um job que encontrou uma exceção em uma base por job, pode usar o atributo `Backoff` na sua classe de job:
+Se você quiser configurar, para cada job, quantos segundos o Laravel deve aguardar antes de tentar novamente um job que encontrou uma exceção, pode usar o atributo `Backoff` na sua classe de job:
 
 ```php
 <?php
@@ -3048,9 +3048,9 @@ class ProcessPodcast implements ShouldQueue
 ```
 
 > [!WARNING]
-> Uma nova instância do job é instanciada antes de invocar o método `failed`; portanto, quaisquer modificações de propriedades da classe que possam ter ocorrido dentro do método `handle` serão perdidas.
+> Uma nova instância do job é criada antes de invocar o método `failed`; portanto, quaisquer modificações de propriedades da classe que possam ter ocorrido dentro do método `handle` serão perdidas.
 
-Um job com falha não é necessariamente um job que encontrou uma exceção não tratada. Um job também pode ser considerado com falha quando esgotou todas as suas tentativas permitidas. Essas tentativas podem ser consumidas de várias maneiras:
+Um job com falha não é necessariamente um job que encontrou uma exceção não tratada. Um job também pode ser considerado como tendo falhado quando esgotou todas as suas tentativas permitidas. Essas tentativas podem ser consumidas de várias maneiras:
 
 <div class="content-list" markdown="1">
 
@@ -3110,7 +3110,7 @@ Para excluir todos os seus jobs com falha da tabela `failed_jobs`, você pode us
 php artisan queue:flush
 ```
 
-O comando `queue:flush` remove todos os registros de jobs com falha da sua fila, independentemente da idade do job com falha. Você pode usar a opção `--hours` para excluir apenas jobs que falharam há determinado número de horas ou antes:
+O comando `queue:flush` remove todos os registros de jobs com falha da sua fila, independentemente de há quanto tempo o job falhou. Você pode usar a opção `--hours` para excluir apenas jobs que falharam há pelo menos o número de horas especificado:
 
 ```shell
 php artisan queue:flush --hours=48
@@ -3121,7 +3121,7 @@ php artisan queue:flush --hours=48
 
 Ao injetar um model Eloquent em um job, o model é serializado automaticamente antes de ser colocado na fila e recuperado novamente do banco de dados quando o job é processado. No entanto, se o model tiver sido excluído enquanto o job aguardava para ser processado por um worker, seu job pode falhar com uma `ModelNotFoundException`.
 
-Por conveniência, você pode optar por excluir automaticamente jobs com models ausentes usando o atributo `DeleteWhenMissingModels` na sua classe de job. Quando esse atributo está presente, o Laravel descartará silenciosamente o job sem levantar uma exceção:
+Por conveniência, você pode optar por excluir automaticamente jobs com models ausentes usando o atributo `DeleteWhenMissingModels` na sua classe de job. Quando esse atributo está presente, o Laravel descartará silenciosamente o job sem lançar uma exceção:
 
 ```php
 <?php
@@ -3283,7 +3283,7 @@ public function boot(): void
 <a name="testing"></a>
 ## Testes
 
-Ao testar código que despacha jobs, você pode querer instruir o Laravel a não executar realmente o próprio job, já que o código do job pode ser testado direta e separadamente do código que o despacha. É claro que, para testar o próprio job, você pode instanciar uma instância de job e invocar o método `handle` diretamente no seu teste.
+Ao testar código que despacha jobs, você pode querer instruir o Laravel a não executar realmente o próprio job, já que o código do job pode ser testado direta e separadamente do código que o despacha. É claro que, para testar o próprio job, você pode criar uma instância do job e invocar o método `handle` diretamente no seu teste.
 
 Você pode usar o método `fake` da facade `Queue` para impedir que jobs enfileirados sejam realmente enviados para a fila. Depois de chamar o método `fake` da facade `Queue`, você pode então afirmar que a aplicação tentou enviar jobs para a fila:
 
@@ -3593,7 +3593,7 @@ $this->assertEmpty($batch->added);
 <a name="testing-job-queue-interactions"></a>
 ### Testando Interações entre Job e Fila
 
-Às vezes, você pode precisar testar se um job enfileirado [se libera de volta para a fila](#manually-releasing-a-job). Ou pode precisar testar se o job se excluiu. Você pode testar essas interações com a fila instanciando o job e invocando o método `withFakeQueueInteractions`.
+Às vezes, você pode precisar testar se um job enfileirado [se libera de volta para a fila](#manually-releasing-a-job). Ou pode precisar testar se o job excluiu a si mesmo. Você pode testar essas interações com a fila instanciando o job e invocando o método `withFakeQueueInteractions`.
 
 Depois que as interações com a fila do job tiverem sido simuladas, você pode invocar o método `handle` no job. Depois de invocar o job, vários métodos de asserção ficam disponíveis para verificar as interações com a fila do job:
 
@@ -3616,7 +3616,7 @@ $job->assertNotFailed();
 <a name="job-events"></a>
 ## Eventos de Job
 
-Usando os métodos `before` e `after` na [facade](/docs/{{version}}/facades) `Queue`, você pode especificar callbacks a serem executados antes ou depois que um job enfileirado seja processado. Esses callbacks são uma ótima oportunidade para executar log adicional ou incrementar estatísticas para um painel. Normalmente, você deve chamar esses métodos a partir do método `boot` de um [service provider](/docs/{{version}}/providers). Por exemplo, podemos usar o `AppServiceProvider` incluído no Laravel:
+Usando os métodos `before` e `after` na [facade](/docs/{{version}}/facades) `Queue`, você pode especificar callbacks a serem executados antes ou depois que um job enfileirado seja processado. Esses callbacks são uma ótima oportunidade para gerar logs adicionais ou incrementar estatísticas para um painel. Normalmente, você deve chamar esses métodos a partir do método `boot` de um [service provider](/docs/{{version}}/providers). Por exemplo, podemos usar o `AppServiceProvider` incluído no Laravel:
 
 ```php
 <?php

@@ -23,7 +23,7 @@
 <a name="introduction"></a>
 ## Introdução
 
-O Laravel fornece uma API expressiva e minimalista em torno do [componente Symfony Process](https://symfony.com/doc/current/components/process.html), permitindo que você invoque processos externos convenientemente a partir da sua aplicação Laravel. Os recursos de processo do Laravel são voltados para os casos de uso mais comuns e para uma excelente experiência do desenvolvedor.
+O Laravel fornece uma API expressiva e minimalista em torno do [componente Symfony Process](https://symfony.com/doc/current/components/process.html), permitindo que você invoque processos externos convenientemente a partir da sua aplicação Laravel. Os recursos de processo do Laravel são voltados para os casos de uso mais comuns e para proporcionar uma excelente experiência ao desenvolvedor.
 
 <a name="invoking-processes"></a>
 ## Invocando Processos
@@ -54,7 +54,7 @@ $result->exitCode();
 <a name="throwing-exceptions"></a>
 #### Lançando Exceções
 
-Se você tiver um resultado de processo e quiser lançar uma instância de `Illuminate\Process\Exceptions\ProcessFailedException` se o código de saída for maior que zero (indicando falha, portanto), poderá usar os métodos `throw` e `throwIf`. Se o processo não tiver falhado, a instância de `ProcessResult` será retornada:
+Se você tiver um resultado de processo e quiser lançar uma exceção `Illuminate\Process\Exceptions\ProcessFailedException` se o código de saída for maior que zero (indicando, portanto, falha), poderá usar os métodos `throw` e `throwIf`. Se o processo não tiver falhado, a instância de `ProcessResult` será retornada:
 
 ```php
 $result = Process::run('ls -la')->throw();
@@ -88,7 +88,7 @@ $result = Process::input('Hello World')->run('cat');
 <a name="timeouts"></a>
 #### Timeouts
 
-Por padrão, os processos lançarão uma instância de `Illuminate\Process\Exceptions\ProcessTimedOutException` após executarem por mais de 60 segundos. No entanto, você pode personalizar esse comportamento através do método `timeout`:
+Por padrão, os processos lançarão uma exceção `Illuminate\Process\Exceptions\ProcessTimedOutException` após serem executados por mais de 60 segundos. No entanto, você pode personalizar esse comportamento através do método `timeout`:
 
 ```php
 $result = Process::timeout(120)->run('bash import.sh');
@@ -357,7 +357,7 @@ while ($pool->running()->isNotEmpty()) {
 $results = $pool->wait();
 ```
 
-Como você pode ver, você pode aguardar que todos os processos do pool terminem de executar e resolver seus resultados através do método `wait`. O método `wait` retorna um objeto acessível como array que permite acessar a instância de `ProcessResult` de cada processo no pool pela sua chave:
+Como você pode ver, você pode aguardar que todos os processos do pool terminem de executar e obter seus resultados através do método `wait`. O método `wait` retorna um objeto acessível como array que permite acessar a instância de `ProcessResult` de cada processo no pool pela sua chave:
 
 ```php
 $results = $pool->wait();
