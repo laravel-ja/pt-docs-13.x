@@ -2,7 +2,7 @@
 
 tmpfile=$(mktemp)
 
-cat ポルトガル語用語統一.txt | tr -d ' ' | gawk -f scripts/find-synonyms.awk > $tmpfile
+cat terminology-pt.txt | tr -d ' ' | gawk -f scripts/find-synonyms.awk > $tmpfile
 
 # echo 以下の文字列と正規表現が含まれているか確認します。
 
