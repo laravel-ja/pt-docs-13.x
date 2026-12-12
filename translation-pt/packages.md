@@ -8,7 +8,7 @@
 - [Recursos](#resources)
     - [Configuração](#configuration)
     - [Rotas](#routes)
-- [Migrações](#migrations)
+    - [Migrações](#migrations)
     - [Arquivos de Idioma](#language-files)
     - [Views](#views)
     - [Componentes de View](#view-components)

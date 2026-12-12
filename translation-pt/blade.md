@@ -1,7 +1,7 @@
 # Templates Blade
 
 - [Introdução](#introduction)
-- [Potencializando o Blade com o Livewire](#supercharging-blade-with-livewire)
+    - [Potencializando o Blade com o Livewire](#supercharging-blade-with-livewire)
 - [Exibindo Dados](#displaying-data)
     - [Codificação de Entidades HTML](#html-entity-encoding)
     - [Blade e Frameworks JavaScript](#blade-and-javascript-frameworks)
