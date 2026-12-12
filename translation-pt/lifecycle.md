@@ -1,74 +1,74 @@
-# Request Lifecycle
+# Ciclo de Vida da Requisição
 
-- [Introduction](#introduction)
-- [Lifecycle Overview](#lifecycle-overview)
-    - [First Steps](#first-steps)
-    - [HTTP / Console Kernels](#http-console-kernels)
+- [Introdução](#introduction)
+- [Visão Geral do Ciclo de Vida](#lifecycle-overview)
+    - [Primeiros Passos](#first-steps)
+    - [Kernels HTTP / Console](#http-console-kernels)
     - [Service Providers](#service-providers)
-    - [Routing](#routing)
-    - [Finishing Up](#finishing-up)
-- [Focus on Service Providers](#focus-on-service-providers)
+    - [Roteamento](#routing)
+    - [Finalização](#finishing-up)
+- [Foco nos Service Providers](#focus-on-service-providers)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-When using any tool in the "real world", you feel more confident if you understand how that tool works. Application development is no different. When you understand how your development tools function, you feel more comfortable and confident using them.
+Ao usar qualquer ferramenta no "mundo real", você se sente mais confiante quando entende como essa ferramenta funciona. O desenvolvimento de aplicações não é diferente. Quando você entende como suas ferramentas de desenvolvimento funcionam, você se sente mais confortável e confiante ao usá-las.
 
-The goal of this document is to give you a good, high-level overview of how the Laravel framework works. By getting to know the overall framework better, everything feels less "magical" and you will be more confident building your applications. If you don't understand all of the terms right away, don't lose heart! Just try to get a basic grasp of what is going on, and your knowledge will grow as you explore other sections of the documentation.
+O objetivo deste documento é oferecer uma visão geral boa e de alto nível de como o framework Laravel funciona. Ao conhecer melhor o framework como um todo, tudo parece menos "mágico" e você terá mais confiança para construir suas aplicações. Se você não entender todos os termos de imediato, não desanime! Apenas tente ter uma compreensão básica do que está acontecendo, e seu conhecimento crescerá conforme você explora outras seções da documentação.
 
 <a name="lifecycle-overview"></a>
-## Lifecycle Overview
+## Visão Geral do Ciclo de Vida
 
 <a name="first-steps"></a>
-### First Steps
+### Primeiros Passos
 
-The entry point for all requests to a Laravel application is the `public/index.php` file. All requests are directed to this file by your web server (Apache / Nginx) configuration. The `index.php` file doesn't contain much code. Rather, it is a starting point for loading the rest of the framework.
+O ponto de entrada de todas as requisições para uma aplicação Laravel é o arquivo `public/index.php`. Todas as requisições são direcionadas a esse arquivo pela configuração do seu servidor web (Apache / Nginx). O arquivo `index.php` não contém muito código. Em vez disso, ele é um ponto de partida para carregar o restante do framework.
 
-The `index.php` file loads the Composer generated autoloader definition, and then retrieves an instance of the Laravel application from `bootstrap/app.php`. The first action taken by Laravel itself is to create an instance of the application / [service container](/docs/{{version}}/container).
+O arquivo `index.php` carrega a definição do autoloader gerada pelo Composer e, em seguida, recupera uma instância da aplicação Laravel a partir de `bootstrap/app.php`. A primeira ação realizada pelo próprio Laravel é criar uma instância da aplicação / [service container](/docs/{{version}}/container).
 
 <a name="http-console-kernels"></a>
-### HTTP / Console Kernels
+### Kernels HTTP / Console
 
-Next, the incoming request is sent to either the HTTP kernel or the console kernel, using the `handleRequest` or `handleCommand` methods of the application instance, depending on the type of request entering the application. These two kernels serve as the central location through which all requests flow. For now, let's just focus on the HTTP kernel, which is an instance of `Illuminate\Foundation\Http\Kernel`.
+Em seguida, a requisição recebida é enviada ao kernel HTTP ou ao kernel de console, usando os métodos `handleRequest` ou `handleCommand` da instância da aplicação, dependendo do tipo de requisição que entra na aplicação. Esses dois kernels servem como o local central por onde todas as requisições passam. Por enquanto, vamos nos concentrar apenas no kernel HTTP, que é uma instância de `Illuminate\Foundation\Http\Kernel`.
 
-The HTTP kernel defines an array of `bootstrappers` that will be run before the request is executed. These bootstrappers configure error handling, configure logging, [detect the application environment](/docs/{{version}}/configuration#environment-configuration), and perform other tasks that need to be done before the request is actually handled. Typically, these classes handle internal Laravel configuration that you do not need to worry about.
+O kernel HTTP define um array de `bootstrappers` que serão executados antes que a requisição seja executada. Esses bootstrappers configuram o tratamento de erros, configuram o logging, [detectam o ambiente da aplicação](/docs/{{version}}/configuration#environment-configuration) e executam outras tarefas que precisam ser feitas antes que a requisição seja realmente tratada. Normalmente, essas classes cuidam da configuração interna do Laravel, com a qual você não precisa se preocupar.
 
-The HTTP kernel is also responsible for passing the request through the application's middleware stack. These middleware handle reading and writing the [HTTP session](/docs/{{version}}/session), determining if the application is in maintenance mode, [verifying the CSRF token](/docs/{{version}}/csrf), and more. We'll talk more about these soon.
+O kernel HTTP também é responsável por passar a requisição pela pilha de middleware da aplicação. Esses middleware cuidam da leitura e escrita da [sessão HTTP](/docs/{{version}}/session), da determinação se a aplicação está em modo de manutenção, da [verificação do token CSRF](/docs/{{version}}/csrf) e muito mais. Falaremos mais sobre isso em breve.
 
-The method signature for the HTTP kernel's `handle` method is quite simple: it receives a `Request` and returns a `Response`. Think of the kernel as being a big black box that represents your entire application. Feed it HTTP requests and it will return HTTP responses.
+A assinatura do método `handle` do kernel HTTP é bastante simples: ele recebe uma `Request` e retorna uma `Response`. Pense no kernel como uma grande caixa-preta que representa toda a sua aplicação. Alimente-o com requisições HTTP e ele retornará respostas HTTP.
 
 <a name="service-providers"></a>
 ### Service Providers
 
-One of the most important kernel bootstrapping actions is loading the [service providers](/docs/{{version}}/providers) for your application. Service providers are responsible for bootstrapping all of the framework's various components, such as the database, queue, validation, and routing components.
+Uma das ações de inicialização mais importantes do kernel é carregar os [service providers](/docs/{{version}}/providers) da sua aplicação. Os service providers são responsáveis por inicializar todos os vários componentes do framework, como os componentes de banco de dados, fila, validação e roteamento.
 
-Laravel will iterate through this list of providers and instantiate each of them. After instantiating the providers, the `register` method will be called on all of the providers. Then, once all of the providers have been registered, the `boot` method will be called on each provider. This is so service providers may depend on every container binding being registered and available by the time their `boot` method is executed.
+O Laravel percorrerá essa lista de providers e instanciará cada um deles. Depois de instanciar os providers, o método `register` será chamado em todos os providers. Em seguida, depois que todos os providers tiverem sido registrados, o método `boot` será chamado em cada provider. Isso permite que os service providers dependam de todos os bindings do container estarem registrados e disponíveis no momento em que seu método `boot` for executado.
 
-Essentially every major feature offered by Laravel is bootstrapped and configured by a service provider. Since they bootstrap and configure so many features offered by the framework, service providers are the most important aspect of the entire Laravel bootstrap process.
+Essencialmente, todo recurso principal oferecido pelo Laravel é inicializado e configurado por um service provider. Como eles inicializam e configuram tantos recursos oferecidos pelo framework, os service providers são o aspecto mais importante de todo o processo de inicialização do Laravel.
 
-While the framework internally uses dozens of service providers, you also have the option to create your own. You can find a list of the user-defined or third-party service providers that your application is using in the `bootstrap/providers.php` file.
+Embora o framework use internamente dezenas de service providers, você também tem a opção de criar os seus próprios. Você pode encontrar uma lista dos service providers definidos pelo usuário ou de terceiros que sua aplicação está usando no arquivo `bootstrap/providers.php`.
 
 <a name="routing"></a>
-### Routing
+### Roteamento
 
-Once the application has been bootstrapped and all service providers have been registered, the `Request` will be handed off to the router for dispatching. The router will dispatch the request to a route or controller, as well as run any route specific middleware.
+Depois que a aplicação tiver sido inicializada e todos os service providers tiverem sido registrados, a `Request` será entregue ao roteador para despacho. O roteador despachará a requisição para uma rota ou controlador, além de executar qualquer middleware específico da rota.
 
-Middleware provide a convenient mechanism for filtering or examining HTTP requests entering your application. For example, Laravel includes a middleware that verifies if the user of your application is authenticated. If the user is not authenticated, the middleware will redirect the user to the login screen. However, if the user is authenticated, the middleware will allow the request to proceed further into the application. Some middleware are assigned to all routes within the application, like `PreventRequestsDuringMaintenance`, while some are only assigned to specific routes or route groups. You can learn more about middleware by reading the complete [middleware documentation](/docs/{{version}}/middleware).
+Os middleware fornecem um mecanismo conveniente para filtrar ou examinar requisições HTTP que entram na sua aplicação. Por exemplo, o Laravel inclui um middleware que verifica se o usuário da sua aplicação está autenticado. Se o usuário não estiver autenticado, o middleware redirecionará o usuário para a tela de login. No entanto, se o usuário estiver autenticado, o middleware permitirá que a requisição continue avançando dentro da aplicação. Alguns middleware são atribuídos a todas as rotas dentro da aplicação, como `PreventRequestsDuringMaintenance`, enquanto outros são atribuídos apenas a rotas ou grupos de rotas específicos. Você pode saber mais sobre middleware lendo a documentação completa de [middleware](/docs/{{version}}/middleware).
 
-If the request passes through all of the matched route's assigned middleware, the route or controller method will be executed and the response returned by the route or controller method will be sent back through the route's chain of middleware.
+Se a requisição passar por todos os middleware atribuídos à rota correspondente, o método da rota ou do controlador será executado e a resposta retornada pelo método da rota ou do controlador será enviada de volta pela cadeia de middleware da rota.
 
 <a name="finishing-up"></a>
-### Finishing Up
+### Finalização
 
-Once the route or controller method returns a response, the response will travel back outward through the route's middleware, giving the application a chance to modify or examine the outgoing response.
+Depois que o método da rota ou do controlador retorna uma resposta, a resposta volta a percorrer os middleware da rota, dando à aplicação a chance de modificar ou examinar a resposta de saída.
 
-Finally, once the response travels back through the middleware, the HTTP kernel's `handle` method returns the response object to the `handleRequest` of the application instance, and this method calls the `send` method on the returned response. The `send` method sends the response content to the user's web browser. We've now completed our journey through the entire Laravel request lifecycle!
+Finalmente, depois que a resposta percorre os middleware de volta, o método `handle` do kernel HTTP retorna o objeto de resposta ao `handleRequest` da instância da aplicação, e esse método chama o método `send` na resposta retornada. O método `send` envia o conteúdo da resposta ao navegador web do usuário. Agora concluímos nossa jornada pelo ciclo de vida completo da requisição no Laravel!
 
 <a name="focus-on-service-providers"></a>
-## Focus on Service Providers
+## Foco nos Service Providers
 
-Service providers are truly the key to bootstrapping a Laravel application. The application instance is created, the service providers are registered, and the request is handed to the bootstrapped application. It's really that simple!
+Os service providers são realmente a chave para inicializar uma aplicação Laravel. A instância da aplicação é criada, os service providers são registrados e a requisição é entregue à aplicação inicializada. É realmente simples assim!
 
-Having a firm grasp of how a Laravel application is built and bootstrapped via service providers is very valuable. Your application's user-defined service providers are stored in the `app/Providers` directory.
+Ter um domínio firme de como uma aplicação Laravel é construída e inicializada por meio de service providers é muito valioso. Os service providers definidos pelo usuário da sua aplicação ficam armazenados no diretório `app/Providers`.
 
-By default, the `AppServiceProvider` is fairly empty. This provider is a great place to add your application's own bootstrapping and service container bindings. For large applications, you may wish to create several service providers, each with more granular bootstrapping for specific services used by your application.
+Por padrão, o `AppServiceProvider` é bastante vazio. Esse provider é um ótimo lugar para adicionar a inicialização da sua aplicação e os bindings do service container. Para aplicações grandes, você pode querer criar vários service providers, cada um com uma inicialização mais granular para serviços específicos usados pela sua aplicação.

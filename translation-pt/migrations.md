@@ -1,56 +1,56 @@
-# Database: Migrations
+# Banco de Dados: Migrações
 
-- [Introduction](#introduction)
-- [Generating Migrations](#generating-migrations)
-    - [Squashing Migrations](#squashing-migrations)
-- [Migration Structure](#migration-structure)
-- [Running Migrations](#running-migrations)
-    - [Rolling Back Migrations](#rolling-back-migrations)
-- [Tables](#tables)
-    - [Creating Tables](#creating-tables)
-    - [Updating Tables](#updating-tables)
-    - [Renaming / Dropping Tables](#renaming-and-dropping-tables)
-- [Columns](#columns)
-    - [Creating Columns](#creating-columns)
-    - [Available Column Types](#available-column-types)
-    - [Column Modifiers](#column-modifiers)
-    - [Modifying Columns](#modifying-columns)
-    - [Renaming Columns](#renaming-columns)
-    - [Dropping Columns](#dropping-columns)
-- [Indexes](#indexes)
-    - [Creating Indexes](#creating-indexes)
-    - [Renaming Indexes](#renaming-indexes)
-    - [Dropping Indexes](#dropping-indexes)
-    - [Foreign Key Constraints](#foreign-key-constraints)
-- [Events](#events)
+- [Introdução](#introduction)
+- [Gerando Migrações](#generating-migrations)
+    - [Compactando Migrações](#squashing-migrations)
+- [Estrutura da Migração](#migration-structure)
+- [Executando Migrações](#running-migrations)
+    - [Revertendo Migrações](#rolling-back-migrations)
+- [Tabelas](#tables)
+    - [Criando Tabelas](#creating-tables)
+    - [Atualizando Tabelas](#updating-tables)
+    - [Renomeando / Removendo Tabelas](#renaming-and-dropping-tables)
+- [Colunas](#columns)
+    - [Criando Colunas](#creating-columns)
+    - [Tipos de Coluna Disponíveis](#available-column-types)
+    - [Modificadores de Coluna](#column-modifiers)
+    - [Modificando Colunas](#modifying-columns)
+    - [Renomeando Colunas](#renaming-columns)
+    - [Removendo Colunas](#dropping-columns)
+- [Índices](#indexes)
+    - [Criando Índices](#creating-indexes)
+    - [Renomeando Índices](#renaming-indexes)
+    - [Removendo Índices](#dropping-indexes)
+    - [Restrições de Chave Estrangeira](#foreign-key-constraints)
+- [Eventos](#events)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-Migrations are like version control for your database, allowing your team to define and share the application's database schema definition. If you have ever had to tell a teammate to manually add a column to their local database schema after pulling in your changes from source control, you've faced the problem that database migrations solve.
+As migrações são como o controle de versão do seu banco de dados, permitindo que sua equipe defina e compartilhe a definição do esquema do banco de dados da aplicação. Se alguma vez você já precisou dizer a um colega de equipe para adicionar manualmente uma coluna ao esquema do banco de dados local dele depois de baixar suas alterações do controle de versão, você já enfrentou o problema que as migrações de banco de dados resolvem.
 
-The Laravel `Schema` [facade](/docs/{{version}}/facades) provides database agnostic support for creating and manipulating tables across all of Laravel's supported database systems. Typically, migrations will use this facade to create and modify database tables and columns.
+A facade `Schema` do Laravel oferece suporte independente do banco de dados para criar e manipular tabelas em todos os sistemas de banco de dados suportados pelo Laravel. Normalmente, as migrações usarão essa facade para criar e modificar tabelas e colunas do banco de dados.
 
 <a name="generating-migrations"></a>
-## Generating Migrations
+## Gerando Migrações
 
-You may use the `make:migration` [Artisan command](/docs/{{version}}/artisan) to generate a database migration. The new migration will be placed in your `database/migrations` directory. Each migration filename contains a timestamp that allows Laravel to determine the order of the migrations:
+Você pode usar o [comando Artisan](/docs/{{version}}/artisan) `make:migration` para gerar uma migração de banco de dados. A nova migração será colocada no seu diretório `database/migrations`. Cada nome de arquivo de migração contém um timestamp que permite ao Laravel determinar a ordem das migrações:
 
 ```shell
 php artisan make:migration create_flights_table
 ```
 
-Laravel will use the name of the migration to attempt to guess the name of the table and whether or not the migration will be creating a new table. If Laravel is able to determine the table name from the migration name, Laravel will pre-fill the generated migration file with the specified table. Otherwise, you may simply specify the table in the migration file manually.
+O Laravel usará o nome da migração para tentar adivinhar o nome da tabela e se a migração criará ou não uma nova tabela. Se o Laravel conseguir determinar o nome da tabela a partir do nome da migração, ele preencherá previamente o arquivo de migração gerado com a tabela especificada. Caso contrário, você pode simplesmente especificar a tabela manualmente no arquivo de migração.
 
-If you would like to specify a custom path for the generated migration, you may use the `--path` option when executing the `make:migration` command. The given path should be relative to your application's base path.
+Se você quiser especificar um caminho personalizado para a migração gerada, pode usar a opção `--path` ao executar o comando `make:migration`. O caminho informado deve ser relativo ao caminho base da sua aplicação.
 
 > [!NOTE]
-> Migration stubs may be customized using [stub publishing](/docs/{{version}}/artisan#stub-customization).
+> Os stubs de migração podem ser personalizados usando a [publicação de stubs](/docs/{{version}}/artisan#stub-customization).
 
 <a name="squashing-migrations"></a>
-### Squashing Migrations
+### Compactando Migrações
 
-As you build your application, you may accumulate more and more migrations over time. This can lead to your `database/migrations` directory becoming bloated with potentially hundreds of migrations. If you would like, you may "squash" your migrations into a single SQL file. To get started, execute the `schema:dump` command:
+À medida que você constrói sua aplicação, pode acumular cada vez mais migrações ao longo do tempo. Isso pode fazer com que seu diretório `database/migrations` fique inchado com potencialmente centenas de migrações. Se quiser, você pode "compactar" suas migrações em um único arquivo SQL. Para começar, execute o comando `schema:dump`:
 
 ```shell
 php artisan schema:dump
@@ -59,26 +59,26 @@ php artisan schema:dump
 php artisan schema:dump --prune
 ```
 
-When you execute this command, Laravel will write a "schema" file to your application's `database/schema` directory. The schema file's name will correspond to the database connection. Now, when you attempt to migrate your database and no other migrations have been executed, Laravel will first execute the SQL statements in the schema file of the database connection you are using. After executing the schema file's SQL statements, Laravel will execute any remaining migrations that were not part of the schema dump.
+Quando você executa esse comando, o Laravel grava um arquivo "schema" no diretório `database/schema` da sua aplicação. O nome do arquivo de esquema corresponde à conexão com o banco de dados. Agora, quando você tenta migrar seu banco de dados e nenhuma outra migração foi executada, o Laravel primeiro executará as instruções SQL no arquivo de esquema da conexão com o banco de dados que você está usando. Depois de executar as instruções SQL do arquivo de esquema, o Laravel executará todas as migrações restantes que não faziam parte do dump do esquema.
 
-If your application's tests use a different database connection than the one you typically use during local development, you should ensure you have dumped a schema file using that database connection so that your tests are able to build your database. You may wish to do this after dumping the database connection you typically use during local development:
+Se os testes da sua aplicação usarem uma conexão com o banco de dados diferente da que você normalmente usa durante o desenvolvimento local, você deve garantir que um arquivo de esquema tenha sido gerado usando essa conexão com o banco de dados para que seus testes consigam construir o seu banco de dados. Você pode fazer isso depois de gerar o dump da conexão com o banco de dados que normalmente usa durante o desenvolvimento local:
 
 ```shell
 php artisan schema:dump
 php artisan schema:dump --database=testing --prune
 ```
 
-You should commit your database schema file to source control so that other new developers on your team may quickly create your application's initial database structure.
+Você deve confirmar seu arquivo de esquema do banco de dados no controle de versão para que outros novos desenvolvedores da sua equipe possam criar rapidamente a estrutura inicial do banco de dados da sua aplicação.
 
 > [!WARNING]
-> Migration squashing is only available for the MariaDB, MySQL, PostgreSQL, and SQLite databases and utilizes the database's command-line client.
+> A compactação de migrações está disponível apenas para os bancos de dados MariaDB, MySQL, PostgreSQL e SQLite e utiliza o cliente de linha de comando do banco de dados.
 
 <a name="migration-structure"></a>
-## Migration Structure
+## Estrutura da Migração
 
-A migration class contains two methods: `up` and `down`. The `up` method is used to add new tables, columns, or indexes to your database, while the `down` method should reverse the operations performed by the `up` method.
+Uma classe de migração contém dois métodos: `up` e `down`. O método `up` é usado para adicionar novas tabelas, colunas ou índices ao seu banco de dados, enquanto o método `down` deve reverter as operações realizadas pelo método `up`.
 
-Within both of these methods, you may use the Laravel schema builder to expressively create and modify tables. To learn about all of the methods available on the `Schema` builder, [check out its documentation](#creating-tables). For example, the following migration creates a `flights` table:
+Dentro de ambos os métodos, você pode usar o construtor de esquema do Laravel para criar e modificar tabelas de forma expressiva. Para saber sobre todos os métodos disponíveis no construtor `Schema`, [consulte sua documentação](#creating-tables). Por exemplo, a migração a seguir cria uma tabela `flights`:
 
 ```php
 <?php
@@ -113,9 +113,9 @@ return new class extends Migration
 ```
 
 <a name="setting-the-migration-connection"></a>
-#### Setting the Migration Connection
+#### Definindo a Conexão da Migração
 
-If your migration will be interacting with a database connection other than your application's default database connection, you should set the `$connection` property of your migration:
+Se a sua migração interagirá com uma conexão de banco de dados diferente da conexão padrão da sua aplicação, você deve definir a propriedade `$connection` da sua migração:
 
 ```php
 /**
@@ -135,9 +135,9 @@ public function up(): void
 ```
 
 <a name="skipping-migrations"></a>
-#### Skipping Migrations
+#### Ignorando Migrações
 
-Sometimes a migration might be meant to support a feature that is not yet active and you do not want it to run yet. In this case you may define a `shouldRun` method on the migration. If the `shouldRun` method returns `false`, the migration will be skipped:
+Às vezes, uma migração pode ter sido criada para suportar um recurso que ainda não está ativo e você não quer que ela seja executada ainda. Nesse caso, você pode definir um método `shouldRun` na migração. Se o método `shouldRun` retornar `false`, a migração será ignorada:
 
 ```php
 use App\Models\Flight;
@@ -153,92 +153,92 @@ public function shouldRun(): bool
 ```
 
 <a name="running-migrations"></a>
-## Running Migrations
+## Executando Migrações
 
-To run all of your outstanding migrations, execute the `migrate` Artisan command:
+Para executar todas as suas migrações pendentes, execute o comando Artisan `migrate`:
 
 ```shell
 php artisan migrate
 ```
 
-If you would like to see which migrations have already run and which are still pending, you may use the `migrate:status` Artisan command:
+Se você quiser ver quais migrações já foram executadas e quais ainda estão pendentes, você pode usar o comando Artisan `migrate:status`:
 
 ```shell
 php artisan migrate:status
 ```
 
-If you provide the `--step` option to the `migrate` command, the command will run each migration as its own batch, allowing you to roll back individual migrations later using the `migrate:rollback` command:
+Se você fornecer a opção `--step` ao comando `migrate`, o comando executará cada migração como seu próprio lote, permitindo que você reverta migrações individuais posteriormente usando o comando `migrate:rollback`:
 
 ```shell
 php artisan migrate --step
 ```
 
-If you would like to see the SQL statements that will be executed by the migrations without actually running them, you may provide the `--pretend` flag to the `migrate` command:
+Se você quiser ver as instruções SQL que serão executadas pelas migrações sem realmente executá-las, você pode fornecer a flag `--pretend` ao comando `migrate`:
 
 ```shell
 php artisan migrate --pretend
 ```
 
 <a name="isolating-migration-execution"></a>
-#### Isolating Migration Execution
+#### Isolando a Execução de Migrações
 
-If you are deploying your application across multiple servers and running migrations as part of your deployment process, you likely do not want two servers attempting to migrate the database at the same time. To avoid this, you may use the `isolated` option when invoking the `migrate` command.
+Se você estiver implantando sua aplicação em vários servidores e executando migrações como parte do seu processo de implantação, provavelmente não quer que dois servidores tentem migrar o banco de dados ao mesmo tempo. Para evitar isso, você pode usar a opção `isolated` ao invocar o comando `migrate`.
 
-When the `isolated` option is provided, Laravel will acquire an atomic lock using your application's cache driver before attempting to run your migrations. All other attempts to run the `migrate` command while that lock is held will not execute; however, the command will still exit with a successful exit status code:
+Quando a opção `isolated` é fornecida, o Laravel adquirirá um lock atômico usando o driver de cache da sua aplicação antes de tentar executar suas migrações. Todas as outras tentativas de executar o comando `migrate` enquanto esse lock estiver ativo não serão executadas; no entanto, o comando ainda sairá com um código de status de saída bem-sucedido:
 
 ```shell
 php artisan migrate --isolated
 ```
 
 > [!WARNING]
-> To utilize this feature, your application must be using the `memcached`, `redis`, `dynamodb`, `database`, `file`, or `array` cache driver as your application's default cache driver. In addition, all servers must be communicating with the same central cache server.
+> Para utilizar esse recurso, sua aplicação deve estar usando o driver de cache `memcached`, `redis`, `dynamodb`, `database`, `file` ou `array` como driver de cache padrão da sua aplicação. Além disso, todos os servidores devem estar se comunicando com o mesmo servidor de cache central.
 
 <a name="forcing-migrations-to-run-in-production"></a>
-#### Forcing Migrations to Run in Production
+#### Forçando a Execução de Migrações em Produção
 
-Some migration operations are destructive, which means they may cause you to lose data. In order to protect you from running these commands against your production database, you will be prompted for confirmation before the commands are executed. To force the commands to run without a prompt, use the `--force` flag:
+Algumas operações de migração são destrutivas, o que significa que podem fazer você perder dados. Para protegê-lo de executar esses comandos no seu banco de dados de produção, você será solicitado a confirmar antes que os comandos sejam executados. Para forçar a execução dos comandos sem um prompt, use a flag `--force`:
 
 ```shell
 php artisan migrate --force
 ```
 
 <a name="rolling-back-migrations"></a>
-### Rolling Back Migrations
+### Revertendo Migrações
 
-To roll back the latest migration operation, you may use the `rollback` Artisan command. This command rolls back the last "batch" of migrations, which may include multiple migration files:
+Para reverter a operação de migração mais recente, você pode usar o comando Artisan `rollback`. Esse comando reverte o último "lote" de migrations, que pode incluir vários arquivos de migração:
 
 ```shell
 php artisan migrate:rollback
 ```
 
-You may roll back a limited number of migrations by providing the `step` option to the `rollback` command. For example, the following command will roll back the last five migrations:
+Você pode reverter um número limitado de migrações fornecendo a opção `step` ao comando `rollback`. Por exemplo, o comando a seguir reverterá as últimas cinco migrações:
 
 ```shell
 php artisan migrate:rollback --step=5
 ```
 
-You may roll back a specific "batch" of migrations by providing the `batch` option to the `rollback` command, where the `batch` option corresponds to a batch value within your application's `migrations` database table. For example, the following command will roll back all migrations in batch three:
+Você pode reverter um "lote" específico de migrações fornecendo a opção `batch` ao comando `rollback`, em que a opção `batch` corresponde a um valor de lote na tabela `migrations` do banco de dados da sua aplicação. Por exemplo, o comando a seguir reverterá todas as migrações do lote três:
 
 ```shell
 php artisan migrate:rollback --batch=3
 ```
 
-If you would like to see the SQL statements that will be executed by the migrations without actually running them, you may provide the `--pretend` flag to the `migrate:rollback` command:
+Se você quiser ver as instruções SQL que serão executadas pelas migrações sem realmente executá-las, você pode fornecer a flag `--pretend` ao comando `migrate:rollback`:
 
 ```shell
 php artisan migrate:rollback --pretend
 ```
 
-The `migrate:reset` command will roll back all of your application's migrations:
+O comando `migrate:reset` reverterá todas as migrações da sua aplicação:
 
 ```shell
 php artisan migrate:reset
 ```
 
 <a name="roll-back-migrate-using-a-single-command"></a>
-#### Roll Back and Migrate Using a Single Command
+#### Revertendo e Migrando com um Único Comando
 
-The `migrate:refresh` command will roll back all of your migrations and then execute the `migrate` command. This command effectively re-creates your entire database:
+O comando `migrate:refresh` reverterá todas as suas migrações e depois executará o comando `migrate`. Esse comando efetivamente recria todo o seu banco de dados:
 
 ```shell
 php artisan migrate:refresh
@@ -247,16 +247,16 @@ php artisan migrate:refresh
 php artisan migrate:refresh --seed
 ```
 
-You may roll back and re-migrate a limited number of migrations by providing the `step` option to the `refresh` command. For example, the following command will roll back and re-migrate the last five migrations:
+Você pode reverter e migrar novamente um número limitado de migrações fornecendo a opção `step` ao comando `refresh`. Por exemplo, o comando a seguir reverterá e migrará novamente as últimas cinco migrações:
 
 ```shell
 php artisan migrate:refresh --step=5
 ```
 
 <a name="drop-all-tables-migrate"></a>
-#### Drop All Tables and Migrate
+#### Removendo Todas as Tabelas e Migrando
 
-The `migrate:fresh` command will drop all tables from the database and then execute the `migrate` command:
+O comando `migrate:fresh` removerá todas as tabelas do banco de dados e depois executará o comando `migrate`:
 
 ```shell
 php artisan migrate:fresh
@@ -264,22 +264,22 @@ php artisan migrate:fresh
 php artisan migrate:fresh --seed
 ```
 
-By default, the `migrate:fresh` command only drops tables from the default database connection. However, you may use the `--database` option to specify the database connection that should be migrated. The database connection name should correspond to a connection defined in your application's `database` [configuration file](/docs/{{version}}/configuration):
+Por padrão, o comando `migrate:fresh` remove apenas tabelas da conexão padrão do banco de dados. No entanto, você pode usar a opção `--database` para especificar qual conexão com o banco de dados deve ser migrada. O nome da conexão com o banco de dados deve corresponder a uma conexão definida no arquivo de [configuração](/docs/{{version}}/configuration) `database` da sua aplicação:
 
 ```shell
 php artisan migrate:fresh --database=admin
 ```
 
 > [!WARNING]
-> The `migrate:fresh` command will drop all database tables regardless of their prefix. This command should be used with caution when developing on a database that is shared with other applications.
+> O comando `migrate:fresh` removerá todas as tabelas do banco de dados, independentemente do prefixo delas. Esse comando deve ser usado com cautela ao desenvolver em um banco de dados compartilhado com outras aplicações.
 
 <a name="tables"></a>
-## Tables
+## Tabelas
 
 <a name="creating-tables"></a>
-### Creating Tables
+### Criando Tabelas
 
-To create a new database table, use the `create` method on the `Schema` facade. The `create` method accepts two arguments: the first is the name of the table, while the second is a closure which receives a `Blueprint` object that may be used to define the new table:
+Para criar uma nova tabela de banco de dados, use o método `create` da facade `Schema`. O método `create` aceita dois argumentos: o primeiro é o nome da tabela, enquanto o segundo é uma closure que recebe um objeto `Blueprint` que pode ser usado para definir a nova tabela:
 
 ```php
 use Illuminate\Database\Schema\Blueprint;
@@ -293,12 +293,12 @@ Schema::create('users', function (Blueprint $table) {
 });
 ```
 
-When creating the table, you may use any of the schema builder's [column methods](#creating-columns) to define the table's columns.
+Ao criar a tabela, você pode usar qualquer um dos [métodos de coluna](#creating-columns) do construtor de esquema para definir as colunas da tabela.
 
 <a name="determining-table-column-existence"></a>
-#### Determining Table / Column Existence
+#### Determinando a Existência de Tabelas / Colunas
 
-You may determine the existence of a table, column, or index using the `hasTable`, `hasColumn`, and `hasIndex` methods:
+Você pode determinar a existência de uma tabela, coluna ou índice usando os métodos `hasTable`, `hasColumn` e `hasIndex`:
 
 ```php
 if (Schema::hasTable('users')) {
@@ -315,9 +315,9 @@ if (Schema::hasIndex('users', ['email'], 'unique')) {
 ```
 
 <a name="database-connection-table-options"></a>
-#### Database Connection and Table Options
+#### Conexão com o Banco de Dados e Opções de Tabela
 
-If you want to perform a schema operation on a database connection that is not your application's default connection, use the `connection` method:
+Se você quiser executar uma operação de esquema em uma conexão com o banco de dados que não é a conexão padrão da sua aplicação, use o método `connection`:
 
 ```php
 Schema::connection('sqlite')->create('users', function (Blueprint $table) {
@@ -325,7 +325,7 @@ Schema::connection('sqlite')->create('users', function (Blueprint $table) {
 });
 ```
 
-In addition, a few other properties and methods may be used to define other aspects of the table's creation. The `engine` property may be used to specify the table's storage engine when using MariaDB or MySQL:
+Além disso, algumas outras propriedades e métodos podem ser usados para definir outros aspectos da criação da tabela. A propriedade `engine` pode ser usada para especificar o mecanismo de armazenamento da tabela ao usar MariaDB ou MySQL:
 
 ```php
 Schema::create('users', function (Blueprint $table) {
@@ -335,7 +335,7 @@ Schema::create('users', function (Blueprint $table) {
 });
 ```
 
-The `charset` and `collation` properties may be used to specify the character set and collation for the created table when using MariaDB or MySQL:
+As propriedades `charset` e `collation` podem ser usadas para especificar o conjunto de caracteres e a collation da tabela criada ao usar MariaDB ou MySQL:
 
 ```php
 Schema::create('users', function (Blueprint $table) {
@@ -346,7 +346,7 @@ Schema::create('users', function (Blueprint $table) {
 });
 ```
 
-The `temporary` method may be used to indicate that the table should be "temporary". Temporary tables are only visible to the current connection's database session and are dropped automatically when the connection is closed:
+O método `temporary` pode ser usado para indicar que a tabela deve ser "temporária". Tabelas temporárias são visíveis apenas para a sessão do banco de dados da conexão atual e são removidas automaticamente quando a conexão é fechada:
 
 ```php
 Schema::create('calculations', function (Blueprint $table) {
@@ -356,7 +356,7 @@ Schema::create('calculations', function (Blueprint $table) {
 });
 ```
 
-If you would like to add a "comment" to a database table, you may invoke the `comment` method on the table instance. Table comments are currently only supported by MariaDB, MySQL, and PostgreSQL:
+Se você quiser adicionar um "comentário" a uma tabela do banco de dados, pode invocar o método `comment` na instância da tabela. Os comentários de tabela atualmente são suportados apenas pelo MariaDB, MySQL e PostgreSQL:
 
 ```php
 Schema::create('calculations', function (Blueprint $table) {
@@ -367,9 +367,9 @@ Schema::create('calculations', function (Blueprint $table) {
 ```
 
 <a name="updating-tables"></a>
-### Updating Tables
+### Atualizando Tabelas
 
-The `table` method on the `Schema` facade may be used to update existing tables. Like the `create` method, the `table` method accepts two arguments: the name of the table and a closure that receives a `Blueprint` instance you may use to add columns or indexes to the table:
+O método `table` da facade `Schema` pode ser usado para atualizar tabelas existentes. Como o método `create`, o método `table` aceita dois argumentos: o nome da tabela e uma closure que recebe uma instância de `Blueprint` que você pode usar para adicionar colunas ou índices à tabela:
 
 ```php
 use Illuminate\Database\Schema\Blueprint;
@@ -381,9 +381,9 @@ Schema::table('users', function (Blueprint $table) {
 ```
 
 <a name="renaming-and-dropping-tables"></a>
-### Renaming / Dropping Tables
+### Renomeando / Removendo Tabelas
 
-To rename an existing database table, use the `rename` method:
+Para renomear uma tabela existente do banco de dados, use o método `rename`:
 
 ```php
 use Illuminate\Support\Facades\Schema;
@@ -391,7 +391,7 @@ use Illuminate\Support\Facades\Schema;
 Schema::rename($from, $to);
 ```
 
-To drop an existing table, you may use the `drop` or `dropIfExists` methods:
+Para remover uma tabela existente, você pode usar os métodos `drop` ou `dropIfExists`:
 
 ```php
 Schema::drop('users');
@@ -400,17 +400,17 @@ Schema::dropIfExists('users');
 ```
 
 <a name="renaming-tables-with-foreign-keys"></a>
-#### Renaming Tables With Foreign Keys
+#### Renomeando Tabelas com Chaves Estrangeiras
 
-Before renaming a table, you should verify that any foreign key constraints on the table have an explicit name in your migration files instead of letting Laravel assign a convention based name. Otherwise, the foreign key constraint name will refer to the old table name.
+Antes de renomear uma tabela, você deve verificar se quaisquer restrições de chave estrangeira na tabela têm um nome explícito nos seus arquivos de migração, em vez de deixar o Laravel atribuir um nome baseado em convenção. Caso contrário, o nome da restrição de chave estrangeira se referirá ao nome antigo da tabela.
 
 <a name="columns"></a>
-## Columns
+## Colunas
 
 <a name="creating-columns"></a>
-### Creating Columns
+### Criando Colunas
 
-The `table` method on the `Schema` facade may be used to update existing tables. Like the `create` method, the `table` method accepts two arguments: the name of the table and a closure that receives an `Illuminate\Database\Schema\Blueprint` instance you may use to add columns to the table:
+O método `table` da facade `Schema` pode ser usado para atualizar tabelas existentes. Como o método `create`, o método `table` aceita dois argumentos: o nome da tabela e uma closure que recebe uma instância de `Illuminate\Database\Schema\Blueprint` que você pode usar para adicionar colunas à tabela:
 
 ```php
 use Illuminate\Database\Schema\Blueprint;
@@ -422,9 +422,9 @@ Schema::table('users', function (Blueprint $table) {
 ```
 
 <a name="available-column-types"></a>
-### Available Column Types
+### Tipos de Coluna Disponíveis
 
-The schema builder blueprint offers a variety of methods that correspond to the different types of columns you can add to your database tables. Each of the available methods are listed in the table below:
+O blueprint do construtor de esquema oferece uma variedade de métodos que correspondem aos diferentes tipos de colunas que você pode adicionar às suas tabelas de banco de dados. Cada um dos métodos disponíveis está listado na tabela abaixo:
 
 <style>
     .collection-method-list > p {
@@ -448,7 +448,7 @@ The schema builder blueprint offers a variety of methods that correspond to the 
 </style>
 
 <a name="booleans-method-list"></a>
-#### Boolean Types
+#### Tipos Booleanos
 
 <div class="collection-method-list" markdown="1">
 
@@ -457,7 +457,7 @@ The schema builder blueprint offers a variety of methods that correspond to the 
 </div>
 
 <a name="strings-and-texts-method-list"></a>
-#### String & Text Types
+#### Tipos String e Texto
 
 <div class="collection-method-list" markdown="1">
 
@@ -471,7 +471,7 @@ The schema builder blueprint offers a variety of methods that correspond to the 
 </div>
 
 <a name="numbers--method-list"></a>
-#### Numeric Types
+#### Tipos Numéricos
 
 <div class="collection-method-list" markdown="1">
 
@@ -498,7 +498,7 @@ The schema builder blueprint offers a variety of methods that correspond to the 
 </div>
 
 <a name="dates-and-times-method-list"></a>
-#### Date & Time Types
+#### Tipos de Data e Hora
 
 <div class="collection-method-list" markdown="1">
 
@@ -517,7 +517,7 @@ The schema builder blueprint offers a variety of methods that correspond to the 
 </div>
 
 <a name="binaries-method-list"></a>
-#### Binary Types
+#### Tipos Binários
 
 <div class="collection-method-list" markdown="1">
 
@@ -526,7 +526,7 @@ The schema builder blueprint offers a variety of methods that correspond to the 
 </div>
 
 <a name="object-and-jsons-method-list"></a>
-#### Object & Json Types
+#### Tipos Object e Json
 
 <div class="collection-method-list" markdown="1">
 
@@ -536,7 +536,7 @@ The schema builder blueprint offers a variety of methods that correspond to the 
 </div>
 
 <a name="uuids-and-ulids-method-list"></a>
-#### UUID & ULID Types
+#### Tipos UUID e ULID
 
 <div class="collection-method-list" markdown="1">
 
@@ -550,7 +550,7 @@ The schema builder blueprint offers a variety of methods that correspond to the 
 </div>
 
 <a name="spatials-method-list"></a>
-#### Spatial Types
+#### Tipos Espaciais
 
 <div class="collection-method-list" markdown="1">
 
@@ -560,7 +560,7 @@ The schema builder blueprint offers a variety of methods that correspond to the 
 </div>
 
 <a name="relationship-method-list"></a>
-#### Relationship Types
+#### Tipos de Relacionamento
 
 <div class="collection-method-list" markdown="1">
 
@@ -575,7 +575,7 @@ The schema builder blueprint offers a variety of methods that correspond to the 
 </div>
 
 <a name="specifics-method-list"></a>
-#### Specialty Types
+#### Tipos Especiais
 
 <div class="collection-method-list" markdown="1">
 
@@ -591,7 +591,7 @@ The schema builder blueprint offers a variety of methods that correspond to the 
 <a name="column-method-bigIncrements"></a>
 #### `bigIncrements()` {.collection-method .first-collection-method}
 
-The `bigIncrements` method creates an auto-incrementing `UNSIGNED BIGINT` (primary key) equivalent column:
+O método `bigIncrements` cria uma coluna equivalente a `UNSIGNED BIGINT` (chave primária) com incremento automático:
 
 ```php
 $table->bigIncrements('id');
@@ -600,7 +600,7 @@ $table->bigIncrements('id');
 <a name="column-method-bigInteger"></a>
 #### `bigInteger()` {.collection-method}
 
-The `bigInteger` method creates a `BIGINT` equivalent column:
+O método `bigInteger` cria uma coluna equivalente a `BIGINT`:
 
 ```php
 $table->bigInteger('votes');
@@ -609,13 +609,13 @@ $table->bigInteger('votes');
 <a name="column-method-binary"></a>
 #### `binary()` {.collection-method}
 
-The `binary` method creates a `BLOB` equivalent column:
+O método `binary` cria uma coluna equivalente a `BLOB`:
 
 ```php
 $table->binary('photo');
 ```
 
-When utilizing MySQL, MariaDB, or SQL Server, you may pass `length` and `fixed` arguments to create `VARBINARY` or `BINARY` equivalent column:
+Ao utilizar MySQL, MariaDB ou SQL Server, você pode passar os argumentos `length` e `fixed` para criar uma coluna equivalente a `VARBINARY` ou `BINARY`:
 
 ```php
 $table->binary('data', length: 16); // VARBINARY(16)
@@ -626,7 +626,7 @@ $table->binary('data', length: 16, fixed: true); // BINARY(16)
 <a name="column-method-boolean"></a>
 #### `boolean()` {.collection-method}
 
-The `boolean` method creates a `BOOLEAN` equivalent column:
+O método `boolean` cria uma coluna equivalente a `BOOLEAN`:
 
 ```php
 $table->boolean('confirmed');
@@ -635,7 +635,7 @@ $table->boolean('confirmed');
 <a name="column-method-char"></a>
 #### `char()` {.collection-method}
 
-The `char` method creates a `CHAR` equivalent column with of a given length:
+O método `char` cria uma coluna equivalente a `CHAR` com um comprimento determinado:
 
 ```php
 $table->char('name', length: 100);
@@ -644,7 +644,7 @@ $table->char('name', length: 100);
 <a name="column-method-dateTimeTz"></a>
 #### `dateTimeTz()` {.collection-method}
 
-The `dateTimeTz` method creates a `DATETIME` (with timezone) equivalent column with an optional fractional seconds precision:
+O método `dateTimeTz` cria uma coluna equivalente a `DATETIME` (com fuso horário) com uma precisão opcional de segundos fracionários:
 
 ```php
 $table->dateTimeTz('created_at', precision: 0);
@@ -653,7 +653,7 @@ $table->dateTimeTz('created_at', precision: 0);
 <a name="column-method-dateTime"></a>
 #### `dateTime()` {.collection-method}
 
-The `dateTime` method creates a `DATETIME` equivalent column with an optional fractional seconds precision:
+O método `dateTime` cria uma coluna equivalente a `DATETIME` com uma precisão opcional de segundos fracionários:
 
 ```php
 $table->dateTime('created_at', precision: 0);
@@ -662,7 +662,7 @@ $table->dateTime('created_at', precision: 0);
 <a name="column-method-date"></a>
 #### `date()` {.collection-method}
 
-The `date` method creates a `DATE` equivalent column:
+O método `date` cria uma coluna equivalente a `DATE`:
 
 ```php
 $table->date('created_at');
@@ -671,7 +671,7 @@ $table->date('created_at');
 <a name="column-method-decimal"></a>
 #### `decimal()` {.collection-method}
 
-The `decimal` method creates a `DECIMAL` equivalent column with the given precision (total digits) and scale (decimal digits):
+O método `decimal` cria uma coluna equivalente a `DECIMAL` com a precisão (total de dígitos) e a escala (dígitos decimais) informadas:
 
 ```php
 $table->decimal('amount', total: 8, places: 2);
@@ -680,7 +680,7 @@ $table->decimal('amount', total: 8, places: 2);
 <a name="column-method-double"></a>
 #### `double()` {.collection-method}
 
-The `double` method creates a `DOUBLE` equivalent column:
+O método `double` cria uma coluna equivalente a `DOUBLE`:
 
 ```php
 $table->double('amount');
@@ -689,13 +689,13 @@ $table->double('amount');
 <a name="column-method-enum"></a>
 #### `enum()` {.collection-method}
 
-The `enum` method creates a `ENUM` equivalent column with the given valid values:
+O método `enum` cria uma coluna equivalente a `ENUM` com os valores válidos informados:
 
 ```php
 $table->enum('difficulty', ['easy', 'hard']);
 ```
 
-Of course, you may use the `Enum::cases()` method instead of manually defining an array of allowed values:
+Obviamente, você pode usar o método `Enum::cases()` em vez de definir manualmente um array de valores permitidos:
 
 ```php
 use App\Enums\Difficulty;
@@ -706,7 +706,7 @@ $table->enum('difficulty', Difficulty::cases());
 <a name="column-method-float"></a>
 #### `float()` {.collection-method}
 
-The `float` method creates a `FLOAT` equivalent column with the given precision:
+O método `float` cria uma coluna equivalente a `FLOAT` com a precisão informada:
 
 ```php
 $table->float('amount', precision: 53);
@@ -715,7 +715,7 @@ $table->float('amount', precision: 53);
 <a name="column-method-foreignId"></a>
 #### `foreignId()` {.collection-method}
 
-The `foreignId` method creates an `UNSIGNED BIGINT` equivalent column:
+O método `foreignId` cria uma coluna equivalente a `UNSIGNED BIGINT`:
 
 ```php
 $table->foreignId('user_id');
@@ -724,7 +724,7 @@ $table->foreignId('user_id');
 <a name="column-method-foreignIdFor"></a>
 #### `foreignIdFor()` {.collection-method}
 
-The `foreignIdFor` method adds a `{column}_id` equivalent column for a given model class. The column type will be `UNSIGNED BIGINT`, `CHAR(36)`, or `CHAR(26)` depending on the model key type:
+O método `foreignIdFor` adiciona uma coluna equivalente a `{column}_id` para uma classe de modelo informada. O tipo da coluna será `UNSIGNED BIGINT`, `CHAR(36)` ou `CHAR(26)`, dependendo do tipo da chave do modelo:
 
 ```php
 $table->foreignIdFor(User::class);
@@ -733,7 +733,7 @@ $table->foreignIdFor(User::class);
 <a name="column-method-foreignUlid"></a>
 #### `foreignUlid()` {.collection-method}
 
-The `foreignUlid` method creates a `ULID` equivalent column:
+O método `foreignUlid` cria uma coluna equivalente a `ULID`:
 
 ```php
 $table->foreignUlid('user_id');
@@ -742,7 +742,7 @@ $table->foreignUlid('user_id');
 <a name="column-method-foreignUuid"></a>
 #### `foreignUuid()` {.collection-method}
 
-The `foreignUuid` method creates a `UUID` equivalent column:
+O método `foreignUuid` cria uma coluna equivalente a `UUID`:
 
 ```php
 $table->foreignUuid('user_id');
@@ -751,7 +751,7 @@ $table->foreignUuid('user_id');
 <a name="column-method-foreignUuidFor"></a>
 #### `foreignUuidFor()` {.collection-method}
 
-The `foreignUuidFor` method adds a `{column}_id` UUID equivalent column for a given model class:
+O método `foreignUuidFor` adiciona uma coluna equivalente a `{column}_id` UUID para uma classe de modelo informada:
 
 ```php
 $table->foreignUuidFor(User::class);
@@ -760,31 +760,31 @@ $table->foreignUuidFor(User::class);
 <a name="column-method-geography"></a>
 #### `geography()` {.collection-method}
 
-The `geography` method creates a `GEOGRAPHY` equivalent column with the given spatial type and SRID (Spatial Reference System Identifier):
+O método `geography` cria uma coluna equivalente a `GEOGRAPHY` com o tipo espacial e o SRID (Spatial Reference System Identifier) informados:
 
 ```php
 $table->geography('coordinates', subtype: 'point', srid: 4326);
 ```
 
 > [!NOTE]
-> Support for spatial types depends on your database driver. Please refer to your database's documentation. If your application is utilizing a PostgreSQL database, you must install the [PostGIS](https://postgis.net) extension before the `geography` method may be used.
+> O suporte aos tipos espaciais depende do driver do seu banco de dados. Consulte a documentação do seu banco de dados. Se sua aplicação estiver utilizando um banco de dados PostgreSQL, você deve instalar a extensão [PostGIS](https://postgis.net) antes que o método `geography` possa ser usado.
 
 <a name="column-method-geometry"></a>
 #### `geometry()` {.collection-method}
 
-The `geometry` method creates a `GEOMETRY` equivalent column with the given spatial type and SRID (Spatial Reference System Identifier):
+O método `geometry` cria uma coluna equivalente a `GEOMETRY` com o tipo espacial e o SRID (Spatial Reference System Identifier) informados:
 
 ```php
 $table->geometry('positions', subtype: 'point', srid: 0);
 ```
 
 > [!NOTE]
-> Support for spatial types depends on your database driver. Please refer to your database's documentation. If your application is utilizing a PostgreSQL database, you must install the [PostGIS](https://postgis.net) extension before the `geometry` method may be used.
+> O suporte aos tipos espaciais depende do driver do seu banco de dados. Consulte a documentação do seu banco de dados. Se sua aplicação estiver utilizando um banco de dados PostgreSQL, você deve instalar a extensão [PostGIS](https://postgis.net) antes que o método `geometry` possa ser usado.
 
 <a name="column-method-id"></a>
 #### `id()` {.collection-method}
 
-The `id` method is an alias of the `bigIncrements` method. By default, the method will create an `id` column; however, you may pass a column name if you would like to assign a different name to the column:
+O método `id` é um alias do método `bigIncrements`. Por padrão, o método criará uma coluna `id`; no entanto, você pode passar um nome de coluna se quiser atribuir um nome diferente à coluna:
 
 ```php
 $table->id();
@@ -793,7 +793,7 @@ $table->id();
 <a name="column-method-increments"></a>
 #### `increments()` {.collection-method}
 
-The `increments` method creates an auto-incrementing `UNSIGNED INTEGER` equivalent column as a primary key:
+O método `increments` cria uma coluna equivalente a `UNSIGNED INTEGER` com incremento automático como chave primária:
 
 ```php
 $table->increments('id');
@@ -802,7 +802,7 @@ $table->increments('id');
 <a name="column-method-integer"></a>
 #### `integer()` {.collection-method}
 
-The `integer` method creates an `INTEGER` equivalent column:
+O método `integer` cria uma coluna equivalente a `INTEGER`:
 
 ```php
 $table->integer('votes');
@@ -811,46 +811,46 @@ $table->integer('votes');
 <a name="column-method-ipAddress"></a>
 #### `ipAddress()` {.collection-method}
 
-The `ipAddress` method creates a `VARCHAR` equivalent column:
+O método `ipAddress` cria uma coluna equivalente a `VARCHAR`:
 
 ```php
 $table->ipAddress('visitor');
 ```
 
-When using PostgreSQL, an `INET` column will be created.
+Ao usar PostgreSQL, será criada uma coluna `INET`.
 
 <a name="column-method-json"></a>
 #### `json()` {.collection-method}
 
-The `json` method creates a `JSON` equivalent column:
+O método `json` cria uma coluna equivalente a `JSON`:
 
 ```php
 $table->json('options');
 ```
 
-When using SQLite, a `TEXT` column will be created.
+Ao usar SQLite, será criada uma coluna `TEXT`.
 
 <a name="column-method-jsonb"></a>
 #### `jsonb()` {.collection-method}
 
-The `jsonb` method creates a `JSONB` equivalent column:
+O método `jsonb` cria uma coluna equivalente a `JSONB`:
 
 ```php
 $table->jsonb('options');
 ```
 
-When using SQLite, a `TEXT` column will be created.
+Ao usar SQLite, será criada uma coluna `TEXT`.
 
 <a name="column-method-longText"></a>
 #### `longText()` {.collection-method}
 
-The `longText` method creates a `LONGTEXT` equivalent column:
+O método `longText` cria uma coluna equivalente a `LONGTEXT`:
 
 ```php
 $table->longText('description');
 ```
 
-When utilizing MySQL or MariaDB, you may apply a `binary` character set to the column in order to create a `LONGBLOB` equivalent column:
+Ao utilizar MySQL ou MariaDB, você pode aplicar um conjunto de caracteres `binary` à coluna para criar uma coluna equivalente a `LONGBLOB`:
 
 ```php
 $table->longText('data')->charset('binary'); // LONGBLOB
@@ -859,7 +859,7 @@ $table->longText('data')->charset('binary'); // LONGBLOB
 <a name="column-method-macAddress"></a>
 #### `macAddress()` {.collection-method}
 
-The `macAddress` method creates a column that is intended to hold a MAC address. Some database systems, such as PostgreSQL, have a dedicated column type for this type of data. Other database systems will use a string equivalent column:
+O método `macAddress` cria uma coluna destinada a armazenar um endereço MAC. Alguns sistemas de banco de dados, como o PostgreSQL, têm um tipo de coluna dedicado para esse tipo de dados. Outros sistemas de banco de dados usarão uma coluna equivalente a string:
 
 ```php
 $table->macAddress('device');
@@ -868,7 +868,7 @@ $table->macAddress('device');
 <a name="column-method-mediumIncrements"></a>
 #### `mediumIncrements()` {.collection-method}
 
-The `mediumIncrements` method creates an auto-incrementing `UNSIGNED MEDIUMINT` equivalent column as a primary key:
+O método `mediumIncrements` cria uma coluna equivalente a `UNSIGNED MEDIUMINT` com incremento automático como chave primária:
 
 ```php
 $table->mediumIncrements('id');
@@ -877,7 +877,7 @@ $table->mediumIncrements('id');
 <a name="column-method-mediumInteger"></a>
 #### `mediumInteger()` {.collection-method}
 
-The `mediumInteger` method creates a `MEDIUMINT` equivalent column:
+O método `mediumInteger` cria uma coluna equivalente a `MEDIUMINT`:
 
 ```php
 $table->mediumInteger('votes');
@@ -886,13 +886,13 @@ $table->mediumInteger('votes');
 <a name="column-method-mediumText"></a>
 #### `mediumText()` {.collection-method}
 
-The `mediumText` method creates a `MEDIUMTEXT` equivalent column:
+O método `mediumText` cria uma coluna equivalente a `MEDIUMTEXT`:
 
 ```php
 $table->mediumText('description');
 ```
 
-When utilizing MySQL or MariaDB, you may apply a `binary` character set to the column in order to create a `MEDIUMBLOB` equivalent column:
+Ao utilizar MySQL ou MariaDB, você pode aplicar um conjunto de caracteres `binary` à coluna para criar uma coluna equivalente a `MEDIUMBLOB`:
 
 ```php
 $table->mediumText('data')->charset('binary'); // MEDIUMBLOB
@@ -901,9 +901,9 @@ $table->mediumText('data')->charset('binary'); // MEDIUMBLOB
 <a name="column-method-morphs"></a>
 #### `morphs()` {.collection-method}
 
-The `morphs` method is a convenience method that adds a `{column}_type` `VARCHAR` equivalent column and a `{column}_id` equivalent column. The column type for the `{column}_id` will be `UNSIGNED BIGINT`, `CHAR(36)`, or `CHAR(26)` depending on the model key type.
+O método `morphs` é um método de conveniência que adiciona uma coluna equivalente a `{column}_type` `VARCHAR` e uma coluna equivalente a `{column}_id`. O tipo da coluna para `{column}_id` será `UNSIGNED BIGINT`, `CHAR(36)` ou `CHAR(26)`, dependendo do tipo da chave do modelo.
 
-This method is intended to be used when defining the columns necessary for a polymorphic [Eloquent relationship](/docs/{{version}}/eloquent-relationships). In the following example, `taggable_type` and `taggable_id` columns would be created:
+Esse método deve ser usado ao definir as colunas necessárias para um [relacionamento Eloquent](/docs/{{version}}/eloquent-relationships) polimórfico. No exemplo a seguir, as colunas `taggable_type` e `taggable_id` seriam criadas:
 
 ```php
 $table->morphs('taggable');
@@ -912,7 +912,7 @@ $table->morphs('taggable');
 <a name="column-method-nullableMorphs"></a>
 #### `nullableMorphs()` {.collection-method}
 
-The method is similar to the [morphs](#column-method-morphs) method; however, the columns that are created will be "nullable":
+O método é semelhante ao método [morphs](#column-method-morphs); no entanto, as colunas que são criadas serão "anuláveis":
 
 ```php
 $table->nullableMorphs('taggable');
@@ -921,7 +921,7 @@ $table->nullableMorphs('taggable');
 <a name="column-method-nullableUlidMorphs"></a>
 #### `nullableUlidMorphs()` {.collection-method}
 
-The method is similar to the [ulidMorphs](#column-method-ulidMorphs) method; however, the columns that are created will be "nullable":
+O método é semelhante ao método [ulidMorphs](#column-method-ulidMorphs); no entanto, as colunas que são criadas serão "anuláveis":
 
 ```php
 $table->nullableUlidMorphs('taggable');
@@ -930,7 +930,7 @@ $table->nullableUlidMorphs('taggable');
 <a name="column-method-nullableUuidMorphs"></a>
 #### `nullableUuidMorphs()` {.collection-method}
 
-The method is similar to the [uuidMorphs](#column-method-uuidMorphs) method; however, the columns that are created will be "nullable":
+O método é semelhante ao método [uuidMorphs](#column-method-uuidMorphs); no entanto, as colunas que são criadas serão "anuláveis":
 
 ```php
 $table->nullableUuidMorphs('taggable');
@@ -939,7 +939,7 @@ $table->nullableUuidMorphs('taggable');
 <a name="column-method-rememberToken"></a>
 #### `rememberToken()` {.collection-method}
 
-The `rememberToken` method creates a nullable, `VARCHAR(100)` equivalent column that is intended to store the current "remember me" [authentication token](/docs/{{version}}/authentication#remembering-users):
+O método `rememberToken` cria uma coluna equivalente anulável `VARCHAR(100)` destinada a armazenar o [token de autenticação](/docs/{{version}}/authentication#remembering-users) atual do "remember me":
 
 ```php
 $table->rememberToken();
@@ -948,7 +948,7 @@ $table->rememberToken();
 <a name="column-method-set"></a>
 #### `set()` {.collection-method}
 
-The `set` method creates a `SET` equivalent column with the given list of valid values:
+O método `set` cria uma coluna equivalente a `SET` com a lista de valores válidos informada:
 
 ```php
 $table->set('flavors', ['strawberry', 'vanilla']);
@@ -957,7 +957,7 @@ $table->set('flavors', ['strawberry', 'vanilla']);
 <a name="column-method-smallIncrements"></a>
 #### `smallIncrements()` {.collection-method}
 
-The `smallIncrements` method creates an auto-incrementing `UNSIGNED SMALLINT` equivalent column as a primary key:
+O método `smallIncrements` cria uma coluna equivalente a `UNSIGNED SMALLINT` com incremento automático como chave primária:
 
 ```php
 $table->smallIncrements('id');
@@ -966,7 +966,7 @@ $table->smallIncrements('id');
 <a name="column-method-smallInteger"></a>
 #### `smallInteger()` {.collection-method}
 
-The `smallInteger` method creates a `SMALLINT` equivalent column:
+O método `smallInteger` cria uma coluna equivalente a `SMALLINT`:
 
 ```php
 $table->smallInteger('votes');
@@ -975,7 +975,7 @@ $table->smallInteger('votes');
 <a name="column-method-softDeletesTz"></a>
 #### `softDeletesTz()` {.collection-method}
 
-The `softDeletesTz` method adds a nullable `deleted_at` `TIMESTAMP` (with timezone) equivalent column with an optional fractional seconds precision. This column is intended to store the `deleted_at` timestamp needed for Eloquent's "soft delete" functionality:
+O método `softDeletesTz` adiciona uma coluna equivalente anulável `deleted_at` `TIMESTAMP` (com fuso horário) com uma precisão opcional de segundos fracionários. Essa coluna é destinada a armazenar o timestamp `deleted_at` necessário para a funcionalidade de "soft delete" do Eloquent:
 
 ```php
 $table->softDeletesTz('deleted_at', precision: 0);
@@ -984,7 +984,7 @@ $table->softDeletesTz('deleted_at', precision: 0);
 <a name="column-method-softDeletes"></a>
 #### `softDeletes()` {.collection-method}
 
-The `softDeletes` method adds a nullable `deleted_at` `TIMESTAMP` equivalent column with an optional fractional seconds precision. This column is intended to store the `deleted_at` timestamp needed for Eloquent's "soft delete" functionality:
+O método `softDeletes` adiciona uma coluna equivalente anulável `deleted_at` `TIMESTAMP` com uma precisão opcional de segundos fracionários. Essa coluna é destinada a armazenar o timestamp `deleted_at` necessário para a funcionalidade de "soft delete" do Eloquent:
 
 ```php
 $table->softDeletes('deleted_at', precision: 0);
@@ -993,7 +993,7 @@ $table->softDeletes('deleted_at', precision: 0);
 <a name="column-method-string"></a>
 #### `string()` {.collection-method}
 
-The `string` method creates a `VARCHAR` equivalent column of the given length:
+O método `string` cria uma coluna equivalente a `VARCHAR` com o comprimento informado:
 
 ```php
 $table->string('name', length: 100);
@@ -1002,13 +1002,13 @@ $table->string('name', length: 100);
 <a name="column-method-text"></a>
 #### `text()` {.collection-method}
 
-The `text` method creates a `TEXT` equivalent column:
+O método `text` cria uma coluna equivalente a `TEXT`:
 
 ```php
 $table->text('description');
 ```
 
-When utilizing MySQL or MariaDB, you may apply a `binary` character set to the column in order to create a `BLOB` equivalent column:
+Ao utilizar MySQL ou MariaDB, você pode aplicar um conjunto de caracteres `binary` à coluna para criar uma coluna equivalente a `BLOB`:
 
 ```php
 $table->text('data')->charset('binary'); // BLOB
@@ -1017,7 +1017,7 @@ $table->text('data')->charset('binary'); // BLOB
 <a name="column-method-timeTz"></a>
 #### `timeTz()` {.collection-method}
 
-The `timeTz` method creates a `TIME` (with timezone) equivalent column with an optional fractional seconds precision:
+O método `timeTz` cria uma coluna equivalente a `TIME` (com fuso horário) com uma precisão opcional de segundos fracionários:
 
 ```php
 $table->timeTz('sunrise', precision: 0);
@@ -1026,7 +1026,7 @@ $table->timeTz('sunrise', precision: 0);
 <a name="column-method-time"></a>
 #### `time()` {.collection-method}
 
-The `time` method creates a `TIME` equivalent column with an optional fractional seconds precision:
+O método `time` cria uma coluna equivalente a `TIME` com uma precisão opcional de segundos fracionários:
 
 ```php
 $table->time('sunrise', precision: 0);
@@ -1035,7 +1035,7 @@ $table->time('sunrise', precision: 0);
 <a name="column-method-timestampTz"></a>
 #### `timestampTz()` {.collection-method}
 
-The `timestampTz` method creates a `TIMESTAMP` (with timezone) equivalent column with an optional fractional seconds precision:
+O método `timestampTz` cria uma coluna equivalente a `TIMESTAMP` (com fuso horário) com uma precisão opcional de segundos fracionários:
 
 ```php
 $table->timestampTz('added_at', precision: 0);
@@ -1044,7 +1044,7 @@ $table->timestampTz('added_at', precision: 0);
 <a name="column-method-timestamp"></a>
 #### `timestamp()` {.collection-method}
 
-The `timestamp` method creates a `TIMESTAMP` equivalent column with an optional fractional seconds precision:
+O método `timestamp` cria uma coluna equivalente a `TIMESTAMP` com uma precisão opcional de segundos fracionários:
 
 ```php
 $table->timestamp('added_at', precision: 0);
@@ -1053,7 +1053,7 @@ $table->timestamp('added_at', precision: 0);
 <a name="column-method-timestampsTz"></a>
 #### `timestampsTz()` {.collection-method}
 
-The `timestampsTz` method creates `created_at` and `updated_at` `TIMESTAMP` (with timezone) equivalent columns with an optional fractional seconds precision:
+O método `timestampsTz` cria colunas equivalentes a `created_at` e `updated_at` `TIMESTAMP` (com fuso horário) com uma precisão opcional de segundos fracionários:
 
 ```php
 $table->timestampsTz(precision: 0);
@@ -1062,7 +1062,7 @@ $table->timestampsTz(precision: 0);
 <a name="column-method-timestamps"></a>
 #### `timestamps()` {.collection-method}
 
-The `timestamps` method creates `created_at` and `updated_at` `TIMESTAMP` equivalent columns with an optional fractional seconds precision:
+O método `timestamps` cria colunas equivalentes a `created_at` e `updated_at` `TIMESTAMP` com uma precisão opcional de segundos fracionários:
 
 ```php
 $table->timestamps(precision: 0);
@@ -1071,7 +1071,7 @@ $table->timestamps(precision: 0);
 <a name="column-method-tinyIncrements"></a>
 #### `tinyIncrements()` {.collection-method}
 
-The `tinyIncrements` method creates an auto-incrementing `UNSIGNED TINYINT` equivalent column as a primary key:
+O método `tinyIncrements` cria uma coluna equivalente a `UNSIGNED TINYINT` com incremento automático como chave primária:
 
 ```php
 $table->tinyIncrements('id');
@@ -1080,7 +1080,7 @@ $table->tinyIncrements('id');
 <a name="column-method-tinyInteger"></a>
 #### `tinyInteger()` {.collection-method}
 
-The `tinyInteger` method creates a `TINYINT` equivalent column:
+O método `tinyInteger` cria uma coluna equivalente a `TINYINT`:
 
 ```php
 $table->tinyInteger('votes');
@@ -1089,13 +1089,13 @@ $table->tinyInteger('votes');
 <a name="column-method-tinyText"></a>
 #### `tinyText()` {.collection-method}
 
-The `tinyText` method creates a `TINYTEXT` equivalent column:
+O método `tinyText` cria uma coluna equivalente a `TINYTEXT`:
 
 ```php
 $table->tinyText('notes');
 ```
 
-When utilizing MySQL or MariaDB, you may apply a `binary` character set to the column in order to create a `TINYBLOB` equivalent column:
+Ao utilizar MySQL ou MariaDB, você pode aplicar um conjunto de caracteres `binary` à coluna para criar uma coluna equivalente a `TINYBLOB`:
 
 ```php
 $table->tinyText('data')->charset('binary'); // TINYBLOB
@@ -1104,7 +1104,7 @@ $table->tinyText('data')->charset('binary'); // TINYBLOB
 <a name="column-method-unsignedBigInteger"></a>
 #### `unsignedBigInteger()` {.collection-method}
 
-The `unsignedBigInteger` method creates an `UNSIGNED BIGINT` equivalent column:
+O método `unsignedBigInteger` cria uma coluna equivalente a `UNSIGNED BIGINT`:
 
 ```php
 $table->unsignedBigInteger('votes');
@@ -1113,7 +1113,7 @@ $table->unsignedBigInteger('votes');
 <a name="column-method-unsignedInteger"></a>
 #### `unsignedInteger()` {.collection-method}
 
-The `unsignedInteger` method creates an `UNSIGNED INTEGER` equivalent column:
+O método `unsignedInteger` cria uma coluna equivalente a `UNSIGNED INTEGER`:
 
 ```php
 $table->unsignedInteger('votes');
@@ -1122,7 +1122,7 @@ $table->unsignedInteger('votes');
 <a name="column-method-unsignedMediumInteger"></a>
 #### `unsignedMediumInteger()` {.collection-method}
 
-The `unsignedMediumInteger` method creates an `UNSIGNED MEDIUMINT` equivalent column:
+O método `unsignedMediumInteger` cria uma coluna equivalente a `UNSIGNED MEDIUMINT`:
 
 ```php
 $table->unsignedMediumInteger('votes');
@@ -1131,7 +1131,7 @@ $table->unsignedMediumInteger('votes');
 <a name="column-method-unsignedSmallInteger"></a>
 #### `unsignedSmallInteger()` {.collection-method}
 
-The `unsignedSmallInteger` method creates an `UNSIGNED SMALLINT` equivalent column:
+O método `unsignedSmallInteger` cria uma coluna equivalente a `UNSIGNED SMALLINT`:
 
 ```php
 $table->unsignedSmallInteger('votes');
@@ -1140,7 +1140,7 @@ $table->unsignedSmallInteger('votes');
 <a name="column-method-unsignedTinyInteger"></a>
 #### `unsignedTinyInteger()` {.collection-method}
 
-The `unsignedTinyInteger` method creates an `UNSIGNED TINYINT` equivalent column:
+O método `unsignedTinyInteger` cria uma coluna equivalente a `UNSIGNED TINYINT`:
 
 ```php
 $table->unsignedTinyInteger('votes');
@@ -1149,9 +1149,9 @@ $table->unsignedTinyInteger('votes');
 <a name="column-method-ulidMorphs"></a>
 #### `ulidMorphs()` {.collection-method}
 
-The `ulidMorphs` method is a convenience method that adds a `{column}_type` `VARCHAR` equivalent column and a `{column}_id` `CHAR(26)` equivalent column.
+O método `ulidMorphs` é um método de conveniência que adiciona uma coluna equivalente a `{column}_type` `VARCHAR` e uma coluna equivalente a `{column}_id` `CHAR(26)`.
 
-This method is intended to be used when defining the columns necessary for a polymorphic [Eloquent relationship](/docs/{{version}}/eloquent-relationships) that use ULID identifiers. In the following example, `taggable_type` and `taggable_id` columns would be created:
+Esse método deve ser usado ao definir as colunas necessárias para um [relacionamento Eloquent](/docs/{{version}}/eloquent-relationships) polimórfico que usa identificadores ULID. No exemplo a seguir, as colunas `taggable_type` e `taggable_id` seriam criadas:
 
 ```php
 $table->ulidMorphs('taggable');
@@ -1160,9 +1160,9 @@ $table->ulidMorphs('taggable');
 <a name="column-method-uuidMorphs"></a>
 #### `uuidMorphs()` {.collection-method}
 
-The `uuidMorphs` method is a convenience method that adds a `{column}_type` `VARCHAR` equivalent column and a `{column}_id` `CHAR(36)` equivalent column.
+O método `uuidMorphs` é um método de conveniência que adiciona uma coluna equivalente a `{column}_type` `VARCHAR` e uma coluna equivalente a `{column}_id` `CHAR(36)`.
 
-This method is intended to be used when defining the columns necessary for a [polymorphic Eloquent relationship](/docs/{{version}}/eloquent-relationships#polymorphic-relationships) that use UUID identifiers. In the following example, `taggable_type` and `taggable_id` columns would be created:
+Esse método deve ser usado ao definir as colunas necessárias para um [relacionamento Eloquent polimórfico](/docs/{{version}}/eloquent-relationships#polymorphic-relationships) que usa identificadores UUID. No exemplo a seguir, as colunas `taggable_type` e `taggable_id` seriam criadas:
 
 ```php
 $table->uuidMorphs('taggable');
@@ -1171,7 +1171,7 @@ $table->uuidMorphs('taggable');
 <a name="column-method-ulid"></a>
 #### `ulid()` {.collection-method}
 
-The `ulid` method creates a `ULID` equivalent column:
+O método `ulid` cria uma coluna equivalente a `ULID`:
 
 ```php
 $table->ulid('id');
@@ -1180,7 +1180,7 @@ $table->ulid('id');
 <a name="column-method-uuid"></a>
 #### `uuid()` {.collection-method}
 
-The `uuid` method creates a `UUID` equivalent column:
+O método `uuid` cria uma coluna equivalente a `UUID`:
 
 ```php
 $table->uuid('id');
@@ -1189,19 +1189,19 @@ $table->uuid('id');
 <a name="column-method-vector"></a>
 #### `vector()` {.collection-method}
 
-The `vector` method creates a `vector` equivalent column:
+O método `vector` cria uma coluna equivalente a `vector`:
 
 ```php
 $table->vector('embedding', dimensions: 1536);
 ```
 
-Vector columns are supported on PostgreSQL connections using the `pgvector` extension and MariaDB 11.7 or later. When utilizing PostgreSQL, `pgvector` must be loaded before `vector` columns can be created:
+Colunas de vetor são suportadas em conexões PostgreSQL usando a extensão `pgvector` e no MariaDB 11.7 ou posterior. Ao utilizar PostgreSQL, o `pgvector` deve ser carregado antes que colunas `vector` possam ser criadas:
 
 ```php
 Schema::ensureVectorExtensionExists();
 ```
 
-To speed up [vector similarity queries](/docs/{{version}}/queries#vector-similarity-clauses), you may add a vector index to the column. Calling the `index` method on a `vector` column creates a vector index using cosine distance:
+Para acelerar [consultas de similaridade de vetores](/docs/{{version}}/queries#vector-similarity-clauses), você pode adicionar um índice de vetor à coluna. Chamar o método `index` em uma coluna `vector` cria um índice de vetor usando a distância de cosseno:
 
 ```php
 $table->vector('embedding', dimensions: 1536)->index();
@@ -1210,16 +1210,16 @@ $table->vector('embedding', dimensions: 1536)->index();
 <a name="column-method-year"></a>
 #### `year()` {.collection-method}
 
-The `year` method creates a `YEAR` equivalent column:
+O método `year` cria uma coluna equivalente a `YEAR`:
 
 ```php
 $table->year('birth_year');
 ```
 
 <a name="column-modifiers"></a>
-### Column Modifiers
+### Modificadores de Coluna
 
-In addition to the column types listed above, there are several column "modifiers" you may use when adding a column to a database table. For example, to make the column "nullable", you may use the `nullable` method:
+Além dos tipos de coluna listados acima, há vários "modificadores" de coluna que você pode usar ao adicionar uma coluna a uma tabela do banco de dados. Por exemplo, para tornar a coluna "anulável", você pode usar o método `nullable`:
 
 ```php
 use Illuminate\Database\Schema\Blueprint;
@@ -1230,39 +1230,39 @@ Schema::table('users', function (Blueprint $table) {
 });
 ```
 
-The following table contains all of the available column modifiers. This list does not include [index modifiers](#creating-indexes):
+A tabela a seguir contém todos os modificadores de coluna disponíveis. Esta lista não inclui [modificadores de índice](#creating-indexes):
 
 <div class="overflow-auto">
 
-| Modifier                            | Description                                                                                    |
+| Modificador | Descrição |
 | ----------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `->after('column')`                 | Place the column "after" another column (MariaDB / MySQL).                                     |
-| `->autoIncrement()`                 | Set `INTEGER` columns as auto-incrementing (primary key).                                      |
-| `->charset('utf8mb4')`              | Specify a character set for the column (MariaDB / MySQL).                                      |
-| `->collation('utf8mb4_unicode_ci')` | Specify a collation for the column.                                                            |
-| `->comment('my comment')`           | Add a comment to a column (MariaDB / MySQL / PostgreSQL).                                      |
-| `->default($value)`                 | Specify a "default" value for the column.                                                      |
-| `->first()`                         | Place the column "first" in the table (MariaDB / MySQL).                                       |
-| `->from($integer)`                  | Set the starting value of an auto-incrementing field (MariaDB / MySQL / PostgreSQL).           |
-| `->instant()`                       | Add or modify the column using an instant operation (MySQL).                                   |
-| `->invisible()`                     | Make the column "invisible" to `SELECT *` queries (MariaDB / MySQL).                           |
-| `->lock($mode)`                     | Specify a lock mode for the column operation (MySQL).                                          |
-| `->nullable($value = true)`         | Allow `NULL` values to be inserted into the column.                                            |
-| `->storedAs($expression)`           | Create a stored generated column (MariaDB / MySQL / PostgreSQL / SQLite).                      |
-| `->unsigned()`                      | Set `INTEGER` columns as `UNSIGNED` (MariaDB / MySQL).                                         |
-| `->using($expression)`              | Specify a casting expression when changing the column type (PostgreSQL).                       |
-| `->useCurrent()`                    | Set `TIMESTAMP` columns to use `CURRENT_TIMESTAMP` as default value.                           |
-| `->useCurrentOnUpdate()`            | Set `TIMESTAMP` columns to use `CURRENT_TIMESTAMP` when a record is updated (MariaDB / MySQL). |
-| `->virtualAs($expression)`          | Create a virtual generated column (MariaDB / MySQL / SQLite).                                  |
-| `->generatedAs($expression)`        | Create an identity column with specified sequence options (PostgreSQL).                        |
-| `->always()`                        | Defines the precedence of sequence values over input for an identity column (PostgreSQL).      |
+| `->after('column')` | Posiciona a coluna "depois" de outra coluna (MariaDB / MySQL). |
+| `->autoIncrement()` | Define colunas `INTEGER` como com incremento automático (chave primária). |
+| `->charset('utf8mb4')` | Especifica um conjunto de caracteres para a coluna (MariaDB / MySQL). |
+| `->collation('utf8mb4_unicode_ci')` | Especifica uma collation para a coluna. |
+| `->comment('my comment')` | Adiciona um comentário a uma coluna (MariaDB / MySQL / PostgreSQL). |
+| `->default($value)` | Especifica um valor "padrão" para a coluna. |
+| `->first()` | Posiciona a coluna "primeira" na tabela (MariaDB / MySQL). |
+| `->from($integer)` | Define o valor inicial de um campo com incremento automático (MariaDB / MySQL / PostgreSQL). |
+| `->instant()` | Adiciona ou modifica a coluna usando uma operação instantânea (MySQL). |
+| `->invisible()` | Torna a coluna "invisível" para consultas `SELECT *` (MariaDB / MySQL). |
+| `->lock($mode)` | Especifica um modo de lock para a operação de coluna (MySQL). |
+| `->nullable($value = true)` | Permite que valores `NULL` sejam inseridos na coluna. |
+| `->storedAs($expression)` | Cria uma coluna gerada armazenada (MariaDB / MySQL / PostgreSQL / SQLite). |
+| `->unsigned()` | Define colunas `INTEGER` como `UNSIGNED` (MariaDB / MySQL). |
+| `->using($expression)` | Especifica uma expressão de casting ao alterar o tipo da coluna (PostgreSQL). |
+| `->useCurrent()` | Define colunas `TIMESTAMP` para usar `CURRENT_TIMESTAMP` como valor padrão. |
+| `->useCurrentOnUpdate()` | Define colunas `TIMESTAMP` para usar `CURRENT_TIMESTAMP` quando um registro é atualizado (MariaDB / MySQL). |
+| `->virtualAs($expression)` | Cria uma coluna gerada virtual (MariaDB / MySQL / SQLite). |
+| `->generatedAs($expression)` | Cria uma coluna de identidade com opções de sequência especificadas (PostgreSQL). |
+| `->always()` | Define a precedência dos valores da sequência sobre a entrada para uma coluna de identidade (PostgreSQL). |
 
 </div>
 
 <a name="default-expressions"></a>
-#### Default Expressions
+#### Expressões Padrão
 
-The `default` modifier accepts a value or an `Illuminate\Database\Query\Expression` instance. Using an `Expression` instance will prevent Laravel from wrapping the value in quotes and allow you to use database specific functions. One situation where this is particularly useful is when you need to assign default values to JSON columns:
+O modificador `default` aceita um valor ou uma instância de `Illuminate\Database\Query\Expression`. Usar uma instância de `Expression` impedirá que o Laravel envolva o valor em aspas e permitirá que você use funções específicas do banco de dados. Uma situação em que isso é particularmente útil é quando você precisa atribuir valores padrão a colunas JSON:
 
 ```php
 <?php
@@ -1289,12 +1289,12 @@ return new class extends Migration
 ```
 
 > [!NOTE]
-> Support for default expressions depends on your database driver, database version, and the field type. Please refer to your database's documentation.
+> O suporte às expressões padrão depende do driver do seu banco de dados, da versão do banco de dados e do tipo de campo. Consulte a documentação do seu banco de dados.
 
 <a name="column-order"></a>
-#### Column Order
+#### Ordem das Colunas
 
-When using the MariaDB or MySQL database, the `after` method may be used to add columns after an existing column in the schema:
+Ao usar o banco de dados MariaDB ou MySQL, o método `after` pode ser usado para adicionar colunas depois de uma coluna existente no esquema:
 
 ```php
 $table->after('password', function (Blueprint $table) {
@@ -1305,22 +1305,22 @@ $table->after('password', function (Blueprint $table) {
 ```
 
 <a name="instant-column-operations"></a>
-#### Instant Column Operations
+#### Operações Instantâneas em Colunas
 
-When using MySQL, you may chain the `instant` modifier onto a column definition to indicate that the column should be added or modified using MySQL's "instant" algorithm. This algorithm allows certain schema changes to be performed without a full table rebuild, making them nearly instantaneous regardless of table size:
+Ao usar MySQL, você pode encadear o modificador `instant` a uma definição de coluna para indicar que a coluna deve ser adicionada ou modificada usando o algoritmo "instant" do MySQL. Esse algoritmo permite que certas alterações de esquema sejam realizadas sem uma reconstrução completa da tabela, tornando-as quase instantâneas, independentemente do tamanho da tabela:
 
 ```php
 $table->string('name')->nullable()->instant();
 ```
 
-Instant column additions can only append columns to the end of the table, so the `instant` modifier cannot be combined with the `after` or `first` modifiers. In addition, the algorithm does not support all column types or operations. If the requested operation is incompatible, MySQL will raise an error.
+Adições instantâneas de colunas só podem anexar colunas ao final da tabela, então o modificador `instant` não pode ser combinado com os modificadores `after` ou `first`. Além disso, o algoritmo não suporta todos os tipos de coluna ou operações. Se a operação solicitada for incompatível, o MySQL lançará um erro.
 
-Please refer to [MySQL's documentation](https://dev.mysql.com/doc/refman/8.0/en/innodb-online-ddl-operations.html) to determine which operations are compatible with instant column modifications.
+Consulte a [documentação do MySQL](https://dev.mysql.com/doc/refman/8.0/en/innodb-online-ddl-operations.html) para determinar quais operações são compatíveis com modificações instantâneas em colunas.
 
 <a name="ddl-locking"></a>
-#### DDL Locking
+#### Bloqueio DDL
 
-When using MySQL, you may chain the `lock` modifier onto column, index, or foreign key definitions to control table locking during schema operations. MySQL supports several lock modes: `none` allows concurrent reads and writes, `shared` allows concurrent reads but blocks writes, `exclusive` blocks all concurrent access, and `default` lets MySQL choose the most appropriate mode:
+Ao usar MySQL, você pode encadear o modificador `lock` a definições de coluna, índice ou chave estrangeira para controlar o bloqueio da tabela durante operações de esquema. O MySQL suporta vários modos de lock: `none` permite leituras e escritas concorrentes, `shared` permite leituras concorrentes, mas bloqueia escritas, `exclusive` bloqueia todo o acesso concorrente e `default` permite que o MySQL escolha o modo mais apropriado:
 
 ```php
 $table->string('name')->lock('none');
@@ -1328,16 +1328,16 @@ $table->string('name')->lock('none');
 $table->index('email')->lock('shared');
 ```
 
-If the requested lock mode is incompatible with the operation, MySQL will raise an error. The `lock` modifier may be combined with the `instant` modifier to further optimize schema changes:
+Se o modo de lock solicitado for incompatível com a operação, o MySQL lançará um erro. O modificador `lock` pode ser combinado com o modificador `instant` para otimizar ainda mais as alterações de esquema:
 
 ```php
 $table->string('name')->instant()->lock('none');
 ```
 
 <a name="modifying-columns"></a>
-### Modifying Columns
+### Modificando Colunas
 
-The `change` method allows you to modify the type and attributes of existing columns. For example, you may wish to increase the size of a `string` column. To see the `change` method in action, let's increase the size of the `name` column from 25 to 50. To accomplish this, we simply define the new state of the column and then call the `change` method:
+O método `change` permite que você modifique o tipo e os atributos de colunas existentes. Por exemplo, você pode querer aumentar o tamanho de uma coluna `string`. Para ver o método `change` em ação, vamos aumentar o tamanho da coluna `name` de 25 para 50. Para isso, simplesmente definimos o novo estado da coluna e depois chamamos o método `change`:
 
 ```php
 Schema::table('users', function (Blueprint $table) {
@@ -1345,7 +1345,7 @@ Schema::table('users', function (Blueprint $table) {
 });
 ```
 
-When modifying a column, you must explicitly include all the modifiers you want to keep on the column definition - any missing attribute will be dropped. For example, to retain the `unsigned`, `default`, and `comment` attributes, you must call each modifier explicitly when changing the column:
+Ao modificar uma coluna, você deve incluir explicitamente todos os modificadores que deseja manter na definição da coluna — qualquer atributo ausente será removido. Por exemplo, para reter os atributos `unsigned`, `default` e `comment`, você deve chamar cada modificador explicitamente ao alterar a coluna:
 
 ```php
 Schema::table('users', function (Blueprint $table) {
@@ -1353,7 +1353,7 @@ Schema::table('users', function (Blueprint $table) {
 });
 ```
 
-The `change` method does not change the indexes of the column. Therefore, you may use index modifiers to explicitly add or drop an index when modifying the column:
+O método `change` não altera os índices da coluna. Portanto, você pode usar modificadores de índice para adicionar ou remover explicitamente um índice ao modificar a coluna:
 
 ```php
 // Add an index...
@@ -1364,9 +1364,9 @@ $table->char('postal_code', 10)->unique(false)->change();
 ```
 
 <a name="postgresql-column-modifications"></a>
-#### PostgreSQL Column Modifications
+#### Modificações de Coluna no PostgreSQL
 
-When changing a column's type on PostgreSQL, you may use the `using` modifier to specify the expression used to cast the existing values:
+Ao alterar o tipo de uma coluna no PostgreSQL, você pode usar o modificador `using` para especificar a expressão usada para converter os valores existentes:
 
 ```php
 Schema::table('users', function (Blueprint $table) {
@@ -1375,9 +1375,9 @@ Schema::table('users', function (Blueprint $table) {
 ```
 
 <a name="renaming-columns"></a>
-### Renaming Columns
+### Renomeando Colunas
 
-To rename a column, you may use the `renameColumn` method provided by the schema builder:
+Para renomear uma coluna, você pode usar o método `renameColumn` fornecido pelo construtor de esquema:
 
 ```php
 Schema::table('users', function (Blueprint $table) {
@@ -1386,9 +1386,9 @@ Schema::table('users', function (Blueprint $table) {
 ```
 
 <a name="dropping-columns"></a>
-### Dropping Columns
+### Removendo Colunas
 
-To drop a column, you may use the `dropColumn` method on the schema builder:
+Para remover uma coluna, você pode usar o método `dropColumn` no construtor de esquema:
 
 ```php
 Schema::table('users', function (Blueprint $table) {
@@ -1396,7 +1396,7 @@ Schema::table('users', function (Blueprint $table) {
 });
 ```
 
-You may drop multiple columns from a table by passing an array of column names to the `dropColumn` method:
+Você pode remover várias colunas de uma tabela passando um array de nomes de colunas para o método `dropColumn`:
 
 ```php
 Schema::table('users', function (Blueprint $table) {
@@ -1405,30 +1405,30 @@ Schema::table('users', function (Blueprint $table) {
 ```
 
 <a name="available-command-aliases"></a>
-#### Available Command Aliases
+#### Aliases de Comando Disponíveis
 
-Laravel provides several convenient methods related to dropping common types of columns. Each of these methods is described in the table below:
+O Laravel fornece vários métodos convenientes relacionados à remoção de tipos comuns de colunas. Cada um desses métodos é descrito na tabela abaixo:
 
 <div class="overflow-auto">
 
-| Command                             | Description                                           |
+| Comando | Descrição |
 | ----------------------------------- | ----------------------------------------------------- |
-| `$table->dropMorphs('morphable');`  | Drop the `morphable_type` and `morphable_id` columns. |
-| `$table->dropRememberToken();`      | Drop the `remember_token` column.                     |
-| `$table->dropSoftDeletes();`        | Drop the `deleted_at` column.                         |
-| `$table->dropSoftDeletesTz();`      | Alias of `dropSoftDeletes()` method.                  |
-| `$table->dropTimestamps();`         | Drop the `created_at` and `updated_at` columns.       |
-| `$table->dropTimestampsTz();`       | Alias of `dropTimestamps()` method.                   |
+| `$table->dropMorphs('morphable');` | Remove as colunas `morphable_type` e `morphable_id`. |
+| `$table->dropRememberToken();` | Remove a coluna `remember_token`. |
+| `$table->dropSoftDeletes();` | Remove a coluna `deleted_at`. |
+| `$table->dropSoftDeletesTz();` | Alias do método `dropSoftDeletes()`. |
+| `$table->dropTimestamps();` | Remove as colunas `created_at` e `updated_at`. |
+| `$table->dropTimestampsTz();` | Alias do método `dropTimestamps()`. |
 
 </div>
 
 <a name="indexes"></a>
-## Indexes
+## Índices
 
 <a name="creating-indexes"></a>
-### Creating Indexes
+### Criando Índices
 
-The Laravel schema builder supports several types of indexes. The following example creates a new `email` column and specifies that its values should be unique. To create the index, we can chain the `unique` method onto the column definition:
+O construtor de esquema do Laravel suporta vários tipos de índices. O exemplo a seguir cria uma nova coluna `email` e especifica que seus valores devem ser únicos. Para criar o índice, podemos encadear o método `unique` à definição da coluna:
 
 ```php
 use Illuminate\Database\Schema\Blueprint;
@@ -1439,56 +1439,56 @@ Schema::table('users', function (Blueprint $table) {
 });
 ```
 
-Alternatively, you may create the index after defining the column. To do so, you should call the `unique` method on the schema builder blueprint. This method accepts the name of the column that should receive a unique index:
+Alternativamente, você pode criar o índice depois de definir a coluna. Para isso, você deve chamar o método `unique` no blueprint do construtor de esquema. Esse método aceita o nome da coluna que deve receber um índice único:
 
 ```php
 $table->unique('email');
 ```
 
-You may even pass an array of columns to an index method to create a compound (or composite) index:
+Você pode até passar um array de colunas para um método de índice para criar um índice composto:
 
 ```php
 $table->index(['account_id', 'created_at']);
 ```
 
-When creating an index, Laravel will automatically generate an index name based on the table, column names, and the index type, but you may pass a second argument to the method to specify the index name yourself:
+Ao criar um índice, o Laravel gerará automaticamente um nome de índice com base no nome da tabela, nos nomes das colunas e no tipo de índice, mas você pode passar um segundo argumento para o método para especificar o nome do índice você mesmo:
 
 ```php
 $table->unique('email', 'unique_email');
 ```
 
 <a name="available-index-types"></a>
-#### Available Index Types
+#### Tipos de Índice Disponíveis
 
-Laravel's schema builder blueprint class provides methods for creating each type of index supported by Laravel. Each index method accepts an optional second argument to specify the name of the index. If omitted, the name will be derived from the names of the table and column(s) used for the index, as well as the index type. Each of the available index methods is described in the table below:
+A classe blueprint do construtor de esquema do Laravel fornece métodos para criar cada tipo de índice suportado pelo Laravel. Cada método de índice aceita um segundo argumento opcional para especificar o nome do índice. Se omitido, o nome será derivado dos nomes da tabela e coluna(s) usada(s) para o índice, bem como do tipo de índice. Cada um dos métodos de índice disponíveis é descrito na tabela abaixo:
 
 <div class="overflow-auto">
 
-| Command                                          | Description                                                    |
+| Comando | Descrição |
 | ------------------------------------------------ | -------------------------------------------------------------- |
-| `$table->primary('id');`                         | Adds a primary key.                                            |
-| `$table->primary(['id', 'parent_id']);`          | Adds composite keys.                                           |
-| `$table->unique('email');`                       | Adds a unique index.                                           |
-| `$table->index('state');`                        | Adds an index.                                                 |
-| `$table->fullText('body');`                      | Adds a full text index (MariaDB / MySQL / PostgreSQL).         |
-| `$table->fullText('body')->language('english');` | Adds a full text index of the specified language (PostgreSQL). |
-| `$table->spatialIndex('location');`              | Adds a spatial index (except SQLite).                          |
-| `$table->vectorIndex('embedding');`              | Adds a vector index (MariaDB / PostgreSQL).                    |
+| `$table->primary('id');` | Adiciona uma chave primária. |
+| `$table->primary(['id', 'parent_id']);` | Adiciona chaves compostas. |
+| `$table->unique('email');` | Adiciona um índice único. |
+| `$table->index('state');` | Adiciona um índice. |
+| `$table->fullText('body');` | Adiciona um índice de texto completo (MariaDB / MySQL / PostgreSQL). |
+| `$table->fullText('body')->language('english');` | Adiciona um índice de texto completo do idioma especificado (PostgreSQL). |
+| `$table->spatialIndex('location');` | Adiciona um índice espacial (exceto SQLite). |
+| `$table->vectorIndex('embedding');` | Adiciona um índice de vetor (MariaDB / PostgreSQL). |
 
 </div>
 
 <a name="online-index-creation"></a>
-#### Online Index Creation
+#### Criação de Índice Online
 
-By default, creating an index on a large table can lock the table and block reads or writes while the index is being built. When using PostgreSQL or SQL Server, you may chain the `online` method onto an index definition to create the index without locking the table, allowing your application to continue reading and writing data during index creation:
+Por padrão, criar um índice em uma tabela grande pode bloquear a tabela e impedir leituras ou escritas enquanto o índice está sendo construído. Ao usar PostgreSQL ou SQL Server, você pode encadear o método `online` a uma definição de índice para criar o índice sem bloquear a tabela, permitindo que sua aplicação continue lendo e escrevendo dados durante a criação do índice:
 
 ```php
 $table->unique('email')->online();
 ```
 
-When using PostgreSQL, this adds the `CONCURRENTLY` option to the index creation statement. When using SQL Server, this adds the `WITH (online = on)` option.
+Ao usar PostgreSQL, isso adiciona a opção `CONCURRENTLY` à instrução de criação do índice. Ao usar SQL Server, isso adiciona a opção `WITH (online = on)`.
 
-When using MySQL, you may chain the `inplace` modifier onto an index or foreign key definition to specify that the operation should use the `INPLACE` algorithm:
+Ao usar MySQL, você pode encadear o modificador `inplace` a uma definição de índice ou chave estrangeira para especificar que a operação deve usar o algoritmo `INPLACE`:
 
 ```php
 $table->index('email')->inplace();
@@ -1496,44 +1496,44 @@ $table->index('email')->inplace();
 $table->foreign('user_id')->references('id')->on('users')->inplace();
 ```
 
-The `inplace` modifier may be combined with the `lock` modifier to control table locking during the operation:
+O modificador `inplace` pode ser combinado com o modificador `lock` para controlar o bloqueio da tabela durante a operação:
 
 ```php
 $table->index('email')->inplace()->lock('none');
 ```
 
-When using the `inplace` modifier for a foreign key operation, foreign key checks must be disabled.
+Ao usar o modificador `inplace` para uma operação de chave estrangeira, as verificações de chave estrangeira devem ser desativadas.
 
-Refer to [MySQL's documentation](https://dev.mysql.com/doc/refman/8.0/en/innodb-online-ddl-operations.html) to determine which operations support the `INPLACE` algorithm and lock modes.
+Consulte a [documentação do MySQL](https://dev.mysql.com/doc/refman/8.0/en/innodb-online-ddl-operations.html) para determinar quais operações suportam o algoritmo `INPLACE` e os modos de lock.
 
 <a name="renaming-indexes"></a>
-### Renaming Indexes
+### Renomeando Índices
 
-To rename an index, you may use the `renameIndex` method provided by the schema builder blueprint. This method accepts the current index name as its first argument and the desired name as its second argument:
+Para renomear um índice, você pode usar o método `renameIndex` fornecido pelo blueprint do construtor de esquema. Esse método aceita o nome atual do índice como primeiro argumento e o nome desejado como segundo argumento:
 
 ```php
 $table->renameIndex('from', 'to');
 ```
 
 <a name="dropping-indexes"></a>
-### Dropping Indexes
+### Removendo Índices
 
-To drop an index, you must specify the index's name. By default, Laravel automatically assigns an index name based on the table name, the name of the indexed column, and the index type. Here are some examples:
+Para remover um índice, você deve especificar o nome do índice. Por padrão, o Laravel atribui automaticamente um nome de índice com base no nome da tabela, no nome da coluna indexada e no tipo de índice. Aqui estão alguns exemplos:
 
 <div class="overflow-auto">
 
-| Command                                                       | Description                                                 |
+| Comando | Descrição |
 | ------------------------------------------------------------- | ----------------------------------------------------------- |
-| `$table->dropPrimary('users_id_primary');`                    | Drop a primary key from the "users" table.                  |
-| `$table->dropUnique('users_email_unique');`                   | Drop a unique index from the "users" table.                 |
-| `$table->dropIndex('geo_state_index');`                       | Drop a basic index from the "geo" table.                    |
-| `$table->dropFullText('posts_body_fulltext');`                | Drop a full text index from the "posts" table.              |
-| `$table->dropSpatialIndex('geo_location_spatialindex');`      | Drop a spatial index from the "geo" table  (except SQLite). |
-| `$table->dropVectorIndex('documents_embedding_vectorindex');` | Drop a vector index from the "documents" table.             |
+| `$table->dropPrimary('users_id_primary');` | Remove uma chave primária da tabela "users". |
+| `$table->dropUnique('users_email_unique');` | Remove um índice único da tabela "users". |
+| `$table->dropIndex('geo_state_index');` | Remove um índice básico da tabela "geo". |
+| `$table->dropFullText('posts_body_fulltext');` | Remove um índice de texto completo da tabela "posts". |
+| `$table->dropSpatialIndex('geo_location_spatialindex');` | Remove um índice espacial da tabela "geo" (exceto SQLite). |
+| `$table->dropVectorIndex('documents_embedding_vectorindex');` | Remove um índice de vetor da tabela "documents". |
 
 </div>
 
-If you pass an array of columns into a method that drops indexes, the conventional index name will be generated based on the table name, columns, and index type:
+Se você passar um array de colunas para um método que remove índices, o nome convencional do índice será gerado com base no nome da tabela, nas colunas e no tipo de índice:
 
 ```php
 Schema::table('geo', function (Blueprint $table) {
@@ -1542,9 +1542,9 @@ Schema::table('geo', function (Blueprint $table) {
 ```
 
 <a name="foreign-key-constraints"></a>
-### Foreign Key Constraints
+### Restrições de Chave Estrangeira
 
-Laravel also provides support for creating foreign key constraints, which are used to force referential integrity at the database level. For example, let's define a `user_id` column on the `posts` table that references the `id` column on a `users` table:
+O Laravel também oferece suporte para criar restrições de chave estrangeira, que são usadas para impor a integridade referencial no nível do banco de dados. Por exemplo, vamos definir uma coluna `user_id` na tabela `posts` que referencia a coluna `id` de uma tabela `users`:
 
 ```php
 use Illuminate\Database\Schema\Blueprint;
@@ -1557,7 +1557,7 @@ Schema::table('posts', function (Blueprint $table) {
 });
 ```
 
-Since this syntax is rather verbose, Laravel provides additional, terser methods that use conventions to provide a better developer experience. When using the `foreignId` method to create your column, the example above can be rewritten like so:
+Como essa sintaxe é bastante verbosa, o Laravel fornece métodos adicionais e mais concisos que usam convenções para proporcionar uma melhor experiência ao desenvolvedor. Ao usar o método `foreignId` para criar sua coluna, o exemplo acima pode ser reescrito assim:
 
 ```php
 Schema::table('posts', function (Blueprint $table) {
@@ -1565,7 +1565,7 @@ Schema::table('posts', function (Blueprint $table) {
 });
 ```
 
-The `foreignId` method creates an `UNSIGNED BIGINT` equivalent column, while the `constrained` method will use conventions to determine the table and column being referenced. If your table name does not match Laravel's conventions, you may manually provide it to the `constrained` method. In addition, the name that should be assigned to the generated index may be specified as well:
+O método `foreignId` cria uma coluna equivalente a `UNSIGNED BIGINT`, enquanto o método `constrained` usará convenções para determinar a tabela e a coluna que estão sendo referenciadas. Se o nome da sua tabela não corresponder às convenções do Laravel, você pode fornecê-lo manualmente ao método `constrained`. Além disso, o nome que deve ser atribuído ao índice gerado também pode ser especificado:
 
 ```php
 Schema::table('posts', function (Blueprint $table) {
@@ -1575,7 +1575,7 @@ Schema::table('posts', function (Blueprint $table) {
 });
 ```
 
-You may also specify the desired action for the "on delete" and "on update" properties of the constraint:
+Você também pode especificar a ação desejada para as propriedades "on delete" e "on update" da restrição:
 
 ```php
 $table->foreignId('user_id')
@@ -1584,24 +1584,24 @@ $table->foreignId('user_id')
     ->onDelete('cascade');
 ```
 
-An alternative, expressive syntax is also provided for these actions:
+Uma sintaxe alternativa e expressiva também é fornecida para essas ações:
 
 <div class="overflow-auto">
 
-| Method                        | Description                                       |
+| Método | Descrição |
 | ----------------------------- | ------------------------------------------------- |
-| `$table->cascadeOnUpdate();`  | Updates should cascade.                           |
-| `$table->restrictOnUpdate();` | Updates should be restricted.                     |
-| `$table->nullOnUpdate();`     | Updates should set the foreign key value to null. |
-| `$table->noActionOnUpdate();` | No action on updates.                             |
-| `$table->cascadeOnDelete();`  | Deletes should cascade.                           |
-| `$table->restrictOnDelete();` | Deletes should be restricted.                     |
-| `$table->nullOnDelete();`     | Deletes should set the foreign key value to null. |
-| `$table->noActionOnDelete();` | Prevents deletes if child records exist.          |
+| `$table->cascadeOnUpdate();` | As atualizações devem ser em cascata. |
+| `$table->restrictOnUpdate();` | As atualizações devem ser restritas. |
+| `$table->nullOnUpdate();` | As atualizações devem definir o valor da chave estrangeira como null. |
+| `$table->noActionOnUpdate();` | Nenhuma ação nas atualizações. |
+| `$table->cascadeOnDelete();` | As exclusões devem ser em cascata. |
+| `$table->restrictOnDelete();` | As exclusões devem ser restritas. |
+| `$table->nullOnDelete();` | As exclusões devem definir o valor da chave estrangeira como null. |
+| `$table->noActionOnDelete();` | Impede exclusões se existirem registros filhos. |
 
 </div>
 
-Any additional [column modifiers](#column-modifiers) must be called before the `constrained` method:
+Qualquer [modificador de coluna](#column-modifiers) adicional deve ser chamado antes do método `constrained`:
 
 ```php
 $table->foreignId('user_id')
@@ -1610,24 +1610,24 @@ $table->foreignId('user_id')
 ```
 
 <a name="dropping-foreign-keys"></a>
-#### Dropping Foreign Keys
+#### Removendo Chaves Estrangeiras
 
-To drop a foreign key, you may use the `dropForeign` method, passing the name of the foreign key constraint to be deleted as an argument. Foreign key constraints use the same naming convention as indexes. In other words, the foreign key constraint name is based on the name of the table and the columns in the constraint, followed by a "\_foreign" suffix:
+Para remover uma chave estrangeira, você pode usar o método `dropForeign`, passando o nome da restrição de chave estrangeira a ser excluída como argumento. As restrições de chave estrangeira usam a mesma convenção de nomenclatura dos índices. Ou seja, o nome da restrição de chave estrangeira é baseado no nome da tabela e nas colunas da restrição, seguido por um sufixo "\_foreign":
 
 ```php
 $table->dropForeign('posts_user_id_foreign');
 ```
 
-Alternatively, you may pass an array containing the column name that holds the foreign key to the `dropForeign` method. The array will be converted to a foreign key constraint name using Laravel's constraint naming conventions:
+Alternativamente, você pode passar um array contendo o nome da coluna que contém a chave estrangeira para o método `dropForeign`. O array será convertido em um nome de restrição de chave estrangeira usando as convenções de nomenclatura de restrições do Laravel:
 
 ```php
 $table->dropForeign(['user_id']);
 ```
 
 <a name="toggling-foreign-key-constraints"></a>
-#### Toggling Foreign Key Constraints
+#### Alternando Restrições de Chave Estrangeira
 
-You may enable or disable foreign key constraints within your migrations by using the following methods:
+Você pode ativar ou desativar restrições de chave estrangeira dentro das suas migrações usando os métodos a seguir:
 
 ```php
 Schema::enableForeignKeyConstraints();
@@ -1640,25 +1640,25 @@ Schema::withoutForeignKeyConstraints(function () {
 ```
 
 > [!WARNING]
-> SQLite disables foreign key constraints by default. When using SQLite, make sure to [enable foreign key support](/docs/{{version}}/database#configuration) in your database configuration before attempting to create them in your migrations.
+> O SQLite desativa restrições de chave estrangeira por padrão. Ao usar SQLite, certifique-se de [ativar o suporte a chave estrangeira](/docs/{{version}}/database#configuration) na configuração do seu banco de dados antes de tentar criá-las nas suas migrações.
 
 <a name="events"></a>
-## Events
+## Eventos
 
-For convenience, each migration operation will dispatch an [event](/docs/{{version}}/events). With the exception of `SchemaDumped` and `SchemaLoaded`, all of the following events implement the `Illuminate\Contracts\Database\Events\MigrationEvent` interface:
+Por conveniência, cada operação de migração disparará um [evento](/docs/{{version}}/events). Com exceção de `SchemaDumped` e `SchemaLoaded`, todos os eventos a seguir implementam a interface `Illuminate\Contracts\Database\Events\MigrationEvent`:
 
 <div class="overflow-auto">
 
-| Class                                            | Description                                      |
+| Classe | Descrição |
 | ------------------------------------------------ | ------------------------------------------------ |
-| `Illuminate\Database\Events\DatabaseRefreshed`   | The `migrate:fresh` or `migrate:refresh` command has finished. |
-| `Illuminate\Database\Events\MigrationsStarted`   | A batch of migrations is about to be executed.   |
-| `Illuminate\Database\Events\MigrationsEnded`     | A batch of migrations has finished.              |
-| `Illuminate\Database\Events\MigrationStarted`    | A single migration is about to be executed.      |
-| `Illuminate\Database\Events\MigrationEnded`      | A single migration has finished.                 |
-| `Illuminate\Database\Events\MigrationFailed`     | A single migration has failed.                   |
-| `Illuminate\Database\Events\NoPendingMigrations` | A migration command found no pending migrations. |
-| `Illuminate\Database\Events\SchemaDumped`        | A database schema dump has finished.             |
-| `Illuminate\Database\Events\SchemaLoaded`        | An existing database schema dump has loaded.     |
+| `Illuminate\Database\Events\DatabaseRefreshed` | O comando `migrate:fresh` ou `migrate:refresh` foi concluído. |
+| `Illuminate\Database\Events\MigrationsStarted` | Um lote de migrações está prestes a ser executado. |
+| `Illuminate\Database\Events\MigrationsEnded` | Um lote de migrações foi concluído. |
+| `Illuminate\Database\Events\MigrationStarted` | Uma única migração está prestes a ser executada. |
+| `Illuminate\Database\Events\MigrationEnded` | Uma única migração foi concluída. |
+| `Illuminate\Database\Events\MigrationFailed` | Uma única migração falhou. |
+| `Illuminate\Database\Events\NoPendingMigrations` | Um comando de migração não encontrou migrações pendentes. |
+| `Illuminate\Database\Events\SchemaDumped` | Um dump do esquema do banco de dados foi concluído. |
+| `Illuminate\Database\Events\SchemaLoaded` | Um dump de esquema do banco de dados existente foi carregado. |
 
 </div>

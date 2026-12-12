@@ -1,26 +1,26 @@
-# Context
+# Contexto
 
-- [Introduction](#introduction)
-    - [How it Works](#how-it-works)
-- [Capturing Context](#capturing-context)
-    - [Stacks](#stacks)
-- [Retrieving Context](#retrieving-context)
-    - [Determining Item Existence](#determining-item-existence)
-- [Removing Context](#removing-context)
-- [Hidden Context](#hidden-context)
-- [Events](#events)
-    - [Dehydrating](#dehydrating)
-    - [Hydrated](#hydrated)
+- [Introdução](#introduction)
+    - [Como Funciona](#how-it-works)
+- [Capturando o Contexto](#capturing-context)
+    - [Pilhas](#stacks)
+- [Recuperando o Contexto](#retrieving-context)
+    - [Determinando a Existência do Item](#determining-item-existence)
+- [Removendo o Contexto](#removing-context)
+- [Contexto Oculto](#hidden-context)
+- [Eventos](#events)
+    - [Desidratando](#dehydrating)
+    - [Hidratado](#hydrated)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-Laravel's "context" capabilities enable you to capture, retrieve, and share information throughout requests, jobs, and commands executing within your application. This captured information is also included in logs written by your application, giving you deeper insight into the surrounding code execution history that occurred before a log entry was written and allowing you to trace execution flows throughout a distributed system.
+Os recursos de "contexto" do Laravel permitem que você capture, recupere e compartilhe informações ao longo de requisições, jobs e comandos executados dentro da sua aplicação. Essas informações capturadas também são incluídas nos logs escritos pela sua aplicação, proporcionando uma visão mais profunda do histórico de execução de código ao redor que ocorreu antes da gravação de uma entrada de log e permitindo que você rastreie fluxos de execução em todo um sistema distribuído.
 
 <a name="how-it-works"></a>
-### How it Works
+### Como Funciona
 
-The best way to understand Laravel's context capabilities is to see it in action using the built-in logging features. To get started, you may [add information to the context](#capturing-context) using the `Context` facade. In this example, we will use a [middleware](/docs/{{version}}/middleware) to add the request URL and a unique trace ID to the context on every incoming request:
+A melhor forma de entender os recursos de contexto do Laravel é vê-los em ação usando os recursos de logging integrados. Para começar, você pode [adicionar informações ao contexto](#capturing-context) usando a facade `Context`. Neste exemplo, usaremos um [middleware](/docs/{{version}}/middleware) para adicionar a URL da requisição e um ID de rastreamento único ao contexto em cada requisição recebida:
 
 ```php
 <?php
@@ -48,19 +48,19 @@ class AddContext
 }
 ```
 
-Information added to the context is automatically appended as metadata to any [log entries](/docs/{{version}}/logging) that are written throughout the request. Appending context as metadata allows information passed to individual log entries to be differentiated from the information shared via `Context`. For example, imagine we write the following log entry:
+As informações adicionadas ao contexto são anexadas automaticamente como metadados a quaisquer [entradas de log](/docs/{{version}}/logging) que sejam escritas ao longo da requisição. Anexar o contexto como metadados permite diferenciar as informações passadas para entradas de log individuais das informações compartilhadas via `Context`. Por exemplo, imagine que escrevemos a seguinte entrada de log:
 
 ```php
 Log::info('User authenticated.', ['auth_id' => Auth::id()]);
 ```
 
-The written log will contain the `auth_id` passed to the log entry, but it will also contain the context's `url` and `trace_id` as metadata:
+O log escrito conterá o `auth_id` passado para a entrada de log, mas também conterá o `url` e o `trace_id` do contexto como metadados:
 
 ```text
 User authenticated. {"auth_id":27} {"url":"https://example.com/login","trace_id":"e04e1a11-e75c-4db3-b5b5-cfef4ef56697"}
 ```
 
-Information added to the context is also made available to jobs dispatched to the queue. For example, imagine we dispatch a `ProcessPodcast` job to the queue after adding some information to the context:
+As informações adicionadas ao contexto também são disponibilizadas para jobs despachados para a fila. Por exemplo, imagine que despachamos um job `ProcessPodcast` para a fila depois de adicionar algumas informações ao contexto:
 
 ```php
 // In our middleware...
@@ -71,7 +71,7 @@ Context::add('trace_id', Str::uuid()->toString());
 ProcessPodcast::dispatch($podcast);
 ```
 
-When the job is dispatched, any information currently stored in the context is captured and shared with the job. The captured information is then hydrated back into the current context while the job is executing. So, if our job's handle method was to write to the log:
+Quando o job é despachado, quaisquer informações atualmente armazenadas no contexto são capturadas e compartilhadas com o job. As informações capturadas são então hidratadas de volta ao contexto atual enquanto o job está sendo executado. Portanto, se o método `handle` do nosso job escrevesse no log:
 
 ```php
 class ProcessPodcast implements ShouldQueue
@@ -94,18 +94,18 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
-The resulting log entry would contain the information that was added to the context during the request that originally dispatched the job:
+A entrada de log resultante conteria as informações que foram adicionadas ao contexto durante a requisição que despachou originalmente o job:
 
 ```text
 Processing podcast. {"podcast_id":95} {"url":"https://example.com/login","trace_id":"e04e1a11-e75c-4db3-b5b5-cfef4ef56697"}
 ```
 
-Although we have focused on the built-in logging related features of Laravel's context, the following documentation will illustrate how context allows you to share information across the HTTP request / queued job boundary and even how to add [hidden context data](#hidden-context) that is not written with log entries.
+Embora tenhamos nos concentrado nos recursos relacionados ao logging integrado do contexto do Laravel, a documentação a seguir ilustrará como o contexto permite compartilhar informações entre a requisição HTTP / job enfileirado e até mesmo como adicionar [dados de contexto ocultos](#hidden-context) que não são escritos com as entradas de log.
 
 <a name="capturing-context"></a>
-## Capturing Context
+## Capturando o Contexto
 
-You may store information in the current context using the `Context` facade's `add` method:
+Você pode armazenar informações no contexto atual usando o método `add` da facade `Context`:
 
 ```php
 use Illuminate\Support\Facades\Context;
@@ -113,7 +113,7 @@ use Illuminate\Support\Facades\Context;
 Context::add('key', 'value');
 ```
 
-To add multiple items at once, you may pass an associative array to the `add` method:
+Para adicionar vários itens de uma só vez, você pode passar um array associativo para o método `add`:
 
 ```php
 Context::add([
@@ -122,7 +122,7 @@ Context::add([
 ]);
 ```
 
-The `add` method will override any existing value that shares the same key. If you only wish to add information to the context if the key does not already exist, you may use the `addIf` method:
+O método `add` substituirá qualquer valor existente que compartilhe a mesma chave. Se você quiser adicionar informações ao contexto apenas se a chave ainda não existir, pode usar o método `addIf`:
 
 ```php
 Context::add('key', 'first');
@@ -136,7 +136,7 @@ Context::get('key');
 // "first"
 ```
 
-Context also provides convenient methods for incrementing or decrementing a given key. Both of these methods accept at least one argument: the key to track. A second argument may be provided to specify the amount by which the key should be incremented or decremented:
+Contexto também fornece métodos convenientes para incrementar ou decrementar uma determinada chave. Ambos os métodos aceitam pelo menos um argumento: a chave a ser rastreada. Um segundo argumento pode ser fornecido para especificar a quantidade pela qual a chave deve ser incrementada ou decrementada:
 
 ```php
 Context::increment('records_added');
@@ -147,9 +147,9 @@ Context::decrement('records_added', 5);
 ```
 
 <a name="conditional-context"></a>
-#### Conditional Context
+#### Contexto Condicional
 
-The `when` method may be used to add data to the context based on a given condition. The first closure provided to the `when` method will be invoked if the given condition evaluates to `true`, while the second closure will be invoked if the condition evaluates to `false`:
+O método `when` pode ser usado para adicionar dados ao contexto com base em uma determinada condição. O primeiro closure fornecido ao método `when` será invocado se a condição avaliada for `true`, enquanto o segundo closure será invocado se a condição avaliada for `false`:
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -163,9 +163,9 @@ Context::when(
 ```
 
 <a name="scoped-context"></a>
-#### Scoped Context
+#### Contexto com Escopo
 
-The `scope` method provides a way to temporarily modify the context during the execution of a given callback and restore the context to its original state when the callback finishes executing. Additionally, you can pass extra data that should be merged into the context (as the second and third arguments) while the closure executes.
+O método `scope` fornece uma maneira de modificar temporariamente o contexto durante a execução de um determinado callback e restaurar o contexto ao seu estado original quando o callback terminar de ser executado. Além disso, você pode passar dados extras que devem ser mesclados ao contexto (como segundo e terceiro argumentos) enquanto o closure é executado.
 
 ```php
 use Illuminate\Support\Facades\Context;
@@ -199,12 +199,12 @@ Context::allHidden();
 ```
 
 > [!WARNING]
-> If an object within the context is modified inside the scoped closure, that mutation will be reflected outside of the scope.
+> Se um objeto dentro do contexto for modificado dentro do closure com escopo, essa mutação será refletida fora do escopo.
 
 <a name="stacks"></a>
-### Stacks
+### Pilhas
 
-Context offers the ability to create "stacks", which are lists of data stored in the order that they were added. You can add information to a stack by invoking the `push` method:
+O contexto oferece a capacidade de criar "pilhas", que são listas de dados armazenadas na ordem em que foram adicionadas. Você pode adicionar informações a uma pilha invocando o método `push`:
 
 ```php
 use Illuminate\Support\Facades\Context;
@@ -221,7 +221,7 @@ Context::get('breadcrumbs');
 // ]
 ```
 
-Stacks can be useful to capture historical information about a request, such as events that are happening throughout your application. For example, you could create an event listener to push to a stack every time a query is executed, capturing the query SQL and duration as a tuple:
+Pilhas podem ser úteis para capturar informações históricas sobre uma requisição, como eventos que estão acontecendo em toda a sua aplicação. Por exemplo, você pode criar um listener de evento para enviar dados para uma pilha toda vez que uma consulta for executada, capturando o SQL da consulta e a duração como uma tupla:
 
 ```php
 use Illuminate\Support\Facades\Context;
@@ -233,7 +233,7 @@ DB::listen(function ($event) {
 });
 ```
 
-You may determine if a value is in a stack using the `stackContains` and `hiddenStackContains` methods:
+Você pode determinar se um valor está em uma pilha usando os métodos `stackContains` e `hiddenStackContains`:
 
 ```php
 if (Context::stackContains('breadcrumbs', 'first_value')) {
@@ -245,7 +245,7 @@ if (Context::hiddenStackContains('secrets', 'first_value')) {
 }
 ```
 
-The `stackContains` and `hiddenStackContains` methods also accept a closure as their second argument, allowing more control over the value comparison operation:
+Os métodos `stackContains` e `hiddenStackContains` também aceitam um closure como segundo argumento, permitindo um controle maior sobre a operação de comparação de valores:
 
 ```php
 use Illuminate\Support\Facades\Context;
@@ -257,9 +257,9 @@ return Context::stackContains('breadcrumbs', function ($value) {
 ```
 
 <a name="retrieving-context"></a>
-## Retrieving Context
+## Recuperando o Contexto
 
-You may retrieve information from the context using the `Context` facade's `get` method:
+Você pode recuperar informações do contexto usando o método `get` da facade `Context`:
 
 ```php
 use Illuminate\Support\Facades\Context;
@@ -267,7 +267,7 @@ use Illuminate\Support\Facades\Context;
 $value = Context::get('key');
 ```
 
-The `only` and `except` methods may be used to retrieve a subset of the information in the context:
+Os métodos `only` e `except` podem ser usados para recuperar um subconjunto das informações no contexto:
 
 ```php
 $data = Context::only(['first_key', 'second_key']);
@@ -275,13 +275,13 @@ $data = Context::only(['first_key', 'second_key']);
 $data = Context::except(['first_key']);
 ```
 
-The `pull` method may be used to retrieve information from the context and immediately remove it from the context:
+O método `pull` pode ser usado para recuperar informações do contexto e removê-las imediatamente do contexto:
 
 ```php
 $value = Context::pull('key');
 ```
 
-If context data is stored in a [stack](#stacks), you may pop items from the stack using the `pop` method:
+Se os dados do contexto estiverem armazenados em uma [pilha](#stacks), você pode remover itens da pilha usando o método `pop`:
 
 ```php
 Context::push('breadcrumbs', 'first_value', 'second_value');
@@ -293,7 +293,7 @@ Context::get('breadcrumbs');
 // ['first_value']
 ```
 
-The `remember` and `rememberHidden` methods may be used to retrieve information from the context, while setting the context value to the value returned by the given closure if the requested information doesn't exist:
+Os métodos `remember` e `rememberHidden` podem ser usados para recuperar informações do contexto, definindo o valor do contexto como o valor retornado pelo closure fornecido se as informações solicitadas não existirem:
 
 ```php
 $permissions = Context::remember(
@@ -302,16 +302,16 @@ $permissions = Context::remember(
 );
 ```
 
-If you would like to retrieve all of the information stored in the context, you may invoke the `all` method:
+Se você quiser recuperar todas as informações armazenadas no contexto, pode invocar o método `all`:
 
 ```php
 $data = Context::all();
 ```
 
 <a name="determining-item-existence"></a>
-### Determining Item Existence
+### Determinando a Existência do Item
 
-You may use the `has` and `missing` methods to determine if the context has any value stored for the given key:
+Você pode usar os métodos `has` e `missing` para determinar se o contexto tem algum valor armazenado para a chave fornecida:
 
 ```php
 use Illuminate\Support\Facades\Context;
@@ -325,7 +325,7 @@ if (Context::missing('key')) {
 }
 ```
 
-The `has` method will return `true` regardless of the value stored. So, for example, a key with a `null` value will be considered present:
+O método `has` retornará `true` independentemente do valor armazenado. Portanto, por exemplo, uma chave com valor `null` será considerada presente:
 
 ```php
 Context::add('key', null);
@@ -335,9 +335,9 @@ Context::has('key');
 ```
 
 <a name="removing-context"></a>
-## Removing Context
+## Removendo o Contexto
 
-The `forget` method may be used to remove a key and its value from the current context:
+O método `forget` pode ser usado para remover uma chave e seu valor do contexto atual:
 
 ```php
 use Illuminate\Support\Facades\Context;
@@ -351,16 +351,16 @@ Context::all();
 // ['second_key' => 2]
 ```
 
-You may forget several keys at once by providing an array to the `forget` method:
+Você pode esquecer várias chaves de uma só vez fornecendo um array ao método `forget`:
 
 ```php
 Context::forget(['first_key', 'second_key']);
 ```
 
 <a name="hidden-context"></a>
-## Hidden Context
+## Contexto Oculto
 
-Context offers the ability to store "hidden" data. This hidden information is not appended to logs, and is not accessible via the data retrieval methods documented above. Context provides a different set of methods to interact with hidden context information:
+O contexto oferece a capacidade de armazenar dados "ocultos". Essas informações ocultas não são anexadas aos logs e não são acessíveis pelos métodos de recuperação de dados documentados acima. O contexto fornece um conjunto diferente de métodos para interagir com informações de contexto ocultas:
 
 ```php
 use Illuminate\Support\Facades\Context;
@@ -374,7 +374,7 @@ Context::get('key');
 // null
 ```
 
-The "hidden" methods mirror the functionality of the non-hidden methods documented above:
+Os métodos "ocultos" espelham a funcionalidade dos métodos não ocultos documentados acima:
 
 ```php
 Context::addHidden(/* ... */);
@@ -392,18 +392,18 @@ Context::forgetHidden(/* ... */);
 ```
 
 <a name="events"></a>
-## Events
+## Eventos
 
-Context dispatches two events that allow you to hook into the hydration and dehydration process of the context.
+O contexto despacha dois eventos que permitem que você se conecte ao processo de hidratação e desidratação do contexto.
 
-To illustrate how these events may be used, imagine that in a middleware of your application you set the `app.locale` configuration value based on the incoming HTTP request's `Accept-Language` header. Context's events allow you to capture this value during the request and restore it on the queue, ensuring notifications sent on the queue have the correct `app.locale` value. We can use context's events and [hidden](#hidden-context) data to achieve this, which the following documentation will illustrate.
+Para ilustrar como esses eventos podem ser usados, imagine que, em um middleware da sua aplicação, você define o valor de configuração `app.locale` com base no cabeçalho `Accept-Language` da requisição HTTP recebida. Os eventos do contexto permitem capturar esse valor durante a requisição e restaurá-lo na fila, garantindo que as notificações enviadas na fila tenham o valor `app.locale` correto. Podemos usar os eventos do contexto e dados [ocultos](#hidden-context) para conseguir isso, o que a documentação a seguir ilustrará.
 
 <a name="dehydrating"></a>
-### Dehydrating
+### Desidratando
 
-Whenever a job is dispatched to the queue the data in the context is "dehydrated" and captured alongside the job's payload. The `Context::dehydrating` method allows you to register a closure that will be invoked during the dehydration process. Within this closure, you may make changes to the data that will be shared with the queued job.
+Sempre que um job é despachado para a fila, os dados no contexto são "desidratados" e capturados junto com o payload do job. O método `Context::dehydrating` permite registrar um closure que será invocado durante o processo de desidratação. Dentro desse closure, você pode fazer alterações nos dados que serão compartilhados com o job enfileirado.
 
-Typically, you should register `dehydrating` callbacks within the `boot` method of your application's `AppServiceProvider` class:
+Normalmente, você deve registrar callbacks `dehydrating` dentro do método `boot` da classe `AppServiceProvider` da sua aplicação:
 
 ```php
 use Illuminate\Log\Context\Repository;
@@ -422,14 +422,14 @@ public function boot(): void
 ```
 
 > [!NOTE]
-> You should not use the `Context` facade within the `dehydrating` callback, as that will change the context of the current process. Ensure you only make changes to the repository passed to the callback.
+> Você não deve usar a facade `Context` dentro do callback `dehydrating`, pois isso alterará o contexto do processo atual. Certifique-se de fazer alterações apenas no repositório passado para o callback.
 
 <a name="hydrated"></a>
-### Hydrated
+### Hidratado
 
-Whenever a queued job begins executing on the queue, any context that was shared with the job will be "hydrated" back into the current context. The `Context::hydrated` method allows you to register a closure that will be invoked during the hydration process.
+Sempre que um job enfileirado começa a ser executado na fila, qualquer contexto que foi compartilhado com o job será "hidratado" de volta ao contexto atual. O método `Context::hydrated` permite registrar um closure que será invocado durante o processo de hidratação.
 
-Typically, you should register `hydrated` callbacks within the `boot` method of your application's `AppServiceProvider` class:
+Normalmente, você deve registrar callbacks `hydrated` dentro do método `boot` da classe `AppServiceProvider` da sua aplicação:
 
 ```php
 use Illuminate\Log\Context\Repository;
@@ -450,4 +450,4 @@ public function boot(): void
 ```
 
 > [!NOTE]
-> You should not use the `Context` facade within the `hydrated` callback and instead ensure you only make changes to the repository passed to the callback.
+> Você não deve usar a facade `Context` dentro do callback `hydrated` e, em vez disso, deve garantir que você faça alterações apenas no repositório passado para o callback.

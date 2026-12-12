@@ -1,44 +1,44 @@
-# Events
+# Eventos
 
-- [Introduction](#introduction)
-- [Generating Events and Listeners](#generating-events-and-listeners)
-- [Registering Events and Listeners](#registering-events-and-listeners)
-    - [Event Discovery](#event-discovery)
-    - [Manually Registering Events](#manually-registering-events)
-    - [Closure Listeners](#closure-listeners)
-- [Defining Events](#defining-events)
-- [Defining Listeners](#defining-listeners)
-- [Queued Event Listeners](#queued-event-listeners)
-    - [Manually Interacting With the Queue](#manually-interacting-with-the-queue)
-    - [Queued Event Listeners and Database Transactions](#queued-event-listeners-and-database-transactions)
-    - [Queued Listener Middleware](#queued-listener-middleware)
-    - [Encrypted Queued Listeners](#encrypted-queued-listeners)
-    - [Unique Event Listeners](#unique-event-listeners)
-        - [Keeping Listeners Unique Until Processing Begins](#keeping-listeners-unique-until-processing-begins)
-        - [Unique Listener Locks](#unique-listener-locks)
-    - [Debounced Event Listeners](#debounced-event-listeners)
-    - [Handling Failed Jobs](#handling-failed-jobs)
-- [Dispatching Events](#dispatching-events)
-    - [Dispatching Events After Database Transactions](#dispatching-events-after-database-transactions)
-    - [Deferring Events](#deferring-events)
-- [Event Subscribers](#event-subscribers)
-    - [Writing Event Subscribers](#writing-event-subscribers)
-    - [Registering Event Subscribers](#registering-event-subscribers)
-- [Testing](#testing)
-    - [Faking a Subset of Events](#faking-a-subset-of-events)
-    - [Scoped Event Fakes](#scoped-event-fakes)
+- [Introdução](#introduction)
+- [Gerando Eventos e Listeners](#generating-events-and-listeners)
+- [Registrando Eventos e Listeners](#registering-events-and-listeners)
+    - [Descoberta de Eventos](#event-discovery)
+    - [Registrando Eventos Manualmente](#manually-registering-events)
+    - [Listeners Baseados em Closure](#closure-listeners)
+- [Definindo Eventos](#defining-events)
+- [Definindo Listeners](#defining-listeners)
+- [Listeners de Eventos Enfileirados](#queued-event-listeners)
+    - [Interagindo Manualmente com a Fila](#manually-interacting-with-the-queue)
+    - [Listeners de Eventos Enfileirados e Transações de Banco de Dados](#queued-event-listeners-and-database-transactions)
+    - [Middleware de Listeners Enfileirados](#queued-listener-middleware)
+    - [Listeners Enfileirados Criptografados](#encrypted-queued-listeners)
+    - [Listeners de Eventos Únicos](#unique-event-listeners)
+        - [Mantendo Listeners Únicos Até o Processamento Começar](#keeping-listeners-unique-until-processing-begins)
+        - [Locks de Listeners Únicos](#unique-listener-locks)
+    - [Listeners de Eventos com Debounce](#debounced-event-listeners)
+    - [Tratando Jobs com Falha](#handling-failed-jobs)
+- [Despachando Eventos](#dispatching-events)
+    - [Despachando Eventos Após Transações de Banco de Dados](#dispatching-events-after-database-transactions)
+    - [Adiando Eventos](#deferring-events)
+- [Assinantes de Eventos](#event-subscribers)
+    - [Escrevendo Assinantes de Eventos](#writing-event-subscribers)
+    - [Registrando Assinantes de Eventos](#registering-event-subscribers)
+- [Testes](#testing)
+    - [Simulando um Subconjunto de Eventos](#faking-a-subset-of-events)
+    - [Fakes de Eventos com Escopo](#scoped-event-fakes)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-Laravel's events provide a simple observer pattern implementation, allowing you to subscribe and listen for various events that occur within your application. Event classes are typically stored in the `app/Events` directory, while their listeners are stored in `app/Listeners`. Don't worry if you don't see these directories in your application as they will be created for you as you generate events and listeners using Artisan console commands.
+Os eventos do Laravel fornecem uma implementação simples do padrão observer, permitindo que você assine e escute vários eventos que ocorrem na sua aplicação. As classes de evento são normalmente armazenadas no diretório `app/Events`, enquanto seus listeners são armazenados em `app/Listeners`. Não se preocupe se você não vir esses diretórios na sua aplicação, pois eles serão criados para você quando você gerar eventos e listeners usando os comandos de console do Artisan.
 
-Events serve as a great way to decouple various aspects of your application, since a single event can have multiple listeners that do not depend on each other. For example, you may wish to send a Slack notification to your user each time an order has shipped. Instead of coupling your order processing code to your Slack notification code, you can raise an `App\Events\OrderShipped` event which a listener can receive and use to dispatch a Slack notification.
+Os eventos servem como uma ótima maneira de desacoplar vários aspectos da sua aplicação, já que um único evento pode ter vários listeners que não dependem uns dos outros. Por exemplo, você pode querer enviar uma notificação do Slack ao seu usuário toda vez que um pedido for enviado. Em vez de acoplar seu código de processamento de pedidos ao seu código de notificação do Slack, você pode levantar um evento `App\Events\OrderShipped` que um listener pode receber e usar para despachar uma notificação do Slack.
 
 <a name="generating-events-and-listeners"></a>
-## Generating Events and Listeners
+## Gerando Eventos e Listeners
 
-To quickly generate events and listeners, you may use the `make:event` and `make:listener` Artisan commands:
+Para gerar eventos e listeners rapidamente, você pode usar os comandos Artisan `make:event` e `make:listener`:
 
 ```shell
 php artisan make:event PodcastProcessed
@@ -46,7 +46,7 @@ php artisan make:event PodcastProcessed
 php artisan make:listener SendPodcastNotification --event=PodcastProcessed
 ```
 
-For convenience, you may also invoke the `make:event` and `make:listener` Artisan commands without additional arguments. When you do so, Laravel will automatically prompt you for the class name and, when creating a listener, the event it should listen to:
+Por conveniência, você também pode invocar os comandos Artisan `make:event` e `make:listener` sem argumentos adicionais. Quando você faz isso, o Laravel solicitará automaticamente o nome da classe e, ao criar um listener, o evento que ele deve escutar:
 
 ```shell
 php artisan make:event
@@ -55,12 +55,12 @@ php artisan make:listener
 ```
 
 <a name="registering-events-and-listeners"></a>
-## Registering Events and Listeners
+## Registrando Eventos e Listeners
 
 <a name="event-discovery"></a>
-### Event Discovery
+### Descoberta de Eventos
 
-By default, Laravel will automatically find and register your event listeners by scanning your application's `Listeners` directory. When Laravel finds any listener class method that begins with `handle` or `__invoke`, Laravel will register those methods as event listeners for the event that is type-hinted in the method's signature:
+Por padrão, o Laravel encontrará e registrará automaticamente seus event listeners examinando o diretório `Listeners` da sua aplicação. Quando o Laravel encontrar qualquer método de classe de listener que comece com `handle` ou `__invoke`, ele registrará esses métodos como event listeners do evento que está com type-hint na assinatura do método:
 
 ```php
 use App\Events\PodcastProcessed;
@@ -77,7 +77,7 @@ class SendPodcastNotification
 }
 ```
 
-You may listen to multiple events using PHP's union types:
+Você pode escutar vários eventos usando os tipos union do PHP:
 
 ```php
 /**
@@ -89,7 +89,7 @@ public function handle(PodcastProcessed|PodcastPublished $event): void
 }
 ```
 
-If you plan to store your listeners in a different directory or within multiple directories, you may instruct Laravel to scan those directories using the `withEvents` method in your application's `bootstrap/app.php` file:
+Se você planeja armazenar seus listeners em um diretório diferente ou em vários diretórios, você pode instruir o Laravel a examinar esses diretórios usando o método `withEvents` no arquivo `bootstrap/app.php` da sua aplicação:
 
 ```php
 ->withEvents(discover: [
@@ -97,7 +97,7 @@ If you plan to store your listeners in a different directory or within multiple 
 ])
 ```
 
-You may scan for listeners in multiple similar directories using the `*` character as a wildcard:
+Você pode procurar listeners em vários diretórios semelhantes usando o caractere `*` como curinga:
 
 ```php
 ->withEvents(discover: [
@@ -105,21 +105,21 @@ You may scan for listeners in multiple similar directories using the `*` charact
 ])
 ```
 
-The `event:list` command may be used to list all of the listeners registered within your application:
+O comando `event:list` pode ser usado para listar todos os listeners registrados na sua aplicação:
 
 ```shell
 php artisan event:list
 ```
 
 <a name="event-discovery-in-production"></a>
-#### Event Discovery in Production
+#### Descoberta de Eventos em Produção
 
-To give your application a speed boost, you should cache a manifest of all of your application's listeners using the `optimize` or `event:cache` Artisan commands. Typically, this command should be run as part of your application's [deployment process](/docs/{{version}}/deployment#optimization). This manifest will be used by the framework to speed up the event registration process. The `event:clear` command may be used to destroy the event cache.
+Para dar à sua aplicação um impulso de velocidade, você deve armazenar em cache um manifesto de todos os listeners da sua aplicação usando os comandos Artisan `optimize` ou `event:cache`. Normalmente, esse comando deve ser executado como parte do seu [processo de implantação](/docs/{{version}}/deployment#optimization). Esse manifesto será usado pelo framework para acelerar o processo de registro de eventos. O comando `event:clear` pode ser usado para destruir o cache de eventos.
 
 <a name="dynamic-event-discovery"></a>
-#### Dynamic Event Discovery
+#### Descoberta Dinâmica de Eventos
 
-To dynamically control whether a given listener is discovered, you may implement the `ShouldBeDiscovered` interface on the listener class and define a `shouldBeDiscovered` method that returns a boolean value. If the method returns `false`, the listener will not be registered during event discovery:
+Para controlar dinamicamente se um determinado listener é descoberto, você pode implementar a interface `ShouldBeDiscovered` na classe do listener e definir um método `shouldBeDiscovered` que retorna um valor booleano. Se o método retornar `false`, o listener não será registrado durante a descoberta de eventos:
 
 ```php
 use Illuminate\Contracts\Events\ShouldBeDiscovered;
@@ -145,9 +145,9 @@ class SendPodcastNotification implements ShouldBeDiscovered
 ```
 
 <a name="manually-registering-events"></a>
-### Manually Registering Events
+### Registrando Eventos Manualmente
 
-Using the `Event` facade, you may manually register events and their corresponding listeners within the `boot` method of your application's `AppServiceProvider`:
+Usando a facade `Event`, você pode registrar manualmente eventos e seus listeners correspondentes dentro do método `boot` do `AppServiceProvider` da sua aplicação:
 
 ```php
 use App\Domain\Orders\Events\PodcastProcessed;
@@ -166,16 +166,16 @@ public function boot(): void
 }
 ```
 
-The `event:list` command may be used to list all of the listeners registered within your application:
+O comando `event:list` pode ser usado para listar todos os listeners registrados na sua aplicação:
 
 ```shell
 php artisan event:list
 ```
 
 <a name="closure-listeners"></a>
-### Closure Listeners
+### Listeners Baseados em Closure
 
-Typically, listeners are defined as classes; however, you may also manually register closure-based event listeners in the `boot` method of your application's `AppServiceProvider`:
+Normalmente, os listeners são definidos como classes; no entanto, você também pode registrar manualmente event listeners baseados em closure no método `boot` do `AppServiceProvider` da sua aplicação:
 
 ```php
 use App\Events\PodcastProcessed;
@@ -193,9 +193,9 @@ public function boot(): void
 ```
 
 <a name="queueable-anonymous-event-listeners"></a>
-#### Queueable Anonymous Event Listeners
+#### Listeners Anônimos Baseados em Closure que Podem Ser Enfileirados
 
-When registering closure-based event listeners, you may wrap the listener closure within the `Illuminate\Events\queueable` function to instruct Laravel to execute the listener using the [queue](/docs/{{version}}/queues):
+Ao registrar event listeners baseados em closure, você pode envolver a closure do listener dentro da função `Illuminate\Events\queueable` para instruir o Laravel a executar o listener usando a [fila](/docs/{{version}}/queues):
 
 ```php
 use App\Events\PodcastProcessed;
@@ -213,7 +213,7 @@ public function boot(): void
 }
 ```
 
-Like queued jobs, you may use the `onConnection`, `onQueue`, and `delay` methods to customize the execution of the queued listener:
+Assim como os jobs enfileirados, você pode usar os métodos `onConnection`, `onQueue` e `delay` para personalizar a execução do listener enfileirado:
 
 ```php
 Event::listen(queueable(function (PodcastProcessed $event) {
@@ -221,7 +221,7 @@ Event::listen(queueable(function (PodcastProcessed $event) {
 })->onConnection('redis')->onQueue('podcasts')->delay(now()->plus(seconds: 10)));
 ```
 
-If you would like to handle anonymous queued listener failures, you may provide a closure to the `catch` method while defining the `queueable` listener. This closure will receive the event instance and the `Throwable` instance that caused the listener's failure:
+Se você quiser tratar falhas de listeners anônimos enfileirados, você pode fornecer uma closure ao método `catch` ao definir o listener `queueable`. Essa closure receberá a instância do evento e a instância `Throwable` que causou a falha do listener:
 
 ```php
 use App\Events\PodcastProcessed;
@@ -237,9 +237,9 @@ Event::listen(queueable(function (PodcastProcessed $event) {
 ```
 
 <a name="wildcard-event-listeners"></a>
-#### Wildcard Event Listeners
+#### Listeners com Caractere Curinga
 
-You may also register listeners using the `*` character as a wildcard parameter, allowing you to catch multiple events on the same listener. Wildcard listeners receive the event name as their first argument and the entire event data array as their second argument:
+Você também pode registrar listeners usando o caractere `*` como parâmetro curinga, permitindo capturar vários eventos no mesmo listener. Os listeners curinga recebem o nome do evento como primeiro argumento e todo o array de dados do evento como segundo argumento:
 
 ```php
 Event::listen('event.*', function (string $eventName, array $data) {
@@ -248,9 +248,9 @@ Event::listen('event.*', function (string $eventName, array $data) {
 ```
 
 <a name="defining-events"></a>
-## Defining Events
+## Definindo Eventos
 
-An event class is essentially a data container which holds the information related to the event. For example, let's assume an `App\Events\OrderShipped` event receives an [Eloquent ORM](/docs/{{version}}/eloquent) object:
+Uma classe de evento é essencialmente um contêiner de dados que guarda as informações relacionadas ao evento. Por exemplo, vamos supor que um evento `App\Events\OrderShipped` receba um objeto [Eloquent ORM](/docs/{{version}}/eloquent):
 
 ```php
 <?php
@@ -275,12 +275,12 @@ class OrderShipped
 }
 ```
 
-As you can see, this event class contains no logic. It is a container for the `App\Models\Order` instance that was purchased. The `SerializesModels` trait used by the event will gracefully serialize any Eloquent models if the event object is serialized using PHP's `serialize` function, such as when utilizing [queued listeners](#queued-event-listeners).
+Como você pode ver, essa classe de evento não contém nenhuma lógica. Ela é um contêiner para a instância de `App\Models\Order` que foi comprada. A trait `SerializesModels` usada pelo evento serializará graciosamente qualquer model Eloquent se o objeto do evento for serializado usando a função `serialize` do PHP, como ao utilizar [listeners enfileirados](#queued-event-listeners).
 
 <a name="defining-listeners"></a>
-## Defining Listeners
+## Definindo Listeners
 
-Next, let's take a look at the listener for our example event. Event listeners receive event instances in their `handle` method. The `make:listener` Artisan command, when invoked with the `--event` option, will automatically import the proper event class and type-hint the event in the `handle` method. Within the `handle` method, you may perform any actions necessary to respond to the event:
+Em seguida, vamos dar uma olhada no listener do nosso evento de exemplo. Os event listeners recebem instâncias do evento em seu método `handle`. O comando Artisan `make:listener`, quando invocado com a opção `--event`, importará automaticamente a classe de evento adequada e aplicará o type-hint do evento no método `handle`. Dentro do método `handle`, você pode executar todas as ações necessárias para responder ao evento:
 
 ```php
 <?php
@@ -307,19 +307,19 @@ class SendShipmentNotification
 ```
 
 > [!NOTE]
-> Your event listeners may also type-hint any dependencies they need on their constructors. All event listeners are resolved via the Laravel [service container](/docs/{{version}}/container), so dependencies will be injected automatically.
+> Seus event listeners também podem receber, por type-hint em seus construtores, quaisquer dependências de que precisem. Todos os event listeners são resolvidos por meio do [service container](/docs/{{version}}/container) do Laravel, então as dependências serão injetadas automaticamente.
 
 <a name="stopping-the-propagation-of-an-event"></a>
-#### Stopping The Propagation Of An Event
+#### Interrompendo a Propagação de um Evento
 
-Sometimes, you may wish to stop the propagation of an event to other listeners. You may do so by returning `false` from your listener's `handle` method.
+Às vezes, você pode querer interromper a propagação de um evento para outros listeners. Você pode fazer isso retornando `false` do método `handle` do seu listener.
 
 <a name="queued-event-listeners"></a>
-## Queued Event Listeners
+## Listeners de Eventos Enfileirados
 
-Queueing listeners can be beneficial if your listener is going to perform a slow task such as sending an email or making an HTTP request. Before using queued listeners, make sure to [configure your queue](/docs/{{version}}/queues) and start a queue worker on your server or local development environment.
+Enfileirar listeners pode ser benéfico se o seu listener for executar uma tarefa lenta, como enviar um e-mail ou fazer uma requisição HTTP. Antes de usar listeners enfileirados, certifique-se de [configurar sua fila](/docs/{{version}}/queues) e iniciar um worker de fila no seu servidor ou no seu ambiente de desenvolvimento local.
 
-To specify that a listener should be queued, add the `ShouldQueue` interface to the listener class. Listeners generated by the `make:listener` Artisan commands already have this interface imported into the current namespace so you can use it immediately:
+Para especificar que um listener deve ser enfileirado, adicione a interface `ShouldQueue` à classe do listener. Os listeners gerados pelos comandos Artisan `make:listener` já têm essa interface importada no namespace atual, então você pode usá-la imediatamente:
 
 ```php
 <?php
@@ -335,12 +335,12 @@ class SendShipmentNotification implements ShouldQueue
 }
 ```
 
-That's it! Now, when an event handled by this listener is dispatched, the listener will automatically be queued by the event dispatcher using Laravel's [queue system](/docs/{{version}}/queues). If no exceptions are thrown when the listener is executed by the queue, the queued job will automatically be deleted after it has finished processing.
+É isso! Agora, quando um evento tratado por esse listener for despachado, o listener será automaticamente enfileirado pelo despachante de eventos usando o [sistema de filas](/docs/{{version}}/queues) do Laravel. Se nenhuma exceção for lançada quando o listener for executado pela fila, o job enfileirado será automaticamente excluído após concluir o processamento.
 
 <a name="customizing-the-queue-connection-queue-name"></a>
-#### Customizing The Queue Connection, Name, & Delay
+#### Personalizando a Conexão da Fila, o Nome e o Delay
 
-If you would like to customize the queue connection, queue name, or queue delay time of an event listener, you may use the `Connection`, `Queue`, and `Delay` attributes on your listener class:
+Se você quiser personalizar a conexão da fila, o nome da fila ou o tempo de delay da fila de um event listener, você pode usar os atributos `Connection`, `Queue` e `Delay` na classe do seu listener:
 
 ```php
 <?php
@@ -361,7 +361,7 @@ class SendShipmentNotification implements ShouldQueue
     // ...
 }
 ```
-If you would like to define the listener's queue connection, queue name, or delay at runtime, you may define `viaConnection`, `viaQueue`, or `withDelay` methods on the listener:
+Se você quiser definir a conexão da fila, o nome da fila ou o delay do listener em tempo de execução, você pode definir métodos `viaConnection`, `viaQueue` ou `withDelay` no listener:
 
 ```php
 /**
@@ -389,12 +389,12 @@ public function withDelay(OrderShipped $event): int
 }
 ```
 
-If you would like all of your queued listeners to use the same queue without customizing each listener class, you may [route the `ShouldQueue` contract to a queue](/docs/{{version}}/queues#queue-routing) instead.
+Se você quiser que todos os seus listeners enfileirados usem a mesma fila sem personalizar cada classe de listener, você pode [rotear o contrato `ShouldQueue` para uma fila](/docs/{{version}}/queues#queue-routing).
 
 <a name="conditionally-queueing-listeners"></a>
-#### Conditionally Queueing Listeners
+#### Enfileirando Listeners Condicionalmente
 
-Sometimes, you may need to determine whether a listener should be queued based on some data that are only available at runtime. To accomplish this, a `shouldQueue` method may be added to a listener to determine whether the listener should be queued. If the `shouldQueue` method returns `false`, the listener will not be queued:
+Às vezes, você pode precisar determinar se um listener deve ser enfileirado com base em alguns dados que só estão disponíveis em tempo de execução. Para isso, um método `shouldQueue` pode ser adicionado a um listener para determinar se o listener deve ser enfileirado. Se o método `shouldQueue` retornar `false`, o listener não será enfileirado:
 
 ```php
 <?php
@@ -425,9 +425,9 @@ class RewardGiftCard implements ShouldQueue
 ```
 
 <a name="manually-interacting-with-the-queue"></a>
-### Manually Interacting With the Queue
+### Interagindo Manualmente com a Fila
 
-If you need to manually access the listener's underlying queue job's `delete` and `release` methods, you may do so using the `Illuminate\Queue\InteractsWithQueue` trait. This trait is imported by default on generated listeners and provides access to these methods:
+Se você precisar acessar manualmente os métodos `delete` e `release` do job de fila subjacente do listener, você pode fazer isso usando a trait `Illuminate\Queue\InteractsWithQueue`. Essa trait é importada por padrão nos listeners gerados e fornece acesso a esses métodos:
 
 ```php
 <?php
@@ -455,11 +455,11 @@ class SendShipmentNotification implements ShouldQueue
 ```
 
 <a name="queued-event-listeners-and-database-transactions"></a>
-### Queued Event Listeners and Database Transactions
+### Listeners de Eventos Enfileirados e Transações de Banco de Dados
 
-When queued listeners are dispatched within database transactions, they may be processed by the queue before the database transaction has committed. When this happens, any updates you have made to models or database records during the database transaction may not yet be reflected in the database. In addition, any models or database records created within the transaction may not exist in the database. If your listener depends on these models, unexpected errors can occur when the job that dispatches the queued listener is processed.
+Quando listeners enfileirados são despachados dentro de transações de banco de dados, eles podem ser processados pela fila antes que a transação de banco de dados tenha sido confirmada. Quando isso acontece, quaisquer atualizações feitas por você em models ou registros de banco de dados durante a transação de banco de dados podem ainda não estar refletidas no banco de dados. Além disso, quaisquer models ou registros de banco de dados criados dentro da transação podem não existir no banco de dados. Se o seu listener depende desses models, erros inesperados podem ocorrer quando o job que despacha o listener enfileirado for processado.
 
-If your queue connection's `after_commit` configuration option is set to `false`, you may still indicate that a particular queued listener should be dispatched after all open database transactions have been committed by implementing the `ShouldQueueAfterCommit` interface on the listener class:
+Se a opção de configuração `after_commit` da conexão da sua fila estiver definida como `false`, você ainda pode indicar que um determinado listener enfileirado deve ser despachado somente após todas as transações de banco de dados abertas terem sido confirmadas, implementando a interface `ShouldQueueAfterCommit` na classe do listener:
 
 ```php
 <?php
@@ -476,12 +476,12 @@ class SendShipmentNotification implements ShouldQueueAfterCommit
 ```
 
 > [!NOTE]
-> To learn more about working around these issues, please review the documentation regarding [queued jobs and database transactions](/docs/{{version}}/queues#jobs-and-database-transactions).
+> Para saber mais sobre como contornar esses problemas, consulte a documentação sobre [jobs enfileirados e transações de banco de dados](/docs/{{version}}/queues#jobs-and-database-transactions).
 
 <a name="queued-listener-middleware"></a>
-### Queued Listener Middleware
+### Middleware de Listeners Enfileirados
 
-Queued listeners can also utilize [job middleware](/docs/{{version}}/queues#job-middleware). Job middleware allow you to wrap custom logic around the execution of queued listeners, reducing boilerplate in the listeners themselves. After creating job middleware, they may be attached to a listener by returning them from the listener's `middleware` method:
+Os listeners enfileirados também podem utilizar [middleware de job](/docs/{{version}}/queues#job-middleware). O middleware de job permite que você envolva lógica personalizada em torno da execução de listeners enfileirados, reduzindo o código repetitivo (boilerplate) nos próprios listeners. Depois de criar o middleware de job, eles podem ser anexados a um listener retornando-os do método `middleware` do listener:
 
 ```php
 <?php
@@ -515,9 +515,9 @@ class SendShipmentNotification implements ShouldQueue
 ```
 
 <a name="encrypted-queued-listeners"></a>
-#### Encrypted Queued Listeners
+#### Listeners Enfileirados Criptografados
 
-Laravel allows you to ensure the privacy and integrity of a queued listener's data via [encryption](/docs/{{version}}/encryption). To get started, simply add the `ShouldBeEncrypted` interface to the listener class. Once this interface has been added to the class, Laravel will automatically encrypt your listener before pushing it onto a queue:
+O Laravel permite que você garanta a privacidade e a integridade dos dados de um listener enfileirado por meio da [criptografia](/docs/{{version}}/encryption). Para começar, basta adicionar a interface `ShouldBeEncrypted` à classe do listener. Depois que essa interface for adicionada à classe, o Laravel criptografará automaticamente seu listener antes de colocá-lo em uma fila:
 
 ```php
 <?php
@@ -535,12 +535,12 @@ class SendShipmentNotification implements ShouldQueue, ShouldBeEncrypted
 ```
 
 <a name="unique-event-listeners"></a>
-### Unique Event Listeners
+### Listeners de Eventos Únicos
 
 > [!WARNING]
-> Unique listeners require a cache driver that supports [locks](/docs/{{version}}/cache#atomic-locks). Currently, the `memcached`, `redis`, `dynamodb`, `database`, `file`, and `array` cache drivers support atomic locks.
+> Os listeners únicos requerem um driver de cache que suporte [locks](/docs/{{version}}/cache#atomic-locks). Atualmente, os drivers de cache `memcached`, `redis`, `dynamodb`, `database`, `file` e `array` suportam locks atômicos.
 
-Sometimes, you may want to ensure that only one instance of a specific listener is on the queue at any point in time. You may do so by implementing the `ShouldBeUnique` interface on your listener class:
+Às vezes, você pode querer garantir que apenas uma instância de um listener específico esteja na fila a qualquer momento. Você pode fazer isso implementando a interface `ShouldBeUnique` na classe do seu listener:
 
 ```php
 <?php
@@ -560,9 +560,9 @@ class AcquireProductKey implements ShouldQueue, ShouldBeUnique
 }
 ```
 
-In the example above, the `AcquireProductKey` listener is unique. So, the listener will not be queued if another instance of the listener is already on the queue and has not finished processing. This ensures that only one product key is acquired for each license, even if the license is saved multiple times in quick succession.
+No exemplo acima, o listener `AcquireProductKey` é único. Portanto, o listener não será enfileirado se outra instância do listener já estiver na fila e ainda não tiver concluído o processamento. Isso garante que apenas uma chave de produto seja adquirida para cada licença, mesmo se a licença for salva várias vezes em rápida sucessão.
 
-In certain cases, you may want to define a specific "key" that makes the listener unique or you may want to specify a timeout beyond which the listener no longer stays unique. To accomplish this, you may define `uniqueId` and `uniqueFor` properties or methods on your listener class. The methods receive the event instance, allowing you to use event data to construct the return value:
+Em certos casos, você pode querer definir uma "key" específica que torna o listener único ou especificar um timeout além do qual o listener deixa de ser único. Para isso, você pode definir propriedades ou métodos `uniqueId` e `uniqueFor` na classe do seu listener. Os métodos recebem a instância do evento, permitindo que você use os dados do evento para construir o valor de retorno:
 
 ```php
 <?php
@@ -597,15 +597,15 @@ class AcquireProductKey implements ShouldQueue, ShouldBeUnique
 }
 ```
 
-In the example above, the `AcquireProductKey` listener is unique by license ID. So, any new dispatches of the listener for the same license will be ignored until the existing listener has completed processing. This prevents duplicate product keys from being acquired for the same license. In addition, if the existing listener is not processed within one hour, the unique lock will be released and another listener with the same unique key can be queued.
+No exemplo acima, o listener `AcquireProductKey` é único por ID de licença. Portanto, quaisquer novos despachos do listener para a mesma licença serão ignorados até que o listener existente conclua o processamento. Isso impede que chaves de produto duplicadas sejam adquiridas para a mesma licença. Além disso, se o listener existente não for processado dentro de uma hora, o lock único será liberado e outro listener com a mesma chave única poderá ser enfileirado.
 
 > [!WARNING]
-> If your application dispatches events from multiple web servers or containers, you should ensure that all of your servers are communicating with the same central cache server so that Laravel can accurately determine if a listener is unique.
+> Se a sua aplicação despacha eventos de vários servidores web ou contêineres, você deve garantir que todos os seus servidores estejam se comunicando com o mesmo servidor de cache central para que o Laravel possa determinar com precisão se um listener é único.
 
 <a name="keeping-listeners-unique-until-processing-begins"></a>
-#### Keeping Listeners Unique Until Processing Begins
+#### Mantendo Listeners Únicos Até o Processamento Começar
 
-By default, unique listeners are "unlocked" after a listener completes processing or fails all of its retry attempts. However, there may be situations where you would like your listener to unlock immediately before it is processed. To accomplish this, your listener should implement the `ShouldBeUniqueUntilProcessing` contract instead of the `ShouldBeUnique` contract:
+Por padrão, os listeners únicos são "desbloqueados" após um listener concluir o processamento ou falhar em todas as suas tentativas de nova tentativa. No entanto, pode haver situações em que você gostaria que seu listener fosse desbloqueado imediatamente antes de ser processado. Para isso, seu listener deve implementar o contrato `ShouldBeUniqueUntilProcessing` em vez do contrato `ShouldBeUnique`:
 
 ```php
 <?php
@@ -623,9 +623,9 @@ class AcquireProductKey implements ShouldQueue, ShouldBeUniqueUntilProcessing
 ```
 
 <a name="unique-listener-locks"></a>
-#### Unique Listener Locks
+#### Locks de Listeners Únicos
 
-Behind the scenes, when a `ShouldBeUnique` listener is dispatched, Laravel attempts to acquire a [lock](/docs/{{version}}/cache#atomic-locks) with the `uniqueId` key. If the lock is already held, the listener is not dispatched. This lock is released when the listener completes processing or fails all of its retry attempts. By default, Laravel will use the default cache driver to obtain this lock. However, if you wish to use another driver for acquiring the lock, you may define a `uniqueVia` method that returns the cache driver that should be used:
+Nos bastidores, quando um listener `ShouldBeUnique` é despachado, o Laravel tenta adquirir um [lock](/docs/{{version}}/cache#atomic-locks) com a chave `uniqueId`. Se o lock já estiver mantido, o listener não será despachado. Esse lock é liberado quando o listener conclui o processamento ou falha em todas as suas tentativas de nova tentativa. Por padrão, o Laravel usará o driver de cache padrão para obter esse lock. No entanto, se você quiser usar outro driver para adquirir o lock, você pode definir um método `uniqueVia` que retorna o driver de cache que deve ser usado:
 
 ```php
 <?php
@@ -651,12 +651,12 @@ class AcquireProductKey implements ShouldQueue, ShouldBeUnique
 ```
 
 > [!NOTE]
-> If you only need to limit the concurrent processing of a listener, use the [WithoutOverlapping](/docs/{{version}}/queues#preventing-job-overlaps) job middleware instead.
+> Se você só precisar limitar o processamento simultâneo de um listener, use em vez disso o middleware de job [WithoutOverlapping](/docs/{{version}}/queues#preventing-job-overlaps).
 
 <a name="debounced-event-listeners"></a>
-### Debounced Event Listeners
+### Listeners de Eventos com Debounce
 
-Sometimes, you may want to handle only the latest instance of an event dispatched repeatedly within a short period. You may do so by adding the `DebounceFor` attribute to a queued listener:
+Às vezes, você pode querer tratar apenas a instância mais recente de um evento despachado repetidamente dentro de um curto período. Você pode fazer isso adicionando o atributo `DebounceFor` a um listener enfileirado:
 
 ```php
 <?php
@@ -688,9 +688,9 @@ class UpdateProductSearchIndex implements ShouldQueue
 }
 ```
 
-In the example above, repeatedly dispatching `ProductUpdated` events for the same product within `30` seconds will debounce the listener so that only the latest event is handled. Different debounce IDs are handled independently.
+No exemplo acima, despachar repetidamente eventos `ProductUpdated` para o mesmo produto dentro de `30` segundos aplicará debounce ao listener, de modo que apenas o evento mais recente seja tratado. IDs de debounce diferentes são tratados independentemente.
 
-If you would like to cap how long a frequently dispatched event can defer a listener, you may provide the `maxWait` argument to the `DebounceFor` attribute:
+Se você quiser limitar por quanto tempo um evento despachado com frequência pode adiar um listener, você pode fornecer o argumento `maxWait` ao atributo `DebounceFor`:
 
 ```php
 #[DebounceFor(30, maxWait: 120)]
@@ -700,7 +700,7 @@ class UpdateProductSearchIndex implements ShouldQueue
 }
 ```
 
-You may customize the cache store used for debounce tracking by defining a `debounceVia` method on your listener. The method receives the event instance and should return a cache repository:
+Você pode personalizar o store de cache usado para o rastreamento de debounce definindo um método `debounceVia` no seu listener. O método recebe a instância do evento e deve retornar um repositório de cache:
 
 ```php
 use Illuminate\Contracts\Cache\Repository;
@@ -712,15 +712,15 @@ public function debounceVia(ProductUpdated $event): Repository
 }
 ```
 
-Debounced listeners and unique listeners are mutually exclusive. A listener using the `DebounceFor` attribute should not implement `ShouldBeUnique`.
+Listeners com debounce e listeners únicos são mutuamente exclusivos. Um listener que usa o atributo `DebounceFor` não deve implementar `ShouldBeUnique`.
 
 > [!WARNING]
-> If your application dispatches events from multiple web servers or containers, you should ensure that all of your servers are communicating with the same central cache server.
+> Se a sua aplicação despacha eventos de vários servidores web ou contêineres, você deve garantir que todos os seus servidores estejam se comunicando com o mesmo servidor de cache central.
 
 <a name="handling-failed-jobs"></a>
-### Handling Failed Jobs
+### Tratando Jobs com Falha
 
-Sometimes your queued event listeners may fail. If the queued listener exceeds the maximum number of attempts as defined by your queue worker, the `failed` method will be called on your listener. The `failed` method receives the event instance and the `Throwable` that caused the failure:
+Às vezes, seus event listeners enfileirados podem falhar. Se o listener enfileirado exceder o número máximo de tentativas definido pelo seu worker de fila, o método `failed` será chamado no seu listener. O método `failed` recebe a instância do evento e o `Throwable` que causou a falha:
 
 ```php
 <?php
@@ -755,11 +755,11 @@ class SendShipmentNotification implements ShouldQueue
 ```
 
 <a name="specifying-queued-listener-maximum-attempts"></a>
-#### Specifying Queued Listener Maximum Attempts
+#### Especificando o Número Máximo de Tentativas de um Listener Enfileirado
 
-If one of your queued listeners is encountering an error, you likely do not want it to keep retrying indefinitely. Therefore, Laravel provides various ways to specify how many times or for how long a listener may be attempted.
+Se um dos seus listeners enfileirados estiver encontrando um erro, você provavelmente não quer que ele continue tentando indefinidamente. Portanto, o Laravel fornece várias maneiras de especificar quantas vezes ou por quanto tempo um listener pode ser tentado.
 
-You may use the `Tries` attribute on your listener class to specify how many times the listener may be attempted before it is considered to have failed:
+Você pode usar o atributo `Tries` na classe do seu listener para especificar quantas vezes o listener pode ser tentado antes de ser considerado como falho:
 
 ```php
 <?php
@@ -780,7 +780,7 @@ class SendShipmentNotification implements ShouldQueue
 }
 ```
 
-As an alternative to defining how many times a listener may be attempted before it fails, you may define a time at which the listener should no longer be attempted. This allows a listener to be attempted any number of times within a given time frame. To define the time at which a listener should no longer be attempted, add a `retryUntil` method to your listener class. This method should return a `DateTimeInterface` instance:
+Como alternativa a definir quantas vezes um listener pode ser tentado antes de falhar, você pode definir um momento a partir do qual o listener não deve mais ser tentado. Isso permite que um listener seja tentado qualquer número de vezes dentro de um determinado período. Para definir o momento a partir do qual o listener não deve mais ser tentado, adicione um método `retryUntil` à classe do seu listener. Esse método deve retornar uma instância de `DateTimeInterface`:
 
 ```php
 use DateTimeInterface;
@@ -794,9 +794,9 @@ public function retryUntil(): DateTimeInterface
 }
 ```
 
-If both `retryUntil` and `tries` are defined, Laravel gives precedence to the `retryUntil` method.
+Se `retryUntil` e `tries` estiverem definidos, o Laravel dá precedência ao método `retryUntil`.
 
-Alternatively, you may define a relative retry window using the `RetryFor` attribute on your listener class:
+Como alternativa, você pode definir uma janela de nova tentativa relativa usando o atributo `RetryFor` na classe do seu listener:
 
 ```php
 use Illuminate\Queue\Attributes\RetryFor;
@@ -809,9 +809,9 @@ class SendShipmentNotification implements ShouldQueue
 ```
 
 <a name="specifying-queued-listener-backoff"></a>
-#### Specifying Queued Listener Backoff
+#### Especificando o Backoff para Listeners Enfileirados
 
-If you would like to configure how many seconds Laravel should wait before retrying a listener that has encountered an exception, you may use the `Backoff` attribute on your listener class:
+Se você quiser configurar quantos segundos o Laravel deve aguardar antes de tentar novamente um listener que encontrou uma exceção, você pode usar o atributo `Backoff` na classe do seu listener:
 
 ```php
 <?php
@@ -828,7 +828,7 @@ class SendShipmentNotification implements ShouldQueue
 }
 ```
 
-If you require more complex logic for determining the listeners's backoff time, you may define a `backoff` method on your listener class:
+Se você precisar de uma lógica mais complexa para determinar o tempo de backoff do listener, você pode definir um método `backoff` no seu listener:
 
 ```php
 /**
@@ -840,7 +840,7 @@ public function backoff(OrderShipped $event): int
 }
 ```
 
-You may easily configure "exponential" backoffs by returning an array of backoff values from the `backoff` method. In this example, the retry delay will be 1 second for the first retry, 5 seconds for the second retry, 10 seconds for the third retry, and 10 seconds for every subsequent retry if there are more attempts remaining:
+Você pode configurar facilmente backoffs "exponenciais" retornando um array de valores de backoff do método `backoff`. Neste exemplo, o delay de nova tentativa será de 1 segundo para a primeira nova tentativa, 5 segundos para a segunda nova tentativa, 10 segundos para a terceira nova tentativa e 10 segundos para cada nova tentativa subsequente, se houver mais tentativas restantes:
 
 ```php
 /**
@@ -855,9 +855,9 @@ public function backoff(OrderShipped $event): array
 ```
 
 <a name="specifying-queued-listener-max-exceptions"></a>
-#### Specifying Queued Listener Max Exceptions
+#### Especificando o Número Máximo de Exceções para Listeners Enfileirados
 
-Sometimes you may wish to specify that a queued listener may be attempted many times, but should fail if the retries are triggered by a given number of unhandled exceptions (as opposed to being released by the `release` method directly). To accomplish this, you may use the `Tries` and `MaxExceptions` attributes on your listener class:
+Às vezes, você pode querer especificar que um listener enfileirado pode ser tentado muitas vezes, mas deve falhar se as novas tentativas forem acionadas por um determinado número de exceções não tratadas (em vez de ser liberado diretamente pelo método `release`). Para isso, você pode usar os atributos `Tries` e `MaxExceptions` na classe do seu listener:
 
 ```php
 <?php
@@ -886,12 +886,12 @@ class SendShipmentNotification implements ShouldQueue
 }
 ```
 
-In this example, the listener will be retried up to 25 times. However, the listener will fail if three unhandled exceptions are thrown by the listener.
+Neste exemplo, o listener será tentado novamente até 25 vezes. No entanto, o listener falhará se três exceções não tratadas forem lançadas pelo listener.
 
 <a name="specifying-queued-listener-timeout"></a>
-#### Specifying Queued Listener Timeout
+#### Especificando o Timeout para Listeners Enfileirados
 
-Often, you know roughly how long you expect your queued listeners to take. For this reason, Laravel allows you to specify a "timeout" value. If a listener is processing for longer than the number of seconds specified by the timeout value, the worker processing the listener will exit with an error. You may define the maximum number of seconds a listener should be allowed to run by using the `Timeout` attribute on your listener class:
+Muitas vezes, você sabe aproximadamente quanto tempo espera que seus listeners enfileirados demorem. Por esse motivo, o Laravel permite especificar um valor de "timeout". Se um listener estiver em processamento por mais tempo do que o número de segundos especificado pelo valor de timeout, o worker que está processando o listener encerrará com um erro. Você pode definir o número máximo de segundos que um listener pode executar usando o atributo `Timeout` na classe do seu listener:
 
 ```php
 <?php
@@ -909,7 +909,7 @@ class SendShipmentNotification implements ShouldQueue
 }
 ```
 
-If you would like to indicate that a listener should be marked as failed on timeout, you may use the `FailOnTimeout` attribute on the listener class:
+Se você quiser indicar que um listener deve ser marcado como falho em caso de timeout, você pode usar o atributo `FailOnTimeout` na classe do listener:
 
 ```php
 <?php
@@ -928,9 +928,9 @@ class SendShipmentNotification implements ShouldQueue
 ```
 
 <a name="dispatching-events"></a>
-## Dispatching Events
+## Despachando Eventos
 
-To dispatch an event, you may call the static `dispatch` method on the event. This method is made available on the event by the `Illuminate\Foundation\Events\Dispatchable` trait. Any arguments passed to the `dispatch` method will be passed to the event's constructor:
+Para despachar um evento, você pode chamar o método estático `dispatch` no evento. Esse método é disponibilizado no evento pela trait `Illuminate\Foundation\Events\Dispatchable`. Quaisquer argumentos passados ao método `dispatch` serão passados ao construtor do evento:
 
 ```php
 <?php
@@ -960,7 +960,7 @@ class OrderShipmentController extends Controller
 }
 ```
 
-If you would like to conditionally dispatch an event, you may use the `dispatchIf` and `dispatchUnless` methods:
+Se você quiser despachar um evento condicionalmente, você pode usar os métodos `dispatchIf` e `dispatchUnless`:
 
 ```php
 OrderShipped::dispatchIf($condition, $order);
@@ -969,14 +969,14 @@ OrderShipped::dispatchUnless($condition, $order);
 ```
 
 > [!NOTE]
-> When testing, it can be helpful to assert that certain events were dispatched without actually triggering their listeners. Laravel's [built-in testing helpers](#testing) make it a cinch.
+> Ao testar, pode ser útil afirmar que certos eventos foram despachados sem realmente acionar seus listeners. Os [auxiliares de teste embutidos](#testing) do Laravel tornam isso muito fácil.
 
 <a name="dispatching-events-after-database-transactions"></a>
-### Dispatching Events After Database Transactions
+### Despachando Eventos Após Transações de Banco de Dados
 
-Sometimes, you may want to instruct Laravel to only dispatch an event after the active database transaction has committed. To do so, you may implement the `ShouldDispatchAfterCommit` interface on the event class.
+Às vezes, você pode querer instruir o Laravel a despachar um evento somente após a transação de banco de dados ativa ter sido confirmada. Para isso, você pode implementar a interface `ShouldDispatchAfterCommit` na classe do evento.
 
-This interface instructs Laravel to not dispatch the event until the current database transaction is committed. If the transaction fails, the event will be discarded. If no database transaction is in progress when the event is dispatched, the event will be dispatched immediately:
+Essa interface instrui o Laravel a não despachar o evento até que a transação de banco de dados atual seja confirmada. Se a transação falhar, o evento será descartado. Se nenhuma transação de banco de dados estiver em andamento quando o evento for despachado, o evento será despachado imediatamente:
 
 ```php
 <?php
@@ -1003,11 +1003,11 @@ class OrderShipped implements ShouldDispatchAfterCommit
 ```
 
 <a name="deferring-events"></a>
-### Deferring Events
+### Adiando Eventos
 
-Deferred events allow you to delay the dispatching of model events and execution of event listeners until after a specific block of code has completed. This is particularly useful when you need to ensure that all related records are created before event listeners are triggered.
+Eventos adiados permitem atrasar o despacho de eventos de model e a execução de event listeners até que um bloco específico de código tenha sido concluído. Isso é particularmente útil quando você precisa garantir que todos os registros relacionados sejam criados antes que os event listeners sejam acionados.
 
-To defer events, provide a closure to the `Event::defer()` method:
+Para adiar eventos, forneça uma closure ao método `Event::defer()`:
 
 ```php
 use App\Models\User;
@@ -1020,9 +1020,9 @@ Event::defer(function () {
 });
 ```
 
-All events triggered within the closure will be dispatched after the closure is executed. This ensures that event listeners have access to all related records that were created during the deferred execution. If an exception occurs within the closure, the deferred events will not be dispatched.
+Todos os eventos acionados dentro da closure serão despachados após a execução da closure. Isso garante que os event listeners tenham acesso a todos os registros relacionados que foram criados durante a execução adiada. Se uma exceção ocorrer dentro da closure, os eventos adiados não serão despachados.
 
-To defer only specific events, pass an array of events as the second argument to the `defer` method:
+Para adiar apenas eventos específicos, passe um array de eventos como segundo argumento ao método `defer`:
 
 ```php
 use App\Models\User;
@@ -1036,12 +1036,12 @@ Event::defer(function () {
 ```
 
 <a name="event-subscribers"></a>
-## Event Subscribers
+## Assinantes de Eventos
 
 <a name="writing-event-subscribers"></a>
-### Writing Event Subscribers
+### Escrevendo Assinantes de Eventos
 
-Event subscribers are classes that may subscribe to multiple events from within the subscriber class itself, allowing you to define several event handlers within a single class. Subscribers should define a `subscribe` method, which receives an event dispatcher instance. You may call the `listen` method on the given dispatcher to register event listeners:
+Os assinantes de eventos são classes que podem assinar vários eventos a partir da própria classe assinante, permitindo definir vários manipuladores de eventos dentro de uma única classe. Os assinantes devem definir um método `subscribe`, que recebe uma instância de despachante de eventos. Você pode chamar o método `listen` no despachante fornecido para registrar event listeners:
 
 ```php
 <?php
@@ -1082,7 +1082,7 @@ class UserEventSubscriber
 }
 ```
 
-If your event listener methods are defined within the subscriber itself, you may find it more convenient to return an array of events and method names from the subscriber's `subscribe` method. Laravel will automatically determine the subscriber's class name when registering the event listeners:
+Se seus métodos de event listener estiverem definidos dentro do próprio assinante, você pode achar mais conveniente retornar um array de eventos e nomes de métodos do método `subscribe` do assinante. O Laravel determinará automaticamente o nome da classe do assinante ao registrar os event listeners:
 
 ```php
 <?php
@@ -1121,9 +1121,9 @@ class UserEventSubscriber
 ```
 
 <a name="registering-event-subscribers"></a>
-### Registering Event Subscribers
+### Registrando Assinantes de Eventos
 
-After writing the subscriber, Laravel will automatically register handler methods within the subscriber if they follow Laravel's [event discovery conventions](#event-discovery). Otherwise, you may manually register your subscriber using the `subscribe` method of the `Event` facade. Typically, this should be done within the `boot` method of your application's `AppServiceProvider`:
+Depois de escrever o assinante, o Laravel registrará automaticamente os métodos manipuladores dentro do assinante se eles seguirem as [convenções de descoberta de eventos](#event-discovery) do Laravel. Caso contrário, você pode registrar seu assinante manualmente usando o método `subscribe` da facade `Event`. Normalmente, isso deve ser feito dentro do método `boot` do `AppServiceProvider` da sua aplicação:
 
 ```php
 <?php
@@ -1147,11 +1147,11 @@ class AppServiceProvider extends ServiceProvider
 ```
 
 <a name="testing"></a>
-## Testing
+## Testes
 
-When testing code that dispatches events, you may wish to instruct Laravel to not actually execute the event's listeners, since the listener's code can be tested directly and separately of the code that dispatches the corresponding event. Of course, to test the listener itself, you may instantiate a listener instance and invoke the `handle` method directly in your test.
+Ao testar código que despacha eventos, você pode querer instruir o Laravel a não executar realmente os listeners do evento, já que o código do listener pode ser testado direta e separadamente do código que despacha o evento correspondente. É claro que, para testar o próprio listener, você pode instanciar uma instância de listener e invocar o método `handle` diretamente no seu teste.
 
-Using the `Event` facade's `fake` method, you may prevent listeners from executing, execute the code under test, and then assert which events were dispatched by your application using the `assertDispatched`, `assertNotDispatched`, and `assertNothingDispatched` methods:
+Usando o método `fake` da facade `Event`, você pode impedir que os listeners sejam executados, executar o código em teste e, em seguida, afirmar quais eventos foram despachados pela sua aplicação usando os métodos `assertDispatched`, `assertNotDispatched` e `assertNothingDispatched`:
 
 ```php tab=Pest
 <?php
@@ -1221,7 +1221,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-You may pass a closure to the `assertDispatched` or `assertNotDispatched` methods in order to assert that an event was dispatched that passes a given "truth test". If at least one event was dispatched that passes the given truth test then the assertion will be successful:
+Você pode passar uma closure aos métodos `assertDispatched` ou `assertNotDispatched` para afirmar que um evento foi despachado e passa em um determinado "teste de verdade". Se pelo menos um evento despachado passar no teste de verdade fornecido, a afirmação será bem-sucedida:
 
 ```php
 Event::assertDispatched(function (OrderShipped $event) use ($order) {
@@ -1229,15 +1229,15 @@ Event::assertDispatched(function (OrderShipped $event) use ($order) {
 });
 ```
 
-Alternatively, you may pass an array of expected property values as the second argument to `assertDispatched` or `assertNotDispatched`:
+Como alternativa, você pode passar um array de valores de propriedade esperados como segundo argumento para `assertDispatched` ou `assertNotDispatched`:
 
 ```php
 Event::assertDispatched(OrderShipped::class, ['order' => $order]);
 ```
 
-All specified properties must match. Values are compared using strict equality, while Eloquent models are compared using their `is` method.
+Todas as propriedades especificadas devem corresponder. Os valores são comparados usando igualdade estrita, enquanto os models Eloquent são comparados usando seu método `is`.
 
-If you would simply like to assert that an event listener is listening to a given event, you may use the `assertListening` method:
+Se você simplesmente quiser afirmar que um event listener está escutando um determinado evento, você pode usar o método `assertListening`:
 
 ```php
 Event::assertListening(
@@ -1247,12 +1247,12 @@ Event::assertListening(
 ```
 
 > [!WARNING]
-> After calling `Event::fake()`, no event listeners will be executed. So, if your tests use model factories that rely on events, such as creating a UUID during a model's `creating` event, you should call `Event::fake()` **after** using your factories.
+> Depois de chamar `Event::fake()`, nenhum event listener será executado. Portanto, se seus testes usarem model factories que dependem de eventos, como criar um UUID durante o evento `creating` de um model, você deve chamar `Event::fake()` **depois** de usar suas factories.
 
 <a name="faking-a-subset-of-events"></a>
-### Faking a Subset of Events
+### Simulando um Subconjunto de Eventos
 
-If you only want to fake event listeners for a specific set of events, you may pass them to the `fake` or `fakeFor` method:
+Se você quiser simular event listeners apenas para um conjunto específico de eventos, você pode passá-los ao método `fake` ou `fakeFor`:
 
 ```php tab=Pest
 test('orders can be processed', function () {
@@ -1292,7 +1292,7 @@ public function test_orders_can_be_processed(): void
 }
 ```
 
-You may fake all events except for a set of specified events using the `except` method:
+Você pode simular todos os eventos, exceto um conjunto de eventos especificados, usando o método `except`:
 
 ```php
 Event::fake()->except([
@@ -1301,9 +1301,9 @@ Event::fake()->except([
 ```
 
 <a name="scoped-event-fakes"></a>
-### Scoped Event Fakes
+### Fakes de Eventos com Escopo
 
-If you only want to fake event listeners for a portion of your test, you may use the `fakeFor` method:
+Se você quiser simular event listeners apenas para uma parte do seu teste, você pode usar o método `fakeFor`:
 
 ```php tab=Pest
 <?php

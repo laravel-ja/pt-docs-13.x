@@ -669,7 +669,7 @@ protected function passedValidation(): void
 <a name="manually-creating-validators"></a>
 ## Manually Creating Validators
 
-If you do not want to use the `validate` method on the request, you may create a validator instance manually using the `Validator` [facade](/docs/{{version}}/facades). The `make` method on the facade generates a new validator instance:
+Se você não quiser usar o método `validate` na requisição, pode criar manualmente uma instância do validador usando a [facade](/docs/{{version}}/facades) `Validator`. O método `make` da facade gera uma nova instância do validador:
 
 ```php
 <?php

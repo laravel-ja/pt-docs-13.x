@@ -1,22 +1,22 @@
 # Mocking
 
-- [Introduction](#introduction)
-- [Mocking Objects](#mocking-objects)
-- [Mocking Facades](#mocking-facades)
-    - [Facade Spies](#facade-spies)
-- [Interacting With Time](#interacting-with-time)
+- [Introdução](#introduction)
+- [Mockando Objetos](#mocking-objects)
+- [Mockando Facades](#mocking-facades)
+    - [Spies de Facades](#facade-spies)
+- [Interagindo com o Tempo](#interacting-with-time)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-When testing Laravel applications, you may wish to "mock" certain aspects of your application so they are not actually executed during a given test. For example, when testing a controller that dispatches an event, you may wish to mock the event listeners so they are not actually executed during the test. This allows you to only test the controller's HTTP response without worrying about the execution of the event listeners since the event listeners can be tested in their own test case.
+Ao testar aplicações Laravel, você pode querer "mockar" certos aspectos da sua aplicação para que não sejam realmente executados durante um determinado teste. Por exemplo, ao testar um controlador que despacha um evento, você pode querer mockar os listeners de eventos para que não sejam realmente executados durante o teste. Isso permite testar apenas a resposta HTTP do controlador, sem se preocupar com a execução dos listeners de eventos, pois eles podem ser testados em seu próprio caso de teste.
 
-Laravel provides helpful methods for mocking events, jobs, and other facades out of the box. These helpers primarily provide a convenience layer over Mockery so you do not have to manually make complicated Mockery method calls.
+O Laravel fornece métodos úteis para mockar eventos, jobs e outras facades prontos para uso. Esses helpers fornecem principalmente uma camada de conveniência sobre o Mockery, para que você não precise fazer manualmente chamadas de métodos complexas ao Mockery.
 
 <a name="mocking-objects"></a>
-## Mocking Objects
+## Mockando Objetos
 
-When mocking an object that is going to be injected into your application via Laravel's [service container](/docs/{{version}}/container), you will need to bind your mocked instance into the container as an `instance` binding. This will instruct the container to use your mocked instance of the object instead of constructing the object itself:
+Ao mockar um objeto que será injetado na sua aplicação por meio do [service container](/docs/{{version}}/container) do Laravel, você precisará vincular sua instância mockada ao container como um binding `instance`. Isso instruirá o container a usar sua instância mockada do objeto em vez de construir o objeto em si:
 
 ```php tab=Pest
 use App\Service;
@@ -49,7 +49,7 @@ public function test_something_can_be_mocked(): void
 }
 ```
 
-In order to make this more convenient, you may use the `mock` method that is provided by Laravel's base test case class. For example, the following example is equivalent to the example above:
+Para tornar isso mais conveniente, você pode usar o método `mock` fornecido pela classe base de caso de teste do Laravel. Por exemplo, o exemplo a seguir é equivalente ao exemplo acima:
 
 ```php
 use App\Service;
@@ -60,7 +60,7 @@ $mock = $this->mock(Service::class, function (MockInterface $mock) {
 });
 ```
 
-You may use the `partialMock` method when you only need to mock a few methods of an object. The methods that are not mocked will be executed normally when called:
+Você pode usar o método `partialMock` quando precisar mockar apenas alguns métodos de um objeto. Os métodos que não forem mockados serão executados normalmente quando chamados:
 
 ```php
 use App\Service;
@@ -71,7 +71,7 @@ $mock = $this->partialMock(Service::class, function (MockInterface $mock) {
 });
 ```
 
-Similarly, if you want to [spy](http://docs.mockery.io/en/latest/reference/spies.html) on an object, Laravel's base test case class offers a `spy` method as a convenient wrapper around the `Mockery::spy` method. Spies are similar to mocks; however, spies record any interaction between the spy and the code being tested, allowing you to make assertions after the code is executed:
+Da mesma forma, se você quiser [espiar](http://docs.mockery.io/en/latest/reference/spies.html) um objeto, a classe base de caso de teste do Laravel oferece um método `spy` como um wrapper conveniente em torno do método `Mockery::spy`. Os spies são semelhantes aos mocks; entretanto, os spies registram qualquer interação entre o spy e o código sendo testado, permitindo fazer asserções após a execução do código:
 
 ```php
 use App\Service;
@@ -84,9 +84,9 @@ $spy->shouldHaveReceived('process');
 ```
 
 <a name="mocking-facades"></a>
-## Mocking Facades
+## Mockando Facades
 
-Unlike traditional static method calls, [facades](/docs/{{version}}/facades) (including [real-time facades](/docs/{{version}}/facades#real-time-facades)) may be mocked. This provides a great advantage over traditional static methods and grants you the same testability that you would have if you were using traditional dependency injection. When testing, you may often want to mock a call to a Laravel facade that occurs in one of your controllers. For example, consider the following controller action:
+Diferentemente das chamadas tradicionais de métodos estáticos, as [facades](/docs/{{version}}/facades) (incluindo as [facades em tempo real](/docs/{{version}}/facades#real-time-facades)) podem ser mockadas. Isso fornece uma grande vantagem sobre os métodos estáticos tradicionais e concede a mesma testabilidade que você teria se estivesse usando a injeção de dependência tradicional. Ao testar, você frequentemente pode querer mockar uma chamada a uma facade do Laravel que ocorre em um dos seus controladores. Por exemplo, considere a seguinte ação de controlador:
 
 ```php
 <?php
@@ -111,7 +111,7 @@ class UserController extends Controller
 }
 ```
 
-We can mock the call to the `Cache` facade by using the `expects` method, which will return an instance of a [Mockery](https://github.com/padraic/mockery) mock. Since facades are actually resolved and managed by the Laravel [service container](/docs/{{version}}/container), they have much more testability than a typical static class. For example, let's mock our call to the `Cache` facade's `get` method:
+Podemos mockar a chamada à facade `Cache` usando o método `expects`, que retornará uma instância de um mock do [Mockery](https://github.com/padraic/mockery). Como as facades são realmente resolvidas e gerenciadas pelo [service container](/docs/{{version}}/container) do Laravel, elas têm muito mais testabilidade do que uma classe estática típica. Por exemplo, vamos mockar nossa chamada ao método `get` da facade `Cache`:
 
 ```php tab=Pest
 <?php
@@ -153,12 +153,12 @@ class UserControllerTest extends TestCase
 ```
 
 > [!WARNING]
-> You should not mock the `Request` facade. Instead, pass the input you desire into the [HTTP testing methods](/docs/{{version}}/http-tests) such as `get` and `post` when running your test. Likewise, instead of mocking the `Config` facade, call the `Config::set` method in your tests.
+> Você não deve mockar a facade `Request`. Em vez disso, passe a entrada desejada para os [métodos de teste HTTP](/docs/{{version}}/http-tests), como `get` e `post`, ao executar seu teste. Da mesma forma, em vez de mockar a facade `Config`, chame o método `Config::set` nos seus testes.
 
 <a name="facade-spies"></a>
-### Facade Spies
+### Spies de Facades
 
-If you would like to [spy](http://docs.mockery.io/en/latest/reference/spies.html) on a facade, you may call the `spy` method on the corresponding facade. Spies are similar to mocks; however, spies record any interaction between the spy and the code being tested, allowing you to make assertions after the code is executed:
+Se você quiser [espiar](http://docs.mockery.io/en/latest/reference/spies.html) uma facade, pode chamar o método `spy` na facade correspondente. Os spies são semelhantes aos mocks; entretanto, os spies registram qualquer interação entre o spy e o código sendo testado, permitindo fazer asserções após a execução do código:
 
 ```php tab=Pest
 <?php
@@ -192,9 +192,9 @@ public function test_values_are_stored_in_cache(): void
 ```
 
 <a name="interacting-with-time"></a>
-## Interacting With Time
+## Interagindo com o Tempo
 
-When testing, you may occasionally need to modify the time returned by helpers such as `now` or `Illuminate\Support\Carbon::now()`. Thankfully, Laravel's base feature test class includes helpers that allow you to manipulate the current time:
+Ao testar, você pode ocasionalmente precisar modificar o tempo retornado por helpers como `now` ou `Illuminate\Support\Carbon::now()`. Felizmente, a classe base de testes de recurso do Laravel inclui helpers que permitem manipular o horário atual:
 
 ```php tab=Pest
 test('time can be manipulated', function () {
@@ -241,7 +241,7 @@ public function test_time_can_be_manipulated(): void
 }
 ```
 
-You may also provide a closure to the various time travel methods. The closure will be invoked with time frozen at the specified time. Once the closure has executed, time will resume as normal:
+Você também pode fornecer uma closure aos vários métodos de viagem no tempo. A closure será invocada com o tempo congelado no horário especificado. Assim que a closure for executada, o tempo retomará ao normal:
 
 ```php
 $this->travel(5)->days(function () {
@@ -253,7 +253,7 @@ $this->travelTo(now()->minus(days: 10), function () {
 });
 ```
 
-The `freezeTime` method may be used to freeze the current time. Similarly, the `freezeSecond` method will freeze the current time but at the start of the current second:
+O método `freezeTime` pode ser usado para congelar o horário atual. Da mesma forma, o método `freezeSecond` congelará o horário atual, mas no início do segundo atual:
 
 ```php
 use Illuminate\Support\Carbon;
@@ -269,7 +269,7 @@ $this->freezeSecond(function (Carbon $time) {
 });
 ```
 
-As you would expect, all of the methods discussed above are primarily useful for testing time sensitive application behavior, such as locking inactive posts on a discussion forum:
+Como esperado, todos os métodos discutidos acima são principalmente úteis para testar comportamentos da aplicação sensíveis ao tempo, como bloquear posts inativos em um fórum de discussão:
 
 ```php tab=Pest
 use App\Models\Thread;

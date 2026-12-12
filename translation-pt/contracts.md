@@ -1,42 +1,42 @@
-# Contracts
+# Contratos
 
-- [Introduction](#introduction)
-    - [Contracts vs. Facades](#contracts-vs-facades)
-- [When to Use Contracts](#when-to-use-contracts)
-- [How to Use Contracts](#how-to-use-contracts)
-- [Contract Reference](#contract-reference)
+- [Introdução](#introduction)
+    - [Contratos vs. Facades](#contracts-vs-facades)
+- [Quando Utilizar Contratos](#when-to-use-contracts)
+- [Como Utilizar Contratos](#how-to-use-contracts)
+- [Referência de Contratos](#contract-reference)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-Laravel's "contracts" are a set of interfaces that define the core services provided by the framework. For example, an `Illuminate\Contracts\Queue\Queue` contract defines the methods needed for queueing jobs, while the `Illuminate\Contracts\Mail\Mailer` contract defines the methods needed for sending e-mail.
+Os "contratos" do Laravel são um conjunto de interfaces que definem os serviços principais fornecidos pelo framework. Por exemplo, um contrato `Illuminate\Contracts\Queue\Queue` define os métodos necessários para enfileirar jobs, enquanto o contrato `Illuminate\Contracts\Mail\Mailer` define os métodos necessários para enviar e-mail.
 
-Each contract has a corresponding implementation provided by the framework. For example, Laravel provides a queue implementation with a variety of drivers, and a mailer implementation that is powered by [Symfony Mailer](https://symfony.com/doc/current/mailer.html).
+Cada contrato tem uma implementação correspondente fornecida pelo framework. Por exemplo, o Laravel fornece uma implementação de fila com diversos drivers e uma implementação de envio de e-mail baseada no [Symfony Mailer](https://symfony.com/doc/current/mailer.html).
 
-All of the Laravel contracts live in [their own GitHub repository](https://github.com/illuminate/contracts). This provides a quick reference point for all available contracts, as well as a single, decoupled package that may be utilized when building packages that interact with Laravel services.
+Todos os contratos do Laravel ficam em [seu próprio repositório no GitHub](https://github.com/illuminate/contracts). Isso fornece um ponto de referência rápida para todos os contratos disponíveis, bem como um único pacote desacoplado que pode ser utilizado ao construir pacotes que interagem com os serviços do Laravel.
 
 <a name="contracts-vs-facades"></a>
-### Contracts vs. Facades
+### Contratos vs. Facades
 
-Laravel's [facades](/docs/{{version}}/facades) and helper functions provide a simple way of utilizing Laravel's services without needing to type-hint and resolve contracts out of the service container. In most cases, each facade has an equivalent contract.
+As [facades](/docs/{{version}}/facades) e funções auxiliares do Laravel fornecem uma maneira simples de utilizar os serviços do Laravel sem precisar declarar os contratos com type-hint e resolvê-los a partir do service container. Na maioria dos casos, cada facade tem um contrato equivalente.
 
-Unlike facades, which do not require you to require them in your class' constructor, contracts allow you to define explicit dependencies for your classes. Some developers prefer to explicitly define their dependencies in this way and therefore prefer to use contracts, while other developers enjoy the convenience of facades. **In general, most applications can use facades without issue during development.**
+Diferentemente das facades, que não exigem que sejam solicitadas no construtor da sua classe, os contratos permitem definir dependências explícitas para suas classes. Alguns desenvolvedores preferem definir suas dependências explicitamente dessa maneira e, por isso, preferem usar contratos, enquanto outros desenvolvedores apreciam a conveniência das facades. **Em geral, a maioria das aplicações pode usar facades sem problemas durante o desenvolvimento.**
 
 <a name="when-to-use-contracts"></a>
-## When to Use Contracts
+## Quando Utilizar Contratos
 
-The decision to use contracts or facades will come down to personal taste and the tastes of your development team. Both contracts and facades can be used to create robust, well-tested Laravel applications. Contracts and facades are not mutually exclusive. Some parts of your applications may use facades while others depend on contracts. As long as you are keeping your class' responsibilities focused, you will notice very few practical differences between using contracts and facades.
+A decisão de usar contratos ou facades dependerá do gosto pessoal e do gosto da sua equipe de desenvolvimento. Tanto contratos quanto facades podem ser usados para criar aplicações Laravel robustas e bem testadas. Contratos e facades não são mutuamente exclusivos. Algumas partes das suas aplicações podem usar facades, enquanto outras dependem de contratos. Desde que você mantenha focadas as responsabilidades da sua classe, notará pouquíssimas diferenças práticas entre usar contratos e facades.
 
-In general, most applications can use facades without issue during development. If you are building a package that integrates with multiple PHP frameworks you may wish to use the `illuminate/contracts` package to define your integration with Laravel's services without the need to require Laravel's concrete implementations in your package's `composer.json` file.
+Em geral, a maioria das aplicações pode usar facades sem problemas durante o desenvolvimento. Se você estiver construindo um pacote que se integra a vários frameworks PHP, talvez queira usar o pacote `illuminate/contracts` para definir sua integração com os serviços do Laravel sem precisar depender das implementações concretas do Laravel no arquivo `composer.json` do seu pacote.
 
 <a name="how-to-use-contracts"></a>
-## How to Use Contracts
+## Como Utilizar Contratos
 
-So, how do you get an implementation of a contract? It's actually quite simple.
+Então, como você obtém uma implementação de um contrato? É, na verdade, bastante simples.
 
-Many types of classes in Laravel are resolved through the [service container](/docs/{{version}}/container), including controllers, event listeners, middleware, queued jobs, and even route closures. So, to get an implementation of a contract, you can just "type-hint" the interface in the constructor of the class being resolved.
+Muitos tipos de classes no Laravel são resolvidos por meio do [service container](/docs/{{version}}/container), incluindo controladores, listeners de eventos, middleware, jobs enfileirados e até mesmo closures de rota. Portanto, para obter uma implementação de um contrato, basta declarar a interface com type-hint no construtor da classe que está sendo resolvida.
 
-For example, take a look at this event listener:
+Por exemplo, veja este listener de eventos:
 
 ```php
 <?php
@@ -66,16 +66,16 @@ class CacheOrderInformation
 }
 ```
 
-When the event listener is resolved, the service container will read the type-hints on the constructor of the class, and inject the appropriate value. To learn more about registering things in the service container, check out [its documentation](/docs/{{version}}/container).
+Quando o listener de eventos é resolvido, o service container lerá os type-hints no construtor da classe e injetará o valor apropriado. Para saber mais sobre como registrar itens no service container, consulte [sua documentação](/docs/{{version}}/container).
 
 <a name="contract-reference"></a>
-## Contract Reference
+## Referência de Contratos
 
-This table provides a quick reference to all of the Laravel contracts and their equivalent facades:
+Esta tabela fornece uma referência rápida de todos os contratos do Laravel e suas facades equivalentes:
 
 <div class="overflow-auto">
 
-| Contract | References Facade |
+| Contrato | Facade Referenciada |
 | --- | --- |
 | [Illuminate\Contracts\Auth\Access\Authorizable](https://github.com/illuminate/contracts/blob/{{version}}/Auth/Access/Authorizable.php) | &nbsp; |
 | [Illuminate\Contracts\Auth\Access\Gate](https://github.com/illuminate/contracts/blob/{{version}}/Auth/Access/Gate.php) | `Gate` |

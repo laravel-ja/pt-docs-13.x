@@ -1,36 +1,36 @@
-# Task Scheduling
+# Agendamento de Tarefas
 
-- [Introduction](#introduction)
-- [Defining Schedules](#defining-schedules)
-    - [Scheduling Artisan Commands](#scheduling-artisan-commands)
-    - [Scheduling Queued Jobs](#scheduling-queued-jobs)
-    - [Scheduling Shell Commands](#scheduling-shell-commands)
-    - [Schedule Frequency Options](#schedule-frequency-options)
-    - [Timezones](#timezones)
-    - [Preventing Task Overlaps](#preventing-task-overlaps)
-    - [Running Tasks on One Server](#running-tasks-on-one-server)
-    - [Background Tasks](#background-tasks)
-    - [Maintenance Mode](#maintenance-mode)
-    - [Pausing Scheduled Tasks](#pausing-scheduled-tasks)
-    - [Schedule Groups](#schedule-groups)
-- [Running the Scheduler](#running-the-scheduler)
-    - [Sub-Minute Scheduled Tasks](#sub-minute-scheduled-tasks)
-    - [Running the Scheduler Locally](#running-the-scheduler-locally)
-- [Task Output](#task-output)
-- [Task Hooks](#task-hooks)
-- [Events](#events)
+- [Introdução](#introduction)
+- [Definindo Agendamentos](#defining-schedules)
+    - [Agendando Comandos Artisan](#scheduling-artisan-commands)
+    - [Agendando Jobs Enfileirados](#scheduling-queued-jobs)
+    - [Agendando Comandos de Shell](#scheduling-shell-commands)
+    - [Opções de Frequência de Agendamento](#schedule-frequency-options)
+    - [Fusos Horários](#timezones)
+    - [Impedindo a Sobreposição de Tarefas](#preventing-task-overlaps)
+    - [Executando Tarefas em um Único Servidor](#running-tasks-on-one-server)
+    - [Tarefas em Segundo Plano](#background-tasks)
+    - [Modo de Manutenção](#maintenance-mode)
+    - [Pausando Tarefas Agendadas](#pausing-scheduled-tasks)
+    - [Grupos de Agendamento](#schedule-groups)
+- [Executando o Agendador](#running-the-scheduler)
+    - [Tarefas Agendadas em Sub-Minuto](#sub-minute-scheduled-tasks)
+    - [Executando o Agendador Localmente](#running-the-scheduler-locally)
+- [Saída da Tarefa](#task-output)
+- [Hooks da Tarefa](#task-hooks)
+- [Eventos](#events)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-In the past, you may have written a cron configuration entry for each task you needed to schedule on your server. However, this can quickly become a pain because your task schedule is no longer in source control and you must SSH into your server to view your existing cron entries or add additional entries.
+No passado, talvez você tenha escrito uma entrada de configuração do cron para cada tarefa que precisava agendar no seu servidor. No entanto, isso pode rapidamente se tornar um inconveniente, porque a sua agenda de tarefas não fica mais no controle de versão e você precisa acessar o seu servidor via SSH para visualizar as entradas de cron existentes ou adicionar novas entradas.
 
-Laravel's command scheduler offers a fresh approach to managing scheduled tasks on your server. The scheduler allows you to fluently and expressively define your command schedule within your Laravel application itself. When using the scheduler, only a single cron entry is needed on your server. Your task schedule is typically defined in your application's `routes/console.php` file.
+O agendador de comandos do Laravel oferece uma abordagem nova para gerenciar tarefas agendadas no seu servidor. O agendador permite definir a agenda de comandos de forma fluida e expressiva dentro da própria aplicação Laravel. Ao usar o agendador, apenas uma única entrada de cron é necessária no seu servidor. A agenda das suas tarefas geralmente é definida no arquivo `routes/console.php` da sua aplicação.
 
 <a name="defining-schedules"></a>
-## Defining Schedules
+## Definindo Agendamentos
 
-You may define all of your scheduled tasks in your application's `routes/console.php` file. To get started, let's take a look at an example. In this example, we will schedule a closure to be called every day at midnight. Within the closure we will execute a database query to clear a table:
+Você pode definir todas as suas tarefas agendadas no arquivo `routes/console.php` da sua aplicação. Para começar, vamos ver um exemplo. Neste exemplo, agendaremos uma closure para ser chamada todos os dias à meia-noite. Dentro da closure, executaremos uma consulta no banco de dados para limpar uma tabela:
 
 ```php
 <?php
@@ -43,13 +43,13 @@ Schedule::call(function () {
 })->daily();
 ```
 
-In addition to scheduling using closures, you may also schedule [invokable objects](https://secure.php.net/manual/en/language.oop5.magic.php#object.invoke). Invokable objects are simple PHP classes that contain an `__invoke` method:
+Além do agendamento usando closures, você também pode agendar [objetos invocáveis](https://secure.php.net/manual/en/language.oop5.magic.php#object.invoke). Objetos invocáveis são classes PHP simples que contêm um método `__invoke`:
 
 ```php
 Schedule::call(new DeleteRecentUsers)->daily();
 ```
 
-If you prefer to reserve your `routes/console.php` file for command definitions only, you may use the `withSchedule` method in your application's `bootstrap/app.php` file to define your scheduled tasks. This method accepts a closure that receives an instance of the scheduler:
+Se você preferir reservar o arquivo `routes/console.php` apenas para definições de comandos, pode usar o método `withSchedule` no arquivo `bootstrap/app.php` da sua aplicação para definir suas tarefas agendadas. Este método aceita uma closure que recebe uma instância do agendador:
 
 ```php
 use Illuminate\Console\Scheduling\Schedule;
@@ -59,18 +59,18 @@ use Illuminate\Console\Scheduling\Schedule;
 })
 ```
 
-If you would like to view an overview of your scheduled tasks and the next time they are scheduled to run, you may use the `schedule:list` Artisan command:
+Se você quiser visualizar um resumo das suas tarefas agendadas e a próxima vez em que elas estão programadas para serem executadas, pode usar o comando Artisan `schedule:list`:
 
 ```shell
 php artisan schedule:list
 ```
 
 <a name="scheduling-artisan-commands"></a>
-### Scheduling Artisan Commands
+### Agendando Comandos Artisan
 
-In addition to scheduling closures, you may also schedule [Artisan commands](/docs/{{version}}/artisan) and system commands. For example, you may use the `command` method to schedule an Artisan command using either the command's name or class.
+Além de agendar closures, você também pode agendar [comandos Artisan](/docs/{{version}}/artisan) e comandos do sistema. Por exemplo, você pode usar o método `command` para agendar um comando Artisan usando o nome ou a classe do comando.
 
-When scheduling Artisan commands using the command's class name, you may pass an array of additional command-line arguments that should be provided to the command when it is invoked:
+Ao agendar comandos Artisan usando o nome da classe do comando, você pode passar um array de argumentos adicionais da linha de comando que devem ser fornecidos ao comando quando ele for invocado:
 
 ```php
 use App\Console\Commands\SendEmailsCommand;
@@ -82,9 +82,9 @@ Schedule::command(SendEmailsCommand::class, ['Taylor', '--force'])->daily();
 ```
 
 <a name="scheduling-artisan-closure-commands"></a>
-#### Scheduling Artisan Closure Commands
+#### Agendando Comandos Artisan Definidos por Closures
 
-If you want to schedule an Artisan command defined by a closure, you may chain the scheduling related methods after the command's definition:
+Se você quiser agendar um comando Artisan definido por uma closure, pode encadear os métodos relacionados ao agendamento após a definição do comando:
 
 ```php
 Artisan::command('delete:recent-users', function () {
@@ -92,7 +92,7 @@ Artisan::command('delete:recent-users', function () {
 })->purpose('Delete recent users')->daily();
 ```
 
-If you need to pass arguments to the closure command, you may provide them to the `schedule` method:
+Se você precisar passar argumentos para o comando closure, pode fornecê-los ao método `schedule`:
 
 ```php
 Artisan::command('emails:send {user} {--force}', function ($user) {
@@ -101,9 +101,9 @@ Artisan::command('emails:send {user} {--force}', function ($user) {
 ```
 
 <a name="scheduling-queued-jobs"></a>
-### Scheduling Queued Jobs
+### Agendando Jobs Enfileirados
 
-The `job` method may be used to schedule a [queued job](/docs/{{version}}/queues). This method provides a convenient way to schedule queued jobs without using the `call` method to define closures to queue the job:
+O método `job` pode ser usado para agendar um [job enfileirado](/docs/{{version}}/queues). Este método oferece uma maneira conveniente de agendar jobs enfileirados sem usar o método `call` para definir closures que enfileiram o job:
 
 ```php
 use App\Jobs\Heartbeat;
@@ -112,7 +112,7 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::job(new Heartbeat)->everyFiveMinutes();
 ```
 
-Optional second and third arguments may be provided to the `job` method which specifies the queue name and queue connection that should be used to queue the job:
+Argumentos opcionais segundo e terceiro podem ser fornecidos ao método `job`, os quais especificam o nome da fila e a conexão da fila que devem ser usados para enfileirar o job:
 
 ```php
 use App\Jobs\Heartbeat;
@@ -123,9 +123,9 @@ Schedule::job(new Heartbeat, 'heartbeats', 'sqs')->everyFiveMinutes();
 ```
 
 <a name="scheduling-shell-commands"></a>
-### Scheduling Shell Commands
+### Agendando Comandos de Shell
 
-The `exec` method may be used to issue a command to the operating system:
+O método `exec` pode ser usado para emitir um comando ao sistema operacional:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -134,57 +134,57 @@ Schedule::exec('node /home/forge/script.js')->daily();
 ```
 
 <a name="schedule-frequency-options"></a>
-### Schedule Frequency Options
+### Opções de Frequência de Agendamento
 
-We've already seen a few examples of how you may configure a task to run at specified intervals. However, there are many more task schedule frequencies that you may assign to a task:
+Já vimos alguns exemplos de como você pode configurar uma tarefa para ser executada em intervalos especificados. No entanto, existem muitas outras frequências de agendamento de tarefas que você pode atribuir a uma tarefa:
 
 <div class="overflow-auto">
 
-| Method                             | Description                                              |
+| Método                             | Descrição                                              |
 | ---------------------------------- | -------------------------------------------------------- |
-| `->cron('* * * * *');`             | Run the task on a custom cron schedule.                  |
-| `->everySecond();`                 | Run the task every second.                               |
-| `->everyTwoSeconds();`             | Run the task every two seconds.                          |
-| `->everyFiveSeconds();`            | Run the task every five seconds.                         |
-| `->everyTenSeconds();`             | Run the task every ten seconds.                          |
-| `->everyFifteenSeconds();`         | Run the task every fifteen seconds.                      |
-| `->everyTwentySeconds();`          | Run the task every twenty seconds.                       |
-| `->everyThirtySeconds();`          | Run the task every thirty seconds.                       |
-| `->everyMinute();`                 | Run the task every minute.                               |
-| `->everyTwoMinutes();`             | Run the task every two minutes.                          |
-| `->everyThreeMinutes();`           | Run the task every three minutes.                        |
-| `->everyFourMinutes();`            | Run the task every four minutes.                         |
-| `->everyFiveMinutes();`            | Run the task every five minutes.                         |
-| `->everyTenMinutes();`             | Run the task every ten minutes.                          |
-| `->everyFifteenMinutes();`         | Run the task every fifteen minutes.                      |
-| `->everyThirtyMinutes();`          | Run the task every thirty minutes.                       |
-| `->hourly();`                      | Run the task every hour.                                 |
-| `->hourlyAt(17);`                  | Run the task every hour at 17 minutes past the hour.     |
-| `->everyOddHour($minutes = 0);`    | Run the task every odd hour.                             |
-| `->everyTwoHours($minutes = 0);`   | Run the task every two hours.                            |
-| `->everyThreeHours($minutes = 0);` | Run the task every three hours.                          |
-| `->everyFourHours($minutes = 0);`  | Run the task every four hours.                           |
-| `->everySixHours($minutes = 0);`   | Run the task every six hours.                            |
-| `->daily();`                       | Run the task every day at midnight.                      |
-| `->dailyAt('13:00');`              | Run the task every day at 13:00.                         |
-| `->twiceDaily(1, 13);`             | Run the task daily at 1:00 & 13:00.                      |
-| `->twiceDailyAt(1, 13, 15);`       | Run the task daily at 1:15 & 13:15.                      |
-| `->daysOfMonth([1, 10, 20]);`      | Run the task on specific days of the month.              |
-| `->weekly();`                      | Run the task every Sunday at 00:00.                      |
-| `->weeklyOn(1, '8:00');`           | Run the task every week on Monday at 8:00.               |
-| `->monthly();`                     | Run the task on the first day of every month at 00:00.   |
-| `->monthlyOn(4, '15:00');`         | Run the task every month on the 4th at 15:00.            |
-| `->twiceMonthly(1, 16, '13:00');`  | Run the task monthly on the 1st and 16th at 13:00.       |
-| `->lastDayOfMonth('15:00');`       | Run the task on the last day of the month at 15:00.      |
-| `->quarterly();`                   | Run the task on the first day of every quarter at 00:00. |
-| `->quarterlyOn(4, '14:00');`       | Run the task every quarter on the 4th at 14:00.          |
-| `->yearly();`                      | Run the task on the first day of every year at 00:00.    |
-| `->yearlyOn(6, 1, '17:00');`       | Run the task every year on June 1st at 17:00.            |
-| `->timezone('America/New_York');`  | Set the timezone for the task.                           |
+| `->cron('* * * * *');`             | Executar a tarefa em um agendamento cron personalizado. |
+| `->everySecond();`                 | Executar a tarefa a cada segundo. |
+| `->everyTwoSeconds();`             | Executar a tarefa a cada dois segundos. |
+| `->everyFiveSeconds();`            | Executar a tarefa a cada cinco segundos. |
+| `->everyTenSeconds();`             | Executar a tarefa a cada dez segundos. |
+| `->everyFifteenSeconds();`         | Executar a tarefa a cada quinze segundos. |
+| `->everyTwentySeconds();`          | Executar a tarefa a cada vinte segundos. |
+| `->everyThirtySeconds();`          | Executar a tarefa a cada trinta segundos. |
+| `->everyMinute();`                 | Executar a tarefa a cada minuto. |
+| `->everyTwoMinutes();`             | Executar a tarefa a cada dois minutos. |
+| `->everyThreeMinutes();`           | Executar a tarefa a cada três minutos. |
+| `->everyFourMinutes();`            | Executar a tarefa a cada quatro minutos. |
+| `->everyFiveMinutes();`            | Executar a tarefa a cada cinco minutos. |
+| `->everyTenMinutes();`             | Executar a tarefa a cada dez minutos. |
+| `->everyFifteenMinutes();`         | Executar a tarefa a cada quinze minutos. |
+| `->everyThirtyMinutes();`          | Executar a tarefa a cada trinta minutos. |
+| `->hourly();`                      | Executar a tarefa a cada hora. |
+| `->hourlyAt(17);`                  | Executar a tarefa a cada hora aos 17 minutos da hora. |
+| `->everyOddHour($minutes = 0);`    | Executar a tarefa a cada hora ímpar. |
+| `->everyTwoHours($minutes = 0);`   | Executar a tarefa a cada duas horas. |
+| `->everyThreeHours($minutes = 0);` | Executar a tarefa a cada três horas. |
+| `->everyFourHours($minutes = 0);`  | Executar a tarefa a cada quatro horas. |
+| `->everySixHours($minutes = 0);`   | Executar a tarefa a cada seis horas. |
+| `->daily();`                       | Executar a tarefa todos os dias à meia-noite. |
+| `->dailyAt('13:00');`              | Executar a tarefa todos os dias às 13:00. |
+| `->twiceDaily(1, 13);`             | Executar a tarefa todos os dias às 1:00 & 13:00. |
+| `->twiceDailyAt(1, 13, 15);`       | Executar a tarefa todos os dias às 1:15 & 13:15. |
+| `->daysOfMonth([1, 10, 20]);`      | Executar a tarefa em dias específicos do mês. |
+| `->weekly();`                      | Executar a tarefa todos os domingos às 00:00. |
+| `->weeklyOn(1, '8:00');`           | Executar a tarefa todas as semanas na segunda-feira às 8:00. |
+| `->monthly();`                     | Executar a tarefa no primeiro dia de cada mês às 00:00. |
+| `->monthlyOn(4, '15:00');`         | Executar a tarefa todos os meses no dia 4 às 15:00. |
+| `->twiceMonthly(1, 16, '13:00');`  | Executar a tarefa todos os meses nos dias 1 e 16 às 13:00. |
+| `->lastDayOfMonth('15:00');`       | Executar a tarefa no último dia do mês às 15:00. |
+| `->quarterly();`                   | Executar a tarefa no primeiro dia de cada trimestre às 00:00. |
+| `->quarterlyOn(4, '14:00');`       | Executar a tarefa em cada trimestre no dia 4 às 14:00. |
+| `->yearly();`                      | Executar a tarefa no primeiro dia de cada ano às 00:00. |
+| `->yearlyOn(6, 1, '17:00');`       | Executar a tarefa todos os anos em 1º de junho às 17:00. |
+| `->timezone('America/New_York');`  | Definir o fuso horário da tarefa. |
 
 </div>
 
-These methods may be combined with additional constraints to create even more finely tuned schedules that only run on certain days of the week. For example, you may schedule a command to run weekly on Monday:
+Esses métodos podem ser combinados com restrições adicionais para criar agendamentos ainda mais ajustados, que são executados apenas em determinados dias da semana. Por exemplo, você pode agendar um comando para ser executado semanalmente às segundas-feiras:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -202,33 +202,33 @@ Schedule::command('foo')
     ->between('8:00', '17:00');
 ```
 
-A list of additional schedule constraints may be found below:
+Uma lista de restrições de agendamento adicionais pode ser encontrada abaixo:
 
 <div class="overflow-auto">
 
-| Method                                   | Description                                            |
+| Método                                   | Descrição                                            |
 | ---------------------------------------- | ------------------------------------------------------ |
-| `->weekdays();`                          | Limit the task to weekdays.                            |
-| `->weekends();`                          | Limit the task to weekends.                            |
-| `->sundays();`                           | Limit the task to Sunday.                              |
-| `->mondays();`                           | Limit the task to Monday.                              |
-| `->tuesdays();`                          | Limit the task to Tuesday.                             |
-| `->wednesdays();`                        | Limit the task to Wednesday.                           |
-| `->thursdays();`                         | Limit the task to Thursday.                            |
-| `->fridays();`                           | Limit the task to Friday.                              |
-| `->saturdays();`                         | Limit the task to Saturday.                            |
-| `->days(array\|mixed);`                  | Limit the task to specific days.                       |
-| `->between($startTime, $endTime);`       | Limit the task to run between start and end times.     |
-| `->unlessBetween($startTime, $endTime);` | Limit the task to not run between start and end times. |
-| `->when(Closure);`                       | Limit the task based on a truth test.                  |
-| `->environments($env);`                  | Limit the task to specific environments.               |
+| `->weekdays();`                          | Limitar a tarefa aos dias úteis. |
+| `->weekends();`                          | Limitar a tarefa aos fins de semana. |
+| `->sundays();`                           | Limitar a tarefa ao domingo. |
+| `->mondays();`                           | Limitar a tarefa à segunda-feira. |
+| `->tuesdays();`                          | Limitar a tarefa à terça-feira. |
+| `->wednesdays();`                        | Limitar a tarefa à quarta-feira. |
+| `->thursdays();`                         | Limitar a tarefa à quinta-feira. |
+| `->fridays();`                           | Limitar a tarefa à sexta-feira. |
+| `->saturdays();`                         | Limitar a tarefa ao sábado. |
+| `->days(array\| Limitar a tarefa a dias específicos. | Limit the task to specific days.                       |
+| `->between($startTime, $endTime);`       | Limitar a tarefa a ser executada entre os horários de início e término. |
+| `->unlessBetween($startTime, $endTime);` | Limitar a tarefa a não ser executada entre os horários de início e término. |
+| `->when(Closure);`                       | Limitar a tarefa com base em um teste de veracidade. |
+| `->environments($env);`                  | Limitar a tarefa a ambientes específicos. |
 
 </div>
 
 <a name="day-constraints"></a>
-#### Day Constraints
+#### Restrições por Dia
 
-The `days` method may be used to limit the execution of a task to specific days of the week. For example, you may schedule a command to run hourly on Sundays and Wednesdays:
+O método `days` pode ser usado para limitar a execução de uma tarefa a dias específicos da semana. Por exemplo, você pode agendar um comando para ser executado de hora em hora aos domingos e quartas-feiras:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -238,7 +238,7 @@ Schedule::command('emails:send')
     ->days([0, 3]);
 ```
 
-Alternatively, you may use the constants available on the `Illuminate\Console\Scheduling\Schedule` class when defining the days on which a task should run:
+Alternativamente, você pode usar as constantes disponíveis na classe `Illuminate\Console\Scheduling\Schedule` ao definir os dias em que uma tarefa deve ser executada:
 
 ```php
 use Illuminate\Support\Facades;
@@ -250,9 +250,9 @@ Facades\Schedule::command('emails:send')
 ```
 
 <a name="between-time-constraints"></a>
-#### Between Time Constraints
+#### Restrições por Intervalo de Tempo
 
-The `between` method may be used to limit the execution of a task based on the time of day:
+O método `between` pode ser usado para limitar a execução de uma tarefa com base no horário do dia:
 
 ```php
 Schedule::command('emails:send')
@@ -260,7 +260,7 @@ Schedule::command('emails:send')
     ->between('7:00', '22:00');
 ```
 
-Similarly, the `unlessBetween` method can be used to exclude the execution of a task for a period of time:
+Da mesma forma, o método `unlessBetween` pode ser usado para excluir a execução de uma tarefa por um período de tempo:
 
 ```php
 Schedule::command('emails:send')
@@ -269,9 +269,9 @@ Schedule::command('emails:send')
 ```
 
 <a name="truth-test-constraints"></a>
-#### Truth Test Constraints
+#### Restrições do Teste de Veracidade
 
-The `when` method may be used to limit the execution of a task based on the result of a given truth test. In other words, if the given closure returns `true`, the task will execute as long as no other constraining conditions prevent the task from running:
+O método `when` pode ser usado para limitar a execução de uma tarefa com base no resultado de um determinado teste de veracidade. Em outras palavras, se a closure fornecida retornar `true`, a tarefa será executada desde que nenhuma outra condição restritiva impeça a execução da tarefa:
 
 ```php
 Schedule::command('emails:send')->daily()->when(function () {
@@ -279,7 +279,7 @@ Schedule::command('emails:send')->daily()->when(function () {
 });
 ```
 
-The `skip` method may be seen as the inverse of `when`. If the `skip` method returns `true`, the scheduled task will not be executed:
+O método `skip` pode ser visto como o inverso de `when`. Se o método `skip` retornar `true`, a tarefa agendada não será executada:
 
 ```php
 Schedule::command('emails:send')->daily()->skip(function () {
@@ -287,12 +287,12 @@ Schedule::command('emails:send')->daily()->skip(function () {
 });
 ```
 
-When using chained `when` methods, the scheduled command will only execute if all `when` conditions return `true`.
+Ao usar métodos `when` encadeados, o comando agendado só será executado se todas as condições `when` retornarem `true`.
 
 <a name="environment-constraints"></a>
-#### Environment Constraints
+#### Restrições por Ambiente
 
-The `environments` method may be used to execute tasks only on the given environments (as defined by the `APP_ENV` [environment variable](/docs/{{version}}/configuration#environment-configuration)):
+O método `environments` pode ser usado para executar tarefas apenas nos ambientes especificados (conforme definido pela `APP_ENV` [variável de ambiente](/docs/{{version}}/configuration#environment-configuration)):
 
 ```php
 Schedule::command('emails:send')
@@ -301,9 +301,9 @@ Schedule::command('emails:send')
 ```
 
 <a name="timezones"></a>
-### Timezones
+### Fusos Horários
 
-Using the `timezone` method, you may specify that a scheduled task's time should be interpreted within a given timezone:
+Usando o método `timezone`, você pode especificar que o horário de uma tarefa agendada deve ser interpretado dentro de um determinado fuso horário:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -313,7 +313,7 @@ Schedule::command('report:generate')
     ->at('2:00');
 ```
 
-If you are repeatedly assigning the same timezone to all of your scheduled tasks, you can specify which timezone should be assigned to all schedules by defining a `schedule_timezone` option within your application's `app` configuration file:
+Se você estiver atribuindo repetidamente o mesmo fuso horário a todas as suas tarefas agendadas, pode especificar qual fuso horário deve ser atribuído a todos os agendamentos definindo uma opção `schedule_timezone` dentro do arquivo de configuração `app` da sua aplicação:
 
 ```php
 'timezone' => 'UTC',
@@ -322,12 +322,12 @@ If you are repeatedly assigning the same timezone to all of your scheduled tasks
 ```
 
 > [!WARNING]
-> Remember that some timezones utilize daylight saving time. When daylight saving time changes occur, your scheduled task may run twice or even not run at all. For this reason, we recommend avoiding timezone scheduling when possible.
+> Lembre-se de que alguns fusos horários utilizam o horário de verão. Quando ocorrem mudanças no horário de verão, sua tarefa agendada pode ser executada duas vezes ou nem ser executada. Por esse motivo, recomendamos evitar o agendamento por fuso horário quando possível.
 
 <a name="preventing-task-overlaps"></a>
-### Preventing Task Overlaps
+### Impedindo a Sobreposição de Tarefas
 
-By default, scheduled tasks will be run even if the previous instance of the task is still running. To prevent this, you may use the `withoutOverlapping` method:
+Por padrão, as tarefas agendadas serão executadas mesmo se a instância anterior da tarefa ainda estiver em execução. Para impedir isso, você pode usar o método `withoutOverlapping`:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -335,25 +335,25 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::command('emails:send')->withoutOverlapping();
 ```
 
-In this example, the `emails:send` [Artisan command](/docs/{{version}}/artisan) will be run every minute if it is not already running. The `withoutOverlapping` method is especially useful if you have tasks that vary drastically in their execution time, preventing you from predicting exactly how long a given task will take.
+Neste exemplo, o `emails:send` [comando Artisan](/docs/{{version}}/artisan) será executado a cada minuto se ainda não estiver em execução. O método `withoutOverlapping` é especialmente útil se você tiver tarefas que variam drasticamente em seu tempo de execução, o que impede você de prever exatamente quanto tempo uma determinada tarefa levará.
 
-If needed, you may specify how many minutes must pass before the "without overlapping" lock expires. By default, the lock will expire after 24 hours:
+Se necessário, você pode especificar quantos minutos devem se passar antes que o lock de "without overlapping" expire. Por padrão, o lock expirará após 24 horas:
 
 ```php
 Schedule::command('emails:send')->withoutOverlapping(10);
 ```
 
-Behind the scenes, the `withoutOverlapping` method utilizes your application's [cache](/docs/{{version}}/cache) to obtain locks. If necessary, you can clear these cache locks using the `schedule:clear-cache` Artisan command. This is typically only necessary if a task becomes stuck due to an unexpected server problem.
+Nos bastidores, o método `withoutOverlapping` utiliza o [cache](/docs/{{version}}/cache) da sua aplicação para obter locks. Se necessário, você pode limpar esses locks de cache usando o comando Artisan `schedule:clear-cache`. Isso normalmente só é necessário se uma tarefa travar devido a um problema inesperado no servidor.
 
 <a name="running-tasks-on-one-server"></a>
-### Running Tasks on One Server
+### Executando Tarefas em um Único Servidor
 
 > [!WARNING]
-> To utilize this feature, your application must be using the `database`, `memcached`, `dynamodb`, or `redis` cache driver as your application's default cache driver. In addition, all servers must be communicating with the same central cache server.
+> Para utilizar este recurso, sua aplicação deve estar usando o driver de cache `database`, `memcached`, `dynamodb` ou `redis` como driver de cache padrão da sua aplicação. Além disso, todos os servidores devem estar se comunicando com o mesmo servidor de cache central.
 
-If your application's scheduler is running on multiple servers, you may limit a scheduled job to only execute on a single server. For instance, assume you have a scheduled task that generates a new report every Friday night. If the task scheduler is running on three worker servers, the scheduled task will run on all three servers and generate the report three times. Not good!
+Se o agendador da sua aplicação estiver sendo executado em vários servidores, você pode limitar um job agendado para ser executado apenas em um único servidor. Por exemplo, suponha que você tenha uma tarefa agendada que gera um novo relatório todas as sextas-feiras à noite. Se o agendador de tarefas estiver sendo executado em três servidores workers, a tarefa agendada será executada nos três servidores e gerará o relatório três vezes. Nada bom!
 
-To indicate that the task should run on only one server, use the `onOneServer` method when defining the scheduled task. The first server to obtain the task will secure an atomic lock on the job to prevent other servers from running the same task at the same time:
+Para indicar que a tarefa deve ser executada apenas em um servidor, use o método `onOneServer` ao definir a tarefa agendada. O primeiro servidor a obter a tarefa garantirá um lock atômico no job para impedir que outros servidores executem a mesma tarefa ao mesmo tempo:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -364,7 +364,7 @@ Schedule::command('report:generate')
     ->onOneServer();
 ```
 
-To apply `onOneServer` to all scheduled tasks, you may call the `alwaysOnOneServer` method in the `boot` method of your application's `AppServiceProvider`:
+Para aplicar `onOneServer` a todas as tarefas agendadas, você pode chamar o método `alwaysOnOneServer` no método `boot` do `AppServiceProvider` da sua aplicação:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -375,18 +375,18 @@ public function boot(): void
 }
 ```
 
-Scheduled closures without a [name](#naming-unique-jobs) are excluded and will continue to run on every server.
+Closures agendadas sem um [nome](#naming-unique-jobs) são excluídas e continuarão sendo executadas em todos os servidores.
 
-You may use the `useCache` method to customize the cache store used by the scheduler to obtain the atomic locks necessary for single-server tasks:
+Você pode usar o método `useCache` para personalizar o store de cache usado pelo agendador para obter os locks atômicos necessários para tarefas em um único servidor:
 
 ```php
 Schedule::useCache('database');
 ```
 
 <a name="naming-unique-jobs"></a>
-#### Naming Single Server Jobs
+#### Nomeando Jobs para Servidor Único
 
-Sometimes you may need to schedule the same job to be dispatched with different parameters, while still instructing Laravel to run each permutation of the job on a single server. To accomplish this, you may assign each schedule definition a unique name via the `name` method:
+Às vezes, você pode precisar agendar o mesmo job para ser despachado com parâmetros diferentes, instruindo ainda o Laravel a executar cada permutação do job em um único servidor. Para conseguir isso, você pode atribuir um nome único a cada definição de agendamento por meio do método `name`:
 
 ```php
 Schedule::job(new CheckUptime('https://laravel.com'))
@@ -400,7 +400,7 @@ Schedule::job(new CheckUptime('https://vapor.laravel.com'))
     ->onOneServer();
 ```
 
-Similarly, scheduled closures must be assigned a name if they are intended to be run on one server:
+Da mesma forma, closures agendadas devem ter um nome atribuído se forem destinadas a serem executadas em um único servidor:
 
 ```php
 Schedule::call(fn () => User::resetApiRequestCount())
@@ -410,9 +410,9 @@ Schedule::call(fn () => User::resetApiRequestCount())
 ```
 
 <a name="background-tasks"></a>
-### Background Tasks
+### Tarefas em Segundo Plano
 
-By default, multiple tasks scheduled at the same time will execute sequentially based on the order they are defined in your `schedule` method. If you have long-running tasks, this may cause subsequent tasks to start much later than anticipated. If you would like to run tasks in the background so that they may all run simultaneously, you may use the `runInBackground` method:
+Por padrão, várias tarefas agendadas para o mesmo horário serão executadas sequencialmente com base na ordem em que são definidas no seu método `schedule`. Se você tiver tarefas de longa execução, isso pode fazer com que as tarefas subsequentes comecem muito mais tarde do que o previsto. Se você quiser executar tarefas em segundo plano para que todas possam ser executadas simultaneamente, pode usar o método `runInBackground`:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -423,44 +423,44 @@ Schedule::command('analytics:report')
 ```
 
 > [!WARNING]
-> The `runInBackground` method may only be used when scheduling tasks via the `command` and `exec` methods.
+> O método `runInBackground` só pode ser usado ao agendar tarefas por meio dos métodos `command` e `exec`.
 
 <a name="maintenance-mode"></a>
-### Maintenance Mode
+### Modo de Manutenção
 
-Your application's scheduled tasks will not run when the application is in [maintenance mode](/docs/{{version}}/configuration#maintenance-mode), since we don't want your tasks to interfere with any unfinished maintenance you may be performing on your server. However, if you would like to force a task to run even in maintenance mode, you may call the `evenInMaintenanceMode` method when defining the task:
+As tarefas agendadas da sua aplicação não serão executadas quando a aplicação estiver no [modo de manutenção](/docs/{{version}}/configuration#maintenance-mode), pois não queremos que suas tarefas interfiram em nenhuma manutenção não concluída que você possa estar realizando no seu servidor. No entanto, se você quiser forçar uma tarefa a ser executada mesmo no modo de manutenção, pode chamar o método `evenInMaintenanceMode` ao definir a tarefa:
 
 ```php
 Schedule::command('emails:send')->evenInMaintenanceMode();
 ```
 
 <a name="pausing-scheduled-tasks"></a>
-### Pausing Scheduled Tasks
+### Pausando Tarefas Agendadas
 
-You may temporarily pause scheduled task processing without changing your deployed code by using the `schedule:pause` Artisan command:
+Você pode pausar temporariamente o processamento de tarefas agendadas sem alterar o código implantado usando o comando Artisan `schedule:pause`:
 
 ```shell
 php artisan schedule:pause
 ```
 
-While the scheduler is paused, no scheduled tasks will run. You may resume scheduled task processing using the `schedule:continue` command:
+Enquanto o agendador estiver pausado, nenhuma tarefa agendada será executada. Você pode retomar o processamento de tarefas agendadas usando o comando `schedule:continue`:
 
 ```shell
 php artisan schedule:continue
 ```
 
-If a task should still run while the scheduler is paused, you may mark it with the `evenWhenPaused` method:
+Se uma tarefa deve continuar sendo executada enquanto o agendador estiver pausado, você pode marcá-la com o método `evenWhenPaused`:
 
 ```php
 Schedule::command('emails:send')->evenWhenPaused();
 ```
 
 <a name="schedule-groups"></a>
-### Schedule Groups
+### Grupos de Agendamento
 
-When defining multiple scheduled tasks with similar configurations, you can use Laravel's task grouping feature to avoid repeating the same settings for each task. Grouping tasks simplifies your code and ensures consistency across related tasks.
+Ao definir várias tarefas agendadas com configurações semelhantes, você pode usar o recurso de agrupamento de tarefas do Laravel para evitar repetir as mesmas configurações para cada tarefa. Agrupar tarefas simplifica seu código e garante consistência entre tarefas relacionadas.
 
-To create a group of scheduled tasks, invoke the desired task configuration methods, followed by the `group` method. The `group` method accepts a closure that is responsible for defining the tasks that share the specified configuration:
+Para criar um grupo de tarefas agendadas, invoque os métodos de configuração de tarefa desejados, seguidos pelo método `group`. O método `group` aceita uma closure responsável por definir as tarefas que compartilham a configuração especificada:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -475,20 +475,20 @@ Schedule::daily()
 ```
 
 <a name="running-the-scheduler"></a>
-## Running the Scheduler
+## Executando o Agendador
 
-Now that we have learned how to define scheduled tasks, let's discuss how to actually run them on our server. The `schedule:run` Artisan command will evaluate all of your scheduled tasks and determine if they need to run based on the server's current time.
+Agora que aprendemos como definir tarefas agendadas, vamos discutir como realmente executá-las no nosso servidor. O comando Artisan `schedule:run` avaliará todas as suas tarefas agendadas e determinará se elas precisam ser executadas com base no horário atual do servidor.
 
-So, when using Laravel's scheduler, we only need to add a single cron configuration entry to our server that runs the `schedule:run` command every minute. If you do not know how to add cron entries to your server, consider using a managed platform such as [Laravel Cloud](https://cloud.laravel.com) which can manage the scheduled task execution for you:
+Portanto, ao usar o agendador do Laravel, só precisamos adicionar uma única entrada de configuração do cron ao nosso servidor, que executa o comando `schedule:run` a cada minuto. Se você não sabe como adicionar entradas de cron ao seu servidor, considere usar uma plataforma gerenciada como o [Laravel Cloud](https://cloud.laravel.com), que pode gerenciar a execução de tarefas agendadas para você:
 
 ```shell
 * * * * * cd /path-to-your-project && php artisan schedule:run >> /dev/null 2>&1
 ```
 
 <a name="sub-minute-scheduled-tasks"></a>
-### Sub-Minute Scheduled Tasks
+### Tarefas Agendadas em Sub-Minuto
 
-On most operating systems, cron jobs are limited to running a maximum of once per minute. However, Laravel's scheduler allows you to schedule tasks to run at more frequent intervals, even as often as once per second:
+Na maioria dos sistemas operacionais, os jobs do cron são limitados a serem executados no máximo uma vez por minuto. No entanto, o agendador do Laravel permite agendar tarefas para serem executadas em intervalos mais frequentes, até mesmo uma vez por segundo:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -498,9 +498,9 @@ Schedule::call(function () {
 })->everySecond();
 ```
 
-When sub-minute tasks are defined within your application, the `schedule:run` command will continue running until the end of the current minute instead of exiting immediately. This allows the command to invoke all required sub-minute tasks throughout the minute.
+Quando tarefas em sub-minuto são definidas dentro da sua aplicação, o comando `schedule:run` continuará sendo executado até o final do minuto atual, em vez de sair imediatamente. Isso permite que o comando invoque todas as tarefas em sub-minuto necessárias ao longo do minuto.
 
-Since sub-minute tasks that take longer than expected to run could delay the execution of later sub-minute tasks, it is recommended that all sub-minute tasks dispatch queued jobs or background commands to handle the actual task processing:
+Como tarefas em sub-minuto que levam mais tempo do que o esperado para serem executadas podem atrasar a execução de tarefas em sub-minuto posteriores, é recomendado que todas as tarefas em sub-minuto despachem jobs enfileirados ou comandos em segundo plano para cuidar do processamento real da tarefa:
 
 ```php
 use App\Jobs\DeleteRecentUsers;
@@ -511,29 +511,29 @@ Schedule::command('users:delete')->everyTenSeconds()->runInBackground();
 ```
 
 <a name="interrupting-sub-minute-tasks"></a>
-#### Interrupting Sub-Minute Tasks
+#### Interrompendo Tarefas em Sub-Minuto
 
-As the `schedule:run` command runs for the entire minute of invocation when sub-minute tasks are defined, you may sometimes need to interrupt the command when deploying your application. Otherwise, an instance of the `schedule:run` command that is already running would continue using your application's previously deployed code until the current minute ends.
+Como o comando `schedule:run` é executado durante todo o minuto de invocação quando tarefas em sub-minuto são definidas, às vezes você pode precisar interromper o comando ao implantar sua aplicação. Caso contrário, uma instância do comando `schedule:run` que já esteja em execução continuaria usando o código implantado anteriormente da sua aplicação até o final do minuto atual.
 
-To interrupt in-progress `schedule:run` invocations, you may add the `schedule:interrupt` command to your application's deployment script. This command should be invoked after your application is finished deploying:
+Para interromper invocações em andamento de `schedule:run`, você pode adicionar o comando `schedule:interrupt` ao script de implantação da sua aplicação. Este comando deve ser invocado depois que sua aplicação terminar de ser implantada:
 
 ```shell
 php artisan schedule:interrupt
 ```
 
 <a name="running-the-scheduler-locally"></a>
-### Running the Scheduler Locally
+### Executando o Agendador Localmente
 
-Typically, you would not add a scheduler cron entry to your local development machine. Instead, you may use the `schedule:work` Artisan command. This command will run in the foreground and invoke the scheduler every minute until you terminate the command. When sub-minute tasks are defined, the scheduler will continue running within each minute to process those tasks:
+Normalmente, você não adicionaria uma entrada de cron do agendador à sua máquina local de desenvolvimento. Em vez disso, você pode usar o comando Artisan `schedule:work`. Este comando será executado em primeiro plano e invocará o agendador a cada minuto até você encerrar o comando. Quando tarefas em sub-minuto são definidas, o agendador continuará sendo executado dentro de cada minuto para processar essas tarefas:
 
 ```shell
 php artisan schedule:work
 ```
 
 <a name="task-output"></a>
-## Task Output
+## Saída da Tarefa
 
-The Laravel scheduler provides several convenient methods for working with the output generated by scheduled tasks. First, using the `sendOutputTo` method, you may send the output to a file for later inspection:
+O agendador do Laravel fornece vários métodos convenientes para trabalhar com a saída gerada pelas tarefas agendadas. Primeiro, usando o método `sendOutputTo`, você pode enviar a saída para um arquivo para inspeção posterior:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -543,7 +543,7 @@ Schedule::command('emails:send')
     ->sendOutputTo($filePath);
 ```
 
-If you would like to append the output to a given file, you may use the `appendOutputTo` method:
+Se você quiser anexar a saída a um determinado arquivo, pode usar o método `appendOutputTo`:
 
 ```php
 Schedule::command('emails:send')
@@ -551,7 +551,7 @@ Schedule::command('emails:send')
     ->appendOutputTo($filePath);
 ```
 
-Using the `emailOutputTo` method, you may email the output to an email address of your choice. Before emailing the output of a task, you should configure Laravel's [email services](/docs/{{version}}/mail):
+Usando o método `emailOutputTo`, você pode enviar a saída por e-mail para um endereço de e-mail de sua escolha. Antes de enviar por e-mail a saída de uma tarefa, você deve configurar os [serviços de e-mail](/docs/{{version}}/mail) do Laravel:
 
 ```php
 Schedule::command('report:generate')
@@ -560,7 +560,7 @@ Schedule::command('report:generate')
     ->emailOutputTo('taylor@example.com');
 ```
 
-If you only want to email the output if the scheduled Artisan or system command terminates with a non-zero exit code, use the `emailOutputOnFailure` method:
+Se você quiser enviar a saída por e-mail apenas se o comando Artisan ou do sistema agendado terminar com um código de saída diferente de zero, use o método `emailOutputOnFailure`:
 
 ```php
 Schedule::command('report:generate')
@@ -569,12 +569,12 @@ Schedule::command('report:generate')
 ```
 
 > [!WARNING]
-> The `emailOutputTo`, `emailOutputOnFailure`, `sendOutputTo`, and `appendOutputTo` methods are exclusive to the `command` and `exec` methods.
+> Os métodos `emailOutputTo`, `emailOutputOnFailure`, `sendOutputTo` e `appendOutputTo` são exclusivos dos métodos `command` e `exec`.
 
 <a name="task-hooks"></a>
-## Task Hooks
+## Hooks da Tarefa
 
-Using the `before` and `after` methods, you may specify code to be executed before and after the scheduled task is executed:
+Usando os métodos `before` e `after`, você pode especificar código a ser executado antes e depois da execução da tarefa agendada:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -589,7 +589,7 @@ Schedule::command('emails:send')
     });
 ```
 
-The `onSuccess` and `onFailure` methods allow you to specify code to be executed if the scheduled task succeeds or fails. A failure indicates that the scheduled Artisan or system command terminated with a non-zero exit code:
+Os métodos `onSuccess` e `onFailure` permitem especificar código a ser executado se a tarefa agendada for concluída com êxito ou falhar. Uma falha indica que o comando Artisan ou do sistema agendado terminou com um código de saída diferente de zero:
 
 ```php
 Schedule::command('emails:send')
@@ -602,7 +602,7 @@ Schedule::command('emails:send')
     });
 ```
 
-If output is available from your command, you may access it in your `after`, `onSuccess` or `onFailure` hooks by type-hinting an `Illuminate\Support\Stringable` instance as the `$output` argument of your hook's closure definition:
+Se houver saída disponível do seu comando, você pode acessá-la nos seus hooks `after`, `onSuccess` ou `onFailure` tipando uma instância de `Illuminate\Support\Stringable` como o argumento `$output` da definição da closure do seu hook:
 
 ```php
 use Illuminate\Support\Stringable;
@@ -618,9 +618,9 @@ Schedule::command('emails:send')
 ```
 
 <a name="pinging-urls"></a>
-#### Pinging URLs
+#### Pingando URLs
 
-Using the `pingBefore` and `thenPing` methods, the scheduler can automatically ping a given URL before or after a task is executed. This method is useful for notifying an external service, such as [Envoyer](https://envoyer.io), that your scheduled task is beginning or has finished execution:
+Usando os métodos `pingBefore` e `thenPing`, o agendador pode fazer ping automaticamente em uma determinada URL antes ou depois da execução de uma tarefa. Este método é útil para notificar um serviço externo, como o [Envoyer](https://envoyer.io), de que sua tarefa agendada está começando ou terminou sua execução:
 
 ```php
 Schedule::command('emails:send')
@@ -629,7 +629,7 @@ Schedule::command('emails:send')
     ->thenPing($url);
 ```
 
-The `pingOnSuccess` and `pingOnFailure` methods may be used to ping a given URL only if the task succeeds or fails. A failure indicates that the scheduled Artisan or system command terminated with a non-zero exit code:
+Os métodos `pingOnSuccess` e `pingOnFailure` podem ser usados para fazer ping em uma determinada URL apenas se a tarefa for concluída com êxito ou falhar. Uma falha indica que o comando Artisan ou do sistema agendado terminou com um código de saída diferente de zero:
 
 ```php
 Schedule::command('emails:send')
@@ -638,7 +638,7 @@ Schedule::command('emails:send')
     ->pingOnFailure($failureUrl);
 ```
 
-The `pingBeforeIf`,`thenPingIf`,`pingOnSuccessIf`, and `pingOnFailureIf` methods may be used to ping a given URL only if a given condition is `true`:
+Os métodos `pingBeforeIf`, `thenPingIf`, `pingOnSuccessIf` e `pingOnFailureIf` podem ser usados para fazer ping em uma determinada URL apenas se uma determinada condição for `true`:
 
 ```php
 Schedule::command('emails:send')
@@ -653,13 +653,13 @@ Schedule::command('emails:send')
 ```
 
 <a name="events"></a>
-## Events
+## Eventos
 
-Laravel dispatches a variety of [events](/docs/{{version}}/events) during the scheduling process. You may [define listeners](/docs/{{version}}/events) for any of the following events:
+O Laravel despacha uma variedade de [eventos](/docs/{{version}}/events) durante o processo de agendamento. Você pode [definir listeners](/docs/{{version}}/events) para qualquer um dos seguintes eventos:
 
 <div class="overflow-auto">
 
-| Event Name                                                  |
+| Nome do Evento                                                  |
 | ----------------------------------------------------------- |
 | `Illuminate\Console\Events\ScheduledTaskStarting`           |
 | `Illuminate\Console\Events\ScheduledTaskFinished`           |

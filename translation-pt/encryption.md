@@ -1,43 +1,43 @@
-# Encryption
+# Criptografia
 
-- [Introduction](#introduction)
-- [Configuration](#configuration)
-    - [Gracefully Rotating Encryption Keys](#gracefully-rotating-encryption-keys)
-- [Using the Encrypter](#using-the-encrypter)
+- [Introdução](#introduction)
+- [Configuração](#configuration)
+    - [Rotação Gradual das Chaves de Criptografia](#gracefully-rotating-encryption-keys)
+- [Usando o Encrypter](#using-the-encrypter)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-Laravel's encryption services provide a simple, convenient interface for encrypting and decrypting text via OpenSSL using AES-256 and AES-128 encryption. All of Laravel's encrypted values are signed using a message authentication code (MAC) so that their underlying value cannot be modified or tampered with once encrypted.
+Os serviços de criptografia do Laravel fornecem uma interface simples e conveniente para criptografar e descriptografar textos por meio do OpenSSL usando a criptografia AES-256 e AES-128. Todos os valores criptografados do Laravel são assinados usando um código de autenticação de mensagem (MAC) para que seu valor subjacente não possa ser modificado ou adulterado após a criptografia.
 
 <a name="configuration"></a>
-## Configuration
+## Configuração
 
-Before using Laravel's encrypter, you must set the `key` configuration option in your `config/app.php` configuration file. This configuration value is driven by the `APP_KEY` environment variable. You should use the `php artisan key:generate` command to generate this variable's value since the `key:generate` command will use PHP's secure random bytes generator to build a cryptographically secure key for your application. Typically, the value of the `APP_KEY` environment variable will be generated for you during [Laravel's installation](/docs/{{version}}/installation).
+Antes de usar o encrypter do Laravel, você deve definir a opção de configuração `key` no arquivo de configuração `config/app.php`. Esse valor de configuração é determinado pela variável de ambiente `APP_KEY`. Você deve usar o comando `php artisan key:generate` para gerar o valor dessa variável, já que o comando `key:generate` usará o gerador seguro de bytes aleatórios do PHP para criar uma chave criptograficamente segura para sua aplicação. Normalmente, o valor da variável de ambiente `APP_KEY` será gerado para você durante a [instalação do Laravel](/docs/{{version}}/installation).
 
 <a name="gracefully-rotating-encryption-keys"></a>
-### Gracefully Rotating Encryption Keys
+### Rotação Gradual das Chaves de Criptografia
 
-If you change your application's encryption key, all authenticated user sessions will be logged out of your application. This is because every cookie, including session cookies, are encrypted by Laravel. In addition, it will no longer be possible to decrypt any data that was encrypted with your previous encryption key.
+Se você alterar a chave de criptografia da sua aplicação, todas as sessões de usuários autenticados serão encerradas na sua aplicação. Isso ocorre porque todos os cookies, incluindo os cookies de sessão, são criptografados pelo Laravel. Além disso, não será mais possível descriptografar nenhum dado que tenha sido criptografado com sua chave de criptografia anterior.
 
-To mitigate this issue, Laravel allows you to list your previous encryption keys in your application's `APP_PREVIOUS_KEYS` environment variable. This variable may contain a comma-delimited list of all of your previous encryption keys:
+Para mitigar esse problema, o Laravel permite listar suas chaves de criptografia anteriores na variável de ambiente `APP_PREVIOUS_KEYS` da sua aplicação. Essa variável pode conter uma lista separada por vírgulas de todas as suas chaves de criptografia anteriores:
 
 ```ini
 APP_KEY="base64:J63qRTDLub5NuZvP+kb8YIorGS6qFYHKVo6u7179stY="
 APP_PREVIOUS_KEYS="base64:2nLsGFGzyoae2ax3EF2Lyq/hH6QghBGLIq5uL+Gp8/w="
 ```
 
-When you set this environment variable, Laravel will always use the "current" encryption key when encrypting values. However, when decrypting values, Laravel will first try the current key, and if decryption fails using the current key, Laravel will try all previous keys until one of the keys is able to decrypt the value.
+Quando você define essa variável de ambiente, o Laravel sempre usará a chave de criptografia "atual" ao criptografar valores. No entanto, ao descriptografar valores, o Laravel primeiro tentará a chave atual e, se a descriptografia falhar com a chave atual, o Laravel tentará todas as chaves anteriores até que uma delas consiga descriptografar o valor.
 
-This approach to graceful decryption allows users to keep using your application uninterrupted even if your encryption key is rotated.
+Essa abordagem de descriptografia gradual permite que os usuários continuem usando sua aplicação sem interrupção, mesmo se sua chave de criptografia for rotacionada.
 
 <a name="using-the-encrypter"></a>
-## Using the Encrypter
+## Usando o Encrypter
 
 <a name="encrypting-a-value"></a>
-#### Encrypting a Value
+#### Criptografando um Valor
 
-You may encrypt a value using the `encryptString` method provided by the `Crypt` facade. All encrypted values are encrypted using OpenSSL and the AES-256-CBC cipher. Furthermore, all encrypted values are signed with a message authentication code (MAC). The integrated message authentication code will prevent the decryption of any values that have been tampered with by malicious users:
+Você pode criptografar um valor usando o método `encryptString` fornecido pela facade `Crypt`. Todos os valores criptografados são criptografados usando o OpenSSL e a cifra AES-256-CBC. Além disso, todos os valores criptografados são assinados com um código de autenticação de mensagem (MAC). O código de autenticação de mensagem integrado impedirá a descriptografia de quaisquer valores que tenham sido adulterados por usuários mal-intencionados:
 
 ```php
 <?php
@@ -65,9 +65,9 @@ class DigitalOceanTokenController extends Controller
 ```
 
 <a name="decrypting-a-value"></a>
-#### Decrypting a Value
+#### Descriptografando um Valor
 
-You may decrypt values using the `decryptString` method provided by the `Crypt` facade. If the value cannot be properly decrypted, such as when the message authentication code is invalid, an `Illuminate\Contracts\Encryption\DecryptException` will be thrown:
+Você pode descriptografar valores usando o método `decryptString` fornecido pela facade `Crypt`. Se o valor não puder ser descriptografado corretamente, como quando o código de autenticação de mensagem for inválido, uma `Illuminate\Contracts\Encryption\DecryptException` será lançada:
 
 ```php
 use Illuminate\Contracts\Encryption\DecryptException;

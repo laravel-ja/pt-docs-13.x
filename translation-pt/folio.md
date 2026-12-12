@@ -1,26 +1,26 @@
 # Laravel Folio
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-    - [Page Paths / URIs](#page-paths-uris)
-    - [Subdomain Routing](#subdomain-routing)
-- [Creating Routes](#creating-routes)
-    - [Nested Routes](#nested-routes)
-    - [Index Routes](#index-routes)
-- [Route Parameters](#route-parameters)
-- [Route Model Binding](#route-model-binding)
-    - [Soft Deleted Models](#soft-deleted-models)
-- [Render Hooks](#render-hooks)
-- [Named Routes](#named-routes)
+- [Introdução](#introduction)
+- [Instalação](#installation)
+    - [Caminhos de Página / URIs](#page-paths-uris)
+    - [Roteamento de Subdomínio](#subdomain-routing)
+- [Criando Rotas](#creating-routes)
+    - [Rotas Aninhadas](#nested-routes)
+    - [Rotas de Índice](#index-routes)
+- [Parâmetros de Rota](#route-parameters)
+- [Binding de Modelos de Rota](#route-model-binding)
+    - [Modelos Excluídos Temporariamente (Soft Deleted)](#soft-deleted-models)
+- [Hooks de Renderização](#render-hooks)
+- [Rotas Nomeadas](#named-routes)
 - [Middleware](#middleware)
-- [Route Caching](#route-caching)
+- [Cache de Rotas](#route-caching)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-[Laravel Folio](https://github.com/laravel/folio) is a powerful page based router designed to simplify routing in Laravel applications. With Laravel Folio, generating a route becomes as effortless as creating a Blade template within your application's `resources/views/pages` directory.
+[Laravel Folio](https://github.com/laravel/folio) é um roteador poderoso baseado em páginas, projetado para simplificar o roteamento em aplicações Laravel. Com o Laravel Folio, gerar uma rota se torna tão fácil quanto criar um template Blade dentro do diretório `resources/views/pages` da sua aplicação.
 
-For example, to create a page that is accessible at the `/greeting` URL, just create a `greeting.blade.php` file in your application's `resources/views/pages` directory:
+Por exemplo, para criar uma página acessível na URL `/greeting`, basta criar um arquivo `greeting.blade.php` no diretório `resources/views/pages` da sua aplicação:
 
 ```blade
 <div>
@@ -29,28 +29,28 @@ For example, to create a page that is accessible at the `/greeting` URL, just cr
 ```
 
 <a name="installation"></a>
-## Installation
+## Instalação
 
-To get started, install Folio into your project using the Composer package manager:
+Para começar, instale o Folio no seu projeto usando o gerenciador de pacotes Composer:
 
 ```shell
 composer require laravel/folio
 ```
 
-After installing Folio, you may execute the `folio:install` Artisan command, which will install Folio's service provider into your application. This service provider registers the directory where Folio will search for routes / pages:
+Depois de instalar o Folio, você pode executar o comando Artisan `folio:install`, que instalará o service provider do Folio na sua aplicação. Esse service provider registra o diretório onde o Folio procurará rotas / páginas:
 
 ```shell
 php artisan folio:install
 ```
 
 <a name="page-paths-uris"></a>
-### Page Paths / URIs
+### Caminhos de Página / URIs
 
-By default, Folio serves pages from your application's `resources/views/pages` directory, but you may customize these directories in your Folio service provider's `boot` method.
+Por padrão, o Folio serve páginas a partir do diretório `resources/views/pages` da sua aplicação, mas você pode personalizar esses diretórios no método `boot` do service provider do Folio.
 
-For example, sometimes it may be convenient to specify multiple Folio paths in the same Laravel application. You may wish to have a separate directory of Folio pages for your application's "admin" area, while using another directory for the rest of your application's pages.
+Por exemplo, às vezes pode ser conveniente especificar vários caminhos do Folio na mesma aplicação Laravel. Talvez você deseje ter um diretório separado de páginas do Folio para a área "admin" da sua aplicação, usando outro diretório para o restante das páginas da sua aplicação.
 
-You may accomplish this using the `Folio::path` and `Folio::uri` methods. The `path` method registers a directory that Folio will scan for pages when routing incoming HTTP requests, while the `uri` method specifies the "base URI" for that directory of pages:
+Você pode fazer isso usando os métodos `Folio::path` e `Folio::uri`. O método `path` registra um diretório que o Folio verificará em busca de páginas ao rotear requisições HTTP recebidas, enquanto o método `uri` especifica a "URI base" desse diretório de páginas:
 
 ```php
 use Laravel\Folio\Folio;
@@ -70,9 +70,9 @@ Folio::path(resource_path('views/pages/admin'))
 ```
 
 <a name="subdomain-routing"></a>
-### Subdomain Routing
+### Roteamento de Subdomínio
 
-You may also route to pages based on the incoming request's subdomain. For example, you may wish to route requests from `admin.example.com` to a different page directory than the rest of your Folio pages. You may accomplish this by invoking the `domain` method after invoking the `Folio::path` method:
+Você também pode rotear para páginas com base no subdomínio da requisição recebida. Por exemplo, talvez você deseje rotear requisições de `admin.example.com` para um diretório de páginas diferente do restante das suas páginas do Folio. Você pode fazer isso invocando o método `domain` depois de invocar o método `Folio::path`:
 
 ```php
 use Laravel\Folio\Folio;
@@ -81,7 +81,7 @@ Folio::domain('admin.example.com')
     ->path(resource_path('views/pages/admin'));
 ```
 
-The `domain` method also allows you to capture parts of the domain or subdomain as parameters. These parameters will be injected into your page template:
+O método `domain` também permite capturar partes do domínio ou do subdomínio como parâmetros. Esses parâmetros serão injetados no template da sua página:
 
 ```php
 use Laravel\Folio\Folio;
@@ -91,22 +91,22 @@ Folio::domain('{account}.example.com')
 ```
 
 <a name="creating-routes"></a>
-## Creating Routes
+## Criando Rotas
 
-You may create a Folio route by placing a Blade template in any of your Folio mounted directories. By default, Folio mounts the `resources/views/pages` directory, but you may customize these directories in your Folio service provider's `boot` method.
+Você pode criar uma rota do Folio colocando um template Blade em qualquer um dos diretórios montados pelo Folio. Por padrão, o Folio monta o diretório `resources/views/pages`, mas você pode personalizar esses diretórios no método `boot` do service provider do Folio.
 
-Once a Blade template has been placed in a Folio mounted directory, you may immediately access it via your browser. For example, a page placed in `pages/schedule.blade.php` may be accessed in your browser at `http://example.com/schedule`.
+Depois que um template Blade for colocado em um diretório montado pelo Folio, você poderá acessá-lo imediatamente pelo navegador. Por exemplo, uma página colocada em `pages/schedule.blade.php` poderá ser acessada no navegador em `http://example.com/schedule`.
 
-To quickly view a list of all of your Folio pages / routes, you may invoke the `folio:list` Artisan command:
+Para ver rapidamente uma lista de todas as suas páginas / rotas do Folio, você pode invocar o comando Artisan `folio:list`:
 
 ```shell
 php artisan folio:list
 ```
 
 <a name="nested-routes"></a>
-### Nested Routes
+### Rotas Aninhadas
 
-You may create a nested route by creating one or more directories within one of Folio's directories. For instance, to create a page that is accessible via `/user/profile`, create a `profile.blade.php` template within the `pages/user` directory:
+Você pode criar uma rota aninhada criando um ou mais diretórios dentro de um dos diretórios do Folio. Por exemplo, para criar uma página acessível via `/user/profile`, crie um template `profile.blade.php` dentro do diretório `pages/user`:
 
 ```shell
 php artisan folio:page user/profile
@@ -115,9 +115,9 @@ php artisan folio:page user/profile
 ```
 
 <a name="index-routes"></a>
-### Index Routes
+### Rotas de Índice
 
-Sometimes, you may wish to make a given page the "index" of a directory. By placing an `index.blade.php` template within a Folio directory, any requests to the root of that directory will be routed to that page:
+Às vezes, você pode desejar tornar uma determinada página o "index" de um diretório. Ao colocar um template `index.blade.php` dentro de um diretório do Folio, qualquer requisição à raiz desse diretório será roteada para essa página:
 
 ```shell
 php artisan folio:page index
@@ -128,9 +128,9 @@ php artisan folio:page users/index
 ```
 
 <a name="route-parameters"></a>
-## Route Parameters
+## Parâmetros de Rota
 
-Often, you will need to have segments of the incoming request's URL injected into your page so that you can interact with them. For example, you may need to access the "ID" of the user whose profile is being displayed. To accomplish this, you may encapsulate a segment of the page's filename in square brackets:
+Frequentemente, você precisará que segmentos da URL da requisição recebida sejam injetados na sua página para poder interagir com eles. Por exemplo, talvez você precise acessar o "ID" do usuário cujo perfil está sendo exibido. Para fazer isso, você pode encapsular um segmento do nome de arquivo da página entre colchetes:
 
 ```shell
 php artisan folio:page "users/[id]"
@@ -138,7 +138,7 @@ php artisan folio:page "users/[id]"
 # pages/users/[id].blade.php → /users/1
 ```
 
-Captured segments can be accessed as variables within your Blade template:
+Os segmentos capturados podem ser acessados como variáveis dentro do seu template Blade:
 
 ```html
 <div>
@@ -146,7 +146,7 @@ Captured segments can be accessed as variables within your Blade template:
 </div>
 ```
 
-To capture multiple segments, you can prefix the encapsulated segment with three dots `...`:
+Para capturar vários segmentos, você pode prefixar o segmento encapsulado com três pontos `...`:
 
 ```shell
 php artisan folio:page "users/[...ids]"
@@ -154,7 +154,7 @@ php artisan folio:page "users/[...ids]"
 # pages/users/[...ids].blade.php → /users/1/2/3
 ```
 
-When capturing multiple segments, the captured segments will be injected into the page as an array:
+Ao capturar vários segmentos, os segmentos capturados serão injetados na página como um array:
 
 ```html
 <ul>
@@ -165,9 +165,9 @@ When capturing multiple segments, the captured segments will be injected into th
 ```
 
 <a name="route-model-binding"></a>
-## Route Model Binding
+## Binding de Modelos de Rota
 
-If a wildcard segment of your page template's filename corresponds one of your application's Eloquent models, Folio will automatically take advantage of Laravel's route model binding capabilities and attempt to inject the resolved model instance into your page:
+Se um segmento curinga do nome de arquivo do template da sua página corresponder a um dos modelos Eloquent da sua aplicação, o Folio aproveitará automaticamente os recursos de binding de modelos de rota do Laravel e tentará injetar a instância do modelo resolvida na sua página:
 
 ```shell
 php artisan folio:page "users/[User]"
@@ -175,7 +175,7 @@ php artisan folio:page "users/[User]"
 # pages/users/[User].blade.php → /users/1
 ```
 
-Captured models can be accessed as variables within your Blade template. The model's variable name will be converted to "camel case":
+Os modelos capturados podem ser acessados como variáveis dentro do seu template Blade. O nome da variável do modelo será convertido para "camel case":
 
 ```html
 <div>
@@ -183,15 +183,15 @@ Captured models can be accessed as variables within your Blade template. The mod
 </div>
 ```
 
-#### Customizing the Key
+#### Personalizando a Chave
 
-Sometimes you may wish to resolve bound Eloquent models using a column other than `id`. To do so, you may specify the column in the page's filename. For example, a page with the filename `[Post:slug].blade.php` will attempt to resolve the bound model via the `slug` column instead of the `id` column.
+Às vezes, você pode desejar resolver modelos Eloquent vinculados usando uma coluna diferente de `id`. Para fazer isso, você pode especificar a coluna no nome de arquivo da página. Por exemplo, uma página com o nome de arquivo `[Post:slug].blade.php` tentará resolver o modelo vinculado pela coluna `slug` em vez da coluna `id`.
 
-On Windows, you should use `-` to separate the model name from the key: `[Post-slug].blade.php`.
+No Windows, você deve usar `-` para separar o nome do modelo da chave: `[Post-slug].blade.php`.
 
-#### Model Location
+#### Localização do Modelo
 
-By default, Folio will search for your model within your application's `app/Models` directory. However, if needed, you may specify the fully-qualified model class name in your template's filename:
+Por padrão, o Folio procurará seu modelo dentro do diretório `app/Models` da sua aplicação. No entanto, se necessário, você pode especificar o nome de classe totalmente qualificado do modelo no nome de arquivo do seu template:
 
 ```shell
 php artisan folio:page "users/[.App.Models.User]"
@@ -200,9 +200,9 @@ php artisan folio:page "users/[.App.Models.User]"
 ```
 
 <a name="soft-deleted-models"></a>
-### Soft Deleted Models
+### Modelos Excluídos Temporariamente (Soft Deleted)
 
-By default, models that have been soft deleted are not retrieved when resolving implicit model bindings. However, if you wish, you can instruct Folio to retrieve soft deleted models by invoking the `withTrashed` function within the page's template:
+Por padrão, modelos que foram excluídos temporariamente não são recuperados ao resolver bindings implícitos de modelo. No entanto, se desejar, você pode instruir o Folio a recuperar modelos excluídos temporariamente invocando a função `withTrashed` dentro do template da página:
 
 ```php
 <?php
@@ -219,11 +219,11 @@ withTrashed();
 ```
 
 <a name="render-hooks"></a>
-## Render Hooks
+## Hooks de Renderização
 
-By default, Folio will return the content of the page's Blade template as the response to the incoming request. However, you may customize the response by invoking the `render` function within the page's template.
+Por padrão, o Folio retornará o conteúdo do template Blade da página como a resposta à requisição recebida. No entanto, você pode personalizar a resposta invocando a função `render` dentro do template da página.
 
-The `render` function accepts a closure which will receive the `View` instance being rendered by Folio, allowing you to add additional data to the view or customize the entire response. In addition to receiving the `View` instance, any additional route parameters or model bindings will also be provided to the `render` closure:
+A função `render` aceita uma closure que receberá a instância de `View` sendo renderizada pelo Folio, permitindo que você adicione dados adicionais à view ou personalize toda a resposta. Além de receber a instância de `View`, quaisquer parâmetros de rota ou bindings de modelo adicionais também serão fornecidos à closure de `render`:
 
 ```php
 <?php
@@ -252,9 +252,9 @@ render(function (View $view, Post $post) {
 ```
 
 <a name="named-routes"></a>
-## Named Routes
+## Rotas Nomeadas
 
-You may specify a name for a given page's route using the `name` function:
+Você pode especificar um nome para a rota de uma determinada página usando a função `name`:
 
 ```php
 <?php
@@ -264,7 +264,7 @@ use function Laravel\Folio\name;
 name('users.index');
 ```
 
-Just like Laravel's named routes, you may use the `route` function to generate URLs to Folio pages that have been assigned a name:
+Assim como as rotas nomeadas do Laravel, você pode usar a função `route` para gerar URLs para páginas do Folio às quais foi atribuído um nome:
 
 ```blade
 <a href="{{ route('users.index') }}">
@@ -272,7 +272,7 @@ Just like Laravel's named routes, you may use the `route` function to generate U
 </a>
 ```
 
-If the page has parameters, you may simply pass their values to the `route` function:
+Se a página tiver parâmetros, basta passar seus valores para a função `route`:
 
 ```php
 route('users.show', ['user' => $user]);
@@ -281,7 +281,7 @@ route('users.show', ['user' => $user]);
 <a name="middleware"></a>
 ## Middleware
 
-You can apply middleware to a specific page by invoking the `middleware` function within the page's template:
+Você pode aplicar middleware a uma página específica invocando a função `middleware` dentro do template da página:
 
 ```php
 <?php
@@ -297,9 +297,9 @@ middleware(['auth', 'verified']);
 </div>
 ```
 
-Or, to assign middleware to a group of pages, you may chain the `middleware` method after invoking the `Folio::path` method.
+Ou, para atribuir middleware a um grupo de páginas, você pode encadear o método `middleware` depois de invocar o método `Folio::path`.
 
-To specify which pages the middleware should be applied to, the array of middleware may be keyed using the corresponding URL patterns of the pages they should be applied to. The `*` character may be utilized as a wildcard character:
+Para especificar quais páginas devem receber o middleware, o array de middleware pode ser indexado usando os padrões de URL correspondentes das páginas às quais ele deve ser aplicado. O caractere `*` pode ser usado como caractere curinga:
 
 ```php
 use Laravel\Folio\Folio;
@@ -314,7 +314,7 @@ Folio::path(resource_path('views/pages'))->middleware([
 ]);
 ```
 
-You may include closures in the array of middleware to define inline, anonymous middleware:
+Você pode incluir closures no array de middleware para definir um middleware inline e anônimo:
 
 ```php
 use Closure;
@@ -336,6 +336,6 @@ Folio::path(resource_path('views/pages'))->middleware([
 ```
 
 <a name="route-caching"></a>
-## Route Caching
+## Cache de Rotas
 
-When using Folio, you should always take advantage of [Laravel's route caching capabilities](/docs/{{version}}/routing#route-caching). Folio listens for the `route:cache` Artisan command to ensure that Folio page definitions and route names are properly cached for maximum performance.
+Ao usar o Folio, você deve sempre aproveitar os [recursos de cache de rotas do Laravel](/docs/{{version}}/routing#route-caching). O Folio escuta o comando Artisan `route:cache` para garantir que as definições de páginas do Folio e os nomes de rotas sejam devidamente armazenados em cache para o máximo desempenho.

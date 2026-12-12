@@ -1,53 +1,53 @@
-# Testing: Getting Started
+# Testes: Começando
 
-- [Introduction](#introduction)
-- [Environment](#environment)
-- [Creating Tests](#creating-tests)
-- [Running Tests](#running-tests)
-    - [Running Tests in Parallel](#running-tests-in-parallel)
-    - [Reporting Test Coverage](#reporting-test-coverage)
-    - [Profiling Tests](#profiling-tests)
-- [Configuration Caching](#configuration-caching)
+- [Introdução](#introduction)
+- [Ambiente](#environment)
+- [Criando Testes](#creating-tests)
+- [Executando Testes](#running-tests)
+    - [Executando Testes em Paralelo](#running-tests-in-parallel)
+    - [Relatando a Cobertura dos Testes](#reporting-test-coverage)
+    - [Criando o Perfil dos Testes](#profiling-tests)
+- [Cache de Configuração](#configuration-caching)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-Laravel is built with testing in mind. In fact, support for testing with [Pest](https://pestphp.com) and [PHPUnit](https://phpunit.de) is included out of the box and a `phpunit.xml` file is already set up for your application. The framework also ships with convenient helper methods that allow you to expressively test your applications.
+O Laravel foi criado pensando nos testes. Na verdade, o suporte para testes com [Pest](https://pestphp.com) e [PHPUnit](https://phpunit.de) já vem incluído de fábrica e um arquivo `phpunit.xml` já está configurado para a sua aplicação. O framework também inclui métodos auxiliares convenientes que permitem testar suas aplicações de forma expressiva.
 
-By default, your application's `tests` directory contains two directories: `Feature` and `Unit`. Unit tests are tests that focus on a very small, isolated portion of your code. In fact, most unit tests probably focus on a single method. Tests within your "Unit" test directory do not boot your Laravel application and therefore are unable to access your application's database or other framework services.
+Por padrão, o diretório `tests` da sua aplicação contém dois diretórios: `Feature` e `Unit`. Testes unitários são testes focados em uma parte muito pequena e isolada do seu código. Na verdade, a maioria dos testes unitários provavelmente se concentra em um único método. Os testes dentro do diretório "Unit" não inicializam a sua aplicação Laravel e, portanto, não conseguem acessar o banco de dados da aplicação nem outros serviços do framework.
 
-Feature tests may test a larger portion of your code, including how several objects interact with each other or even a full HTTP request to a JSON endpoint. **Generally, most of your tests should be feature tests. These types of tests provide the most confidence that your system as a whole is functioning as intended.**
+Testes de recurso podem testar uma parte maior do seu código, incluindo como vários objetos interagem entre si ou até mesmo uma requisição HTTP completa para um endpoint JSON. **Geralmente, a maioria dos seus testes deve ser testes de recurso. Esse tipo de teste oferece a maior confiança de que o seu sistema como um todo está funcionando como esperado.**
 
-An `ExampleTest.php` file is provided in both the `Feature` and `Unit` test directories. After installing a new Laravel application, execute the `vendor/bin/pest`, `vendor/bin/phpunit`, or `php artisan test` commands to run your tests.
+Um arquivo `ExampleTest.php` é fornecido tanto no diretório de testes `Feature` quanto no `Unit`. Após instalar uma nova aplicação Laravel, execute os comandos `vendor/bin/pest`, `vendor/bin/phpunit` ou `php artisan test` para executar seus testes.
 
 <a name="environment"></a>
-## Environment
+## Ambiente
 
-When running tests, Laravel will automatically set the [configuration environment](/docs/{{version}}/configuration#environment-configuration) to `testing` because of the environment variables defined in the `phpunit.xml` file. Laravel also automatically configures the session and cache to the `array` driver so that no session or cache data will be persisted while testing.
+Ao executar testes, o Laravel define automaticamente o [ambiente de configuração](/docs/{{version}}/configuration#environment-configuration) como `testing` por causa das variáveis de ambiente definidas no arquivo `phpunit.xml`. O Laravel também configura automaticamente a sessão e o cache para o driver `array`, para que nenhum dado de sessão ou cache seja persistido durante os testes.
 
-You are free to define other testing environment configuration values as necessary. The `testing` environment variables may be configured in your application's `phpunit.xml` file, but make sure to clear your configuration cache using the `config:clear` Artisan command before running your tests!
+Você pode definir livremente outros valores de configuração do ambiente de testes conforme necessário. As variáveis de ambiente de `testing` podem ser configuradas no arquivo `phpunit.xml` da sua aplicação, mas certifique-se de limpar o cache de configuração usando o comando Artisan `config:clear` antes de executar seus testes!
 
 <a name="the-env-testing-environment-file"></a>
-#### The `.env.testing` Environment File
+#### O Arquivo de Ambiente `.env.testing`
 
-In addition, you may create a `.env.testing` file in the root of your project. This file will be used instead of the `.env` file when running Pest and PHPUnit tests or executing Artisan commands with the `--env=testing` option.
+Além disso, você pode criar um arquivo `.env.testing` na raiz do seu projeto. Este arquivo será usado em vez do arquivo `.env` ao executar testes do Pest e do PHPUnit ou ao executar comandos Artisan com a opção `--env=testing`.
 
 <a name="creating-tests"></a>
-## Creating Tests
+## Criando Testes
 
-To create a new test case, use the `make:test` Artisan command. By default, tests will be placed in the `tests/Feature` directory:
+Para criar um novo caso de teste, use o comando Artisan `make:test`. Por padrão, os testes serão colocados no diretório `tests/Feature`:
 
 ```shell
 php artisan make:test UserTest
 ```
 
-If you would like to create a test within the `tests/Unit` directory, you may use the `--unit` option when executing the `make:test` command:
+Se você quiser criar um teste dentro do diretório `tests/Unit`, pode usar a opção `--unit` ao executar o comando `make:test`:
 
 ```shell
 php artisan make:test UserTest --unit
 ```
 
-If you have a test class that mostly relies on Laravel's testing features, but a specific test method does not need the framework booted, you may apply the `#[UnitTest]` attribute to that method to skip booting the application for just that test.
+Se você tiver uma classe de teste que depende principalmente dos recursos de teste do Laravel, mas um método de teste específico não precisar do framework inicializado, poderá aplicar o atributo `#[UnitTest]` a esse método para pular a inicialização da aplicação apenas para esse teste.
 
 ```php tab=PHPUnit
 <?php
@@ -73,9 +73,9 @@ class LocationServiceTest extends TestCase
 ```
 
 > [!NOTE]
-> Test stubs may be customized using [stub publishing](/docs/{{version}}/artisan#stub-customization).
+> Os stubs de teste podem ser personalizados usando a [publicação de stubs](/docs/{{version}}/artisan#stub-customization).
 
-Once the test has been generated, you may define test as you normally would using Pest or PHPUnit. To run your tests, execute the `vendor/bin/pest`, `vendor/bin/phpunit`, or `php artisan test` command from your terminal:
+Depois que o teste for gerado, você pode definir o teste como faria normalmente usando o Pest ou o PHPUnit. Para executar seus testes, execute o comando `vendor/bin/pest`, `vendor/bin/phpunit` ou `php artisan test` no seu terminal:
 
 ```php tab=Pest
 <?php
@@ -105,12 +105,12 @@ class ExampleTest extends TestCase
 ```
 
 > [!WARNING]
-> If you define your own `setUp` / `tearDown` methods within a test class, be sure to call the respective `parent::setUp()` / `parent::tearDown()` methods on the parent class. Typically, you should invoke `parent::setUp()` at the start of your own `setUp` method, and `parent::tearDown()` at the end of your `tearDown` method.
+> Se você definir seus próprios métodos `setUp` / `tearDown` dentro de uma classe de teste, certifique-se de chamar os respectivos métodos `parent::setUp()` / `parent::tearDown()` na classe pai. Normalmente, você deve invocar `parent::setUp()` no início do seu próprio método `setUp` e `parent::tearDown()` no final do seu método `tearDown`.
 
 <a name="running-tests"></a>
-## Running Tests
+## Executando Testes
 
-As mentioned previously, once you've written tests, you may run them using `pest` or `phpunit`:
+Como mencionado anteriormente, depois de escrever seus testes, você pode executá-los usando `pest` ou `phpunit`:
 
 ```shell tab=Pest
 ./vendor/bin/pest
@@ -120,22 +120,22 @@ As mentioned previously, once you've written tests, you may run them using `pest
 ./vendor/bin/phpunit
 ```
 
-In addition to the `pest` or `phpunit` commands, you may use the `test` Artisan command to run your tests. The Artisan test runner provides verbose test reports in order to ease development and debugging:
+Além dos comandos `pest` ou `phpunit`, você também pode usar o comando Artisan `test` para executar seus testes. O executor de testes do Artisan fornece relatórios detalhados dos testes para facilitar o desenvolvimento e a depuração:
 
 ```shell
 php artisan test
 ```
 
-Any arguments that can be passed to the `pest` or `phpunit` commands may also be passed to the Artisan `test` command:
+Quaisquer argumentos que possam ser passados para os comandos `pest` ou `phpunit` também podem ser passados para o comando Artisan `test`:
 
 ```shell
 php artisan test --testsuite=Feature --stop-on-failure
 ```
 
 <a name="running-tests-in-parallel"></a>
-### Running Tests in Parallel
+### Executando Testes em Paralelo
 
-By default, Laravel and Pest / PHPUnit execute your tests sequentially within a single process. However, you may greatly reduce the amount of time it takes to run your tests by running tests simultaneously across multiple processes. To get started, you should install the `brianium/paratest` Composer package as a "dev" dependency. Then, include the `--parallel` option when executing the `test` Artisan command:
+Por padrão, o Laravel e o Pest / PHPUnit executam seus testes sequencialmente em um único processo. No entanto, você pode reduzir muito o tempo necessário para executar seus testes executando-os simultaneamente em vários processos. Para começar, você deve instalar o pacote Composer `brianium/paratest` como uma dependência "dev". Em seguida, inclua a opção `--parallel` ao executar o comando Artisan `test`:
 
 ```shell
 composer require brianium/paratest --dev
@@ -143,32 +143,32 @@ composer require brianium/paratest --dev
 php artisan test --parallel
 ```
 
-By default, Laravel will create as many processes as there are available CPU cores on your machine. However, you may adjust the number of processes using the `--processes` option:
+Por padrão, o Laravel criará tantos processos quantos forem os núcleos de CPU disponíveis na sua máquina. No entanto, você pode ajustar o número de processos usando a opção `--processes`:
 
 ```shell
 php artisan test --parallel --processes=4
 ```
 
 > [!WARNING]
-> When running tests in parallel, some Pest / PHPUnit options (such as `--do-not-cache-result`) may not be available.
+> Quando executar testes em paralelo, algumas opções do Pest / PHPUnit (como `--do-not-cache-result`) podem não estar disponíveis.
 
 <a name="parallel-testing-and-databases"></a>
-#### Parallel Testing and Databases
+#### Testes em Paralelo e Bancos de Dados
 
-As long as you have configured a primary database connection, Laravel automatically handles creating and migrating a test database for each parallel process that is running your tests. The test databases will be suffixed with a process token which is unique per process. For example, if you have two parallel test processes, Laravel will create and use `your_db_test_1` and `your_db_test_2` test databases.
+Desde que você tenha configurado uma conexão primária com o banco de dados, o Laravel trata automaticamente da criação e da migração de um banco de dados de teste para cada processo paralelo que estiver executando seus testes. Os bancos de dados de teste receberão um sufixo com um token de processo que é único por processo. Por exemplo, se você tiver dois processos de teste em paralelo, o Laravel criará e usará os bancos de dados de teste `your_db_test_1` e `your_db_test_2`.
 
-By default, test databases persist between calls to the `test` Artisan command so that they can be used again by subsequent `test` invocations. However, you may re-create them using the `--recreate-databases` option:
+Por padrão, os bancos de dados de teste persistem entre chamadas ao comando Artisan `test`, para que possam ser usados novamente nas invocações subsequentes do `test`. No entanto, você pode recriá-los usando a opção `--recreate-databases`:
 
 ```shell
 php artisan test --parallel --recreate-databases
 ```
 
 <a name="parallel-testing-hooks"></a>
-#### Parallel Testing Hooks
+#### Hooks de Testes em Paralelo
 
-Occasionally, you may need to prepare certain resources used by your application's tests so they may be safely used by multiple test processes.
+Ocasionalmente, pode ser necessário preparar determinados recursos usados pelos testes da sua aplicação para que eles possam ser usados com segurança por vários processos de teste.
 
-Using the `ParallelTesting` facade, you may specify code to be executed on the `setUp` and `tearDown` of a process or test case. The given closures receive the `$token` and `$testCase` variables that contain the process token and the current test case, respectively:
+Usando a facade `ParallelTesting`, você pode especificar código a ser executado no `setUp` e no `tearDown` de um processo ou caso de teste. As closures fornecidas recebem as variáveis `$token` e `$testCase`, que contêm o token do processo e o caso de teste atual, respectivamente:
 
 ```php
 <?php
@@ -212,46 +212,46 @@ class AppServiceProvider extends ServiceProvider
 ```
 
 <a name="accessing-the-parallel-testing-token"></a>
-#### Accessing the Parallel Testing Token
+#### Acessando o Token de Teste em Paralelo
 
-If you would like to access the current parallel process "token" from any other location in your application's test code, you may use the `token` method. This token is a unique, string identifier for an individual test process and may be used to segment resources across parallel test processes. For example, Laravel automatically appends this token to the end of the test databases created by each parallel testing process:
+Se você quiser acessar o "token" do processo paralelo atual de qualquer outro local no código de teste da sua aplicação, pode usar o método `token`. Esse token é um identificador de string única para um processo de teste individual e pode ser usado para segmentar recursos entre processos de teste em paralelo. Por exemplo, o Laravel acrescenta automaticamente esse token ao final dos bancos de dados de teste criados por cada processo de teste em paralelo:
 
     $token = ParallelTesting::token();
 
 <a name="reporting-test-coverage"></a>
-### Reporting Test Coverage
+### Relatando a Cobertura dos Testes
 
 > [!WARNING]
-> This feature requires [Xdebug](https://xdebug.org) or [PCOV](https://pecl.php.net/package/pcov).
+> Esta funcionalidade requer [Xdebug](https://xdebug.org) ou [PCOV](https://pecl.php.net/package/pcov).
 
-When running your application tests, you may want to determine whether your test cases are actually covering the application code and how much application code is used when running your tests. To accomplish this, you may provide the `--coverage` option when invoking the `test` command:
+Ao executar os testes da sua aplicação, você pode querer determinar se seus casos de teste realmente estão cobrindo o código da aplicação e quanto do código da aplicação é usado ao executar seus testes. Para isso, você pode fornecer a opção `--coverage` ao invocar o comando `test`:
 
 ```shell
 php artisan test --coverage
 ```
 
 <a name="enforcing-a-minimum-coverage-threshold"></a>
-#### Enforcing a Minimum Coverage Threshold
+#### Aplicando um Limite Mínimo de Cobertura
 
-You may use the `--min` option to define a minimum test coverage threshold for your application. The test suite will fail if this threshold is not met:
+Você pode usar a opção `--min` para definir um limite mínimo de cobertura de testes para a sua aplicação. O conjunto de testes falhará se esse limite não for atingido:
 
 ```shell
 php artisan test --coverage --min=80.3
 ```
 
 <a name="profiling-tests"></a>
-### Profiling Tests
+### Criando o Perfil dos Testes
 
-The Artisan test runner also includes a convenient mechanism for listing your application's slowest tests. Invoke the `test` command with the `--profile` option to be presented with a list of your ten slowest tests, allowing you to easily investigate which tests can be improved to speed up your test suite:
+O executor de testes do Artisan também inclui um mecanismo conveniente para listar os testes mais lentos da sua aplicação. Invoque o comando `test` com a opção `--profile` para ser apresentado a uma lista dos seus dez testes mais lentos, permitindo investigar facilmente quais testes podem ser melhorados para acelerar seu conjunto de testes:
 
 ```shell
 php artisan test --profile
 ```
 
 <a name="configuration-caching"></a>
-## Configuration Caching
+## Cache de Configuração
 
-When running tests, Laravel boots the application for each individual test method. Without a cached configuration file, each configuration file in your application must be loaded at the start of a test. To build the configuration once and re-use it for all tests in a single run, you may use the `Illuminate\Foundation\Testing\WithCachedConfig` trait:
+Ao executar testes, o Laravel inicializa a aplicação para cada método de teste individual. Sem um arquivo de configuração em cache, cada arquivo de configuração da sua aplicação precisa ser carregado no início de um teste. Para construir a configuração uma vez e reutilizá-la em todos os testes em uma única execução, você pode usar a trait `Illuminate\Foundation\Testing\WithCachedConfig`:
 
 ```php tab=Pest
 <?php

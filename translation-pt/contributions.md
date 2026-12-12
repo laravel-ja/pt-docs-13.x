@@ -1,28 +1,28 @@
-# Contribution Guide
+# Guia de Contribuição
 
-- [Bug Reports](#bug-reports)
-- [Support Questions](#support-questions)
-- [Which Branch?](#which-branch)
-- [Compiled Assets](#compiled-assets)
-- [AI-Generated Contributions](#ai-generated-contributions)
-- [Security Vulnerabilities](#security-vulnerabilities)
-- [Coding Style](#coding-style)
+- [Relatos de Bugs](#bug-reports)
+- [Perguntas de Suporte](#support-questions)
+- [Qual Branch?](#which-branch)
+- [Assets Compilados](#compiled-assets)
+- [Contribuições Geradas por IA](#ai-generated-contributions)
+- [Vulnerabilidades de Segurança](#security-vulnerabilities)
+- [Estilo de Código](#coding-style)
     - [PHPDoc](#phpdoc)
     - [StyleCI](#styleci)
-- [Code of Conduct](#code-of-conduct)
+- [Código de Conduta](#code-of-conduct)
 
 <a name="bug-reports"></a>
-## Bug Reports
+## Relatos de Bugs
 
-To encourage active collaboration, Laravel strongly encourages pull requests that address problems, not GitHub issues. GitHub issues are disabled on most of our first-party packages.
+Para incentivar uma colaboração ativa, o Laravel incentiva fortemente pull requests que tratem de problemas, e não issues do GitHub. As issues do GitHub estão desativadas na maioria dos nossos pacotes oficiais.
 
-If you discover a problem, please create a pull request that addresses the problem. Your pull request should contain a title and a clear description of the problem and its solution. You should also include as much relevant information as possible and a code sample that demonstrates the issue. The goal of a pull request is to make it easy for yourself - and others - to understand the problem and verify the fix.
+Se você descobrir um problema, crie um pull request que trate do problema. Seu pull request deve conter um título e uma descrição clara do problema e da solução. Você também deve incluir o máximo de informações relevantes possível e um exemplo de código que demonstre o problema. O objetivo de um pull request é facilitar para você — e para outras pessoas — entender o problema e verificar a correção.
 
-If you do not know how to fix the problem, describe the issue to a coding agent and use it to attempt a pull request.
+Se você não souber como corrigir o problema, descreva o problema para um agente de codificação e utilize-o para tentar criar um pull request.
 
-Pull requests will only be reviewed when marked as "ready for review" (not in the "draft" state) and all tests for new features are passing. Lingering, non-active pull requests left in the "draft" state will be closed after a few days.
+Pull requests só serão revisados quando forem marcados como "ready for review" (e não estiverem no estado "draft") e quando todos os testes de novos recursos estiverem passando. Pull requests pendentes e inativos deixados no estado "draft" serão fechados após alguns dias.
 
-The Laravel source code is managed on GitHub, and there are repositories for each of the Laravel projects:
+O código-fonte do Laravel é gerenciado no GitHub, e há repositórios para cada um dos projetos do Laravel:
 
 <div class="content-list" markdown="1">
 
@@ -54,9 +54,9 @@ The Laravel source code is managed on GitHub, and there are repositories for eac
 </div>
 
 <a name="support-questions"></a>
-## Support Questions
+## Perguntas de Suporte
 
-Laravel's GitHub issue trackers are not intended to provide Laravel help or support. Instead, use one of the following channels:
+Os rastreadores de issues do GitHub do Laravel não foram criados para fornecer ajuda ou suporte ao Laravel. Em vez disso, utilize um dos seguintes canais:
 
 <div class="content-list" markdown="1">
 
@@ -70,46 +70,46 @@ Laravel's GitHub issue trackers are not intended to provide Laravel help or supp
 </div>
 
 <a name="which-branch"></a>
-## Which Branch?
+## Qual Branch?
 
-**All** bug fixes should be sent to the latest version that supports bug fixes (currently `13.x`). Bug fixes should **never** be sent to the `master` branch unless they fix features that exist only in the upcoming release.
+**Todas** as correções de bugs devem ser enviadas para a versão mais recente que recebe correções de bugs (atualmente `13.x`). As correções de bugs **nunca** devem ser enviadas para a branch `master`, a menos que corrijam recursos que existam apenas na próxima versão.
 
-**Minor** features that are **fully backward compatible** with the current release may be sent to the latest stable branch (currently `13.x`).
+Recursos **menores** que sejam **totalmente compatíveis com versões anteriores** à versão atual podem ser enviados para a branch estável mais recente (atualmente `13.x`).
 
-**Major** new features or features with breaking changes should always be sent to the `master` branch, which contains the upcoming release.
+Novos recursos **maiores** ou recursos com alterações incompatíveis devem ser sempre enviados para a branch `master`, que contém a próxima versão.
 
 <a name="compiled-assets"></a>
-## Compiled Assets
+## Assets Compilados
 
-If you are submitting a change that will affect a compiled file, such as most of the files in `resources/css` or `resources/js` of the `laravel/laravel` repository, do not commit the compiled files. Due to their large size, they cannot realistically be reviewed by a maintainer. This could be exploited as a way to inject malicious code into Laravel. In order to defensively prevent this, all compiled files will be generated and committed by Laravel maintainers.
+Se você estiver enviando uma alteração que afetará um arquivo compilado, como a maioria dos arquivos em `resources/css` ou `resources/js` do repositório `laravel/laravel`, não faça commit dos arquivos compilados. Devido ao seu tamanho grande, eles não podem ser revisados de forma realista por um mantenedor. Isso poderia ser explorado como uma forma de injetar código malicioso no Laravel. Para evitar isso de forma defensiva, todos os arquivos compilados serão gerados e enviados em commit pelos mantenedores do Laravel.
 
 <a name="ai-generated-contributions"></a>
-## AI-Generated Contributions
+## Contribuições Geradas por IA
 
-We appreciate every pull request submitted to Laravel. However, substantial contributions that are primarily AI-generated without thoughtful human review and consideration are not acceptable.
+Agradecemos cada pull request enviado ao Laravel. No entanto, contribuições substanciais geradas principalmente por IA, sem uma revisão humana criteriosa e reflexão, não são aceitáveis.
 
-If you choose to use AI tools to assist with large or complex contributions to the framework, the resulting code **must** be thoroughly reviewed, tested, and understood by you before submitting.
+Se você optar por usar ferramentas de IA para ajudar com contribuições grandes ou complexas para o framework, o código resultante **deve** ser minuciosamente revisado, testado e compreendido por você antes do envio.
 
-Pull request descriptions **must** be written entirely by the contributor. Pull requests with AI-generated descriptions will be closed.
+As descrições dos pull requests **devem** ser escritas inteiramente pelo contribuidor. Pull requests com descrições geradas por IA serão fechados.
 
-**Mass opening issues or pull requests that are entirely AI-generated will not be tolerated.** Such pull requests will be closed without review, and the contributing user may be blocked from the repository.
+**A abertura em massa de issues ou pull requests totalmente gerados por IA não será tolerada.** Esses pull requests serão fechados sem revisão, e o usuário que contribuiu poderá ser bloqueado no repositório.
 
-We encourage contributors to familiarize themselves with the existing codebase, engage with the community, and submit pull requests that reflect their own understanding and careful consideration of the problem they are solving.
+Incentivamos os contribuidores a se familiarizarem com a base de código existente, interagirem com a comunidade e enviarem pull requests que reflitam sua própria compreensão e uma consideração cuidadosa do problema que estão resolvendo.
 
 <a name="security-vulnerabilities"></a>
-## Security Vulnerabilities
+## Vulnerabilidades de Segurança
 
-If you discover a security vulnerability within Laravel, please email our security team at <a href="mailto:security@laravel.com">security@laravel.com</a>. All security vulnerabilities will be promptly addressed.
+Se você descobrir uma vulnerabilidade de segurança no Laravel, envie um e-mail para nossa equipe de segurança em <a href="mailto:security@laravel.com">security@laravel.com</a>. Todas as vulnerabilidades de segurança serão tratadas prontamente.
 
 <a name="coding-style"></a>
-## Coding Style
+## Estilo de Código
 
-Laravel follows the [PSR-2](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-2-coding-style-guide.md) coding standard and the [PSR-4](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-4-autoloader.md) autoloading standard.
+O Laravel segue o padrão de codificação [PSR-2](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-2-coding-style-guide.md) e o padrão de autoloading [PSR-4](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-4-autoloader.md).
 
 <a name="phpdoc"></a>
 ### PHPDoc
 
-Below is an example of a valid Laravel documentation block. Note that the `@param` attribute is followed by two spaces, the argument type, two more spaces, and finally the variable name:
+Abaixo está um exemplo de um bloco de documentação válido do Laravel. Observe que o atributo `@param` é seguido por dois espaços, o tipo do argumento, mais dois espaços e, por fim, o nome da variável:
 
 ```php
 /**
@@ -128,7 +128,7 @@ public function bind($abstract, $concrete = null, $shared = false)
 }
 ```
 
-When the `@param` or `@return` attributes are redundant due to the use of native types, they can be removed:
+Quando os atributos `@param` ou `@return` forem redundantes devido ao uso de tipos nativos, eles poderão ser removidos:
 
 ```php
 /**
@@ -142,7 +142,7 @@ public function handle(AudioProcessor $processor): void
 }
 ```
 
-However, when the native type is generic, please specify the generic type through the use of the `@param` or `@return` attributes:
+No entanto, quando o tipo nativo for genérico, indique o tipo genérico usando os atributos `@param` ou `@return`:
 
 ```php
 /**
@@ -161,18 +161,18 @@ public function attachments(): array
 <a name="styleci"></a>
 ### StyleCI
 
-Don't worry if your code styling isn't perfect! [StyleCI](https://styleci.io/) will automatically merge any style fixes into the Laravel repository after pull requests are merged. This allows us to focus on the content of the contribution and not the code style.
+Não se preocupe se o estilo do seu código não estiver perfeito! O [StyleCI](https://styleci.io/) mesclará automaticamente quaisquer correções de estilo no repositório do Laravel após a mesclagem dos pull requests. Isso nos permite focar no conteúdo da contribuição, e não no estilo do código.
 
 <a name="code-of-conduct"></a>
-## Code of Conduct
+## Código de Conduta
 
-The Laravel code of conduct is derived from the Ruby code of conduct. Any violations of the code of conduct may be reported to Taylor Otwell (taylor@laravel.com):
+O código de conduta do Laravel deriva do código de conduta do Ruby. Qualquer violação do código de conduta pode ser relatada a Taylor Otwell (taylor@laravel.com):
 
 <div class="content-list" markdown="1">
 
-- Participants will be tolerant of opposing views.
-- Participants must ensure that their language and actions are free of personal attacks and disparaging personal remarks.
-- When interpreting the words and actions of others, participants should always assume good intentions.
-- Behavior that can be reasonably considered harassment will not be tolerated.
+- Os participantes serão tolerantes com pontos de vista opostos.
+- Os participantes devem garantir que sua linguagem e ações estejam isentas de ataques pessoais e comentários pessoais depreciativos.
+- Ao interpretar as palavras e ações de outras pessoas, os participantes devem presumir sempre boas intenções.
+- Comportamentos que possam ser razoavelmente considerados assédio não serão tolerados.
 
 </div>

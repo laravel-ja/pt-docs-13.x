@@ -1,20 +1,20 @@
-# Collections
+# Coleções
 
-- [Introduction](#introduction)
-    - [Creating Collections](#creating-collections)
-    - [Extending Collections](#extending-collections)
-- [Available Methods](#available-methods)
-- [Higher Order Messages](#higher-order-messages)
-- [Lazy Collections](#lazy-collections)
-    - [Introduction](#lazy-collection-introduction)
-    - [Creating Lazy Collections](#creating-lazy-collections)
-    - [The Enumerable Contract](#the-enumerable-contract)
-    - [Lazy Collection Methods](#lazy-collection-methods)
+- [Introdução](#introduction)
+    - [Criando Coleções](#creating-collections)
+    - [Estendendo Coleções](#extending-collections)
+- [Métodos Disponíveis](#available-methods)
+- [Mensagens de Ordem Superior](#higher-order-messages)
+- [Coleções Preguiçosas](#lazy-collections)
+    - [Introdução](#lazy-collection-introduction)
+    - [Criando Coleções Preguiçosas](#creating-lazy-collections)
+    - [O Contrato Enumerable](#the-enumerable-contract)
+    - [Métodos de Coleções Preguiçosas](#lazy-collection-methods)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-The `Illuminate\Support\Collection` class provides a fluent, convenient wrapper for working with arrays of data. For example, check out the following code. We'll use the `collect` helper to create a new collection instance from the array, run the `strtoupper` function on each element, and then remove all empty elements:
+A classe `Illuminate\Support\Collection` fornece um wrapper fluente e conveniente para trabalhar com arrays de dados. Por exemplo, veja o código a seguir. Usaremos o helper `collect` para criar uma nova instância de coleção a partir do array, executar a função `strtoupper` em cada elemento e, em seguida, remover todos os elementos vazios:
 
 ```php
 $collection = collect(['Taylor', 'Abigail', null])->map(function (?string $name) {
@@ -24,26 +24,26 @@ $collection = collect(['Taylor', 'Abigail', null])->map(function (?string $name)
 });
 ```
 
-As you can see, the `Collection` class allows you to chain its methods to perform fluent mapping and reducing of the underlying array. In general, collections are immutable, meaning every `Collection` method returns an entirely new `Collection` instance.
+Como você pode ver, a classe `Collection` permite encadear seus métodos para realizar o mapeamento e a redução fluentes do array subjacente. Em geral, as coleções são imutáveis, o que significa que cada método `Collection` retorna uma instância `Collection` totalmente nova.
 
 <a name="creating-collections"></a>
-### Creating Collections
+### Criando Coleções
 
-As mentioned above, the `collect` helper returns a new `Illuminate\Support\Collection` instance for the given array. So, creating a collection is as simple as:
+Conforme mencionado acima, o helper `collect` retorna uma nova instância `Illuminate\Support\Collection` para o array fornecido. Portanto, criar uma coleção é tão simples quanto:
 
 ```php
 $collection = collect([1, 2, 3]);
 ```
 
-You may also create a collection using the [make](#method-make) and [fromJson](#method-fromjson) methods.
+Você também pode criar uma coleção usando os métodos [make](#method-make) e [fromJson](#method-fromjson).
 
 > [!NOTE]
-> The results of [Eloquent](/docs/{{version}}/eloquent) queries are always returned as `Collection` instances.
+> Os resultados de consultas [Eloquent](/docs/{{version}}/eloquent) são sempre retornados como instâncias `Collection`.
 
 <a name="extending-collections"></a>
-### Extending Collections
+### Estendendo Coleções
 
-Collections are "macroable", which allows you to add additional methods to the `Collection` class at run time. The `Illuminate\Support\Collection` class' `macro` method accepts a closure that will be executed when your macro is called. The macro closure may access the collection's other methods via `$this`, just as if it were a real method of the collection class. For example, the following code adds a `toUpper` method to the `Collection` class:
+As coleções são "macroable", o que permite adicionar métodos adicionais à classe `Collection` em tempo de execução. O método `macro` da classe `Illuminate\Support\Collection` aceita um closure que será executado quando a sua macro for chamada. O closure da macro pode acessar os outros métodos da coleção via `$this`, como se fosse um método real da classe de coleção. Por exemplo, o código a seguir adiciona um método `toUpper` à classe `Collection`:
 
 ```php
 use Illuminate\Support\Collection;
@@ -62,12 +62,12 @@ $upper = $collection->toUpper();
 // ['FIRST', 'SECOND']
 ```
 
-Typically, you should declare collection macros in the `boot` method of a [service provider](/docs/{{version}}/providers).
+Normalmente, você deve declarar macros de coleção no método `boot` de um [service provider](/docs/{{version}}/providers).
 
 <a name="macro-arguments"></a>
-#### Macro Arguments
+#### Argumentos de Macro
 
-If necessary, you may define macros that accept additional arguments:
+Se necessário, você pode definir macros que aceitam argumentos adicionais:
 
 ```php
 use Illuminate\Support\Collection;
@@ -87,9 +87,9 @@ $translated = $collection->toLocale('es');
 ```
 
 <a name="available-methods"></a>
-## Available Methods
+## Métodos Disponíveis
 
-For the majority of the remaining collection documentation, we'll discuss each method available on the `Collection` class. Remember, all of these methods may be chained to fluently manipulate the underlying array. Furthermore, almost every method returns a new `Collection` instance, allowing you to preserve the original copy of the collection when necessary:
+Na maior parte da documentação restante sobre coleções, discutiremos cada método disponível na classe `Collection`. Lembre-se de que todos esses métodos podem ser encadeados para manipular fluentemente o array subjacente. Além disso, quase todos os métodos retornam uma nova instância `Collection`, permitindo que você preserve a cópia original da coleção quando necessário:
 
 <style>
     .collection-method-list > p {
@@ -267,7 +267,7 @@ For the majority of the remaining collection documentation, we'll discuss each m
 </div>
 
 <a name="method-listing"></a>
-## Method Listing
+## Listagem de Métodos
 
 <style>
     .collection-method code {
@@ -282,7 +282,7 @@ For the majority of the remaining collection documentation, we'll discuss each m
 <a name="method-after"></a>
 #### `after()` {.collection-method .first-collection-method}
 
-The `after` method returns the item after the given item. `null` is returned if the given item is not found or is the last item:
+O método `after` retorna o item após o item fornecido. `null` é retornado se o item fornecido não for encontrado ou for o último item:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -296,7 +296,7 @@ $collection->after(5);
 // null
 ```
 
-This method searches for the given item using "loose" comparison, meaning a string containing an integer value will be considered equal to an integer of the same value. To use "strict" comparison, you may provide the `strict` argument to the method:
+Este método procura o item fornecido usando comparação "frouxa", o que significa que uma string contendo um valor inteiro será considerada igual a um inteiro de mesmo valor. Para usar comparação "estrita", você pode fornecer o argumento `strict` ao método:
 
 ```php
 collect([2, 4, 6, 8])->after('4', strict: true);
@@ -304,7 +304,7 @@ collect([2, 4, 6, 8])->after('4', strict: true);
 // null
 ```
 
-Alternatively, you may provide your own closure to search for the first item that passes a given truth test:
+Como alternativa, você pode fornecer seu próprio closure para procurar o primeiro item que passe em um determinado teste de verdade:
 
 ```php
 collect([2, 4, 6, 8])->after(function (int $item, int $key) {
@@ -317,7 +317,7 @@ collect([2, 4, 6, 8])->after(function (int $item, int $key) {
 <a name="method-all"></a>
 #### `all()` {.collection-method}
 
-The `all` method returns the underlying array represented by the collection:
+O método `all` retorna o array subjacente representado pela coleção:
 
 ```php
 collect([1, 2, 3])->all();
@@ -328,12 +328,12 @@ collect([1, 2, 3])->all();
 <a name="method-average"></a>
 #### `average()` {.collection-method}
 
-Alias for the [avg](#method-avg) method.
+Alias para o método [avg](#method-avg).
 
 <a name="method-avg"></a>
 #### `avg()` {.collection-method}
 
-The `avg` method returns the [average value](https://en.wikipedia.org/wiki/Average) of a given key:
+O método `avg` retorna o [valor médio](https://en.wikipedia.org/wiki/Average) de uma determinada chave:
 
 ```php
 $average = collect([
@@ -353,7 +353,7 @@ $average = collect([1, 1, 2, 4])->avg();
 <a name="method-before"></a>
 #### `before()` {.collection-method}
 
-The `before` method is the opposite of the [after](#method-after) method. It returns the item before the given item. `null` is returned if the given item is not found or is the first item:
+O método `before` é o oposto do método [after](#method-after). Ele retorna o item anterior ao item fornecido. `null` é retornado se o item fornecido não for encontrado ou for o primeiro item:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -380,7 +380,7 @@ collect([2, 4, 6, 8])->before(function (int $item, int $key) {
 <a name="method-chunk"></a>
 #### `chunk()` {.collection-method}
 
-The `chunk` method breaks the collection into multiple, smaller collections of a given size:
+O método `chunk` divide a coleção em várias coleções menores de um determinado tamanho:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5, 6, 7]);
@@ -392,7 +392,7 @@ $chunks->all();
 // [[1, 2, 3, 4], [5, 6, 7]]
 ```
 
-This method is especially useful in [views](/docs/{{version}}/views) when working with a grid system such as [Bootstrap](https://getbootstrap.com/docs/5.3/layout/grid/). For example, imagine you have a collection of [Eloquent](/docs/{{version}}/eloquent) models you want to display in a grid:
+Este método é especialmente útil em [views](/docs/{{version}}/views) ao trabalhar com um sistema de grade como o [Bootstrap](https://getbootstrap.com/docs/5.3/layout/grid/). Por exemplo, imagine que você tenha uma coleção de modelos [Eloquent](/docs/{{version}}/eloquent) que deseja exibir em uma grade:
 
 ```blade
 @foreach ($products->chunk(3) as $chunk)
@@ -407,13 +407,13 @@ This method is especially useful in [views](/docs/{{version}}/views) when workin
 <a name="method-chunkby"></a>
 #### `chunkBy()` {.collection-method}
 
-The `chunkBy` method breaks the collection into multiple, smaller collections by grouping adjacent items that have the same value for a given key or callback. For example, you may group adjacent products that share the same parent:
+O método `chunkBy` divide a coleção em várias coleções menores agrupando itens adjacentes que tenham o mesmo valor para uma determinada chave ou callback. Por exemplo, você pode agrupar produtos adjacentes que compartilham o mesmo pai:
 
 ```php
 $chunks = $products->chunkBy('parent');
 ```
 
-Unlike the `groupBy` method, items with the same value that are not adjacent are placed in separate chunks:
+Ao contrário do método `groupBy`, itens com o mesmo valor que não são adjacentes são colocados em blocos separados:
 
 ```php
 $collection = collect([1, 1, 2, 2, 1]);
@@ -428,7 +428,7 @@ $chunks->all();
 <a name="method-chunkwhile"></a>
 #### `chunkWhile()` {.collection-method}
 
-The `chunkWhile` method breaks the collection into multiple, smaller collections based on the evaluation of the given callback. The `$chunk` variable passed to the closure may be used to inspect the previous element:
+O método `chunkWhile` divide a coleção em várias coleções menores com base na avaliação do callback fornecido. A variável `$chunk` passada ao closure pode ser usada para inspecionar o elemento anterior:
 
 ```php
 $collection = collect(str_split('AABBCCCD'));
@@ -445,7 +445,7 @@ $chunks->all();
 <a name="method-collapse"></a>
 #### `collapse()` {.collection-method}
 
-The `collapse` method collapses a collection of arrays or collections into a single, flat collection:
+O método `collapse` colapsa uma coleção de arrays ou coleções em uma única coleção plana:
 
 ```php
 $collection = collect([
@@ -464,7 +464,7 @@ $collapsed->all();
 <a name="method-collapsewithkeys"></a>
 #### `collapseWithKeys()` {.collection-method}
 
-The `collapseWithKeys` method flattens a collection of arrays or collections into a single collection, keeping the original keys intact. If the collection is already flat, it will return an empty collection:
+O método `collapseWithKeys` achata uma coleção de arrays ou coleções em uma única coleção, mantendo as chaves originais intactas. Se a coleção já for plana, ele retornará uma coleção vazia:
 
 ```php
 $collection = collect([
@@ -487,7 +487,7 @@ $collapsed->all();
 <a name="method-collect"></a>
 #### `collect()` {.collection-method}
 
-The `collect` method returns a new `Collection` instance with the items currently in the collection:
+O método `collect` retorna uma nova instância `Collection` com os itens atualmente na coleção:
 
 ```php
 $collectionA = collect([1, 2, 3]);
@@ -499,7 +499,7 @@ $collectionB->all();
 // [1, 2, 3]
 ```
 
-The `collect` method is primarily useful for converting [lazy collections](#lazy-collections) into standard `Collection` instances:
+O método `collect` é principalmente útil para converter [coleções preguiçosas](#lazy-collections) em instâncias `Collection` padrão:
 
 ```php
 $lazyCollection = LazyCollection::make(function () {
@@ -520,12 +520,12 @@ $collection->all();
 ```
 
 > [!NOTE]
-> The `collect` method is especially useful when you have an instance of `Enumerable` and need a non-lazy collection instance. Since `collect()` is part of the `Enumerable` contract, you can safely use it to get a `Collection` instance.
+> O método `collect` é especialmente útil quando você tem uma instância de `Enumerable` e precisa de uma instância de coleção não preguiçosa. Como `collect()` faz parte do contrato `Enumerable`, você pode usá-lo com segurança para obter uma instância `Collection`.
 
 <a name="method-combine"></a>
 #### `combine()` {.collection-method}
 
-The `combine` method combines the values of the collection, as keys, with the values of another array or collection:
+O método `combine` combina os valores da coleção, como chaves, com os valores de outro array ou coleção:
 
 ```php
 $collection = collect(['name', 'age']);
@@ -540,7 +540,7 @@ $combined->all();
 <a name="method-concat"></a>
 #### `concat()` {.collection-method}
 
-The `concat` method appends the given array or collection's values onto the end of another collection:
+O método `concat` anexa os valores do array ou coleção fornecido ao final de outra coleção:
 
 ```php
 $collection = collect(['John Doe']);
@@ -552,12 +552,12 @@ $concatenated->all();
 // ['John Doe', 'Jane Doe', 'Johnny Doe']
 ```
 
-The `concat` method numerically reindexes keys for items concatenated onto the original collection. To maintain keys in associative collections, see the [merge](#method-merge) method.
+O método `concat` reindexa numericamente as chaves dos itens concatenados à coleção original. Para manter as chaves em coleções associativas, consulte o método [merge](#method-merge).
 
 <a name="method-contains"></a>
 #### `contains()` {.collection-method}
 
-The `contains` method determines whether the collection contains a given item. You may pass a closure to the `contains` method to determine if an element exists in the collection matching a given truth test:
+O método `contains` determina se a coleção contém um determinado item. Você pode passar um closure ao método `contains` para determinar se existe um elemento na coleção que corresponda a um determinado teste de verdade:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -569,7 +569,7 @@ $collection->contains(function (int $value, int $key) {
 // false
 ```
 
-Alternatively, you may pass a string to the `contains` method to determine whether the collection contains a given item value:
+Como alternativa, você pode passar uma string ao método `contains` para determinar se a coleção contém um determinado valor de item:
 
 ```php
 $collection = collect(['name' => 'Desk', 'price' => 100]);
@@ -583,7 +583,7 @@ $collection->contains('New York');
 // false
 ```
 
-You may also pass a key / value pair to the `contains` method, which will determine if the given pair exists in the collection:
+Você também pode passar um par chave / valor ao método `contains`, o que determinará se o par fornecido existe na coleção:
 
 ```php
 $collection = collect([
@@ -596,22 +596,22 @@ $collection->contains('product', 'Bookcase');
 // false
 ```
 
-The `contains` method uses "loose" comparisons when checking item values, meaning a string with an integer value will be considered equal to an integer of the same value. Use the [containsStrict](#method-containsstrict) method to filter using "strict" comparisons.
+O método `contains` usa comparações "frouxas" ao verificar os valores dos itens, o que significa que uma string com um valor inteiro será considerada igual a um inteiro de mesmo valor. Use o método [containsStrict](#method-containsstrict) para filtrar usando comparações "estritas".
 
-For the inverse of `contains`, see the [doesntContain](#method-doesntcontain) method.
+Para o inverso de `contains`, consulte o método [doesntContain](#method-doesntcontain).
 
 <a name="method-containsstrict"></a>
 #### `containsStrict()` {.collection-method}
 
-This method has the same signature as the [contains](#method-contains) method; however, all values are compared using "strict" comparisons.
+Este método tem a mesma assinatura do método [contains](#method-contains); no entanto, todos os valores são comparados usando comparações "estritas".
 
 > [!NOTE]
-> This method's behavior is modified when using [Eloquent Collections](/docs/{{version}}/eloquent-collections#method-contains).
+> O comportamento deste método é modificado ao usar [Coleções Eloquent](/docs/{{version}}/eloquent-collections#method-contains).
 
 <a name="method-count"></a>
 #### `count()` {.collection-method}
 
-The `count` method returns the total number of items in the collection:
+O método `count` retorna o número total de itens na coleção:
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -624,7 +624,7 @@ $collection->count();
 <a name="method-countBy"></a>
 #### `countBy()` {.collection-method}
 
-The `countBy` method counts the occurrences of values in the collection. By default, the method counts the occurrences of every element, allowing you to count certain "types" of elements in the collection:
+O método `countBy` conta as ocorrências de valores na coleção. Por padrão, o método conta as ocorrências de cada elemento, permitindo que você conte determinados "tipos" de elementos na coleção:
 
 ```php
 $collection = collect([1, 2, 2, 2, 3]);
@@ -636,7 +636,7 @@ $counted->all();
 // [1 => 1, 2 => 3, 3 => 1]
 ```
 
-You may pass a closure to the `countBy` method to count all items by a custom value:
+Você pode passar um closure ao método `countBy` para contar todos os itens por um valor personalizado:
 
 ```php
 $collection = collect(['alice@gmail.com', 'bob@yahoo.com', 'carlos@gmail.com']);
@@ -653,7 +653,7 @@ $counted->all();
 <a name="method-crossjoin"></a>
 #### `crossJoin()` {.collection-method}
 
-The `crossJoin` method cross joins the collection's values among the given arrays or collections, returning a Cartesian product with all possible combinations:
+O método `crossJoin` faz a junção cruzada dos valores da coleção entre os arrays ou coleções fornecidos, retornando um produto cartesiano com todas as combinações possíveis:
 
 ```php
 $collection = collect([1, 2]);
@@ -694,7 +694,7 @@ $matrix->all();
 <a name="method-dd"></a>
 #### `dd()` {.collection-method}
 
-The `dd` method dumps the collection's items and ends execution of the script:
+O método `dd` despeja os itens da coleção e encerra a execução do script:
 
 ```php
 $collection = collect(['John Doe', 'Jane Doe']);
@@ -709,12 +709,12 @@ $collection->dd();
 */
 ```
 
-If you do not want to stop executing the script, use the [dump](#method-dump) method instead.
+Se você não quiser interromper a execução do script, use o método [dump](#method-dump) em vez dele.
 
 <a name="method-diff"></a>
 #### `diff()` {.collection-method}
 
-The `diff` method compares the collection against another collection or a plain PHP `array` based on its values. This method will return the values in the original collection that are not present in the given collection:
+O método `diff` compara a coleção com outra coleção ou com um `array` PHP simples com base em seus valores. Este método retornará os valores da coleção original que não estão presentes na coleção fornecida:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -727,12 +727,12 @@ $diff->all();
 ```
 
 > [!NOTE]
-> This method's behavior is modified when using [Eloquent Collections](/docs/{{version}}/eloquent-collections#method-diff).
+> O comportamento deste método é modificado ao usar [Coleções Eloquent](/docs/{{version}}/eloquent-collections#method-diff).
 
 <a name="method-diffassoc"></a>
 #### `diffAssoc()` {.collection-method}
 
-The `diffAssoc` method compares the collection against another collection or a plain PHP `array` based on its keys and values. This method will return the key / value pairs in the original collection that are not present in the given collection:
+O método `diffAssoc` compara a coleção com outra coleção ou com um `array` PHP simples com base em suas chaves e valores. Este método retornará os pares chave / valor da coleção original que não estão presentes na coleção fornecida:
 
 ```php
 $collection = collect([
@@ -756,7 +756,7 @@ $diff->all();
 <a name="method-diffassocusing"></a>
 #### `diffAssocUsing()` {.collection-method}
 
-Unlike `diffAssoc`, `diffAssocUsing` accepts a user supplied callback function for the indices comparison:
+Ao contrário de `diffAssoc`, `diffAssocUsing` aceita uma função callback fornecida pelo usuário para a comparação de índices:
 
 ```php
 $collection = collect([
@@ -776,12 +776,12 @@ $diff->all();
 // ['color' => 'orange', 'remain' => 6]
 ```
 
-The callback must be a comparison function that returns an integer less than, equal to, or greater than zero. For more information, refer to the PHP documentation on [array_diff_uassoc](https://www.php.net/array_diff_uassoc#refsect1-function.array-diff-uassoc-parameters), which is the PHP function that the `diffAssocUsing` method utilizes internally.
+O callback deve ser uma função de comparação que retorne um inteiro menor que, igual a ou maior que zero. Para mais informações, consulte a documentação do PHP sobre [array_diff_uassoc](https://www.php.net/array_diff_uassoc#refsect1-function.array-diff-uassoc-parameters), que é a função PHP que o método `diffAssocUsing` utiliza internamente.
 
 <a name="method-diffkeys"></a>
 #### `diffKeys()` {.collection-method}
 
-The `diffKeys` method compares the collection against another collection or a plain PHP `array` based on its keys. This method will return the key / value pairs in the original collection that are not present in the given collection:
+O método `diffKeys` compara a coleção com outra coleção ou com um `array` PHP simples com base em suas chaves. Este método retornará os pares chave / valor da coleção original que não estão presentes na coleção fornecida:
 
 ```php
 $collection = collect([
@@ -807,7 +807,7 @@ $diff->all();
 <a name="method-doesntcontain"></a>
 #### `doesntContain()` {.collection-method}
 
-The `doesntContain` method determines whether the collection does not contain a given item. You may pass a closure to the `doesntContain` method to determine if an element does not exist in the collection matching a given truth test:
+O método `doesntContain` determina se a coleção não contém um determinado item. Você pode passar um closure ao método `doesntContain` para determinar se não existe um elemento na coleção correspondente a um determinado teste de verdade:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -819,7 +819,7 @@ $collection->doesntContain(function (int $value, int $key) {
 // false
 ```
 
-Alternatively, you may pass a string to the `doesntContain` method to determine whether the collection does not contain a given item value:
+Como alternativa, você pode passar uma string ao método `doesntContain` para determinar se a coleção não contém um determinado valor de item:
 
 ```php
 $collection = collect(['name' => 'Desk', 'price' => 100]);
@@ -833,7 +833,7 @@ $collection->doesntContain('Desk');
 // false
 ```
 
-You may also pass a key / value pair to the `doesntContain` method, which will determine if the given pair does not exist in the collection:
+Você também pode passar um par chave / valor ao método `doesntContain`, o que determinará se o par fornecido não existe na coleção:
 
 ```php
 $collection = collect([
@@ -846,17 +846,17 @@ $collection->doesntContain('product', 'Bookcase');
 // true
 ```
 
-The `doesntContain` method uses "loose" comparisons when checking item values, meaning a string with an integer value will be considered equal to an integer of the same value.
+O método `doesntContain` usa comparações "frouxas" ao verificar os valores dos itens, o que significa que uma string com um valor inteiro será considerada igual a um inteiro de mesmo valor.
 
 <a name="method-doesntcontainstrict"></a>
 #### `doesntContainStrict()` {.collection-method}
 
-This method has the same signature as the [doesntContain](#method-doesntcontain) method; however, all values are compared using "strict" comparisons.
+Este método tem a mesma assinatura do método [doesntContain](#method-doesntcontain); no entanto, todos os valores são comparados usando comparações "estritas".
 
 <a name="method-dot"></a>
 #### `dot()` {.collection-method}
 
-The `dot` method flattens a multi-dimensional collection into a single level collection that uses "dot" notation to indicate depth:
+O método `dot` achata uma coleção multidimensional em uma coleção de nível único que usa notação "dot" para indicar a profundidade:
 
 ```php
 $collection = collect(['products' => ['desk' => ['price' => 100]]]);
@@ -871,7 +871,7 @@ $flattened->all();
 <a name="method-dump"></a>
 #### `dump()` {.collection-method}
 
-The `dump` method dumps the collection's items:
+O método `dump` despeja os itens da coleção:
 
 ```php
 $collection = collect(['John Doe', 'Jane Doe']);
@@ -886,12 +886,12 @@ $collection->dump();
 */
 ```
 
-If you want to stop executing the script after dumping the collection, use the [dd](#method-dd) method instead.
+Se você quiser interromper a execução do script após despejar a coleção, use o método [dd](#method-dd) em vez dele.
 
 <a name="method-duplicates"></a>
 #### `duplicates()` {.collection-method}
 
-The `duplicates` method retrieves and returns duplicate values from the collection:
+O método `duplicates` recupera e retorna valores duplicados da coleção:
 
 ```php
 $collection = collect(['a', 'b', 'a', 'c', 'b']);
@@ -901,7 +901,7 @@ $collection->duplicates();
 // [2 => 'a', 4 => 'b']
 ```
 
-If the collection contains arrays or objects, you can pass the key of the attributes that you wish to check for duplicate values:
+Se a coleção contém arrays ou objetos, você pode passar a chave dos atributos que deseja verificar quanto a valores duplicados:
 
 ```php
 $employees = collect([
@@ -918,12 +918,12 @@ $employees->duplicates('position');
 <a name="method-duplicatesstrict"></a>
 #### `duplicatesStrict()` {.collection-method}
 
-This method has the same signature as the [duplicates](#method-duplicates) method; however, all values are compared using "strict" comparisons.
+Este método tem a mesma assinatura do método [duplicates](#method-duplicates); no entanto, todos os valores são comparados usando comparações "estritas".
 
 <a name="method-each"></a>
 #### `each()` {.collection-method}
 
-The `each` method iterates over the items in the collection and passes each item to a closure:
+O método `each` itera sobre os itens da coleção e passa cada item a um closure:
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -933,7 +933,7 @@ $collection->each(function (int $item, int $key) {
 });
 ```
 
-If you would like to stop iterating through the items, you may return `false` from your closure:
+Se você quiser interromper a iteração pelos itens, pode retornar `false` do seu closure:
 
 ```php
 $collection->each(function (int $item, int $key) {
@@ -946,7 +946,7 @@ $collection->each(function (int $item, int $key) {
 <a name="method-eachspread"></a>
 #### `eachSpread()` {.collection-method}
 
-The `eachSpread` method iterates over the collection's items, passing each nested item value into the given callback:
+O método `eachSpread` itera sobre os itens da coleção, passando cada valor de item aninhado ao callback fornecido:
 
 ```php
 $collection = collect([['John Doe', 35], ['Jane Doe', 33]]);
@@ -956,7 +956,7 @@ $collection->eachSpread(function (string $name, int $age) {
 });
 ```
 
-You may stop iterating through the items by returning `false` from the callback:
+Você pode interromper a iteração pelos itens retornando `false` do callback:
 
 ```php
 $collection->eachSpread(function (string $name, int $age) {
@@ -967,7 +967,7 @@ $collection->eachSpread(function (string $name, int $age) {
 <a name="method-ensure"></a>
 #### `ensure()` {.collection-method}
 
-The `ensure` method may be used to verify that all elements of a collection are of a given type or list of types. Otherwise, an `UnexpectedValueException` will be thrown:
+O método `ensure` pode ser usado para verificar se todos os elementos de uma coleção são de um determinado tipo ou de uma lista de tipos. Caso contrário, uma `UnexpectedValueException` será lançada:
 
 ```php
 return $collection->ensure(User::class);
@@ -975,19 +975,19 @@ return $collection->ensure(User::class);
 return $collection->ensure([User::class, Customer::class]);
 ```
 
-Primitive types such as `string`, `int`, `float`, `bool`, and `array` may also be specified:
+Também podem ser especificados tipos primitivos como `string`, `int`, `float`, `bool` e `array`:
 
 ```php
 return $collection->ensure('int');
 ```
 
 > [!WARNING]
-> The `ensure` method does not guarantee that elements of different types will not be added to the collection at a later time.
+> O método `ensure` não garante que elementos de tipos diferentes não serão adicionados à coleção posteriormente.
 
 <a name="method-every"></a>
 #### `every()` {.collection-method}
 
-The `every` method may be used to verify that all elements of a collection pass a given truth test:
+O método `every` pode ser usado para verificar se todos os elementos de uma coleção passam em um determinado teste de verdade:
 
 ```php
 collect([1, 2, 3, 4])->every(function (int $value, int $key) {
@@ -997,7 +997,7 @@ collect([1, 2, 3, 4])->every(function (int $value, int $key) {
 // false
 ```
 
-If the collection is empty, the `every` method will return true:
+Se a coleção estiver vazia, o método `every` retornará true:
 
 ```php
 $collection = collect([]);
@@ -1012,7 +1012,7 @@ $collection->every(function (int $value, int $key) {
 <a name="method-except"></a>
 #### `except()` {.collection-method}
 
-The `except` method returns all items in the collection except for those with the specified keys:
+O método `except` retorna todos os itens da coleção, exceto aqueles com as chaves especificadas:
 
 ```php
 $collection = collect(['product_id' => 1, 'price' => 100, 'discount' => false]);
@@ -1024,15 +1024,15 @@ $filtered->all();
 // ['product_id' => 1]
 ```
 
-For the inverse of `except`, see the [only](#method-only) method.
+Para o inverso de `except`, consulte o método [only](#method-only).
 
 > [!NOTE]
-> This method's behavior is modified when using [Eloquent Collections](/docs/{{version}}/eloquent-collections#method-except).
+> O comportamento deste método é modificado ao usar [Coleções Eloquent](/docs/{{version}}/eloquent-collections#method-except).
 
 <a name="method-filter"></a>
 #### `filter()` {.collection-method}
 
-The `filter` method filters the collection using the given callback, keeping only those items that pass a given truth test:
+O método `filter` filtra a coleção usando o callback fornecido, mantendo apenas os itens que passam em um determinado teste de verdade:
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -1046,7 +1046,7 @@ $filtered->all();
 // [3, 4]
 ```
 
-If no callback is supplied, all entries of the collection that are equivalent to `false` will be removed:
+Se nenhum callback for fornecido, todas as entradas da coleção equivalentes a `false` serão removidas:
 
 ```php
 $collection = collect([1, 2, 3, null, false, '', 0, []]);
@@ -1056,12 +1056,12 @@ $collection->filter()->all();
 // [1, 2, 3]
 ```
 
-For the inverse of `filter`, see the [reject](#method-reject) method.
+Para o inverso de `filter`, consulte o método [reject](#method-reject).
 
 <a name="method-first"></a>
 #### `first()` {.collection-method}
 
-The `first` method returns the first element in the collection that passes a given truth test:
+O método `first` retorna o primeiro elemento da coleção que passa em um determinado teste de verdade:
 
 ```php
 collect([1, 2, 3, 4])->first(function (int $value, int $key) {
@@ -1071,7 +1071,7 @@ collect([1, 2, 3, 4])->first(function (int $value, int $key) {
 // 3
 ```
 
-You may also call the `first` method with no arguments to get the first element in the collection. If the collection is empty, `null` is returned:
+Você também pode chamar o método `first` sem argumentos para obter o primeiro elemento da coleção. Se a coleção estiver vazia, `null` será retornado:
 
 ```php
 collect([1, 2, 3, 4])->first();
@@ -1082,7 +1082,7 @@ collect([1, 2, 3, 4])->first();
 <a name="method-first-or-fail"></a>
 #### `firstOrFail()` {.collection-method}
 
-The `firstOrFail` method is identical to the `first` method; however, if no result is found, an `Illuminate\Support\ItemNotFoundException` exception will be thrown:
+O método `firstOrFail` é idêntico ao método `first`; no entanto, se nenhum resultado for encontrado, uma exceção `Illuminate\Support\ItemNotFoundException` será lançada:
 
 ```php
 collect([1, 2, 3, 4])->firstOrFail(function (int $value, int $key) {
@@ -1092,7 +1092,7 @@ collect([1, 2, 3, 4])->firstOrFail(function (int $value, int $key) {
 // Throws ItemNotFoundException...
 ```
 
-You may also call the `firstOrFail` method with no arguments to get the first element in the collection. If the collection is empty, an `Illuminate\Support\ItemNotFoundException` exception will be thrown:
+Você também pode chamar o método `firstOrFail` sem argumentos para obter o primeiro elemento da coleção. Se a coleção estiver vazia, uma exceção `Illuminate\Support\ItemNotFoundException` será lançada:
 
 ```php
 collect([])->firstOrFail();
@@ -1103,7 +1103,7 @@ collect([])->firstOrFail();
 <a name="method-first-where"></a>
 #### `firstWhere()` {.collection-method}
 
-The `firstWhere` method returns the first element in the collection with the given key / value pair:
+O método `firstWhere` retorna o primeiro elemento da coleção com o par chave / valor fornecido:
 
 ```php
 $collection = collect([
@@ -1118,7 +1118,7 @@ $collection->firstWhere('name', 'Linda');
 // ['name' => 'Linda', 'age' => 14]
 ```
 
-You may also call the `firstWhere` method with a comparison operator:
+Você também pode chamar o método `firstWhere` com um operador de comparação:
 
 ```php
 $collection->firstWhere('age', '>=', 18);
@@ -1126,7 +1126,7 @@ $collection->firstWhere('age', '>=', 18);
 // ['name' => 'Diego', 'age' => 23]
 ```
 
-Like the [where](#method-where) method, you may pass one argument to the `firstWhere` method. In this scenario, the `firstWhere` method will return the first item where the given item key's value is "truthy":
+Como o método [where](#method-where), você pode passar um argumento ao método `firstWhere`. Nesse caso, o método `firstWhere` retornará o primeiro item em que o valor da chave do item fornecido for "truthy":
 
 ```php
 $collection->firstWhere('age');
@@ -1137,7 +1137,7 @@ $collection->firstWhere('age');
 <a name="method-flatmap"></a>
 #### `flatMap()` {.collection-method}
 
-The `flatMap` method iterates through the collection and passes each value to the given closure. The closure is free to modify the item and return it, thus forming a new collection of modified items. Then, the array is flattened by one level:
+O método `flatMap` itera pela coleção e passa cada valor ao closure fornecido. O closure pode modificar o item e retorná-lo, formando assim uma nova coleção de itens modificados. Em seguida, o array é achatado em um nível:
 
 ```php
 $collection = collect([
@@ -1158,7 +1158,7 @@ $flattened->all();
 <a name="method-flatten"></a>
 #### `flatten()` {.collection-method}
 
-The `flatten` method flattens a multi-dimensional collection into a single dimension:
+O método `flatten` achata uma coleção multidimensional em uma única dimensão:
 
 ```php
 $collection = collect([
@@ -1175,7 +1175,7 @@ $flattened->all();
 // ['Taylor', 'PHP', 'JavaScript'];
 ```
 
-If necessary, you may pass the `flatten` method a "depth" argument:
+Se necessário, você pode passar um argumento "depth" ao método `flatten`:
 
 ```php
 $collection = collect([
@@ -1205,12 +1205,12 @@ $products->values()->all();
 */
 ```
 
-In this example, calling `flatten` without providing the depth would have also flattened the nested arrays, resulting in `['iPhone 6S', 'Apple', 'Galaxy S7', 'Samsung']`. Providing a depth allows you to specify the number of levels nested arrays will be flattened.
+Neste exemplo, chamar `flatten` sem fornecer a profundidade também teria achatado os arrays aninhados, resultando em `['iPhone 6S', 'Apple', 'Galaxy S7', 'Samsung']`. Fornecer uma profundidade permite especificar o número de níveis em que os arrays aninhados serão achatados.
 
 <a name="method-flip"></a>
 #### `flip()` {.collection-method}
 
-The `flip` method swaps the collection's keys with their corresponding values:
+O método `flip` troca as chaves da coleção por seus valores correspondentes:
 
 ```php
 $collection = collect(['name' => 'Taylor', 'framework' => 'Laravel']);
@@ -1225,7 +1225,7 @@ $flipped->all();
 <a name="method-forget"></a>
 #### `forget()` {.collection-method}
 
-The `forget` method removes an item from the collection by its key:
+O método `forget` remove um item da coleção pela sua chave:
 
 ```php
 $collection = collect(['name' => 'Taylor', 'framework' => 'Laravel']);
@@ -1242,12 +1242,12 @@ $collection->forget(['name', 'framework']);
 ```
 
 > [!WARNING]
-> Unlike most other collection methods, `forget` does not return a new modified collection; it modifies and returns the collection it is called on.
+> Ao contrário da maioria dos outros métodos de coleção, `forget` não retorna uma nova coleção modificada; ele modifica e retorna a coleção na qual é chamado.
 
 <a name="method-forpage"></a>
 #### `forPage()` {.collection-method}
 
-The `forPage` method returns a new collection containing the items that would be present on a given page number. The method accepts the page number as its first argument and the number of items to show per page as its second argument:
+O método `forPage` retorna uma nova coleção contendo os itens que estariam presentes em um determinado número de página. O método aceita o número da página como primeiro argumento e o número de itens a exibir por página como segundo argumento:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5, 6, 7, 8, 9]);
@@ -1262,7 +1262,7 @@ $chunk->all();
 <a name="method-fromjson"></a>
 #### `fromJson()` {.collection-method}
 
-The static `fromJson` method creates a new collection instance by decoding a given JSON string using the `json_decode` PHP function:
+O método estático `fromJson` cria uma nova instância de coleção decodificando uma string JSON fornecida usando a função PHP `json_decode`:
 
 ```php
 use Illuminate\Support\Collection;
@@ -1279,7 +1279,7 @@ $collection = Collection::fromJson($json);
 <a name="method-get"></a>
 #### `get()` {.collection-method}
 
-The `get` method returns the item at a given key. If the key does not exist, `null` is returned:
+O método `get` retorna o item em uma determinada chave. Se a chave não existir, `null` será retornado:
 
 ```php
 $collection = collect(['name' => 'Taylor', 'framework' => 'Laravel']);
@@ -1289,7 +1289,7 @@ $value = $collection->get('name');
 // Taylor
 ```
 
-You may optionally pass a default value as the second argument:
+Opcionalmente, você pode passar um valor padrão como segundo argumento:
 
 ```php
 $collection = collect(['name' => 'Taylor', 'framework' => 'Laravel']);
@@ -1299,7 +1299,7 @@ $value = $collection->get('age', 34);
 // 34
 ```
 
-You may even pass a callback as the method's default value. The result of the callback will be returned if the specified key does not exist:
+Você pode até passar um callback como valor padrão do método. O resultado do callback será retornado se a chave especificada não existir:
 
 ```php
 $collection->get('email', function () {
@@ -1312,7 +1312,7 @@ $collection->get('email', function () {
 <a name="method-groupby"></a>
 #### `groupBy()` {.collection-method}
 
-The `groupBy` method groups the collection's items by a given key:
+O método `groupBy` agrupa os itens da coleção por uma determinada chave:
 
 ```php
 $collection = collect([
@@ -1338,7 +1338,7 @@ $grouped->all();
 */
 ```
 
-Instead of passing a string `key`, you may pass a callback. The callback should return the value you wish to key the group by:
+Em vez de passar uma string `key`, você pode passar um callback. O callback deve retornar o valor pelo qual você deseja agrupar:
 
 ```php
 $grouped = $collection->groupBy(function (array $item, int $key) {
@@ -1360,7 +1360,7 @@ $grouped->all();
 */
 ```
 
-Multiple grouping criteria may be passed as an array. Each array element will be applied to the corresponding level within a multi-dimensional array:
+Vários critérios de agrupamento podem ser passados como um array. Cada elemento do array será aplicado ao nível correspondente dentro de um array multidimensional:
 
 ```php
 $data = new Collection([
@@ -1403,7 +1403,7 @@ $result = $data->groupBy(['skill', function (array $item) {
 <a name="method-has"></a>
 #### `has()` {.collection-method}
 
-The `has` method determines if a given key exists in the collection:
+O método `has` determina se uma determinada chave existe na coleção:
 
 ```php
 $collection = collect(['account_id' => 1, 'product' => 'Desk', 'amount' => 5]);
@@ -1424,7 +1424,7 @@ $collection->has(['amount', 'price']);
 <a name="method-hasany"></a>
 #### `hasAny()` {.collection-method}
 
-The `hasAny` method determines whether any of the given keys exist in the collection:
+O método `hasAny` determina se alguma das chaves fornecidas existe na coleção:
 
 ```php
 $collection = collect(['account_id' => 1, 'product' => 'Desk', 'amount' => 5]);
@@ -1441,7 +1441,7 @@ $collection->hasAny(['name', 'price']);
 <a name="method-hasmany"></a>
 #### `hasMany()` {.collection-method}
 
-The `hasMany` method determines whether the collection contains multiple items:
+O método `hasMany` determina se a coleção contém vários itens:
 
 ```php
 collect([])->hasMany();
@@ -1467,7 +1467,7 @@ collect([
 <a name="method-hassole"></a>
 #### `hasSole()` {.collection-method}
 
-The `hasSole` method determines if the collection contains a single item, optionally matching the given criteria:
+O método `hasSole` determina se a coleção contém um único item, opcionalmente correspondendo aos critérios fornecidos:
 
 ```php
 collect([])->hasSole();
@@ -1486,7 +1486,7 @@ collect([1, 2, 3])->hasSole(fn (int $item) => $item === 2);
 <a name="method-implode"></a>
 #### `implode()` {.collection-method}
 
-The `implode` method joins items in a collection. Its arguments depend on the type of items in the collection. If the collection contains arrays or objects, you should pass the key of the attributes you wish to join, and the "glue" string you wish to place between the values:
+O método `implode` junta itens em uma coleção. Seus argumentos dependem do tipo de itens na coleção. Se a coleção contém arrays ou objetos, você deve passar a chave dos atributos que deseja juntar e a string "glue" que deseja colocar entre os valores:
 
 ```php
 $collection = collect([
@@ -1499,7 +1499,7 @@ $collection->implode('product', ', ');
 // 'Desk, Chair'
 ```
 
-If the collection contains simple strings or numeric values, you should pass the "glue" as the only argument to the method:
+Se a coleção contém strings simples ou valores numéricos, você deve passar o "glue" como único argumento do método:
 
 ```php
 collect([1, 2, 3, 4, 5])->implode('-');
@@ -1507,7 +1507,7 @@ collect([1, 2, 3, 4, 5])->implode('-');
 // '1-2-3-4-5'
 ```
 
-You may pass a closure to the `implode` method if you would like to format the values being imploded:
+Você pode passar um closure ao método `implode` se quiser formatar os valores que estão sendo juntados:
 
 ```php
 $collection->implode(function (array $item, int $key) {
@@ -1520,7 +1520,7 @@ $collection->implode(function (array $item, int $key) {
 <a name="method-intersect"></a>
 #### `intersect()` {.collection-method}
 
-The `intersect` method removes any values from the original collection that are not present in the given array or collection. The resulting collection will preserve the original collection's keys:
+O método `intersect` remove da coleção original quaisquer valores que não estejam presentes no array ou coleção fornecido. A coleção resultante preservará as chaves da coleção original:
 
 ```php
 $collection = collect(['Desk', 'Sofa', 'Chair']);
@@ -1533,12 +1533,12 @@ $intersect->all();
 ```
 
 > [!NOTE]
-> This method's behavior is modified when using [Eloquent Collections](/docs/{{version}}/eloquent-collections#method-intersect).
+> O comportamento deste método é modificado ao usar [Coleções Eloquent](/docs/{{version}}/eloquent-collections#method-intersect).
 
 <a name="method-intersectusing"></a>
 #### `intersectUsing()` {.collection-method}
 
-The `intersectUsing` method removes any values from the original collection that are not present in the given array or collection, using a custom callback to compare the values. The resulting collection will preserve the original collection's keys:
+O método `intersectUsing` remove da coleção original quaisquer valores que não estejam presentes no array ou coleção fornecido, usando um callback personalizado para comparar os valores. A coleção resultante preservará as chaves da coleção original:
 
 ```php
 $collection = collect(['Desk', 'Sofa', 'Chair']);
@@ -1555,7 +1555,7 @@ $intersect->all();
 <a name="method-intersectAssoc"></a>
 #### `intersectAssoc()` {.collection-method}
 
-The `intersectAssoc` method compares the original collection against another collection or array, returning the key / value pairs that are present in all of the given collections:
+O método `intersectAssoc` compara a coleção original com outra coleção ou array, retornando os pares chave / valor presentes em todas as coleções fornecidas:
 
 ```php
 $collection = collect([
@@ -1578,7 +1578,7 @@ $intersect->all();
 <a name="method-intersectassocusing"></a>
 #### `intersectAssocUsing()` {.collection-method}
 
-The `intersectAssocUsing` method compares the original collection against another collection or array, returning the key / value pairs that are present in both, using a custom comparison callback to compare the keys:
+O método `intersectAssocUsing` compara a coleção original com outra coleção ou array, retornando os pares chave / valor presentes em ambas, usando um callback de comparação personalizado para comparar as chaves:
 
 ```php
 $collection = collect([
@@ -1603,7 +1603,7 @@ $intersect->all();
 <a name="method-intersectbykeys"></a>
 #### `intersectByKeys()` {.collection-method}
 
-The `intersectByKeys` method removes any keys and their corresponding values from the original collection that are not present in the given array or collection:
+O método `intersectByKeys` remove da coleção original quaisquer chaves e seus valores correspondentes que não estejam presentes no array ou coleção fornecido:
 
 ```php
 $collection = collect([
@@ -1622,7 +1622,7 @@ $intersect->all();
 <a name="method-isempty"></a>
 #### `isEmpty()` {.collection-method}
 
-The `isEmpty` method returns `true` if the collection is empty; otherwise, `false` is returned:
+O método `isEmpty` retorna `true` se a coleção estiver vazia; caso contrário, `false` é retornado:
 
 ```php
 collect([])->isEmpty();
@@ -1633,7 +1633,7 @@ collect([])->isEmpty();
 <a name="method-isnotempty"></a>
 #### `isNotEmpty()` {.collection-method}
 
-The `isNotEmpty` method returns `true` if the collection is not empty; otherwise, `false` is returned:
+O método `isNotEmpty` retorna `true` se a coleção não estiver vazia; caso contrário, `false` é retornado:
 
 ```php
 collect([])->isNotEmpty();
@@ -1644,7 +1644,7 @@ collect([])->isNotEmpty();
 <a name="method-join"></a>
 #### `join()` {.collection-method}
 
-The `join` method joins the collection's values with a string. Using this method's second argument, you may also specify how the final element should be appended to the string:
+O método `join` junta os valores da coleção com uma string. Usando o segundo argumento deste método, você também pode especificar como o elemento final deve ser anexado à string:
 
 ```php
 collect(['a', 'b', 'c'])->join(', '); // 'a, b, c'
@@ -1657,7 +1657,7 @@ collect([])->join(', ', ' and '); // ''
 <a name="method-keyby"></a>
 #### `keyBy()` {.collection-method}
 
-The `keyBy` method keys the collection by the given key. If multiple items have the same key, only the last one will appear in the new collection:
+O método `keyBy` define as chaves da coleção pela chave fornecida. Se vários itens tiverem a mesma chave, apenas o último aparecerá na nova coleção:
 
 ```php
 $collection = collect([
@@ -1677,7 +1677,7 @@ $keyed->all();
 */
 ```
 
-You may also pass a callback to the method. The callback should return the value to key the collection by:
+Você também pode passar um callback ao método. O callback deve retornar o valor pelo qual definir as chaves da coleção:
 
 ```php
 $keyed = $collection->keyBy(function (array $item, int $key) {
@@ -1697,7 +1697,7 @@ $keyed->all();
 <a name="method-keys"></a>
 #### `keys()` {.collection-method}
 
-The `keys` method returns all of the collection's keys:
+O método `keys` retorna todas as chaves da coleção:
 
 ```php
 $collection = collect([
@@ -1715,7 +1715,7 @@ $keys->all();
 <a name="method-last"></a>
 #### `last()` {.collection-method}
 
-The `last` method returns the last element in the collection that passes a given truth test:
+O método `last` retorna o último elemento da coleção que passa em um determinado teste de verdade:
 
 ```php
 collect([1, 2, 3, 4])->last(function (int $value, int $key) {
@@ -1725,7 +1725,7 @@ collect([1, 2, 3, 4])->last(function (int $value, int $key) {
 // 2
 ```
 
-You may also call the `last` method with no arguments to get the last element in the collection. If the collection is empty, `null` is returned:
+Você também pode chamar o método `last` sem argumentos para obter o último elemento da coleção. Se a coleção estiver vazia, `null` será retornado:
 
 ```php
 collect([1, 2, 3, 4])->last();
@@ -1736,7 +1736,7 @@ collect([1, 2, 3, 4])->last();
 <a name="method-lazy"></a>
 #### `lazy()` {.collection-method}
 
-The `lazy` method returns a new [LazyCollection](#lazy-collections) instance from the underlying array of items:
+O método `lazy` retorna uma nova instância [LazyCollection](#lazy-collections) a partir do array subjacente de itens:
 
 ```php
 $lazyCollection = collect([1, 2, 3, 4])->lazy();
@@ -1750,7 +1750,7 @@ $lazyCollection->all();
 // [1, 2, 3, 4]
 ```
 
-This is especially useful when you need to perform transformations on a huge `Collection` that contains many items:
+Isso é especialmente útil quando você precisa realizar transformações em uma `Collection` enorme que contém muitos itens:
 
 ```php
 $count = $hugeCollection
@@ -1760,17 +1760,17 @@ $count = $hugeCollection
     ->count();
 ```
 
-By converting the collection to a `LazyCollection`, we avoid having to allocate a ton of additional memory. Though the original collection still keeps _its_ values in memory, the subsequent filters will not. Therefore, virtually no additional memory will be allocated when filtering the collection's results.
+Ao converter a coleção para uma `LazyCollection`, evitamos ter que alocar uma quantidade enorme de memória adicional. Embora a coleção original ainda mantenha _seus_ valores em memória, os filtros subsequentes não o farão. Portanto, praticamente nenhuma memória adicional será alocada ao filtrar os resultados da coleção.
 
 <a name="method-macro"></a>
 #### `macro()` {.collection-method}
 
-The static `macro` method allows you to add methods to the `Collection` class at run time. Refer to the documentation on [extending collections](#extending-collections) for more information.
+O método estático `macro` permite adicionar métodos à classe `Collection` em tempo de execução. Consulte a documentação sobre [estender coleções](#extending-collections) para mais informações.
 
 <a name="method-make"></a>
 #### `make()` {.collection-method}
 
-The static `make` method creates a new collection instance. See the [Creating Collections](#creating-collections) section.
+O método estático `make` cria uma nova instância de coleção. Consulte a seção [Criando Coleções](#creating-collections).
 
 ```php
 use Illuminate\Support\Collection;
@@ -1781,7 +1781,7 @@ $collection = Collection::make([1, 2, 3]);
 <a name="method-map"></a>
 #### `map()` {.collection-method}
 
-The `map` method iterates through the collection and passes each value to the given callback. The callback is free to modify the item and return it, thus forming a new collection of modified items:
+O método `map` itera pela coleção e passa cada valor ao callback fornecido. O callback pode modificar o item e retorná-lo, formando assim uma nova coleção de itens modificados:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -1796,12 +1796,12 @@ $multiplied->all();
 ```
 
 > [!NOTE]
-> Like most other collection methods, `map` returns a new collection instance; it does not modify the collection it is called on. If you want to transform the original collection, use the [transform](#method-transform) method.
+> Como a maioria dos outros métodos de coleção, `map` retorna uma nova instância de coleção; ele não modifica a coleção na qual é chamado. Se você quiser transformar a coleção original, use o método [transform](#method-transform).
 
 <a name="method-mapinto"></a>
 #### `mapInto()` {.collection-method}
 
-The `mapInto()` method iterates over the collection, creating a new instance of the given class by passing the value into the constructor:
+O método `mapInto()` itera sobre a coleção, criando uma nova instância da classe fornecida ao passar o valor para o construtor:
 
 ```php
 class Currency
@@ -1826,7 +1826,7 @@ $currencies->all();
 <a name="method-mapspread"></a>
 #### `mapSpread()` {.collection-method}
 
-The `mapSpread` method iterates over the collection's items, passing each nested item value into the given closure. The closure is free to modify the item and return it, thus forming a new collection of modified items:
+O método `mapSpread` itera sobre os itens da coleção, passando cada valor de item aninhado ao closure fornecido. O closure pode modificar o item e retorná-lo, formando assim uma nova coleção de itens modificados:
 
 ```php
 $collection = collect([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
@@ -1845,7 +1845,7 @@ $sequence->all();
 <a name="method-maptogroups"></a>
 #### `mapToGroups()` {.collection-method}
 
-The `mapToGroups` method groups the collection's items by the given closure. The closure should return an associative array containing a single key / value pair, thus forming a new collection of grouped values:
+O método `mapToGroups` agrupa os itens da coleção pelo closure fornecido. O closure deve retornar um array associativo contendo um único par chave / valor, formando assim uma nova coleção de valores agrupados:
 
 ```php
 $collection = collect([
@@ -1884,7 +1884,7 @@ $grouped->get('Sales')->all();
 <a name="method-mapwithkeys"></a>
 #### `mapWithKeys()` {.collection-method}
 
-The `mapWithKeys` method iterates through the collection and passes each value to the given callback. The callback should return an associative array containing a single key / value pair:
+O método `mapWithKeys` itera pela coleção e passa cada valor ao callback fornecido. O callback deve retornar um array associativo contendo um único par chave / valor:
 
 ```php
 $collection = collect([
@@ -1917,7 +1917,7 @@ $keyed->all();
 <a name="method-max"></a>
 #### `max()` {.collection-method}
 
-The `max` method returns the maximum value of a given key:
+O método `max` retorna o valor máximo de uma determinada chave:
 
 ```php
 $max = collect([
@@ -1935,7 +1935,7 @@ $max = collect([1, 2, 3, 4, 5])->max();
 <a name="method-median"></a>
 #### `median()` {.collection-method}
 
-The `median` method returns the [median value](https://en.wikipedia.org/wiki/Median) of a given key:
+O método `median` retorna o [valor mediano](https://en.wikipedia.org/wiki/Median) de uma determinada chave:
 
 ```php
 $median = collect([
@@ -1955,7 +1955,7 @@ $median = collect([1, 1, 2, 4])->median();
 <a name="method-merge"></a>
 #### `merge()` {.collection-method}
 
-The `merge` method merges the given array or collection with the original collection. If a string key in the given items matches a string key in the original collection, the given item's value will overwrite the value in the original collection:
+O método `merge` mescla o array ou coleção fornecida com a coleção original. Se uma chave string nos itens fornecidos corresponder a uma chave string na coleção original, o valor do item fornecido substituirá o valor na coleção original:
 
 ```php
 $collection = collect(['product_id' => 1, 'price' => 100]);
@@ -1967,7 +1967,7 @@ $merged->all();
 // ['product_id' => 1, 'price' => 200, 'discount' => false]
 ```
 
-If the given item's keys are numeric, the values will be appended to the end of the collection:
+Se as chaves do item fornecido forem numéricas, os valores serão anexados ao final da coleção:
 
 ```php
 $collection = collect(['Desk', 'Chair']);
@@ -1982,7 +1982,7 @@ $merged->all();
 <a name="method-mergerecursive"></a>
 #### `mergeRecursive()` {.collection-method}
 
-The `mergeRecursive` method merges the given array or collection recursively with the original collection. If a string key in the given items matches a string key in the original collection, then the values for these keys are merged together into an array, and this is done recursively:
+O método `mergeRecursive` mescla o array ou coleção fornecida recursivamente com a coleção original. Se uma chave string nos itens fornecidos corresponder a uma chave string na coleção original, os valores dessas chaves serão mesclados em um array, e isso é feito recursivamente:
 
 ```php
 $collection = collect(['product_id' => 1, 'price' => 100]);
@@ -2001,7 +2001,7 @@ $merged->all();
 <a name="method-min"></a>
 #### `min()` {.collection-method}
 
-The `min` method returns the minimum value of a given key:
+O método `min` retorna o valor mínimo de uma determinada chave:
 
 ```php
 $min = collect([
@@ -2019,7 +2019,7 @@ $min = collect([1, 2, 3, 4, 5])->min();
 <a name="method-mode"></a>
 #### `mode()` {.collection-method}
 
-The `mode` method returns the [mode value](https://en.wikipedia.org/wiki/Mode_(statistics)) of a given key:
+O método `mode` retorna o [valor modal](https://en.wikipedia.org/wiki/Mode_(statistics)) de uma determinada chave:
 
 ```php
 $mode = collect([
@@ -2043,7 +2043,7 @@ $mode = collect([1, 1, 2, 2])->mode();
 <a name="method-multiply"></a>
 #### `multiply()` {.collection-method}
 
-The `multiply` method creates the specified number of copies of all items in the collection:
+O método `multiply` cria o número especificado de cópias de todos os itens na coleção:
 
 ```php
 $users = collect([
@@ -2066,7 +2066,7 @@ $users = collect([
 <a name="method-nth"></a>
 #### `nth()` {.collection-method}
 
-The `nth` method creates a new collection consisting of every n-th element:
+O método `nth` cria uma nova coleção composta por cada enésimo elemento:
 
 ```php
 $collection = collect(['a', 'b', 'c', 'd', 'e', 'f']);
@@ -2076,7 +2076,7 @@ $collection->nth(4);
 // ['a', 'e']
 ```
 
-You may optionally pass a starting offset as the second argument:
+Opcionalmente, você pode passar um deslocamento inicial como segundo argumento:
 
 ```php
 $collection->nth(4, 1);
@@ -2087,7 +2087,7 @@ $collection->nth(4, 1);
 <a name="method-only"></a>
 #### `only()` {.collection-method}
 
-The `only` method returns the items in the collection with the specified keys:
+O método `only` retorna os itens da coleção com as chaves especificadas:
 
 ```php
 $collection = collect([
@@ -2104,17 +2104,17 @@ $filtered->all();
 // ['product_id' => 1, 'name' => 'Desk']
 ```
 
-For the inverse of `only`, see the [except](#method-except) method.
+Para o inverso de `only`, consulte o método [except](#method-except).
 
 > [!NOTE]
-> This method's behavior is modified when using [Eloquent Collections](/docs/{{version}}/eloquent-collections#method-only).
+> O comportamento deste método é modificado ao usar [Coleções Eloquent](/docs/{{version}}/eloquent-collections#method-only).
 
 <a name="method-pad"></a>
 #### `pad()` {.collection-method}
 
-The `pad` method will fill the array with the given value until the array reaches the specified size. This method behaves like the [array_pad](https://secure.php.net/manual/en/function.array-pad.php) PHP function.
+O método `pad` preencherá o array com o valor fornecido até que o array atinja o tamanho especificado. Este método se comporta como a função PHP [array_pad](https://secure.php.net/manual/en/function.array-pad.php).
 
-To pad to the left, you should specify a negative size. No padding will take place if the absolute value of the given size is less than or equal to the length of the array:
+Para preencher à esquerda, você deve especificar um tamanho negativo. Nenhum preenchimento ocorrerá se o valor absoluto do tamanho fornecido for menor ou igual ao comprimento do array:
 
 ```php
 $collection = collect(['A', 'B', 'C']);
@@ -2135,7 +2135,7 @@ $filtered->all();
 <a name="method-partition"></a>
 #### `partition()` {.collection-method}
 
-The `partition` method may be combined with PHP array destructuring to separate elements that pass a given truth test from those that do not:
+O método `partition` pode ser combinado com a desestruturação de arrays do PHP para separar elementos que passam em um determinado teste de verdade daqueles que não passam:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5, 6]);
@@ -2154,12 +2154,12 @@ $equalOrAboveThree->all();
 ```
 
 > [!NOTE]
-> This method's behavior is modified when interacting with [Eloquent collections](/docs/{{version}}/eloquent-collections#method-partition).
+> O comportamento deste método é modificado ao interagir com [coleções Eloquent](/docs/{{version}}/eloquent-collections#method-partition).
 
 <a name="method-percentage"></a>
 #### `percentage()` {.collection-method}
 
-The `percentage` method may be used to quickly determine the percentage of items in the collection that pass a given truth test:
+O método `percentage` pode ser usado para determinar rapidamente a porcentagem de itens na coleção que passam em um determinado teste de verdade:
 
 ```php
 $collection = collect([1, 1, 2, 2, 2, 3]);
@@ -2169,7 +2169,7 @@ $percentage = $collection->percentage(fn (int $value) => $value === 1);
 // 33.33
 ```
 
-By default, the percentage will be rounded to two decimal places. However, you may customize this behavior by providing a second argument to the method:
+Por padrão, a porcentagem será arredondada para duas casas decimais. No entanto, você pode personalizar esse comportamento fornecendo um segundo argumento ao método:
 
 ```php
 $percentage = $collection->percentage(fn (int $value) => $value === 1, precision: 3);
@@ -2180,7 +2180,7 @@ $percentage = $collection->percentage(fn (int $value) => $value === 1, precision
 <a name="method-pipe"></a>
 #### `pipe()` {.collection-method}
 
-The `pipe` method passes the collection to the given closure and returns the result of the executed closure:
+O método `pipe` passa a coleção ao closure fornecido e retorna o resultado do closure executado:
 
 ```php
 $collection = collect([1, 2, 3]);
@@ -2195,7 +2195,7 @@ $piped = $collection->pipe(function (Collection $collection) {
 <a name="method-pipeinto"></a>
 #### `pipeInto()` {.collection-method}
 
-The `pipeInto` method creates a new instance of the given class and passes the collection into the constructor:
+O método `pipeInto` cria uma nova instância da classe fornecida e passa a coleção para o construtor:
 
 ```php
 class ResourceCollection
@@ -2220,7 +2220,7 @@ $resource->collection->all();
 <a name="method-pipethrough"></a>
 #### `pipeThrough()` {.collection-method}
 
-The `pipeThrough` method passes the collection to the given array of closures and returns the result of the executed closures:
+O método `pipeThrough` passa a coleção ao array de closures fornecido e retorna o resultado dos closures executados:
 
 ```php
 use Illuminate\Support\Collection;
@@ -2242,7 +2242,7 @@ $result = $collection->pipeThrough([
 <a name="method-pluck"></a>
 #### `pluck()` {.collection-method}
 
-The `pluck` method retrieves all of the values for a given key:
+O método `pluck` recupera todos os valores de uma determinada chave:
 
 ```php
 $collection = collect([
@@ -2257,7 +2257,7 @@ $plucked->all();
 // ['Desk', 'Chair']
 ```
 
-You may also specify how you wish the resulting collection to be keyed:
+Você também pode especificar como deseja que a coleção resultante seja indexada:
 
 ```php
 $plucked = $collection->pluck('name', 'product_id');
@@ -2267,7 +2267,7 @@ $plucked->all();
 // ['prod-100' => 'Desk', 'prod-200' => 'Chair']
 ```
 
-The `pluck` method also supports retrieving nested values using "dot" notation:
+O método `pluck` também suporta recuperar valores aninhados usando notação "dot":
 
 ```php
 $collection = collect([
@@ -2292,7 +2292,7 @@ $plucked->all();
 // [['Rosa', 'Judith'], ['Abigail', 'Joey']]
 ```
 
-If duplicate keys exist, the last matching element will be inserted into the plucked collection:
+Se existirem chaves duplicadas, o último elemento correspondente será inserido na coleção extraída:
 
 ```php
 $collection = collect([
@@ -2312,7 +2312,7 @@ $plucked->all();
 <a name="method-pop"></a>
 #### `pop()` {.collection-method}
 
-The `pop` method removes and returns the last item from the collection. If the collection is empty, `null` will be returned:
+O método `pop` remove e retorna o último item da coleção. Se a coleção estiver vazia, `null` será retornado:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2326,7 +2326,7 @@ $collection->all();
 // [1, 2, 3, 4]
 ```
 
-You may pass an integer to the `pop` method to remove and return multiple items from the end of a collection:
+Você pode passar um inteiro ao método `pop` para remover e retornar vários itens do final de uma coleção:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2343,7 +2343,7 @@ $collection->all();
 <a name="method-prepend"></a>
 #### `prepend()` {.collection-method}
 
-The `prepend` method adds an item to the beginning of the collection:
+O método `prepend` adiciona um item ao início da coleção:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2355,7 +2355,7 @@ $collection->all();
 // [0, 1, 2, 3, 4, 5]
 ```
 
-You may also pass a second argument to specify the key of the prepended item:
+Você também pode passar um segundo argumento para especificar a chave do item prependado:
 
 ```php
 $collection = collect(['one' => 1, 'two' => 2]);
@@ -2370,7 +2370,7 @@ $collection->all();
 <a name="method-pull"></a>
 #### `pull()` {.collection-method}
 
-The `pull` method removes and returns an item from the collection by its key:
+O método `pull` remove e retorna um item da coleção pela sua chave:
 
 ```php
 $collection = collect(['product_id' => 'prod-100', 'name' => 'Desk']);
@@ -2387,7 +2387,7 @@ $collection->all();
 <a name="method-push"></a>
 #### `push()` {.collection-method}
 
-The `push` method appends an item to the end of the collection:
+O método `push` anexa um item ao final da coleção:
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -2399,7 +2399,7 @@ $collection->all();
 // [1, 2, 3, 4, 5]
 ```
 
-You may also provide multiple items to append to the end of the collection:
+Você também pode fornecer vários itens para anexar ao final da coleção:
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -2414,7 +2414,7 @@ $collection->all();
 <a name="method-put"></a>
 #### `put()` {.collection-method}
 
-The `put` method sets the given key and value in the collection:
+O método `put` define a chave e o valor fornecidos na coleção:
 
 ```php
 $collection = collect(['product_id' => 1, 'name' => 'Desk']);
@@ -2429,7 +2429,7 @@ $collection->all();
 <a name="method-random"></a>
 #### `random()` {.collection-method}
 
-The `random` method returns a random item from the collection:
+O método `random` retorna um item aleatório da coleção:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2439,7 +2439,7 @@ $collection->random();
 // 4 - (retrieved randomly)
 ```
 
-You may pass an integer to `random` to specify how many items you would like to randomly retrieve. A collection of items is always returned when explicitly passing the number of items you wish to receive:
+Você pode passar um inteiro para `random` para especificar quantos itens você gostaria de recuperar aleatoriamente. Uma coleção de itens é sempre retornada quando você passa explicitamente o número de itens que deseja receber:
 
 ```php
 $random = $collection->random(3);
@@ -2449,9 +2449,9 @@ $random->all();
 // [2, 4, 5] - (retrieved randomly)
 ```
 
-If the collection instance has fewer items than requested, the `random` method will throw an `InvalidArgumentException`.
+Se a instância de coleção tiver menos itens do que o solicitado, o método `random` lançará uma `InvalidArgumentException`.
 
-The `random` method also accepts a closure, which will receive the current collection instance:
+O método `random` também aceita um closure, que receberá a instância de coleção atual:
 
 ```php
 use Illuminate\Support\Collection;
@@ -2466,7 +2466,7 @@ $random->all();
 <a name="method-range"></a>
 #### `range()` {.collection-method}
 
-The `range` method returns a collection containing integers between the specified range:
+O método `range` retorna uma coleção contendo inteiros entre o intervalo especificado:
 
 ```php
 $collection = collect()->range(3, 6);
@@ -2479,7 +2479,7 @@ $collection->all();
 <a name="method-reduce"></a>
 #### `reduce()` {.collection-method}
 
-The `reduce` method reduces the collection to a single value, passing the result of each iteration into the subsequent iteration:
+O método `reduce` reduz a coleção a um único valor, passando o resultado de cada iteração para a iteração subsequente:
 
 ```php
 $collection = collect([1, 2, 3]);
@@ -2491,7 +2491,7 @@ $total = $collection->reduce(function (?int $carry, int $item) {
 // 6
 ```
 
-The value for `$carry` on the first iteration is `null`; however, you may specify its initial value by passing a second argument to `reduce`:
+O valor de `$carry` na primeira iteração é `null`; no entanto, você pode especificar seu valor inicial passando um segundo argumento a `reduce`:
 
 ```php
 $collection->reduce(function (int $carry, int $item) {
@@ -2501,7 +2501,7 @@ $collection->reduce(function (int $carry, int $item) {
 // 10
 ```
 
-The `reduce` method also passes array keys to the given callback:
+O método `reduce` também passa as chaves do array ao callback fornecido:
 
 ```php
 $collection = collect([
@@ -2526,7 +2526,7 @@ $collection->reduce(function (int $carry, int $value, string $key) use ($ratio) 
 <a name="method-reduce-into"></a>
 #### `reduceInto()` {.collection-method}
 
-The `reduceInto` method reduces the collection to a single value by mutating the given initial value. Unlike the `reduce` method, the given callback does not need to return the accumulated value:
+O método `reduceInto` reduz a coleção a um único valor ao mutar o valor inicial fornecido. Ao contrário do método `reduce`, o callback fornecido não precisa retornar o valor acumulado:
 
 ```php
 class OrderStats
@@ -2552,7 +2552,7 @@ $stats->total;
 // 400
 ```
 
-When reducing into a scalar or array, you should accept it by reference in the callback so that your mutations are applied to the original value:
+Ao reduzir para um escalar ou array, você deve aceitá-lo por referência no callback para que suas mutações sejam aplicadas ao valor original:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2569,7 +2569,7 @@ $even = $collection->reduceInto([], function (array &$result, int $value) {
 <a name="method-reduce-spread"></a>
 #### `reduceSpread()` {.collection-method}
 
-The `reduceSpread` method reduces the collection to an array of values, passing the results of each iteration into the subsequent iteration. This method is similar to the `reduce` method; however, it can accept multiple initial values:
+O método `reduceSpread` reduz a coleção a um array de valores, passando os resultados de cada iteração para a iteração subsequente. Este método é semelhante ao método `reduce`; no entanto, ele pode aceitar vários valores iniciais:
 
 ```php
 [$creditsRemaining, $batch] = Image::where('status', 'unprocessed')
@@ -2588,7 +2588,7 @@ The `reduceSpread` method reduces the collection to an array of values, passing 
 <a name="method-reject"></a>
 #### `reject()` {.collection-method}
 
-The `reject` method filters the collection using the given closure. The closure should return `true` if the item should be removed from the resulting collection:
+O método `reject` filtra a coleção usando o closure fornecido. O closure deve retornar `true` se o item deve ser removido da coleção resultante:
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -2602,12 +2602,12 @@ $filtered->all();
 // [1, 2]
 ```
 
-For the inverse of the `reject` method, see the [filter](#method-filter) method.
+Para o inverso do método `reject`, consulte o método [filter](#method-filter).
 
 <a name="method-replace"></a>
 #### `replace()` {.collection-method}
 
-The `replace` method behaves similarly to `merge`; however, in addition to overwriting matching items that have string keys, the `replace` method will also overwrite items in the collection that have matching numeric keys:
+O método `replace` se comporta de forma semelhante a `merge`; no entanto, além de substituir itens correspondentes que têm chaves string, o método `replace` também substituirá itens na coleção que tenham chaves numéricas correspondentes:
 
 ```php
 $collection = collect(['Taylor', 'Abigail', 'James']);
@@ -2622,7 +2622,7 @@ $replaced->all();
 <a name="method-replacerecursive"></a>
 #### `replaceRecursive()` {.collection-method}
 
-The `replaceRecursive` method behaves similarly to `replace`, but it will recur into arrays and apply the same replacement process to the inner values:
+O método `replaceRecursive` se comporta de forma semelhante a `replace`, mas ele entrará em arrays e aplicará o mesmo processo de substituição aos valores internos:
 
 ```php
 $collection = collect([
@@ -2648,7 +2648,7 @@ $replaced->all();
 <a name="method-reverse"></a>
 #### `reverse()` {.collection-method}
 
-The `reverse` method reverses the order of the collection's items, preserving the original keys:
+O método `reverse` inverte a ordem dos itens da coleção, preservando as chaves originais:
 
 ```php
 $collection = collect(['a', 'b', 'c', 'd', 'e']);
@@ -2671,7 +2671,7 @@ $reversed->all();
 <a name="method-search"></a>
 #### `search()` {.collection-method}
 
-The `search` method searches the collection for the given value and returns its key if found. If the item is not found, `false` is returned:
+O método `search` procura o valor fornecido na coleção e retorna sua chave se encontrado. Se o item não for encontrado, `false` é retornado:
 
 ```php
 $collection = collect([2, 4, 6, 8]);
@@ -2681,7 +2681,7 @@ $collection->search(4);
 // 1
 ```
 
-The search is done using a "loose" comparison, meaning a string with an integer value will be considered equal to an integer of the same value. To use "strict" comparison, pass `true` as the second argument to the method:
+A pesquisa é feita usando uma comparação "frouxa", o que significa que uma string com um valor inteiro será considerada igual a um inteiro de mesmo valor. Para usar comparação "estrita", passe `true` como segundo argumento do método:
 
 ```php
 collect([2, 4, 6, 8])->search('4', strict: true);
@@ -2689,7 +2689,7 @@ collect([2, 4, 6, 8])->search('4', strict: true);
 // false
 ```
 
-Alternatively, you may provide your own closure to search for the first item that passes a given truth test:
+Como alternativa, você pode fornecer seu próprio closure para procurar o primeiro item que passe em um determinado teste de verdade:
 
 ```php
 collect([2, 4, 6, 8])->search(function (int $item, int $key) {
@@ -2702,7 +2702,7 @@ collect([2, 4, 6, 8])->search(function (int $item, int $key) {
 <a name="method-select"></a>
 #### `select()` {.collection-method}
 
-The `select` method selects the given keys from the collection, similar to an SQL `SELECT` statement:
+O método `select` seleciona as chaves fornecidas da coleção, de forma semelhante a uma instrução SQL `SELECT`:
 
 ```php
 $users = collect([
@@ -2723,7 +2723,7 @@ $users->select(['name', 'role']);
 <a name="method-shift"></a>
 #### `shift()` {.collection-method}
 
-The `shift` method removes and returns the first item from the collection:
+O método `shift` remove e retorna o primeiro item da coleção:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2737,7 +2737,7 @@ $collection->all();
 // [2, 3, 4, 5]
 ```
 
-You may pass an integer to the `shift` method to remove and return multiple items from the beginning of a collection:
+Você pode passar um inteiro ao método `shift` para remover e retornar vários itens do início de uma coleção:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2754,7 +2754,7 @@ $collection->all();
 <a name="method-shuffle"></a>
 #### `shuffle()` {.collection-method}
 
-The `shuffle` method randomly shuffles the items in the collection:
+O método `shuffle` embaralha aleatoriamente os itens da coleção:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2769,7 +2769,7 @@ $shuffled->all();
 <a name="method-skip"></a>
 #### `skip()` {.collection-method}
 
-The `skip` method returns a new collection, with the given number of elements removed from the beginning of the collection:
+O método `skip` retorna uma nova coleção, com o número fornecido de elementos removidos do início da coleção:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
@@ -2784,7 +2784,7 @@ $collection->all();
 <a name="method-skipuntil"></a>
 #### `skipUntil()` {.collection-method}
 
-The `skipUntil` method skips over items from the collection while the given callback returns `false`. Once the callback returns `true` all of the remaining items in the collection will be returned as a new collection:
+O método `skipUntil` pula itens da coleção enquanto o callback fornecido retorna `false`. Quando o callback retorna `true`, todos os itens restantes na coleção serão retornados como uma nova coleção:
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -2798,7 +2798,7 @@ $subset->all();
 // [3, 4]
 ```
 
-You may also pass a simple value to the `skipUntil` method to skip all items until the given value is found:
+Você também pode passar um valor simples ao método `skipUntil` para pular todos os itens até que o valor fornecido seja encontrado:
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -2811,12 +2811,12 @@ $subset->all();
 ```
 
 > [!WARNING]
-> If the given value is not found or the callback never returns `true`, the `skipUntil` method will return an empty collection.
+> Se o valor fornecido não for encontrado ou o callback nunca retornar `true`, o método `skipUntil` retornará uma coleção vazia.
 
 <a name="method-skipwhile"></a>
 #### `skipWhile()` {.collection-method}
 
-The `skipWhile` method skips over items from the collection while the given callback returns `true`. Once the callback returns `false` all of the remaining items in the collection will be returned as a new collection:
+O método `skipWhile` pula itens da coleção enquanto o callback fornecido retorna `true`. Quando o callback retorna `false`, todos os itens restantes na coleção serão retornados como uma nova coleção:
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -2831,12 +2831,12 @@ $subset->all();
 ```
 
 > [!WARNING]
-> If the callback never returns `false`, the `skipWhile` method will return an empty collection.
+> Se o callback nunca retornar `false`, o método `skipWhile` retornará uma coleção vazia.
 
 <a name="method-slice"></a>
 #### `slice()` {.collection-method}
 
-The `slice` method returns a slice of the collection starting at the given index:
+O método `slice` retorna uma fatia da coleção a partir do índice fornecido:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
@@ -2848,7 +2848,7 @@ $slice->all();
 // [5, 6, 7, 8, 9, 10]
 ```
 
-If you would like to limit the size of the returned slice, pass the desired size as the second argument to the method:
+Se você quiser limitar o tamanho da fatia retornada, passe o tamanho desejado como segundo argumento do método:
 
 ```php
 $slice = $collection->slice(4, 2);
@@ -2858,12 +2858,12 @@ $slice->all();
 // [5, 6]
 ```
 
-The returned slice will preserve keys by default. If you do not wish to preserve the original keys, you can use the [values](#method-values) method to reindex them.
+A fatia retornada preservará as chaves por padrão. Se você não quiser preservar as chaves originais, pode usar o método [values](#method-values) para reindexá-las.
 
 <a name="method-sliding"></a>
 #### `sliding()` {.collection-method}
 
-The `sliding` method returns a new collection of chunks representing a "sliding window" view of the items in the collection:
+O método `sliding` retorna uma nova coleção de blocos que representam uma visão de "janela deslizante" dos itens na coleção:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2875,7 +2875,7 @@ $chunks->toArray();
 // [[1, 2], [2, 3], [3, 4], [4, 5]]
 ```
 
-This is especially useful in conjunction with the [eachSpread](#method-eachspread) method:
+Isso é especialmente útil em conjunto com o método [eachSpread](#method-eachspread):
 
 ```php
 $transactions->sliding(2)->eachSpread(function ($previous, $current) {
@@ -2883,7 +2883,7 @@ $transactions->sliding(2)->eachSpread(function ($previous, $current) {
 });
 ```
 
-You may optionally pass a second "step" value, which determines the distance between the first item of every chunk:
+Opcionalmente, você pode passar um segundo valor "step", que determina a distância entre o primeiro item de cada bloco:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2898,7 +2898,7 @@ $chunks->toArray();
 <a name="method-sole"></a>
 #### `sole()` {.collection-method}
 
-The `sole` method returns the first element in the collection that passes a given truth test, but only if the truth test matches exactly one element:
+O método `sole` retorna o primeiro elemento da coleção que passa em um determinado teste de verdade, mas apenas se o teste de verdade corresponder exatamente a um elemento:
 
 ```php
 collect([1, 2, 3, 4])->sole(function (int $value, int $key) {
@@ -2908,7 +2908,7 @@ collect([1, 2, 3, 4])->sole(function (int $value, int $key) {
 // 2
 ```
 
-You may also pass a key / value pair to the `sole` method, which will return the first element in the collection that matches the given pair, but only if it exactly one element matches:
+Você também pode passar um par chave / valor ao método `sole`, o que retornará o primeiro elemento da coleção que corresponda ao par fornecido, mas apenas se exatamente um elemento corresponder:
 
 ```php
 $collection = collect([
@@ -2921,7 +2921,7 @@ $collection->sole('product', 'Chair');
 // ['product' => 'Chair', 'price' => 100]
 ```
 
-Alternatively, you may also call the `sole` method with no argument to get the first element in the collection if there is only one element:
+Como alternativa, você também pode chamar o método `sole` sem argumento para obter o primeiro elemento da coleção se houver apenas um elemento:
 
 ```php
 $collection = collect([
@@ -2933,17 +2933,17 @@ $collection->sole();
 // ['product' => 'Desk', 'price' => 200]
 ```
 
-If there are no elements in the collection that should be returned by the `sole` method, an `\Illuminate\Support\ItemNotFoundException` exception will be thrown. If there is more than one element that should be returned, an `\Illuminate\Support\MultipleItemsFoundException` will be thrown.
+Se não houver elementos na coleção que devam ser retornados pelo método `sole`, uma exceção `\Illuminate\Support\ItemNotFoundException` será lançada. Se houver mais de um elemento que deva ser retornado, uma exceção `\Illuminate\Support\MultipleItemsFoundException` será lançada.
 
 <a name="method-some"></a>
 #### `some()` {.collection-method}
 
-Alias for the [contains](#method-contains) method.
+Alias para o método [contains](#method-contains).
 
 <a name="method-sort"></a>
 #### `sort()` {.collection-method}
 
-The `sort` method sorts the collection. The sorted collection keeps the original array keys, so in the following example we will use the [values](#method-values) method to reset the keys to consecutively numbered indexes:
+O método `sort` ordena a coleção. A coleção ordenada mantém as chaves originais do array, então, no exemplo a seguir, usaremos o método [values](#method-values) para redefinir as chaves para índices numerados consecutivamente:
 
 ```php
 $collection = collect([5, 3, 1, 2, 4]);
@@ -2955,15 +2955,15 @@ $sorted->values()->all();
 // [1, 2, 3, 4, 5]
 ```
 
-If your sorting needs are more advanced, you may pass a callback to `sort` with your own algorithm. Refer to the PHP documentation on [uasort](https://secure.php.net/manual/en/function.uasort.php#refsect1-function.uasort-parameters), which is what the collection's `sort` method calls utilizes internally.
+Se suas necessidades de ordenação forem mais avançadas, você pode passar um callback a `sort` com seu próprio algoritmo. Consulte a documentação do PHP sobre [uasort](https://secure.php.net/manual/en/function.uasort.php#refsect1-function.uasort-parameters), que é o que o método `sort` da coleção utiliza internamente.
 
 > [!NOTE]
-> If you need to sort a collection of nested arrays or objects, see the [sortBy](#method-sortby) and [sortByDesc](#method-sortbydesc) methods.
+> Se você precisar ordenar uma coleção de arrays ou objetos aninhados, consulte os métodos [sortBy](#method-sortby) e [sortByDesc](#method-sortbydesc).
 
 <a name="method-sortby"></a>
 #### `sortBy()` {.collection-method}
 
-The `sortBy` method sorts the collection by the given key. The sorted collection keeps the original array keys, so in the following example we will use the [values](#method-values) method to reset the keys to consecutively numbered indexes:
+O método `sortBy` ordena a coleção pela chave fornecida. A coleção ordenada mantém as chaves originais do array, então, no exemplo a seguir, usaremos o método [values](#method-values) para redefinir as chaves para índices numerados consecutivamente:
 
 ```php
 $collection = collect([
@@ -2985,7 +2985,7 @@ $sorted->values()->all();
 */
 ```
 
-The `sortBy` method accepts [sort flags](https://www.php.net/manual/en/function.sort.php) as its second argument:
+O método `sortBy` aceita [flags de ordenação](https://www.php.net/manual/en/function.sort.php) como seu segundo argumento:
 
 ```php
 $collection = collect([
@@ -3007,7 +3007,7 @@ $sorted->values()->all();
 */
 ```
 
-Alternatively, you may pass your own closure to determine how to sort the collection's values:
+Como alternativa, você pode passar seu próprio closure para determinar como ordenar os valores da coleção:
 
 ```php
 $collection = collect([
@@ -3031,7 +3031,7 @@ $sorted->values()->all();
 */
 ```
 
-If you would like to sort your collection by multiple attributes, you may pass an array of sort operations to the `sortBy` method. Each sort operation should be an array consisting of the attribute that you wish to sort by and the direction of the desired sort:
+Se você quiser ordenar sua coleção por vários atributos, pode passar um array de operações de ordenação ao método `sortBy`. Cada operação de ordenação deve ser um array composto pelo atributo pelo qual você deseja ordenar e pela direção da ordenação desejada:
 
 ```php
 $collection = collect([
@@ -3058,7 +3058,7 @@ $sorted->values()->all();
 */
 ```
 
-When sorting a collection by multiple attributes, you may also provide closures that define each sort operation:
+Ao ordenar uma coleção por vários atributos, você também pode fornecer closures que definem cada operação de ordenação:
 
 ```php
 $collection = collect([
@@ -3088,12 +3088,12 @@ $sorted->values()->all();
 <a name="method-sortbydesc"></a>
 #### `sortByDesc()` {.collection-method}
 
-This method has the same signature as the [sortBy](#method-sortby) method, but will sort the collection in the opposite order.
+Este método tem a mesma assinatura do método [sortBy](#method-sortby), mas ordenará a coleção na ordem oposta.
 
 <a name="method-sortdesc"></a>
 #### `sortDesc()` {.collection-method}
 
-This method will sort the collection in the opposite order as the [sort](#method-sort) method:
+Este método ordenará a coleção na ordem oposta à do método [sort](#method-sort):
 
 ```php
 $collection = collect([5, 3, 1, 2, 4]);
@@ -3105,12 +3105,12 @@ $sorted->values()->all();
 // [5, 4, 3, 2, 1]
 ```
 
-Unlike `sort`, you may not pass a closure to `sortDesc`. Instead, you should use the [sort](#method-sort) method and invert your comparison.
+Ao contrário de `sort`, você não pode passar um closure a `sortDesc`. Em vez disso, você deve usar o método [sort](#method-sort) e inverter sua comparação.
 
 <a name="method-sortkeys"></a>
 #### `sortKeys()` {.collection-method}
 
-The `sortKeys` method sorts the collection by the keys of the underlying associative array:
+O método `sortKeys` ordena a coleção pelas chaves do array associativo subjacente:
 
 ```php
 $collection = collect([
@@ -3135,12 +3135,12 @@ $sorted->all();
 <a name="method-sortkeysdesc"></a>
 #### `sortKeysDesc()` {.collection-method}
 
-This method has the same signature as the [sortKeys](#method-sortkeys) method, but will sort the collection in the opposite order.
+Este método tem a mesma assinatura do método [sortKeys](#method-sortkeys), mas ordenará a coleção na ordem oposta.
 
 <a name="method-sortkeysusing"></a>
 #### `sortKeysUsing()` {.collection-method}
 
-The `sortKeysUsing` method sorts the collection by the keys of the underlying associative array using a callback:
+O método `sortKeysUsing` ordena a coleção pelas chaves do array associativo subjacente usando um callback:
 
 ```php
 $collection = collect([
@@ -3162,12 +3162,12 @@ $sorted->all();
 */
 ```
 
-The callback must be a comparison function that returns an integer less than, equal to, or greater than zero. For more information, refer to the PHP documentation on [uksort](https://www.php.net/manual/en/function.uksort.php#refsect1-function.uksort-parameters), which is the PHP function that `sortKeysUsing` method utilizes internally.
+O callback deve ser uma função de comparação que retorne um inteiro menor que, igual a ou maior que zero. Para mais informações, consulte a documentação do PHP sobre [uksort](https://www.php.net/manual/en/function.uksort.php#refsect1-function.uksort-parameters), que é a função PHP que o método `sortKeysUsing` utiliza internamente.
 
 <a name="method-splice"></a>
 #### `splice()` {.collection-method}
 
-The `splice` method removes and returns a slice of items starting at the specified index:
+O método `splice` remove e retorna uma fatia de itens a partir do índice especificado:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -3183,7 +3183,7 @@ $collection->all();
 // [1, 2]
 ```
 
-You may pass a second argument to limit the size of the resulting collection:
+Você pode passar um segundo argumento para limitar o tamanho da coleção resultante:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -3199,7 +3199,7 @@ $collection->all();
 // [1, 2, 4, 5]
 ```
 
-In addition, you may pass a third argument containing the new items to replace the items removed from the collection:
+Além disso, você pode passar um terceiro argumento contendo os novos itens para substituir os itens removidos da coleção:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -3218,7 +3218,7 @@ $collection->all();
 <a name="method-split"></a>
 #### `split()` {.collection-method}
 
-The `split` method breaks a collection into the given number of groups:
+O método `split` divide uma coleção no número fornecido de grupos:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -3233,7 +3233,7 @@ $groups->all();
 <a name="method-splitin"></a>
 #### `splitIn()` {.collection-method}
 
-The `splitIn` method breaks a collection into the given number of groups, filling non-terminal groups completely before allocating the remainder to the final group:
+O método `splitIn` divide uma coleção no número fornecido de grupos, preenchendo grupos não terminais completamente antes de alocar o restante ao grupo final:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
@@ -3248,7 +3248,7 @@ $groups->all();
 <a name="method-sum"></a>
 #### `sum()` {.collection-method}
 
-The `sum` method returns the sum of all items in the collection:
+O método `sum` retorna a soma de todos os itens na coleção:
 
 ```php
 collect([1, 2, 3, 4, 5])->sum();
@@ -3256,7 +3256,7 @@ collect([1, 2, 3, 4, 5])->sum();
 // 15
 ```
 
-If the collection contains nested arrays or objects, you should pass a key that will be used to determine which values to sum:
+Se a coleção contém arrays ou objetos aninhados, você deve passar uma chave que será usada para determinar quais valores somar:
 
 ```php
 $collection = collect([
@@ -3269,7 +3269,7 @@ $collection->sum('pages');
 // 1272
 ```
 
-In addition, you may pass your own closure to determine which values of the collection to sum:
+Além disso, você pode passar seu próprio closure para determinar quais valores da coleção somar:
 
 ```php
 $collection = collect([
@@ -3288,7 +3288,7 @@ $collection->sum(function (array $product) {
 <a name="method-take"></a>
 #### `take()` {.collection-method}
 
-The `take` method returns a new collection with the specified number of items:
+O método `take` retorna uma nova coleção com o número especificado de itens:
 
 ```php
 $collection = collect([0, 1, 2, 3, 4, 5]);
@@ -3300,7 +3300,7 @@ $chunk->all();
 // [0, 1, 2]
 ```
 
-You may also pass a negative integer to take the specified number of items from the end of the collection:
+Você também pode passar um inteiro negativo para pegar o número especificado de itens do final da coleção:
 
 ```php
 $collection = collect([0, 1, 2, 3, 4, 5]);
@@ -3315,7 +3315,7 @@ $chunk->all();
 <a name="method-takeuntil"></a>
 #### `takeUntil()` {.collection-method}
 
-The `takeUntil` method returns items in the collection until the given callback returns `true`:
+O método `takeUntil` retorna itens da coleção até que o callback fornecido retorne `true`:
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -3329,7 +3329,7 @@ $subset->all();
 // [1, 2]
 ```
 
-You may also pass a simple value to the `takeUntil` method to get the items until the given value is found:
+Você também pode passar um valor simples ao método `takeUntil` para obter os itens até que o valor fornecido seja encontrado:
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -3342,12 +3342,12 @@ $subset->all();
 ```
 
 > [!WARNING]
-> If the given value is not found or the callback never returns `true`, the `takeUntil` method will return all items in the collection.
+> Se o valor fornecido não for encontrado ou o callback nunca retornar `true`, o método `takeUntil` retornará todos os itens da coleção.
 
 <a name="method-takewhile"></a>
 #### `takeWhile()` {.collection-method}
 
-The `takeWhile` method returns items in the collection until the given callback returns `false`:
+O método `takeWhile` retorna itens da coleção até que o callback fornecido retorne `false`:
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -3362,12 +3362,12 @@ $subset->all();
 ```
 
 > [!WARNING]
-> If the callback never returns `false`, the `takeWhile` method will return all items in the collection.
+> Se o callback nunca retornar `false`, o método `takeWhile` retornará todos os itens da coleção.
 
 <a name="method-tap"></a>
 #### `tap()` {.collection-method}
 
-The `tap` method passes the collection to the given callback, allowing you to "tap" into the collection at a specific point and do something with the items while not affecting the collection itself. The collection is then returned by the `tap` method:
+O método `tap` passa a coleção ao callback fornecido, permitindo que você "toque" na coleção em um ponto específico e faça algo com os itens sem afetar a própria coleção. A coleção é então retornada pelo método `tap`:
 
 ```php
 collect([2, 4, 3, 1, 5])
@@ -3383,7 +3383,7 @@ collect([2, 4, 3, 1, 5])
 <a name="method-times"></a>
 #### `times()` {.collection-method}
 
-The static `times` method creates a new collection by invoking the given closure a specified number of times:
+O método estático `times` cria uma nova coleção invocando o closure fornecido um número especificado de vezes:
 
 ```php
 $collection = Collection::times(10, function (int $number) {
@@ -3398,7 +3398,7 @@ $collection->all();
 <a name="method-toarray"></a>
 #### `toArray()` {.collection-method}
 
-The `toArray` method converts the collection into a plain PHP `array`. If the collection's values are [Eloquent](/docs/{{version}}/eloquent) models, the models will also be converted to arrays:
+O método `toArray` converte a coleção em um `array` PHP simples. Se os valores da coleção forem modelos [Eloquent](/docs/{{version}}/eloquent), os modelos também serão convertidos em arrays:
 
 ```php
 $collection = collect(['name' => 'Desk', 'price' => 200]);
@@ -3409,12 +3409,12 @@ $collection->toArray();
 ```
 
 > [!WARNING]
-> `toArray` also converts all of the collection's nested objects that are an instance of `Arrayable` to an array. If you want to get the raw array underlying the collection, use the [all](#method-all) method instead.
+> `toArray` também converte todos os objetos aninhados da coleção que sejam uma instância de `Arrayable` em um array. Se você quiser obter o array bruto subjacente à coleção, use o método [all](#method-all) em vez dele.
 
 <a name="method-tojson"></a>
 #### `toJson()` {.collection-method}
 
-The `toJson` method converts the collection into a JSON serialized string:
+O método `toJson` converte a coleção em uma string serializada JSON:
 
 ```php
 $collection = collect(['name' => 'Desk', 'price' => 200]);
@@ -3427,7 +3427,7 @@ $collection->toJson();
 <a name="method-to-pretty-json"></a>
 #### `toPrettyJson()` {.collection-method}
 
-The `toPrettyJson` method converts the collection into a formatted JSON string using the `JSON_PRETTY_PRINT` option:
+O método `toPrettyJson` converte a coleção em uma string JSON formatada usando a opção `JSON_PRETTY_PRINT`:
 
 ```php
 $collection = collect(['name' => 'Desk', 'price' => 200]);
@@ -3438,7 +3438,7 @@ $collection->toPrettyJson();
 <a name="method-transform"></a>
 #### `transform()` {.collection-method}
 
-The `transform` method iterates over the collection and calls the given callback with each item in the collection. The items in the collection will be replaced by the values returned by the callback:
+O método `transform` itera sobre a coleção e chama o callback fornecido com cada item da coleção. Os itens da coleção serão substituídos pelos valores retornados pelo callback:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -3453,12 +3453,12 @@ $collection->all();
 ```
 
 > [!WARNING]
-> Unlike most other collection methods, `transform` modifies the collection itself. If you wish to create a new collection instead, use the [map](#method-map) method.
+> Ao contrário da maioria dos outros métodos de coleção, `transform` modifica a própria coleção. Se você quiser criar uma nova coleção em vez disso, use o método [map](#method-map).
 
 <a name="method-undot"></a>
 #### `undot()` {.collection-method}
 
-The `undot` method expands a single-dimensional collection that uses "dot" notation into a multi-dimensional collection:
+O método `undot` expande uma coleção unidimensional que usa notação "dot" em uma coleção multidimensional:
 
 ```php
 $person = collect([
@@ -3495,7 +3495,7 @@ $person->toArray();
 <a name="method-union"></a>
 #### `union()` {.collection-method}
 
-The `union` method adds the given array to the collection. If the given array contains keys that are already in the original collection, the original collection's values will be preferred:
+O método `union` adiciona o array fornecido à coleção. Se o array fornecido contém chaves que já estão na coleção original, os valores da coleção original serão preferidos:
 
 ```php
 $collection = collect([1 => ['a'], 2 => ['b']]);
@@ -3510,7 +3510,7 @@ $union->all();
 <a name="method-unique"></a>
 #### `unique()` {.collection-method}
 
-The `unique` method returns all of the unique items in the collection. The returned collection keeps the original array keys, so in the following example we will use the [values](#method-values) method to reset the keys to consecutively numbered indexes:
+O método `unique` retorna todos os itens únicos na coleção. A coleção retornada mantém as chaves originais do array, então, no exemplo a seguir, usaremos o método [values](#method-values) para redefinir as chaves para índices numerados consecutivamente:
 
 ```php
 $collection = collect([1, 1, 2, 2, 3, 4, 2]);
@@ -3522,7 +3522,7 @@ $unique->values()->all();
 // [1, 2, 3, 4]
 ```
 
-When dealing with nested arrays or objects, you may specify the key used to determine uniqueness:
+Ao lidar com arrays ou objetos aninhados, você pode especificar a chave usada para determinar a unicidade:
 
 ```php
 $collection = collect([
@@ -3545,7 +3545,7 @@ $unique->values()->all();
 */
 ```
 
-Finally, you may also pass your own closure to the `unique` method to specify which value should determine an item's uniqueness:
+Por fim, você também pode passar seu próprio closure ao método `unique` para especificar qual valor deve determinar a unicidade de um item:
 
 ```php
 $unique = $collection->unique(function (array $item) {
@@ -3564,20 +3564,20 @@ $unique->values()->all();
 */
 ```
 
-The `unique` method uses "loose" comparisons when checking item values, meaning a string with an integer value will be considered equal to an integer of the same value. Use the [uniqueStrict](#method-uniquestrict) method to filter using "strict" comparisons.
+O método `unique` usa comparações "frouxas" ao verificar os valores dos itens, o que significa que uma string com um valor inteiro será considerada igual a um inteiro de mesmo valor. Use o método [uniqueStrict](#method-uniquestrict) para filtrar usando comparações "estritas".
 
 > [!NOTE]
-> This method's behavior is modified when using [Eloquent Collections](/docs/{{version}}/eloquent-collections#method-unique).
+> O comportamento deste método é modificado ao usar [Coleções Eloquent](/docs/{{version}}/eloquent-collections#method-unique).
 
 <a name="method-uniquestrict"></a>
 #### `uniqueStrict()` {.collection-method}
 
-This method has the same signature as the [unique](#method-unique) method; however, all values are compared using "strict" comparisons.
+Este método tem a mesma assinatura do método [unique](#method-unique); no entanto, todos os valores são comparados usando comparações "estritas".
 
 <a name="method-unless"></a>
 #### `unless()` {.collection-method}
 
-The `unless` method will execute the given callback unless the first argument given to the method evaluates to `true`. The collection instance and the first argument given to the `unless` method will be provided to the closure:
+O método `unless` executará o callback fornecido, a menos que o primeiro argumento fornecido ao método seja avaliado como `true`. A instância de coleção e o primeiro argumento fornecido ao método `unless` serão fornecidos ao closure:
 
 ```php
 $collection = collect([1, 2, 3]);
@@ -3595,7 +3595,7 @@ $collection->all();
 // [1, 2, 3, 5]
 ```
 
-A second callback may be passed to the `unless` method. The second callback will be executed when the first argument given to the `unless` method evaluates to `true`:
+Um segundo callback pode ser passado ao método `unless`. O segundo callback será executado quando o primeiro argumento fornecido ao método `unless` for avaliado como `true`:
 
 ```php
 $collection = collect([1, 2, 3]);
@@ -3611,22 +3611,22 @@ $collection->all();
 // [1, 2, 3, 5]
 ```
 
-For the inverse of `unless`, see the [when](#method-when) method.
+Para o inverso de `unless`, consulte o método [when](#method-when).
 
 <a name="method-unlessempty"></a>
 #### `unlessEmpty()` {.collection-method}
 
-Alias for the [whenNotEmpty](#method-whennotempty) method.
+Alias para o método [whenNotEmpty](#method-whennotempty).
 
 <a name="method-unlessnotempty"></a>
 #### `unlessNotEmpty()` {.collection-method}
 
-Alias for the [whenEmpty](#method-whenempty) method.
+Alias para o método [whenEmpty](#method-whenempty).
 
 <a name="method-unwrap"></a>
 #### `unwrap()` {.collection-method}
 
-The static `unwrap` method returns the collection's underlying items from the given value when applicable:
+O método estático `unwrap` retorna os itens subjacentes da coleção a partir do valor fornecido quando aplicável:
 
 ```php
 Collection::unwrap(collect('John Doe'));
@@ -3645,7 +3645,7 @@ Collection::unwrap('John Doe');
 <a name="method-value"></a>
 #### `value()` {.collection-method}
 
-The `value` method retrieves a given value from the first element of the collection:
+O método `value` recupera um determinado valor do primeiro elemento da coleção:
 
 ```php
 $collection = collect([
@@ -3661,7 +3661,7 @@ $value = $collection->value('price');
 <a name="method-values"></a>
 #### `values()` {.collection-method}
 
-The `values` method returns a new collection with the keys reset to consecutive integers:
+O método `values` retorna uma nova coleção com as chaves redefinidas para inteiros consecutivos:
 
 ```php
 $collection = collect([
@@ -3684,7 +3684,7 @@ $values->all();
 <a name="method-when"></a>
 #### `when()` {.collection-method}
 
-The `when` method will execute the given callback when the first argument given to the method evaluates to `true`. The collection instance and the first argument given to the `when` method will be provided to the closure:
+O método `when` executará o callback fornecido quando o primeiro argumento fornecido ao método for avaliado como `true`. A instância de coleção e o primeiro argumento fornecido ao método `when` serão fornecidos ao closure:
 
 ```php
 $collection = collect([1, 2, 3]);
@@ -3702,7 +3702,7 @@ $collection->all();
 // [1, 2, 3, 4]
 ```
 
-A second callback may be passed to the `when` method. The second callback will be executed when the first argument given to the `when` method evaluates to `false`:
+Um segundo callback pode ser passado ao método `when`. O segundo callback será executado quando o primeiro argumento fornecido ao método `when` for avaliado como `false`:
 
 ```php
 $collection = collect([1, 2, 3]);
@@ -3718,12 +3718,12 @@ $collection->all();
 // [1, 2, 3, 5]
 ```
 
-For the inverse of `when`, see the [unless](#method-unless) method.
+Para o inverso de `when`, consulte o método [unless](#method-unless).
 
 <a name="method-whenempty"></a>
 #### `whenEmpty()` {.collection-method}
 
-The `whenEmpty` method will execute the given callback when the collection is empty:
+O método `whenEmpty` executará o callback fornecido quando a coleção estiver vazia:
 
 ```php
 $collection = collect(['Michael', 'Tom']);
@@ -3747,7 +3747,7 @@ $collection->all();
 // ['Adam']
 ```
 
-A second closure may be passed to the `whenEmpty` method that will be executed when the collection is not empty:
+Um segundo closure pode ser passado ao método `whenEmpty`, que será executado quando a coleção não estiver vazia:
 
 ```php
 $collection = collect(['Michael', 'Tom']);
@@ -3763,12 +3763,12 @@ $collection->all();
 // ['Michael', 'Tom', 'Taylor']
 ```
 
-For the inverse of `whenEmpty`, see the [whenNotEmpty](#method-whennotempty) method.
+Para o inverso de `whenEmpty`, consulte o método [whenNotEmpty](#method-whennotempty).
 
 <a name="method-whennotempty"></a>
 #### `whenNotEmpty()` {.collection-method}
 
-The `whenNotEmpty` method will execute the given callback when the collection is not empty:
+O método `whenNotEmpty` executará o callback fornecido quando a coleção não estiver vazia:
 
 ```php
 $collection = collect(['Michael', 'Tom']);
@@ -3792,7 +3792,7 @@ $collection->all();
 // []
 ```
 
-A second closure may be passed to the `whenNotEmpty` method that will be executed when the collection is empty:
+Um segundo closure pode ser passado ao método `whenNotEmpty`, que será executado quando a coleção estiver vazia:
 
 ```php
 $collection = collect();
@@ -3808,12 +3808,12 @@ $collection->all();
 // ['Taylor']
 ```
 
-For the inverse of `whenNotEmpty`, see the [whenEmpty](#method-whenempty) method.
+Para o inverso de `whenNotEmpty`, consulte o método [whenEmpty](#method-whenempty).
 
 <a name="method-where"></a>
 #### `where()` {.collection-method}
 
-The `where` method filters the collection by a given key / value pair:
+O método `where` filtra a coleção por um par chave / valor fornecido:
 
 ```php
 $collection = collect([
@@ -3835,9 +3835,9 @@ $filtered->all();
 */
 ```
 
-The `where` method uses "loose" comparisons when checking item values, meaning a string with an integer value will be considered equal to an integer of the same value. Use the [whereStrict](#method-wherestrict) method to filter using "strict" comparisons, or the [whereNull](#method-wherenull) and [whereNotNull](#method-wherenotnull) methods to filter for `null` values.
+O método `where` usa comparações "frouxas" ao verificar os valores dos itens, o que significa que uma string com um valor inteiro será considerada igual a um inteiro de mesmo valor. Use o método [whereStrict](#method-wherestrict) para filtrar usando comparações "estritas", ou os métodos [whereNull](#method-wherenull) e [whereNotNull](#method-wherenotnull) para filtrar valores `null`.
 
-Optionally, you may pass a comparison operator as the second parameter. Supported operators are: '===', '!==', '!=', '==', '=', '<>', '>', '<', '>=', and '<=':
+Opcionalmente, você pode passar um operador de comparação como segundo parâmetro. Os operadores suportados são: '===', '!==', '!=', '==', '=', '<>', '>', '<', '>=', e '<=':
 
 ```php
 $collection = collect([
@@ -3861,12 +3861,12 @@ $filtered->all();
 <a name="method-wherestrict"></a>
 #### `whereStrict()` {.collection-method}
 
-This method has the same signature as the [where](#method-where) method; however, all values are compared using "strict" comparisons.
+Este método tem a mesma assinatura do método [where](#method-where); no entanto, todos os valores são comparados usando comparações "estritas".
 
 <a name="method-wherebetween"></a>
 #### `whereBetween()` {.collection-method}
 
-The `whereBetween` method filters the collection by determining if a specified item value is within a given range:
+O método `whereBetween` filtra a coleção determinando se um determinado valor de item está dentro de um intervalo fornecido:
 
 ```php
 $collection = collect([
@@ -3893,7 +3893,7 @@ $filtered->all();
 <a name="method-wherein"></a>
 #### `whereIn()` {.collection-method}
 
-The `whereIn` method removes elements from the collection that do not have a specified item value that is contained within the given array:
+O método `whereIn` remove elementos da coleção que não têm um determinado valor de item contido dentro do array fornecido:
 
 ```php
 $collection = collect([
@@ -3915,17 +3915,17 @@ $filtered->all();
 */
 ```
 
-The `whereIn` method uses "loose" comparisons when checking item values, meaning a string with an integer value will be considered equal to an integer of the same value. Use the [whereInStrict](#method-whereinstrict) method to filter using "strict" comparisons.
+O método `whereIn` usa comparações "frouxas" ao verificar os valores dos itens, o que significa que uma string com um valor inteiro será considerada igual a um inteiro de mesmo valor. Use o método [whereInStrict](#method-whereinstrict) para filtrar usando comparações "estritas".
 
 <a name="method-whereinstrict"></a>
 #### `whereInStrict()` {.collection-method}
 
-This method has the same signature as the [whereIn](#method-wherein) method; however, all values are compared using "strict" comparisons.
+Este método tem a mesma assinatura do método [whereIn](#method-wherein); no entanto, todos os valores são comparados usando comparações "estritas".
 
 <a name="method-whereinstanceof"></a>
 #### `whereInstanceOf()` {.collection-method}
 
-The `whereInstanceOf` method filters the collection by a given class type:
+O método `whereInstanceOf` filtra a coleção por um determinado tipo de classe:
 
 ```php
 use App\Models\User;
@@ -3947,7 +3947,7 @@ $filtered->all();
 <a name="method-wherenotbetween"></a>
 #### `whereNotBetween()` {.collection-method}
 
-The `whereNotBetween` method filters the collection by determining if a specified item value is outside of a given range:
+O método `whereNotBetween` filtra a coleção determinando se um determinado valor de item está fora de um intervalo fornecido:
 
 ```php
 $collection = collect([
@@ -3973,7 +3973,7 @@ $filtered->all();
 <a name="method-wherenotin"></a>
 #### `whereNotIn()` {.collection-method}
 
-The `whereNotIn` method removes elements from the collection that have a specified item value that is contained within the given array:
+O método `whereNotIn` remove elementos da coleção que têm um determinado valor de item contido dentro do array fornecido:
 
 ```php
 $collection = collect([
@@ -3995,17 +3995,17 @@ $filtered->all();
 */
 ```
 
-The `whereNotIn` method uses "loose" comparisons when checking item values, meaning a string with an integer value will be considered equal to an integer of the same value. Use the [whereNotInStrict](#method-wherenotinstrict) method to filter using "strict" comparisons.
+O método `whereNotIn` usa comparações "frouxas" ao verificar os valores dos itens, o que significa que uma string com um valor inteiro será considerada igual a um inteiro de mesmo valor. Use o método [whereNotInStrict](#method-wherenotinstrict) para filtrar usando comparações "estritas".
 
 <a name="method-wherenotinstrict"></a>
 #### `whereNotInStrict()` {.collection-method}
 
-This method has the same signature as the [whereNotIn](#method-wherenotin) method; however, all values are compared using "strict" comparisons.
+Este método tem a mesma assinatura do método [whereNotIn](#method-wherenotin); no entanto, todos os valores são comparados usando comparações "estritas".
 
 <a name="method-wherenotnull"></a>
 #### `whereNotNull()` {.collection-method}
 
-The `whereNotNull` method returns items from the collection where the given key is not `null`:
+O método `whereNotNull` retorna itens da coleção em que a chave fornecida não é `null`:
 
 ```php
 $collection = collect([
@@ -4033,7 +4033,7 @@ $filtered->all();
 <a name="method-wherenull"></a>
 #### `whereNull()` {.collection-method}
 
-The `whereNull` method returns items from the collection where the given key is `null`:
+O método `whereNull` retorna itens da coleção em que a chave fornecida é `null`:
 
 ```php
 $collection = collect([
@@ -4058,7 +4058,7 @@ $filtered->all();
 <a name="method-wrap"></a>
 #### `wrap()` {.collection-method}
 
-The static `wrap` method wraps the given value in a collection when applicable:
+O método estático `wrap` envolve o valor fornecido em uma coleção quando aplicável:
 
 ```php
 use Illuminate\Support\Collection;
@@ -4085,7 +4085,7 @@ $collection->all();
 <a name="method-zip"></a>
 #### `zip()` {.collection-method}
 
-The `zip` method merges together the values of the given array with the values of the original collection at their corresponding index:
+O método `zip` mescla os valores do array fornecido com os valores da coleção original em seu índice correspondente:
 
 ```php
 $collection = collect(['Chair', 'Desk']);
@@ -4098,11 +4098,11 @@ $zipped->all();
 ```
 
 <a name="higher-order-messages"></a>
-## Higher Order Messages
+## Mensagens de Ordem Superior
 
-Collections also provide support for "higher order messages", which are short-cuts for performing common actions on collections. The collection methods that provide higher order messages are: [average](#method-average), [avg](#method-avg), [contains](#method-contains), [each](#method-each), [every](#method-every), [filter](#method-filter), [first](#method-first), [flatMap](#method-flatmap), [groupBy](#method-groupby), [keyBy](#method-keyby), [map](#method-map), [max](#method-max), [min](#method-min), [partition](#method-partition), [reject](#method-reject), [skipUntil](#method-skipuntil), [skipWhile](#method-skipwhile), [some](#method-some), [sortBy](#method-sortby), [sortByDesc](#method-sortbydesc), [sum](#method-sum), [takeUntil](#method-takeuntil), [takeWhile](#method-takewhile), and [unique](#method-unique).
+As coleções também fornecem suporte para "mensagens de ordem superior", que são atalhos para realizar ações comuns em coleções. Os métodos de coleção que fornecem mensagens de ordem superior são: [average](#method-average), [avg](#method-avg), [contains](#method-contains), [each](#method-each), [every](#method-every), [filter](#method-filter), [first](#method-first), [flatMap](#method-flatmap), [groupBy](#method-groupby), [keyBy](#method-keyby), [map](#method-map), [max](#method-max), [min](#method-min), [partition](#method-partition), [reject](#method-reject), [skipUntil](#method-skipuntil), [skipWhile](#method-skipwhile), [some](#method-some), [sortBy](#method-sortby), [sortByDesc](#method-sortbydesc), [sum](#method-sum), [takeUntil](#method-takeuntil), [takeWhile](#method-takewhile), e [unique](#method-unique).
 
-Each higher order message can be accessed as a dynamic property on a collection instance. For instance, let's use the `each` higher order message to call a method on each object within a collection:
+Cada mensagem de ordem superior pode ser acessada como uma propriedade dinâmica em uma instância de coleção. Por exemplo, vamos usar a mensagem de ordem superior `each` para chamar um método em cada objeto dentro de uma coleção:
 
 ```php
 use App\Models\User;
@@ -4112,7 +4112,7 @@ $users = User::where('votes', '>', 500)->get();
 $users->each->markAsVip();
 ```
 
-Likewise, we can use the `sum` higher order message to gather the total number of "votes" for a collection of users:
+Da mesma forma, podemos usar a mensagem de ordem superior `sum` para reunir o número total de "votos" de uma coleção de usuários:
 
 ```php
 $users = User::where('group', 'Development')->get();
@@ -4121,17 +4121,17 @@ return $users->sum->votes;
 ```
 
 <a name="lazy-collections"></a>
-## Lazy Collections
+## Coleções Preguiçosas
 
 <a name="lazy-collection-introduction"></a>
-### Introduction
+### Introdução
 
 > [!NOTE]
-> Before learning more about Laravel's lazy collections, take some time to familiarize yourself with [PHP generators](https://www.php.net/manual/en/language.generators.overview.php).
+> Antes de aprender mais sobre coleções preguiçosas do Laravel, reserve um tempo para se familiarizar com [geradores PHP](https://www.php.net/manual/en/language.generators.overview.php).
 
-To supplement the already powerful `Collection` class, the `LazyCollection` class leverages PHP's [generators](https://www.php.net/manual/en/language.generators.overview.php) to allow you to work with very large datasets while keeping memory usage low.
+Para complementar a classe `Collection`, já poderosa, a classe `LazyCollection` aproveita os [geradores](https://www.php.net/manual/en/language.generators.overview.php) do PHP para permitir que você trabalhe com conjuntos de dados muito grandes mantendo o uso de memória baixo.
 
-For example, imagine your application needs to process a multi-gigabyte log file while taking advantage of Laravel's collection methods to parse the logs. Instead of reading the entire file into memory at once, lazy collections may be used to keep only a small part of the file in memory at a given time:
+Por exemplo, imagine que sua aplicação precisa processar um arquivo de log de vários gigabytes aproveitando os métodos de coleção do Laravel para analisar os logs. Em vez de ler o arquivo inteiro para a memória de uma só vez, coleções preguiçosas podem ser usadas para manter apenas uma pequena parte do arquivo em memória por vez:
 
 ```php
 use App\Models\LogEntry;
@@ -4152,7 +4152,7 @@ LazyCollection::make(function () {
 });
 ```
 
-Or, imagine you need to iterate through 10,000 Eloquent models. When using traditional Laravel collections, all 10,000 Eloquent models must be loaded into memory at the same time:
+Ou imagine que você precisa iterar por 10.000 modelos Eloquent. Ao usar coleções tradicionais do Laravel, todos os 10.000 modelos Eloquent devem ser carregados na memória ao mesmo tempo:
 
 ```php
 use App\Models\User;
@@ -4162,7 +4162,7 @@ $users = User::all()->filter(function (User $user) {
 });
 ```
 
-However, the query builder's `cursor` method returns a `LazyCollection` instance. This allows you to still only run a single query against the database but also only keep one Eloquent model loaded in memory at a time. In this example, the `filter` callback is not executed until we actually iterate over each user individually, allowing for a drastic reduction in memory usage:
+No entanto, o método `cursor` do query builder retorna uma instância `LazyCollection`. Isso permite que você ainda execute apenas uma única consulta no banco de dados, mas também mantenha apenas um modelo Eloquent carregado na memória por vez. Neste exemplo, o callback `filter` não é executado até que realmente iteremos por cada usuário individualmente, permitindo uma redução drástica no uso de memória:
 
 ```php
 use App\Models\User;
@@ -4177,9 +4177,9 @@ foreach ($users as $user) {
 ```
 
 <a name="creating-lazy-collections"></a>
-### Creating Lazy Collections
+### Criando Coleções Preguiçosas
 
-To create a lazy collection instance, you should pass a PHP generator function to the collection's `make` method:
+Para criar uma instância de coleção preguiçosa, você deve passar uma função geradora PHP ao método `make` da coleção:
 
 ```php
 use Illuminate\Support\LazyCollection;
@@ -4196,9 +4196,9 @@ LazyCollection::make(function () {
 ```
 
 <a name="the-enumerable-contract"></a>
-### The Enumerable Contract
+### O Contrato Enumerable
 
-Almost all methods available on the `Collection` class are also available on the `LazyCollection` class. Both of these classes implement the `Illuminate\Support\Enumerable` contract, which defines the following methods:
+Quase todos os métodos disponíveis na classe `Collection` também estão disponíveis na classe `LazyCollection`. Ambas as classes implementam o contrato `Illuminate\Support\Enumerable`, que define os seguintes métodos:
 
 <style>
     .collection-method-list > p {
@@ -4357,17 +4357,17 @@ Almost all methods available on the `Collection` class are also available on the
 </div>
 
 > [!WARNING]
-> Methods that mutate the collection (such as `shift`, `pop`, `prepend` etc.) are **not** available on the `LazyCollection` class.
+> Métodos que mutam a coleção (como `shift`, `pop`, `prepend` etc.) **não** estão disponíveis na classe `LazyCollection`.
 
 <a name="lazy-collection-methods"></a>
-### Lazy Collection Methods
+### Métodos de Coleções Preguiçosas
 
-In addition to the methods defined in the `Enumerable` contract, the `LazyCollection` class contains the following methods:
+Além dos métodos definidos no contrato `Enumerable`, a classe `LazyCollection` contém os seguintes métodos:
 
 <a name="method-takeUntilTimeout"></a>
 #### `takeUntilTimeout()` {.collection-method}
 
-The `takeUntilTimeout` method returns a new lazy collection that will enumerate values until the specified time. After that time, the collection will then stop enumerating:
+O método `takeUntilTimeout` retorna uma nova coleção preguiçosa que enumerará valores até o tempo especificado. Depois desse tempo, a coleção deixará de enumerar:
 
 ```php
 $lazyCollection = LazyCollection::times(INF)
@@ -4386,7 +4386,7 @@ $lazyCollection->each(function (int $number) {
 // 59
 ```
 
-To illustrate the usage of this method, imagine an application that submits invoices from the database using a cursor. You could define a [scheduled task](/docs/{{version}}/scheduling) that runs every 15 minutes and only processes invoices for a maximum of 14 minutes:
+Para ilustrar o uso deste método, imagine uma aplicação que envia faturas do banco de dados usando um cursor. Você poderia definir uma [tarefa agendada](/docs/{{version}}/scheduling) que é executada a cada 15 minutos e processa apenas faturas por no máximo 14 minutos:
 
 ```php
 use App\Models\Invoice;
@@ -4402,7 +4402,7 @@ Invoice::pending()->cursor()
 <a name="method-tapEach"></a>
 #### `tapEach()` {.collection-method}
 
-While the `each` method calls the given callback for each item in the collection right away, the `tapEach` method only calls the given callback as the items are being pulled out of the list one by one:
+Enquanto o método `each` chama o callback fornecido para cada item da coleção imediatamente, o método `tapEach` chama o callback fornecido apenas à medida que os itens estão sendo retirados da lista um por um:
 
 ```php
 // Nothing has been dumped so far...
@@ -4421,7 +4421,7 @@ $array = $lazyCollection->take(3)->all();
 <a name="method-throttle"></a>
 #### `throttle()` {.collection-method}
 
-The `throttle` method will throttle the lazy collection such that each value is returned after the specified number of seconds. This method is especially useful for situations where you may be interacting with external APIs that rate limit incoming requests:
+O método `throttle` limitará a taxa da coleção preguiçosa de modo que cada valor seja retornado após o número especificado de segundos. Este método é especialmente útil em situações em que você pode estar interagindo com APIs externas que limitam a taxa de requisições recebidas:
 
 ```php
 use App\Models\User;
@@ -4437,7 +4437,7 @@ User::where('vip', true)
 <a name="method-remember"></a>
 #### `remember()` {.collection-method}
 
-The `remember` method returns a new lazy collection that will remember any values that have already been enumerated and will not retrieve them again on subsequent collection enumerations:
+O método `remember` retorna uma nova coleção preguiçosa que lembrará quaisquer valores que já tenham sido enumerados e não os recuperará novamente em enumerações subsequentes da coleção:
 
 ```php
 // No query has been executed yet...
@@ -4455,7 +4455,7 @@ $users->take(20)->all();
 <a name="method-with-heartbeat"></a>
 #### `withHeartbeat()` {.collection-method}
 
-The `withHeartbeat` method allows you to execute a callback at regular time intervals while a lazy collection is being enumerated. This is particularly useful for long-running operations that require periodic maintenance tasks, such as extending locks or sending progress updates:
+O método `withHeartbeat` permite executar um callback em intervalos de tempo regulares enquanto uma coleção preguiçosa está sendo enumerada. Isso é particularmente útil para operações de longa duração que exigem tarefas periódicas de manutenção, como estender locks ou enviar atualizações de progresso:
 
 ```php
 use Carbon\CarbonInterval;

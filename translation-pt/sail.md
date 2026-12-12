@@ -1,91 +1,91 @@
 # Laravel Sail
 
-- [Introduction](#introduction)
-- [Installation and Setup](#installation)
-    - [Rebuilding Sail Images](#rebuilding-sail-images)
-    - [Configuring A Shell Alias](#configuring-a-shell-alias)
-- [Starting and Stopping Sail](#starting-and-stopping-sail)
-- [Executing Commands](#executing-sail-commands)
-    - [Executing PHP Commands](#executing-php-commands)
-    - [Executing Composer Commands](#executing-composer-commands)
-    - [Executing Artisan Commands](#executing-artisan-commands)
-    - [Executing Node / NPM Commands](#executing-node-npm-commands)
-- [Interacting With Databases](#interacting-with-sail-databases)
+- [Introdução](#introduction)
+- [Instalação e Configuração](#installation)
+    - [Reconstruindo as Imagens do Sail](#rebuilding-sail-images)
+    - [Configurando um Alias de Shell](#configuring-a-shell-alias)
+- [Iniciando e Parando o Sail](#starting-and-stopping-sail)
+- [Executando Comandos](#executing-sail-commands)
+    - [Executando Comandos PHP](#executing-php-commands)
+    - [Executando Comandos do Composer](#executing-composer-commands)
+    - [Executando Comandos do Artisan](#executing-artisan-commands)
+    - [Executando Comandos do Node / NPM](#executing-node-npm-commands)
+- [Interagindo com Bancos de Dados](#interacting-with-sail-databases)
     - [MySQL](#mysql)
     - [MongoDB](#mongodb)
     - [Redis](#redis)
     - [Valkey](#valkey)
     - [Meilisearch](#meilisearch)
     - [Typesense](#typesense)
-- [File Storage](#file-storage)
-- [Running Tests](#running-tests)
+- [Armazenamento de Arquivos](#file-storage)
+- [Executando Testes](#running-tests)
     - [Laravel Dusk](#laravel-dusk)
-- [Previewing Emails](#previewing-emails)
-- [Container CLI](#sail-container-cli)
-- [PHP Versions](#sail-php-versions)
-    - [Additional PHP Extensions](#sail-php-extensions)
-- [Node Versions](#sail-node-versions)
-- [Sharing Your Site](#sharing-your-site)
-- [Debugging With Xdebug](#debugging-with-xdebug)
-    - [Xdebug CLI Usage](#xdebug-cli-usage)
-    - [Xdebug Browser Usage](#xdebug-browser-usage)
-- [Customization](#sail-customization)
+- [Visualizando E-mails](#previewing-emails)
+- [CLI de Contêiner](#sail-container-cli)
+- [Versões do PHP](#sail-php-versions)
+    - [Extensões PHP Adicionais](#sail-php-extensions)
+- [Versões do Node](#sail-node-versions)
+- [Compartilhando Seu Site](#sharing-your-site)
+- [Depurando com o Xdebug](#debugging-with-xdebug)
+    - [Uso do Xdebug via CLI](#xdebug-cli-usage)
+    - [Uso do Xdebug no Navegador](#xdebug-browser-usage)
+- [Personalização](#sail-customization)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-[Laravel Sail](https://github.com/laravel/sail) is a light-weight command-line interface for interacting with Laravel's default Docker development environment. Sail provides a great starting point for building a Laravel application using PHP, MySQL, and Redis without requiring prior Docker experience.
+[Laravel Sail](https://github.com/laravel/sail) é uma interface de linha de comando leve para interagir com o ambiente de desenvolvimento padrão do Laravel baseado em Docker. O Sail oferece um excelente ponto de partida para construir uma aplicação Laravel usando PHP, MySQL e Redis sem exigir experiência prévia com Docker.
 
-At its heart, Sail is the `compose.yaml` file and the `sail` script that is stored at the root of your project. The `sail` script provides a CLI with convenient methods for interacting with the Docker containers defined by the `compose.yaml` file.
+No centro do Sail estão o arquivo `compose.yaml` e o script `sail` armazenados na raiz do seu projeto. O script `sail` fornece uma CLI com métodos convenientes para interagir com os contêineres Docker definidos pelo arquivo `compose.yaml`.
 
-Laravel Sail is supported on macOS, Linux, and Windows (via [WSL2](https://docs.microsoft.com/en-us/windows/wsl/about)).
+O Laravel Sail é compatível com macOS, Linux e Windows (via [WSL2](https://docs.microsoft.com/en-us/windows/wsl/about)).
 
 <a name="installation"></a>
-## Installation and Setup
+## Instalação e Configuração
 
-You may install Sail using the Composer package manager:
+Você pode instalar o Sail usando o gerenciador de pacotes Composer:
 
 ```shell
 composer require laravel/sail --dev
 ```
 
-After Sail has been installed, you may run the `sail:install` Artisan command. This command will publish Sail's `compose.yaml` file to the root of your application and modify your `.env` file with the required environment variables in order to connect to the Docker services:
+Depois que o Sail for instalado, você pode executar o comando do Artisan `sail:install`. Esse comando publicará o arquivo `compose.yaml` do Sail na raiz da sua aplicação e modificará seu arquivo `.env` com as variáveis de ambiente necessárias para se conectar aos serviços do Docker:
 
 ```shell
 php artisan sail:install
 ```
 
-Finally, you may start Sail. To continue learning how to use Sail, please continue reading the remainder of this documentation:
+Por fim, você pode iniciar o Sail. Para continuar aprendendo como usar o Sail, continue lendo o restante desta documentação:
 
 ```shell
 ./vendor/bin/sail up
 ```
 
 > [!WARNING]
-> If you are using Docker Desktop for Linux, you should use the `default` Docker context by executing the following command: `docker context use default`. In addition, if you encounter file permission errors within containers, you may need to set the `SUPERVISOR_PHP_USER` environment variable to `root`.
+> Se você estiver usando o Docker Desktop for Linux, deverá usar o contexto do Docker `default` executando o seguinte comando: `docker context use default`. Além disso, se você encontrar erros de permissão de arquivo dentro dos contêineres, talvez seja necessário definir a variável de ambiente `SUPERVISOR_PHP_USER` como `root`.
 
 <a name="adding-additional-services"></a>
-#### Adding Additional Services
+#### Adicionando Serviços Adicionais
 
-If you would like to add an additional service to your existing Sail installation, you may run the `sail:add` Artisan command:
+Se você quiser adicionar um serviço adicional à sua instalação existente do Sail, pode executar o comando do Artisan `sail:add`:
 
 ```shell
 php artisan sail:add
 ```
 
 <a name="using-devcontainers"></a>
-#### Using Devcontainers
+#### Usando Devcontainers
 
-If you would like to develop within a [Devcontainer](https://code.visualstudio.com/docs/remote/containers), you may provide the `--devcontainer` option to the `sail:install` command. The `--devcontainer` option will instruct the `sail:install` command to publish a default `.devcontainer/devcontainer.json ` file to the root of your application:
+Se você quiser desenvolver dentro de um [Devcontainer](https://code.visualstudio.com/docs/remote/containers), pode fornecer a opção `--devcontainer` ao comando `sail:install`. A opção `--devcontainer` instruirá o comando `sail:install` a publicar um arquivo padrão `.devcontainer/devcontainer.json ` na raiz da sua aplicação:
 
 ```shell
 php artisan sail:install --devcontainer
 ```
 
 <a name="rebuilding-sail-images"></a>
-### Rebuilding Sail Images
+### Reconstruindo as Imagens do Sail
 
-Sometimes you may want to completely rebuild your Sail images to ensure all of the image's packages and software are up to date. You may accomplish this using the `build` command:
+Às vezes, você pode querer reconstruir completamente suas imagens do Sail para garantir que todos os pacotes e softwares da imagem estejam atualizados. Você pode fazer isso usando o comando `build`:
 
 ```shell
 docker compose down -v
@@ -96,59 +96,59 @@ sail up
 ```
 
 <a name="configuring-a-shell-alias"></a>
-### Configuring A Shell Alias
+### Configurando um Alias de Shell
 
-By default, Sail commands are invoked using the `vendor/bin/sail` script that is included with all new Laravel applications:
+Por padrão, os comandos do Sail são invocados usando o script `vendor/bin/sail` incluído em todas as novas aplicações Laravel:
 
 ```shell
 ./vendor/bin/sail up
 ```
 
-However, instead of repeatedly typing `vendor/bin/sail` to execute Sail commands, you may wish to configure a shell alias that allows you to execute Sail's commands more easily:
+No entanto, em vez de digitar repetidamente `vendor/bin/sail` para executar os comandos do Sail, você pode querer configurar um alias de shell que permita executar os comandos do Sail com mais facilidade:
 
 ```shell
 alias sail='sh $([ -f sail ] && echo sail || echo vendor/bin/sail)'
 ```
 
-To make sure this is always available, you may add this to your shell configuration file in your home directory, such as `~/.zshrc` or `~/.bashrc`, and then restart your shell.
+Para garantir que ele esteja sempre disponível, você pode adicionar isso ao seu arquivo de configuração do shell no seu diretório inicial, como `~/.zshrc` ou `~/.bashrc`, e depois reiniciar seu shell.
 
-Once the shell alias has been configured, you may execute Sail commands by simply typing `sail`. The remainder of this documentation's examples will assume that you have configured this alias:
+Depois que o alias de shell estiver configurado, você pode executar os comandos do Sail simplesmente digitando `sail`. Os exemplos no restante desta documentação presumirão que você configurou esse alias:
 
 ```shell
 sail up
 ```
 
 <a name="starting-and-stopping-sail"></a>
-## Starting and Stopping Sail
+## Iniciando e Parando o Sail
 
-Laravel Sail's `compose.yaml` file defines a variety of Docker containers that work together to help you build Laravel applications. Each of these containers is an entry within the `services` configuration of your `compose.yaml` file. The `laravel.test` container is the primary application container that will be serving your application.
+O arquivo `compose.yaml` do Laravel Sail define uma variedade de contêineres Docker que trabalham juntos para ajudar você a construir aplicações Laravel. Cada um desses contêineres é uma entrada dentro da configuração `services` do seu arquivo `compose.yaml`. O contêiner `laravel.test` é o contêiner principal da aplicação que servirá sua aplicação.
 
-Before starting Sail, you should ensure that no other web servers or databases are running on your local computer. To start all of the Docker containers defined in your application's `compose.yaml` file, you should execute the `up` command:
+Antes de iniciar o Sail, você deve garantir que nenhum outro servidor web ou banco de dados esteja em execução no seu computador local. Para iniciar todos os contêineres Docker definidos no arquivo `compose.yaml` da sua aplicação, você deve executar o comando `up`:
 
 ```shell
 sail up
 ```
 
-To start all of the Docker containers in the background, you may start Sail in "detached" mode:
+Para iniciar todos os contêineres Docker em segundo plano, você pode iniciar o Sail no modo "detached":
 
 ```shell
 sail up -d
 ```
 
-Once the application's containers have been started, you may access the project in your web browser at: http://localhost.
+Depois que os contêineres da aplicação forem iniciados, você pode acessar o projeto no seu navegador web em: http://localhost.
 
-To stop all of the containers, you may simply press Control + C to stop the container's execution. Or, if the containers are running in the background, you may use the `stop` command:
+Para parar todos os contêineres, você pode simplesmente pressionar Control + C para parar a execução do contêiner. Ou, se os contêineres estiverem em execução em segundo plano, você pode usar o comando `stop`:
 
 ```shell
 sail stop
 ```
 
 <a name="executing-sail-commands"></a>
-## Executing Commands
+## Executando Comandos
 
-When using Laravel Sail, your application is executing within a Docker container and is isolated from your local computer. However, Sail provides a convenient way to run various commands against your application such as arbitrary PHP commands, Artisan commands, Composer commands, and Node / NPM commands.
+Ao usar o Laravel Sail, sua aplicação é executada dentro de um contêiner Docker e fica isolada do seu computador local. No entanto, o Sail oferece uma maneira conveniente de executar vários comandos na sua aplicação, como comandos PHP arbitrários, comandos do Artisan, comandos do Composer e comandos do Node / NPM.
 
-**When reading the Laravel documentation, you will often see references to Composer, Artisan, and Node / NPM commands that do not reference Sail.** Those examples assume that these tools are installed on your local computer. If you are using Sail for your local Laravel development environment, you should execute those commands using Sail:
+**Ao ler a documentação do Laravel, você frequentemente verá referências a comandos do Composer, do Artisan e do Node / NPM que não fazem referência ao Sail.** Esses exemplos presumem que essas ferramentas estão instaladas no seu computador local. Se você estiver usando o Sail para o seu ambiente de desenvolvimento local do Laravel, você deve executar esses comandos usando o Sail:
 
 ```shell
 # Running Artisan commands locally...
@@ -159,9 +159,9 @@ sail artisan queue:work
 ```
 
 <a name="executing-php-commands"></a>
-### Executing PHP Commands
+### Executando Comandos PHP
 
-PHP commands may be executed using the `php` command. Of course, these commands will execute using the PHP version that is configured for your application. To learn more about the PHP versions available to Laravel Sail, consult the [PHP version documentation](#sail-php-versions):
+Os comandos PHP podem ser executados usando o comando `php`. Naturalmente, esses comandos serão executados usando a versão do PHP configurada para sua aplicação. Para saber mais sobre as versões do PHP disponíveis para o Laravel Sail, consulte a [documentação de versões do PHP](#sail-php-versions):
 
 ```shell
 sail php --version
@@ -170,27 +170,27 @@ sail php script.php
 ```
 
 <a name="executing-composer-commands"></a>
-### Executing Composer Commands
+### Executando Comandos do Composer
 
-Composer commands may be executed using the `composer` command. Laravel Sail's application container includes a Composer installation:
+Os comandos do Composer podem ser executados usando o comando `composer`. O contêiner da aplicação do Laravel Sail inclui uma instalação do Composer:
 
 ```shell
 sail composer require laravel/sanctum
 ```
 
 <a name="executing-artisan-commands"></a>
-### Executing Artisan Commands
+### Executando Comandos do Artisan
 
-Laravel Artisan commands may be executed using the `artisan` command:
+Os comandos do Artisan do Laravel podem ser executados usando o comando `artisan`:
 
 ```shell
 sail artisan queue:work
 ```
 
 <a name="executing-node-npm-commands"></a>
-### Executing Node / NPM Commands
+### Executando Comandos do Node / NPM
 
-Node commands may be executed using the `node` command while NPM commands may be executed using the `npm` command:
+Os comandos do Node podem ser executados usando o comando `node`, enquanto os comandos do NPM podem ser executados usando o comando `npm`:
 
 ```shell
 sail node --version
@@ -198,32 +198,32 @@ sail node --version
 sail npm run dev
 ```
 
-If you wish, you may use Yarn instead of NPM:
+Se desejar, você pode usar o Yarn em vez do NPM:
 
 ```shell
 sail yarn
 ```
 
 <a name="interacting-with-sail-databases"></a>
-## Interacting With Databases
+## Interagindo com Bancos de Dados
 
 <a name="mysql"></a>
 ### MySQL
 
-As you may have noticed, your application's `compose.yaml` file contains an entry for a MySQL container. This container uses a [Docker volume](https://docs.docker.com/storage/volumes/) so that the data stored in your database is persisted even when stopping and restarting your containers.
+Como você pode ter notado, o arquivo `compose.yaml` da sua aplicação contém uma entrada para um contêiner MySQL. Esse contêiner usa um [volume do Docker](https://docs.docker.com/storage/volumes/) para que os dados armazenados no seu banco de dados persistam mesmo ao parar e reiniciar seus contêineres.
 
-In addition, the first time the MySQL container starts, it will create two databases for you. The first database is named using the value of your `DB_DATABASE` environment variable and is for your local development. The second is a dedicated testing database named `testing` and will ensure that your tests do not interfere with your development data.
+Além disso, na primeira vez que o contêiner MySQL for iniciado, ele criará dois bancos de dados para você. O primeiro banco de dados recebe o nome do valor da sua variável de ambiente `DB_DATABASE` e é destinado ao seu desenvolvimento local. O segundo é um banco de dados de testes dedicado chamado `testing` e garantirá que seus testes não interfiram nos seus dados de desenvolvimento.
 
-Once you have started your containers, you may connect to the MySQL instance within your application by setting your `DB_HOST` environment variable within your application's `.env` file to `mysql`.
+Depois de iniciar seus contêineres, você pode se conectar à instância MySQL dentro da sua aplicação definindo sua variável de ambiente `DB_HOST` no arquivo `.env` da sua aplicação como `mysql`.
 
-To connect to your application's MySQL database from your local machine, you may use a graphical database management application such as [TablePlus](https://tableplus.com). By default, the MySQL database is accessible at `localhost` port 3306 and the access credentials correspond to the values of your `DB_USERNAME` and `DB_PASSWORD` environment variables. Or, you may connect as the `root` user, which also utilizes the value of your `DB_PASSWORD` environment variable as its password.
+Para se conectar ao banco de dados MySQL da sua aplicação a partir da sua máquina local, você pode usar um aplicativo gráfico de gerenciamento de banco de dados, como o [TablePlus](https://tableplus.com). Por padrão, o banco de dados MySQL é acessível em `localhost` na porta 3306 e as credenciais de acesso correspondem aos valores das suas variáveis de ambiente `DB_USERNAME` e `DB_PASSWORD`. Ou você pode se conectar como usuário `root`, que também usa o valor da sua variável de ambiente `DB_PASSWORD` como sua senha.
 
 <a name="mongodb"></a>
 ### MongoDB
 
-If you chose to install the [MongoDB](https://www.mongodb.com/) service when installing Sail, your application's `compose.yaml` file contains an entry for a [MongoDB Atlas Local](https://www.mongodb.com/docs/atlas/cli/current/atlas-cli-local-cloud/) container which provides the MongoDB document database with Atlas features like [Search Indexes](https://www.mongodb.com/docs/atlas/atlas-search/). This container uses a [Docker volume](https://docs.docker.com/storage/volumes/) so that the data stored in your database is persisted even when stopping and restarting your containers.
+Se você escolheu instalar o serviço [MongoDB](https://www.mongodb.com/) ao instalar o Sail, o arquivo `compose.yaml` da sua aplicação contém uma entrada para um contêiner [MongoDB Atlas Local](https://www.mongodb.com/docs/atlas/cli/current/atlas-cli-local-cloud/) que fornece o banco de dados de documentos MongoDB com recursos do Atlas, como [Índices de Pesquisa](https://www.mongodb.com/docs/atlas/atlas-search/). Esse contêiner usa um [volume do Docker](https://docs.docker.com/storage/volumes/) para que os dados armazenados no seu banco de dados persistam mesmo ao parar e reiniciar seus contêineres.
 
-Once you have started your containers, you may connect to the MongoDB instance within your application by setting your `MONGODB_URI` environment variable within your application's `.env` file to `mongodb://mongodb:27017`. Authentication is disabled by default, but you can set the `MONGODB_USERNAME` and `MONGODB_PASSWORD` environment variables to enable authentication before starting the `mongodb` container. Then, add the credentials to the connection string:
+Depois de iniciar seus contêineres, você pode se conectar à instância MongoDB dentro da sua aplicação definindo sua variável de ambiente `MONGODB_URI` no arquivo `.env` da sua aplicação como `mongodb://mongodb:27017`. A autenticação está desabilitada por padrão, mas você pode definir as variáveis de ambiente `MONGODB_USERNAME` e `MONGODB_PASSWORD` para habilitar a autenticação antes de iniciar o contêiner `mongodb`. Em seguida, adicione as credenciais à string de conexão:
 
 ```ini
 MONGODB_USERNAME=user
@@ -231,35 +231,35 @@ MONGODB_PASSWORD=laravel
 MONGODB_URI=mongodb://${MONGODB_USERNAME}:${MONGODB_PASSWORD}@mongodb:27017
 ```
 
-For seamless integration of MongoDB with your application, you can install the [official package maintained by MongoDB](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/).
+Para uma integração perfeita do MongoDB com sua aplicação, você pode instalar o [pacote oficial mantido pelo MongoDB](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/).
 
-To connect to your application's MongoDB database from your local machine, you may use a graphical interface such as [Compass](https://www.mongodb.com/products/tools/compass). By default, the MongoDB database is accessible at `localhost` port `27017`.
+Para se conectar ao banco de dados MongoDB da sua aplicação a partir da sua máquina local, você pode usar uma interface gráfica, como o [Compass](https://www.mongodb.com/products/tools/compass). Por padrão, o banco de dados MongoDB é acessível em `localhost` na porta `27017`.
 
 <a name="redis"></a>
 ### Redis
 
-Your application's `compose.yaml` file also contains an entry for a [Redis](https://redis.io) container. This container uses a [Docker volume](https://docs.docker.com/storage/volumes/) so that the data stored in your Redis instance is persisted even when stopping and restarting your containers. Once you have started your containers, you may connect to the Redis instance within your application by setting your `REDIS_HOST` environment variable within your application's `.env` file to `redis`.
+O arquivo `compose.yaml` da sua aplicação também contém uma entrada para um contêiner [Redis](https://redis.io). Esse contêiner usa um [volume do Docker](https://docs.docker.com/storage/volumes/) para que os dados armazenados na sua instância Redis persistam mesmo ao parar e reiniciar seus contêineres. Depois de iniciar seus contêineres, você pode se conectar à instância Redis dentro da sua aplicação definindo sua variável de ambiente `REDIS_HOST` no arquivo `.env` da sua aplicação como `redis`.
 
-To connect to your application's Redis database from your local machine, you may use a graphical database management application such as [TablePlus](https://tableplus.com). By default, the Redis database is accessible at `localhost` port 6379.
+Para se conectar ao banco de dados Redis da sua aplicação a partir da sua máquina local, você pode usar um aplicativo gráfico de gerenciamento de banco de dados, como o [TablePlus](https://tableplus.com). Por padrão, o banco de dados Redis é acessível em `localhost` na porta 6379.
 
 <a name="valkey"></a>
 ### Valkey
 
-If you choose to install Valkey service when installing Sail, your application's `compose.yaml` file will contain an entry for [Valkey](https://valkey.io/). This container uses a [Docker volume](https://docs.docker.com/storage/volumes/) so that the data stored in your Valkey instance is persisted even when stopping and restarting your containers. You can connect to this container in your application by setting your `REDIS_HOST` environment variable within your application's `.env` file to `valkey`.
+Se você escolher instalar o serviço Valkey ao instalar o Sail, o arquivo `compose.yaml` da sua aplicação conterá uma entrada para [Valkey](https://valkey.io/). Esse contêiner usa um [volume do Docker](https://docs.docker.com/storage/volumes/) para que os dados armazenados na sua instância Valkey persistam mesmo ao parar e reiniciar seus contêineres. Você pode se conectar a esse contêiner na sua aplicação definindo sua variável de ambiente `REDIS_HOST` no arquivo `.env` da sua aplicação como `valkey`.
 
-To connect to your application's Valkey database from your local machine, you may use a graphical database management application such as [TablePlus](https://tableplus.com). By default, the Valkey database is accessible at `localhost` port 6379.
+Para se conectar ao banco de dados Valkey da sua aplicação a partir da sua máquina local, você pode usar um aplicativo gráfico de gerenciamento de banco de dados, como o [TablePlus](https://tableplus.com). Por padrão, o banco de dados Valkey é acessível em `localhost` na porta 6379.
 
 <a name="meilisearch"></a>
 ### Meilisearch
 
-If you chose to install the [Meilisearch](https://www.meilisearch.com) service when installing Sail, your application's `compose.yaml` file will contain an entry for this powerful search engine that is integrated with [Laravel Scout](/docs/{{version}}/scout). Once you have started your containers, you may connect to the Meilisearch instance within your application by setting your `MEILISEARCH_HOST` environment variable to `http://meilisearch:7700`.
+Se você escolheu instalar o serviço [Meilisearch](https://www.meilisearch.com) ao instalar o Sail, o arquivo `compose.yaml` da sua aplicação conterá uma entrada para esse poderoso mecanismo de busca integrado ao [Laravel Scout](/docs/{{version}}/scout). Depois de iniciar seus contêineres, você pode se conectar à instância Meilisearch dentro da sua aplicação definindo sua variável de ambiente `MEILISEARCH_HOST` como `http://meilisearch:7700`.
 
-From your local machine, you may access Meilisearch's web based administration panel by navigating to `http://localhost:7700` in your web browser.
+A partir da sua máquina local, você pode acessar o painel de administração baseado na web do Meilisearch navegando até `http://localhost:7700` no seu navegador web.
 
 <a name="typesense"></a>
 ### Typesense
 
-If you chose to install the [Typesense](https://typesense.org) service when installing Sail, your application's `compose.yaml` file will contain an entry for this lightning fast, open-source search engine that is natively integrated with [Laravel Scout](/docs/{{version}}/scout#typesense). Once you have started your containers, you may connect to the Typesense instance within your application by setting the following environment variables:
+Se você escolheu instalar o serviço [Typesense](https://typesense.org) ao instalar o Sail, o arquivo `compose.yaml` da sua aplicação conterá uma entrada para esse mecanismo de busca de código aberto extremamente rápido, integrado nativamente ao [Laravel Scout](/docs/{{version}}/scout#typesense). Depois de iniciar seus contêineres, você pode se conectar à instância Typesense dentro da sua aplicação definindo as seguintes variáveis de ambiente:
 
 ```ini
 TYPESENSE_HOST=typesense
@@ -268,14 +268,14 @@ TYPESENSE_PROTOCOL=http
 TYPESENSE_API_KEY=xyz
 ```
 
-From your local machine, you may access Typesense's API via `http://localhost:8108`.
+A partir da sua máquina local, você pode acessar a API do Typesense via `http://localhost:8108`.
 
 <a name="file-storage"></a>
-## File Storage
+## Armazenamento de Arquivos
 
-If you plan to use Amazon S3 to store files while running your application in its production environment, you may wish to install the [RustFS](https://rustfs.com) service when installing Sail. RustFS provides an S3 compatible API that you may use to develop locally using Laravel's `s3` file storage driver without creating "test" storage buckets in your production S3 environment. If you choose to install RustFS while installing Sail, a RustFS configuration section will be added to your application's `compose.yaml` file.
+Se você planeja usar o Amazon S3 para armazenar arquivos ao executar sua aplicação no ambiente de produção, talvez queira instalar o serviço [RustFS](https://rustfs.com) ao instalar o Sail. O RustFS fornece uma API compatível com S3 que você pode usar para desenvolver localmente usando o driver de armazenamento de arquivos `s3` do Laravel sem criar buckets de armazenamento "test" no seu ambiente S3 de produção. Se você escolher instalar o RustFS ao instalar o Sail, uma seção de configuração do RustFS será adicionada ao arquivo `compose.yaml` da sua aplicação.
 
-By default, your application's `filesystems` configuration file already contains a disk configuration for the `s3` disk. In addition to using this disk to interact with Amazon S3, you may use it to interact with any S3 compatible file storage service such as RustFS by simply modifying the associated environment variables that control its configuration. For example, when using RustFS, your filesystem environment variable configuration should be defined as follows:
+Por padrão, o arquivo de configuração `filesystems` da sua aplicação já contém uma configuração de disco para o disco `s3`. Além de usar esse disco para interagir com o Amazon S3, você pode usá-lo para interagir com qualquer serviço de armazenamento de arquivos compatível com S3, como o RustFS, simplesmente modificando as variáveis de ambiente associadas que controlam sua configuração. Por exemplo, ao usar o RustFS, a configuração das suas variáveis de ambiente do sistema de arquivos deve ser definida da seguinte maneira:
 
 ```ini
 FILESYSTEM_DISK=s3
@@ -288,9 +288,9 @@ AWS_USE_PATH_STYLE_ENDPOINT=true
 ```
 
 <a name="running-tests"></a>
-## Running Tests
+## Executando Testes
 
-Laravel provides amazing testing support out of the box, and you may use Sail's `test` command to run your applications [feature and unit tests](/docs/{{version}}/testing). Any CLI options that are accepted by Pest / PHPUnit may also be passed to the `test` command:
+O Laravel oferece um suporte incrível a testes pronto para uso, e você pode usar o comando `test` do Sail para executar os [testes de recurso e unitários](/docs/{{version}}/testing) da sua aplicação. Quaisquer opções de CLI aceitas pelo Pest / PHPUnit também podem ser passadas ao comando `test`:
 
 ```shell
 sail test
@@ -298,13 +298,13 @@ sail test
 sail test --group orders
 ```
 
-The Sail `test` command is equivalent to running the `test` Artisan command:
+O comando `test` do Sail é equivalente a executar o comando do Artisan `test`:
 
 ```shell
 sail artisan test
 ```
 
-By default, Sail will create a dedicated `testing` database so that your tests do not interfere with the current state of your database. In a default Laravel installation, Sail will also configure your `phpunit.xml` file to use this database when executing your tests:
+Por padrão, o Sail criará um banco de dados dedicado chamado `testing` para que seus testes não interfiram no estado atual do seu banco de dados. Em uma instalação padrão do Laravel, o Sail também configurará seu arquivo `phpunit.xml` para usar esse banco de dados ao executar seus testes:
 
 ```xml
 <env name="DB_DATABASE" value="testing"/>
@@ -313,7 +313,7 @@ By default, Sail will create a dedicated `testing` database so that your tests d
 <a name="laravel-dusk"></a>
 ### Laravel Dusk
 
-[Laravel Dusk](/docs/{{version}}/dusk) provides an expressive, easy-to-use browser automation and testing API. Thanks to Sail, you may run these tests without ever installing Selenium or other tools on your local computer. To get started, uncomment the Selenium service in your application's `compose.yaml` file:
+O [Laravel Dusk](/docs/{{version}}/dusk) fornece uma API expressiva e fácil de usar para automação e testes em navegador. Graças ao Sail, você pode executar esses testes sem nunca instalar o Selenium ou outras ferramentas no seu computador local. Para começar, remova o comentário do serviço do Selenium no arquivo `compose.yaml` da sua aplicação:
 
 ```yaml
 selenium:
@@ -326,7 +326,7 @@ selenium:
         - sail
 ```
 
-Next, ensure that the `laravel.test` service in your application's `compose.yaml` file has a `depends_on` entry for `selenium`:
+Em seguida, certifique-se de que o serviço `laravel.test` no arquivo `compose.yaml` da sua aplicação tenha uma entrada `depends_on` para `selenium`:
 
 ```yaml
 depends_on:
@@ -335,16 +335,16 @@ depends_on:
     - selenium
 ```
 
-Finally, you may run your Dusk test suite by starting Sail and running the `dusk` command:
+Por fim, você pode executar sua suíte de testes do Dusk iniciando o Sail e executando o comando `dusk`:
 
 ```shell
 sail dusk
 ```
 
 <a name="selenium-on-apple-silicon"></a>
-#### Selenium on Apple Silicon
+#### Selenium no Apple Silicon
 
-If your local machine contains an Apple Silicon chip, your `selenium` service must use the `selenium/standalone-chromium` image:
+Se sua máquina local tiver um chip Apple Silicon, seu serviço `selenium` deve usar a imagem `selenium/standalone-chromium`:
 
 ```yaml
 selenium:
@@ -358,9 +358,9 @@ selenium:
 ```
 
 <a name="previewing-emails"></a>
-## Previewing Emails
+## Visualizando E-mails
 
-Laravel Sail's default `compose.yaml` file contains a service entry for [Mailpit](https://github.com/axllent/mailpit). Mailpit intercepts emails sent by your application during local development and provides a convenient web interface so that you can preview your email messages in your browser. When using Sail, Mailpit's default host is `mailpit` and is available via port 1025:
+O arquivo `compose.yaml` padrão do Laravel Sail contém uma entrada de serviço para [Mailpit](https://github.com/axllent/mailpit). O Mailpit intercepta os e-mails enviados pela sua aplicação durante o desenvolvimento local e fornece uma interface web conveniente para que você possa visualizar suas mensagens de e-mail no navegador. Ao usar o Sail, o host padrão do Mailpit é `mailpit` e está disponível pela porta 1025:
 
 ```ini
 MAIL_HOST=mailpit
@@ -368,21 +368,21 @@ MAIL_PORT=1025
 MAIL_ENCRYPTION=null
 ```
 
-When Sail is running, you may access the Mailpit web interface at: http://localhost:8025
+Quando o Sail estiver em execução, você pode acessar a interface web do Mailpit em: http://localhost:8025
 
-If you chose to install the [Mailtrap Local](https://github.com/mailtrap/mailtrap-local) service when installing Sail, or added it later using the `sail:add` Artisan command, your application's `compose.yaml` file will contain an entry for this email catcher instead. Mailtrap Local's default host is `mailtrap-local` and is available via port 3535:
+Se você escolheu instalar o serviço [Mailtrap Local](https://github.com/mailtrap/mailtrap-local) ao instalar o Sail, ou o adicionou depois usando o comando do Artisan `sail:add`, o arquivo `compose.yaml` da sua aplicação conterá uma entrada para esse coletor de e-mails. O host padrão do Mailtrap Local é `mailtrap-local` e está disponível pela porta 3535:
 
 ```ini
 MAIL_HOST=mailtrap-local
 MAIL_PORT=3535
 ```
 
-When Sail is running, you may access the Mailtrap Local web interface at: http://localhost:3550
+Quando o Sail estiver em execução, você pode acessar a interface web do Mailtrap Local em: http://localhost:3550
 
 <a name="sail-container-cli"></a>
-## Container CLI
+## CLI de Contêiner
 
-Sometimes you may wish to start a Bash session within your application's container. You may use the `shell` command to connect to your application's container, allowing you to inspect its files and installed services as well as execute arbitrary shell commands within the container:
+Às vezes, você pode querer iniciar uma sessão Bash dentro do contêiner da sua aplicação. Você pode usar o comando `shell` para se conectar ao contêiner da sua aplicação, permitindo inspecionar seus arquivos e serviços instalados, bem como executar comandos de shell arbitrários dentro do contêiner:
 
 ```shell
 sail shell
@@ -390,16 +390,16 @@ sail shell
 sail root-shell
 ```
 
-To start a new [Laravel Tinker](https://github.com/laravel/tinker) session, you may execute the `tinker` command:
+Para iniciar uma nova sessão do [Laravel Tinker](https://github.com/laravel/tinker), você pode executar o comando `tinker`:
 
 ```shell
 sail tinker
 ```
 
 <a name="sail-php-versions"></a>
-## PHP Versions
+## Versões do PHP
 
-Sail currently supports serving your application via PHP 8.5, 8.4, 8.3, 8.2, 8.1, or PHP 8.0. The default PHP version used by Sail is currently PHP 8.5. To change the PHP version that is used to serve your application, you should update the `build` definition of the `laravel.test` container in your application's `compose.yaml` file:
+O Sail atualmente suporta servir sua aplicação via PHP 8.5, 8.4, 8.3, 8.2, 8.1 ou PHP 8.0. A versão padrão do PHP usada pelo Sail é atualmente o PHP 8.5. Para alterar a versão do PHP usada para servir sua aplicação, você deve atualizar a definição `build` do contêiner `laravel.test` no arquivo `compose.yaml` da sua aplicação:
 
 ```yaml
 # PHP 8.5
@@ -421,13 +421,13 @@ context: ./vendor/laravel/sail/runtimes/8.1
 context: ./vendor/laravel/sail/runtimes/8.0
 ```
 
-In addition, you may wish to update your `image` name to reflect the version of PHP being used by your application. This option is also defined in your application's `compose.yaml` file:
+Além disso, talvez você queira atualizar o nome da sua `image` para refletir a versão do PHP usada pela sua aplicação. Essa opção também é definida no arquivo `compose.yaml` da sua aplicação:
 
 ```yaml
 image: sail-8.2/app
 ```
 
-After updating your application's `compose.yaml` file, you should rebuild your container images:
+Depois de atualizar o arquivo `compose.yaml` da sua aplicação, você deve reconstruir as imagens dos seus contêineres:
 
 ```shell
 sail build --no-cache
@@ -436,9 +436,9 @@ sail up
 ```
 
 <a name="sail-php-extensions"></a>
-### Additional PHP Extensions
+### Extensões PHP Adicionais
 
-Sail's runtime images include a common set of PHP extensions. If your application requires additional extensions, you may install them when building the image by adding a space-separated `PHP_EXTENSIONS` build argument to the `laravel.test` service in your application's `compose.yaml` file:
+As imagens de runtime do Sail incluem um conjunto comum de extensões PHP. Se sua aplicação exigir extensões adicionais, você pode instalá-las ao construir a imagem adicionando um argumento de build `PHP_EXTENSIONS` separado por espaços ao serviço `laravel.test` no arquivo `compose.yaml` da sua aplicação:
 
 ```yaml
 build:
@@ -447,12 +447,12 @@ build:
         PHP_EXTENSIONS: 'gmp imagick'
 ```
 
-After updating your application's `compose.yaml` file, you should rebuild your container images.
+Depois de atualizar o arquivo `compose.yaml` da sua aplicação, você deve reconstruir as imagens dos seus contêineres.
 
 <a name="sail-node-versions"></a>
-## Node Versions
+## Versões do Node
 
-Sail installs Node 24 by default. To change the Node version that is installed when building your images, you may update the `build.args` definition of the `laravel.test` service in your application's `compose.yaml` file:
+O Sail instala o Node 24 por padrão. Para alterar a versão do Node instalada ao construir suas imagens, você pode atualizar a definição `build.args` do serviço `laravel.test` no arquivo `compose.yaml` da sua aplicação:
 
 ```yaml
 build:
@@ -461,7 +461,7 @@ build:
         NODE_VERSION: '18'
 ```
 
-After updating your application's `compose.yaml` file, you should rebuild your container images:
+Depois de atualizar o arquivo `compose.yaml` da sua aplicação, você deve reconstruir as imagens dos seus contêineres:
 
 ```shell
 sail build --no-cache
@@ -470,15 +470,15 @@ sail up
 ```
 
 <a name="sharing-your-site"></a>
-## Sharing Your Site
+## Compartilhando Seu Site
 
-Sometimes you may need to share your site publicly in order to preview your site for a colleague or to test webhook integrations with your application. To share your site, you may use the `share` command. After executing this command, you will be issued a random `laravel-sail.site` URL that you may use to access your application:
+Às vezes, você pode precisar compartilhar seu site publicamente para visualizar seu site para um colega ou testar integrações de webhook com sua aplicação. Para compartilhar seu site, você pode usar o comando `share`. Depois de executar esse comando, você receberá uma URL aleatória `laravel-sail.site` que poderá usar para acessar sua aplicação:
 
 ```shell
 sail share
 ```
 
-When sharing your site via the `share` command, you should configure your application's trusted proxies using the `trustProxies` middleware method in your application's `bootstrap/app.php` file. Otherwise, URL generation helpers such as `url` and `route` will be unable to determine the correct HTTP host that should be used during URL generation:
+Ao compartilhar seu site via o comando `share`, você deve configurar os proxies confiáveis da sua aplicação usando o método de middleware `trustProxies` no arquivo `bootstrap/app.php` da sua aplicação. Caso contrário, os helpers de geração de URL, como `url` e `route`, não conseguirão determinar o host HTTP correto que deve ser usado durante a geração de URL:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -486,42 +486,42 @@ When sharing your site via the `share` command, you should configure your applic
 })
 ```
 
-If you would like to choose the subdomain for your shared site, you may provide the `subdomain` option when executing the `share` command:
+Se você quiser escolher o subdomínio do seu site compartilhado, pode fornecer a opção `subdomain` ao executar o comando `share`:
 
 ```shell
 sail share --subdomain=my-sail-site
 ```
 
 > [!NOTE]
-> The `share` command is powered by [Expose](https://github.com/beyondcode/expose), an open source tunneling service by [BeyondCode](https://beyondco.de).
+> O comando `share` é fornecido pelo [Expose](https://github.com/beyondcode/expose), um serviço de tunelamento de código aberto da [BeyondCode](https://beyondco.de).
 
 <a name="debugging-with-xdebug"></a>
-## Debugging With Xdebug
+## Depurando com o Xdebug
 
-Laravel Sail's Docker configuration includes support for [Xdebug](https://xdebug.org/), a popular and powerful debugger for PHP. To enable Xdebug, ensure you have [published your Sail configuration](#sail-customization). Then, add the following variables to your application's `.env` file to configure Xdebug:
+A configuração Docker do Laravel Sail inclui suporte ao [Xdebug](https://xdebug.org/), um depurador popular e poderoso para PHP. Para habilitar o Xdebug, certifique-se de ter [publicado sua configuração do Sail](#sail-customization). Em seguida, adicione as seguintes variáveis ao arquivo `.env` da sua aplicação para configurar o Xdebug:
 
 ```ini
 SAIL_XDEBUG_MODE=develop,debug,coverage
 ```
 
-Next, ensure that your published `php.ini` file includes the following configuration so that Xdebug is activated in the specified modes:
+Em seguida, certifique-se de que seu arquivo `php.ini` publicado inclua a seguinte configuração para que o Xdebug seja ativado nos modos especificados:
 
 ```ini
 [xdebug]
 xdebug.mode=${XDEBUG_MODE}
 ```
 
-After modifying the `php.ini` file, remember to rebuild your Docker images so that your changes to the `php.ini` file take effect:
+Depois de modificar o arquivo `php.ini`, lembre-se de reconstruir suas imagens Docker para que suas alterações no arquivo `php.ini` tenham efeito:
 
 ```shell
 sail build --no-cache
 ```
 
-#### Linux Host IP Configuration
+#### Configuração do IP do Host no Linux
 
-Internally, the `XDEBUG_CONFIG` environment variable is defined as `client_host=host.docker.internal` so that Xdebug will be properly configured for Mac and Windows (WSL2). If your local machine is running Linux and you're using Docker 20.10+, `host.docker.internal` is available, and no manual configuration is required.
+Internamente, a variável de ambiente `XDEBUG_CONFIG` é definida como `client_host=host.docker.internal` para que o Xdebug seja configurado corretamente para Mac e Windows (WSL2). Se sua máquina local estiver executando Linux e você estiver usando o Docker 20.10+, o `host.docker.internal` estará disponível e nenhuma configuração manual será necessária.
 
-For Docker versions older than 20.10, `host.docker.internal` is not supported on Linux, and you will need to manually define the host IP. To do this, configure a static IP for your container by defining a custom network in your `compose.yaml` file:
+Para versões do Docker anteriores à 20.10, o `host.docker.internal` não é compatível com Linux, e você precisará definir manualmente o IP do host. Para fazer isso, configure um IP estático para seu contêiner definindo uma rede personalizada no seu arquivo `compose.yaml`:
 
 ```yaml
 networks:
@@ -537,16 +537,16 @@ services:
         ipv4_address: 172.20.0.2
 ```
 
-Once you have set the static IP, define the SAIL_XDEBUG_CONFIG variable within your application's .env file:
+Depois de definir o IP estático, defina a variável SAIL_XDEBUG_CONFIG no arquivo .env da sua aplicação:
 
 ```ini
 SAIL_XDEBUG_CONFIG="client_host=172.20.0.2"
 ```
 
 <a name="xdebug-cli-usage"></a>
-### Xdebug CLI Usage
+### Uso do Xdebug via CLI
 
-A `sail debug` command may be used to start a debugging session when running an Artisan command:
+O comando `sail debug` pode ser usado para iniciar uma sessão de depuração ao executar um comando do Artisan:
 
 ```shell
 # Run an Artisan command without Xdebug...
@@ -557,25 +557,25 @@ sail debug migrate
 ```
 
 <a name="xdebug-browser-usage"></a>
-### Xdebug Browser Usage
+### Uso do Xdebug no Navegador
 
-To debug your application while interacting with the application via a web browser, follow the [instructions provided by Xdebug](https://xdebug.org/docs/step_debug#web-application) for initiating an Xdebug session from the web browser.
+Para depurar sua aplicação enquanto interage com ela via um navegador web, siga as [instruções fornecidas pelo Xdebug](https://xdebug.org/docs/step_debug#web-application) para iniciar uma sessão do Xdebug a partir do navegador web.
 
-If you're using PhpStorm, please review JetBrains' documentation regarding [zero-configuration debugging](https://www.jetbrains.com/help/phpstorm/zero-configuration-debugging.html).
+Se você estiver usando o PhpStorm, consulte a documentação da JetBrains sobre [depuração sem configuração](https://www.jetbrains.com/help/phpstorm/zero-configuration-debugging.html).
 
 > [!WARNING]
-> Laravel Sail relies on `artisan serve` to serve your application. The `artisan serve` command only accepts the `XDEBUG_CONFIG` and `XDEBUG_MODE` variables as of Laravel version 8.53.0. Older versions of Laravel (8.52.0 and below) do not support these variables and will not accept debug connections.
+> O Laravel Sail depende do `artisan serve` para servir sua aplicação. O comando `artisan serve` só aceita as variáveis `XDEBUG_CONFIG` e `XDEBUG_MODE` a partir da versão 8.53.0 do Laravel. Versões mais antigas do Laravel (8.52.0 e anteriores) não suportam essas variáveis e não aceitarão conexões de depuração.
 
 <a name="sail-customization"></a>
-## Customization
+## Personalização
 
-Since Sail is just Docker, you are free to customize nearly everything about it. To publish Sail's own Dockerfiles, you may execute the `sail:publish` command:
+Como o Sail é basicamente Docker, você tem liberdade para personalizar quase tudo nele. Para publicar os Dockerfiles próprios do Sail, você pode executar o comando `sail:publish`:
 
 ```shell
 sail artisan sail:publish
 ```
 
-After running this command, the Dockerfiles and other configuration files used by Laravel Sail will be placed within a `docker` directory in your application's root directory. After customizing your Sail installation, you may wish to change the image name for the application container in your application's `compose.yaml` file. After doing so, rebuild your application's containers using the `build` command. Assigning a unique name to the application image is particularly important if you are using Sail to develop multiple Laravel applications on a single machine:
+Depois de executar esse comando, os Dockerfiles e outros arquivos de configuração usados pelo Laravel Sail serão colocados dentro de um diretório `docker` no diretório raiz da sua aplicação. Depois de personalizar sua instalação do Sail, talvez você queira alterar o nome da imagem do contêiner da aplicação no arquivo `compose.yaml` da sua aplicação. Depois disso, reconstrua os contêineres da sua aplicação usando o comando `build`. Atribuir um nome único à imagem da aplicação é particularmente importante se você estiver usando o Sail para desenvolver várias aplicações Laravel em uma única máquina:
 
 ```shell
 sail build --no-cache

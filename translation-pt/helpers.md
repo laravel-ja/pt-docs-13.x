@@ -1,11 +1,11 @@
-# Helpers
+# Funções Auxiliares
 
-- [Introduction](#introduction)
-- [Available Methods](#available-methods)
-- [Other Utilities](#other-utilities)
+- [Introdução](#introduction)
+- [Métodos Disponíveis](#available-methods)
+- [Outros Utilitários](#other-utilities)
     - [Benchmarking](#benchmarking)
-    - [Dates and Time](#dates)
-    - [Deferred Functions](#deferred-functions)
+    - [Datas e Hora](#dates)
+    - [Funções Diferidas](#deferred-functions)
     - [Lottery](#lottery)
     - [Pipeline](#pipeline)
     - [Sleep](#sleep)
@@ -13,12 +13,12 @@
     - [URI](#uri)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-Laravel includes a variety of global "helper" PHP functions. Many of these functions are used by the framework itself; however, you are free to use them in your own applications if you find them convenient.
+O Laravel inclui uma variedade de funções PHP globais "auxiliares". Muitas dessas funções são utilizadas pelo próprio framework; no entanto, você pode utilizá-las livremente em suas próprias aplicações, se considerá-las convenientes.
 
 <a name="available-methods"></a>
-## Available Methods
+## Métodos Disponíveis
 
 <style>
     .collection-method-list > p {
@@ -34,7 +34,7 @@ Laravel includes a variety of global "helper" PHP functions. Many of these funct
 </style>
 
 <a name="arrays-and-objects-method-list"></a>
-### Arrays & Objects
+### Arrays e Objetos
 
 <div class="collection-method-list" markdown="1">
 
@@ -104,7 +104,7 @@ Laravel includes a variety of global "helper" PHP functions. Many of these funct
 </div>
 
 <a name="numbers-method-list"></a>
-### Numbers
+### Números
 
 <div class="collection-method-list" markdown="1">
 
@@ -133,7 +133,7 @@ Laravel includes a variety of global "helper" PHP functions. Many of these funct
 </div>
 
 <a name="paths-method-list"></a>
-### Paths
+### Caminhos
 
 <div class="collection-method-list" markdown="1">
 
@@ -166,7 +166,7 @@ Laravel includes a variety of global "helper" PHP functions. Many of these funct
 </div>
 
 <a name="miscellaneous-method-list"></a>
-### Miscellaneous
+### Diversos
 
 <div class="collection-method-list" markdown="1">
 
@@ -233,12 +233,12 @@ Laravel includes a variety of global "helper" PHP functions. Many of these funct
 </div>
 
 <a name="arrays"></a>
-## Arrays & Objects
+## Arrays e Objetos
 
 <a name="method-array-accessible"></a>
 #### `Arr::accessible()` {.collection-method .first-collection-method}
 
-The `Arr::accessible` method determines if the given value is array accessible:
+O método `Arr::accessible` determina se o valor fornecido pode ser acessado como array:
 
 ```php
 use Illuminate\Support\Arr;
@@ -264,7 +264,7 @@ $isAccessible = Arr::accessible(new stdClass);
 <a name="method-array-add"></a>
 #### `Arr::add()` {.collection-method}
 
-The `Arr::add` method adds a given key / value pair to an array if the given key doesn't already exist in the array or is set to `null`:
+O método `Arr::add` adiciona um par chave / valor a um array se a chave fornecida ainda não existir no array ou estiver definida como `null`:
 
 ```php
 use Illuminate\Support\Arr;
@@ -281,7 +281,7 @@ $array = Arr::add(['name' => 'Desk', 'price' => null], 'price', 100);
 <a name="method-array-array"></a>
 #### `Arr::array()` {.collection-method}
 
-The `Arr::array` method retrieves a value from a deeply nested array using "dot" notation (just as [Arr::get()](#method-array-get) does), but throws an `InvalidArgumentException` if the requested value is not an `array`:
+O método `Arr::array` recupera um valor de um array profundamente aninhado usando a notação "dot" (assim como [Arr::get()](#method-array-get)), mas lança uma `InvalidArgumentException` se o valor solicitado não for um `array`:
 
 ```php
 use Illuminate\Support\Arr;
@@ -300,7 +300,7 @@ $value = Arr::array($array, 'name');
 <a name="method-array-boolean"></a>
 #### `Arr::boolean()` {.collection-method}
 
-The `Arr::boolean` method retrieves a value from a deeply nested array using "dot" notation (just as [Arr::get()](#method-array-get) does), but throws an `InvalidArgumentException` if the requested value is not a `boolean`:
+O método `Arr::boolean` recupera um valor de um array profundamente aninhado usando a notação "dot" (assim como [Arr::get()](#method-array-get)), mas lança uma `InvalidArgumentException` se o valor solicitado não for um `boolean`:
 
 ```php
 use Illuminate\Support\Arr;
@@ -320,7 +320,7 @@ $value = Arr::boolean($array, 'name');
 <a name="method-array-collapse"></a>
 #### `Arr::collapse()` {.collection-method}
 
-The `Arr::collapse` method collapses an array of arrays or collections into a single array:
+O método `Arr::collapse` achata um array de arrays ou coleções em um único array:
 
 ```php
 use Illuminate\Support\Arr;
@@ -333,7 +333,7 @@ $array = Arr::collapse([[1, 2, 3], [4, 5, 6], [7, 8, 9]]);
 <a name="method-array-crossjoin"></a>
 #### `Arr::crossJoin()` {.collection-method}
 
-The `Arr::crossJoin` method cross joins the given arrays, returning a Cartesian product with all possible permutations:
+O método `Arr::crossJoin` realiza a junção cruzada dos arrays fornecidos, retornando um produto cartesiano com todas as permutações possíveis:
 
 ```php
 use Illuminate\Support\Arr;
@@ -368,7 +368,7 @@ $matrix = Arr::crossJoin([1, 2], ['a', 'b'], ['I', 'II']);
 <a name="method-array-divide"></a>
 #### `Arr::divide()` {.collection-method}
 
-The `Arr::divide` method returns two arrays: one containing the keys and the other containing the values of the given array:
+O método `Arr::divide` retorna dois arrays: um contendo as chaves e o outro contendo os valores do array fornecido:
 
 ```php
 use Illuminate\Support\Arr;
@@ -383,7 +383,7 @@ use Illuminate\Support\Arr;
 <a name="method-array-dot"></a>
 #### `Arr::dot()` {.collection-method}
 
-The `Arr::dot` method flattens a multi-dimensional array into a single level array that uses "dot" notation to indicate depth:
+O método `Arr::dot` achata um array multidimensional em um array de um único nível que usa a notação "dot" para indicar a profundidade:
 
 ```php
 use Illuminate\Support\Arr;
@@ -398,7 +398,7 @@ $flattened = Arr::dot($array);
 <a name="method-array-every"></a>
 #### `Arr::every()` {.collection-method}
 
-The `Arr::every` method ensures that all values in the array pass a given truth test:
+O método `Arr::every` garante que todos os valores do array passem em um determinado teste de veracidade:
 
 ```php
 use Illuminate\Support\Arr;
@@ -417,7 +417,7 @@ Arr::every($array, fn ($i) => $i > 2);
 <a name="method-array-except"></a>
 #### `Arr::except()` {.collection-method}
 
-The `Arr::except` method removes the given key / value pairs from an array:
+O método `Arr::except` remove os pares chave / valor fornecidos de um array:
 
 ```php
 use Illuminate\Support\Arr;
@@ -432,7 +432,7 @@ $filtered = Arr::except($array, ['price']);
 <a name="method-array-except-values"></a>
 #### `Arr::exceptValues()` {.collection-method}
 
-The `Arr::exceptValues` method removes the specified values from an array:
+O método `Arr::exceptValues` remove os valores especificados de um array:
 
 ```php
 use Illuminate\Support\Arr;
@@ -444,7 +444,7 @@ $filtered = Arr::exceptValues($array, ['foo', 'baz']);
 // ['bar', 'qux']
 ```
 
-You may also pass `true` to the `strict` argument to use strict type comparisons when filtering:
+Você também pode passar `true` para o argumento `strict` para usar comparações estritas de tipo ao filtrar:
 
 ```php
 use Illuminate\Support\Arr;
@@ -459,7 +459,7 @@ $filtered = Arr::exceptValues($array, [1, 2], strict: true);
 <a name="method-array-exists"></a>
 #### `Arr::exists()` {.collection-method}
 
-The `Arr::exists` method checks that the given key exists in the provided array:
+O método `Arr::exists` verifica se a chave fornecida existe no array fornecido:
 
 ```php
 use Illuminate\Support\Arr;
@@ -478,7 +478,7 @@ $exists = Arr::exists($array, 'salary');
 <a name="method-array-first"></a>
 #### `Arr::first()` {.collection-method}
 
-The `Arr::first` method returns the first element of an array passing a given truth test:
+O método `Arr::first` retorna o primeiro elemento de um array que passa em um determinado teste de veracidade:
 
 ```php
 use Illuminate\Support\Arr;
@@ -492,7 +492,7 @@ $first = Arr::first($array, function (int $value, int $key) {
 // 200
 ```
 
-A default value may also be passed as the third parameter to the method. This value will be returned if no value passes the truth test:
+Um valor padrão também pode ser passado como terceiro parâmetro para o método. Esse valor será retornado se nenhum valor passar no teste de veracidade:
 
 ```php
 use Illuminate\Support\Arr;
@@ -503,7 +503,7 @@ $first = Arr::first($array, $callback, $default);
 <a name="method-array-flatten"></a>
 #### `Arr::flatten()` {.collection-method}
 
-The `Arr::flatten` method flattens a multi-dimensional array into a single level array:
+O método `Arr::flatten` achata um array multidimensional em um array de um único nível:
 
 ```php
 use Illuminate\Support\Arr;
@@ -518,7 +518,7 @@ $flattened = Arr::flatten($array);
 <a name="method-array-float"></a>
 #### `Arr::float()` {.collection-method}
 
-The `Arr::float` method retrieves a value from a deeply nested array using "dot" notation (just as [Arr::get()](#method-array-get) does), but throws an `InvalidArgumentException` if the requested value is not a `float`:
+O método `Arr::float` recupera um valor de um array profundamente aninhado usando a notação "dot" (assim como [Arr::get()](#method-array-get)), mas lança uma `InvalidArgumentException` se o valor solicitado não for um `float`:
 
 ```php
 use Illuminate\Support\Arr;
@@ -537,7 +537,7 @@ $value = Arr::float($array, 'name');
 <a name="method-array-forget"></a>
 #### `Arr::forget()` {.collection-method}
 
-The `Arr::forget` method removes a given key / value pairs from a deeply nested array using "dot" notation:
+O método `Arr::forget` remove pares chave / valor fornecidos de um array profundamente aninhado usando a notação "dot":
 
 ```php
 use Illuminate\Support\Arr;
@@ -552,7 +552,7 @@ Arr::forget($array, 'products.desk');
 <a name="method-array-from"></a>
 #### `Arr::from()` {.collection-method}
 
-The `Arr::from` method converts various input types into a plain PHP array. It supports a range of input types, including arrays, objects, and several common Laravel interfaces, such as `Arrayable`, `Enumerable`, `Jsonable`, and `JsonSerializable`. Additionally, it handles `Traversable` and `WeakMap` instances:
+O método `Arr::from` converte vários tipos de entrada em um array PHP simples. Ele suporta uma variedade de tipos de entrada, incluindo arrays, objetos e várias interfaces comuns do Laravel, como `Arrayable`, `Enumerable`, `Jsonable` e `JsonSerializable`. Além disso, ele trata instâncias de `Traversable` e `WeakMap`:
 
 ```php
 use Illuminate\Support\Arr;
@@ -573,7 +573,7 @@ Arr::from(new TestJsonableObject); // ['foo' => 'bar']
 <a name="method-array-get"></a>
 #### `Arr::get()` {.collection-method}
 
-The `Arr::get` method retrieves a value from a deeply nested array using "dot" notation:
+O método `Arr::get` recupera um valor de um array profundamente aninhado usando a notação "dot":
 
 ```php
 use Illuminate\Support\Arr;
@@ -585,7 +585,7 @@ $price = Arr::get($array, 'products.desk.price');
 // 100
 ```
 
-The `Arr::get` method also accepts a default value, which will be returned if the specified key is not present in the array:
+O método `Arr::get` também aceita um valor padrão, que será retornado se a chave especificada não estiver presente no array:
 
 ```php
 use Illuminate\Support\Arr;
@@ -598,7 +598,7 @@ $discount = Arr::get($array, 'products.desk.discount', 0);
 <a name="method-array-has"></a>
 #### `Arr::has()` {.collection-method}
 
-The `Arr::has` method checks whether a given item or items exists in an array using "dot" notation:
+O método `Arr::has` verifica se um item ou itens fornecidos existem em um array usando a notação "dot":
 
 ```php
 use Illuminate\Support\Arr;
@@ -617,7 +617,7 @@ $contains = Arr::has($array, ['product.price', 'product.discount']);
 <a name="method-array-hasall"></a>
 #### `Arr::hasAll()` {.collection-method}
 
-The `Arr::hasAll` method determines if all of the specified keys exist in the given array using "dot" notation:
+O método `Arr::hasAll` determina se todas as chaves especificadas existem no array fornecido usando a notação "dot":
 
 ```php
 use Illuminate\Support\Arr;
@@ -632,7 +632,7 @@ Arr::hasAll($array, ['name', 'IDE']); // false
 <a name="method-array-hasany"></a>
 #### `Arr::hasAny()` {.collection-method}
 
-The `Arr::hasAny` method checks whether any item in a given set exists in an array using "dot" notation:
+O método `Arr::hasAny` verifica se qualquer item de um conjunto fornecido existe em um array usando a notação "dot":
 
 ```php
 use Illuminate\Support\Arr;
@@ -655,7 +655,7 @@ $contains = Arr::hasAny($array, ['category', 'product.discount']);
 <a name="method-array-integer"></a>
 #### `Arr::integer()` {.collection-method}
 
-The `Arr::integer` method retrieves a value from a deeply nested array using "dot" notation (just as [Arr::get()](#method-array-get) does), but throws an `InvalidArgumentException` if the requested value is not an `int`:
+O método `Arr::integer` recupera um valor de um array profundamente aninhado usando a notação "dot" (assim como [Arr::get()](#method-array-get)), mas lança uma `InvalidArgumentException` se o valor solicitado não for um `int`:
 
 ```php
 use Illuminate\Support\Arr;
@@ -674,7 +674,7 @@ $value = Arr::integer($array, 'name');
 <a name="method-array-isassoc"></a>
 #### `Arr::isAssoc()` {.collection-method}
 
-The `Arr::isAssoc` method returns `true` if the given array is an associative array. An array is considered "associative" if it doesn't have sequential numerical keys beginning with zero:
+O método `Arr::isAssoc` retorna `true` se o array fornecido for um array associativo. Um array é considerado "associativo" se não tiver chaves numéricas sequenciais começando do zero:
 
 ```php
 use Illuminate\Support\Arr;
@@ -691,7 +691,7 @@ $isAssoc = Arr::isAssoc([1, 2, 3]);
 <a name="method-array-islist"></a>
 #### `Arr::isList()` {.collection-method}
 
-The `Arr::isList` method returns `true` if the given array's keys are sequential integers beginning from zero:
+O método `Arr::isList` retorna `true` se as chaves do array fornecido forem inteiros sequenciais começando do zero:
 
 ```php
 use Illuminate\Support\Arr;
@@ -708,7 +708,7 @@ $isList = Arr::isList(['product' => ['name' => 'Desk', 'price' => 100]]);
 <a name="method-array-join"></a>
 #### `Arr::join()` {.collection-method}
 
-The `Arr::join` method joins array elements with a string. Using this method's third argument, you may also specify the joining string for the final element of the array:
+O método `Arr::join` junta os elementos do array com uma string. Usando o terceiro argumento deste método, você também pode especificar a string de junção para o elemento final do array:
 
 ```php
 use Illuminate\Support\Arr;
@@ -727,7 +727,7 @@ $joined = Arr::join($array, ', ', ', and ');
 <a name="method-array-keyby"></a>
 #### `Arr::keyBy()` {.collection-method}
 
-The `Arr::keyBy` method keys the array by the given key. If multiple items have the same key, only the last one will appear in the new array:
+O método `Arr::keyBy` usa a chave fornecida como chave do array. Se vários itens tiverem a mesma chave, apenas o último aparecerá no novo array:
 
 ```php
 use Illuminate\Support\Arr;
@@ -750,7 +750,7 @@ $keyed = Arr::keyBy($array, 'product_id');
 <a name="method-array-last"></a>
 #### `Arr::last()` {.collection-method}
 
-The `Arr::last` method returns the last element of an array passing a given truth test:
+O método `Arr::last` retorna o último elemento de um array que passa em um determinado teste de veracidade:
 
 ```php
 use Illuminate\Support\Arr;
@@ -764,7 +764,7 @@ $last = Arr::last($array, function (int $value, int $key) {
 // 300
 ```
 
-A default value may be passed as the third argument to the method. This value will be returned if no value passes the truth test:
+Um valor padrão pode ser passado como terceiro argumento para o método. Esse valor será retornado se nenhum valor passar no teste de veracidade:
 
 ```php
 use Illuminate\Support\Arr;
@@ -775,7 +775,7 @@ $last = Arr::last($array, $callback, $default);
 <a name="method-array-map"></a>
 #### `Arr::map()` {.collection-method}
 
-The `Arr::map` method iterates through the array and passes each value and key to the given callback. The array value is replaced by the value returned by the callback:
+O método `Arr::map` itera pelo array e passa cada valor e chave para o callback fornecido. O valor do array é substituído pelo valor retornado pelo callback:
 
 ```php
 use Illuminate\Support\Arr;
@@ -792,7 +792,7 @@ $mapped = Arr::map($array, function (string $value, string $key) {
 <a name="method-array-map-spread"></a>
 #### `Arr::mapSpread()` {.collection-method}
 
-The `Arr::mapSpread` method iterates over the array, passing each nested item value into the given closure. The closure is free to modify the item and return it, thus forming a new array of modified items:
+O método `Arr::mapSpread` itera sobre o array, passando cada valor de item aninhado para o closure fornecido. O closure pode modificar o item e retorná-lo livremente, formando assim um novo array de itens modificados:
 
 ```php
 use Illuminate\Support\Arr;
@@ -817,7 +817,7 @@ $mapped = Arr::mapSpread($array, function (int $even, int $odd) {
 <a name="method-array-map-with-keys"></a>
 #### `Arr::mapWithKeys()` {.collection-method}
 
-The `Arr::mapWithKeys` method iterates through the array and passes each value to the given callback. The callback should return an associative array containing a single key / value pair:
+O método `Arr::mapWithKeys` itera pelo array e passa cada valor para o callback fornecido. O callback deve retornar um array associativo contendo um único par chave / valor:
 
 ```php
 use Illuminate\Support\Arr;
@@ -850,7 +850,7 @@ $mapped = Arr::mapWithKeys($array, function (array $item, int $key) {
 <a name="method-array-only"></a>
 #### `Arr::only()` {.collection-method}
 
-The `Arr::only` method returns only the specified key / value pairs from the given array:
+O método `Arr::only` retorna apenas os pares chave / valor especificados do array fornecido:
 
 ```php
 use Illuminate\Support\Arr;
@@ -865,7 +865,7 @@ $slice = Arr::only($array, ['name', 'price']);
 <a name="method-array-only-values"></a>
 #### `Arr::onlyValues()` {.collection-method}
 
-The `Arr::onlyValues` method returns only the specified values from an array:
+O método `Arr::onlyValues` retorna apenas os valores especificados de um array:
 
 ```php
 use Illuminate\Support\Arr;
@@ -877,7 +877,7 @@ $filtered = Arr::onlyValues($array, ['foo', 'baz']);
 // ['foo', 'baz']
 ```
 
-You may also pass `true` to the `strict` argument to use strict type comparisons when filtering:
+Você também pode passar `true` para o argumento `strict` para usar comparações estritas de tipo ao filtrar:
 
 ```php
 use Illuminate\Support\Arr;
@@ -892,7 +892,7 @@ $filtered = Arr::onlyValues($array, [1, 2], strict: true);
 <a name="method-array-partition"></a>
 #### `Arr::partition()` {.collection-method}
 
-The `Arr::partition` method may be combined with PHP array destructuring to separate elements that pass a given truth test from those that do not:
+O método `Arr::partition` pode ser combinado com a desestruturação de arrays do PHP para separar os elementos que passam em um determinado teste de veracidade daqueles que não passam:
 
 ```php
 <?php
@@ -917,7 +917,7 @@ dump($equalOrAboveThree);
 <a name="method-array-pluck"></a>
 #### `Arr::pluck()` {.collection-method}
 
-The `Arr::pluck` method retrieves all of the values for a given key from an array:
+O método `Arr::pluck` recupera todos os valores de uma determinada chave de um array:
 
 ```php
 use Illuminate\Support\Arr;
@@ -932,7 +932,7 @@ $names = Arr::pluck($array, 'developer.name');
 // ['Taylor', 'Abigail']
 ```
 
-You may also specify how you wish the resulting list to be keyed:
+Você também pode especificar como deseja que a lista resultante seja indexada pelas chaves:
 
 ```php
 use Illuminate\Support\Arr;
@@ -945,7 +945,7 @@ $names = Arr::pluck($array, 'developer.name', 'developer.id');
 <a name="method-array-prepend"></a>
 #### `Arr::prepend()` {.collection-method}
 
-The `Arr::prepend` method will push an item onto the beginning of an array:
+O método `Arr::prepend` insere um item no início de um array:
 
 ```php
 use Illuminate\Support\Arr;
@@ -957,7 +957,7 @@ $array = Arr::prepend($array, 'zero');
 // ['zero', 'one', 'two', 'three', 'four']
 ```
 
-If needed, you may specify the key that should be used for the value:
+Se necessário, você pode especificar a chave que deve ser usada para o valor:
 
 ```php
 use Illuminate\Support\Arr;
@@ -972,7 +972,7 @@ $array = Arr::prepend($array, 'Desk', 'name');
 <a name="method-array-prependkeyswith"></a>
 #### `Arr::prependKeysWith()` {.collection-method}
 
-The `Arr::prependKeysWith` prepends all key names of an associative array with the given prefix:
+O método `Arr::prependKeysWith` prefixa todos os nomes de chaves de um array associativo com o prefixo fornecido:
 
 ```php
 use Illuminate\Support\Arr;
@@ -995,7 +995,7 @@ $keyed = Arr::prependKeysWith($array, 'product.');
 <a name="method-array-pull"></a>
 #### `Arr::pull()` {.collection-method}
 
-The `Arr::pull` method returns and removes a key / value pair from an array:
+O método `Arr::pull` retorna e remove um par chave / valor de um array:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1009,7 +1009,7 @@ $name = Arr::pull($array, 'name');
 // $array: ['price' => 100]
 ```
 
-A default value may be passed as the third argument to the method. This value will be returned if the key doesn't exist:
+Um valor padrão pode ser passado como terceiro argumento para o método. Esse valor será retornado se a chave não existir:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1020,7 +1020,7 @@ $value = Arr::pull($array, $key, $default);
 <a name="method-array-push"></a>
 #### `Arr::push()` {.collection-method}
 
-The `Arr::push` method pushes an item into an array using "dot" notation. If an array does not exist at the given key, it will be created:
+O método `Arr::push` insere um item em um array usando a notação "dot". Se um array não existir na chave fornecida, ele será criado:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1035,7 +1035,7 @@ Arr::push($array, 'office.furniture', 'Desk');
 <a name="method-array-query"></a>
 #### `Arr::query()` {.collection-method}
 
-The `Arr::query` method converts the array into a query string:
+O método `Arr::query` converte o array em uma query string:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1056,7 +1056,7 @@ Arr::query($array);
 <a name="method-array-random"></a>
 #### `Arr::random()` {.collection-method}
 
-The `Arr::random` method returns a random value from an array:
+O método `Arr::random` retorna um valor aleatório de um array:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1068,7 +1068,7 @@ $random = Arr::random($array);
 // 4 - (retrieved randomly)
 ```
 
-You may also specify the number of items to return as an optional second argument. Note that providing this argument will return an array even if only one item is desired:
+Você também pode especificar o número de itens a retornar como um segundo argumento opcional. Observe que fornecer esse argumento retornará um array mesmo se apenas um item for desejado:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1081,7 +1081,7 @@ $items = Arr::random($array, 2);
 <a name="method-array-reject"></a>
 #### `Arr::reject()` {.collection-method}
 
-The `Arr::reject` method removes items from an array using the given closure:
+O método `Arr::reject` remove itens de um array usando o closure fornecido:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1098,7 +1098,7 @@ $filtered = Arr::reject($array, function (string|int $value, int $key) {
 <a name="method-array-select"></a>
 #### `Arr::select()` {.collection-method}
 
-The `Arr::select` method selects an array of values from an array:
+O método `Arr::select` seleciona um array de valores de um array:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1117,7 +1117,7 @@ Arr::select($array, ['name', 'price']);
 <a name="method-array-set"></a>
 #### `Arr::set()` {.collection-method}
 
-The `Arr::set` method sets a value within a deeply nested array using "dot" notation:
+O método `Arr::set` define um valor dentro de um array profundamente aninhado usando a notação "dot":
 
 ```php
 use Illuminate\Support\Arr;
@@ -1132,7 +1132,7 @@ Arr::set($array, 'products.desk.price', 200);
 <a name="method-array-shuffle"></a>
 #### `Arr::shuffle()` {.collection-method}
 
-The `Arr::shuffle` method randomly shuffles the items in the array:
+O método `Arr::shuffle` embaralha aleatoriamente os itens do array:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1145,7 +1145,7 @@ $array = Arr::shuffle([1, 2, 3, 4, 5]);
 <a name="method-array-sole"></a>
 #### `Arr::sole()` {.collection-method}
 
-The `Arr::sole` method retrieves a single value from an array using the given closure. If more than one value within the array matches the given truth test, an `Illuminate\Support\MultipleItemsFoundException` exception will be thrown. If no values match the truth test, an `Illuminate\Support\ItemNotFoundException` exception will be thrown:
+O método `Arr::sole` recupera um único valor de um array usando o closure fornecido. Se mais de um valor dentro do array corresponder ao teste de veracidade fornecido, uma exceção `Illuminate\Support\MultipleItemsFoundException` será lançada. Se nenhum valor corresponder ao teste de veracidade, uma exceção `Illuminate\Support\ItemNotFoundException` será lançada:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1160,7 +1160,7 @@ $value = Arr::sole($array, fn (string $value) => $value === 'Desk');
 <a name="method-array-some"></a>
 #### `Arr::some()` {.collection-method}
 
-The `Arr::some` method ensures that at least one of the values in the array passes a given truth test:
+O método `Arr::some` garante que pelo menos um dos valores do array passe em um determinado teste de veracidade:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1175,7 +1175,7 @@ Arr::some($array, fn ($i) => $i > 2);
 <a name="method-array-sort"></a>
 #### `Arr::sort()` {.collection-method}
 
-The `Arr::sort` method sorts an array by its values:
+O método `Arr::sort` ordena um array pelos seus valores:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1187,7 +1187,7 @@ $sorted = Arr::sort($array);
 // ['Chair', 'Desk', 'Table']
 ```
 
-You may also sort the array by the results of a given closure:
+Você também pode ordenar o array pelos resultados de um closure fornecido:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1214,7 +1214,7 @@ $sorted = array_values(Arr::sort($array, function (array $value) {
 <a name="method-array-sort-desc"></a>
 #### `Arr::sortDesc()` {.collection-method}
 
-The `Arr::sortDesc` method sorts an array in descending order by its values:
+O método `Arr::sortDesc` ordena um array em ordem decrescente pelos seus valores:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1226,7 +1226,7 @@ $sorted = Arr::sortDesc($array);
 // ['Table', 'Desk', 'Chair']
 ```
 
-You may also sort the array by the results of a given closure:
+Você também pode ordenar o array pelos resultados de um closure fornecido:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1253,7 +1253,7 @@ $sorted = array_values(Arr::sortDesc($array, function (array $value) {
 <a name="method-array-sort-recursive"></a>
 #### `Arr::sortRecursive()` {.collection-method}
 
-The `Arr::sortRecursive` method recursively sorts an array using the `sort` function for numerically indexed sub-arrays and the `ksort` function for associative sub-arrays:
+O método `Arr::sortRecursive` ordena um array recursivamente usando a função `sort` para sub-arrays indexados numericamente e a função `ksort` para sub-arrays associativos:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1275,7 +1275,7 @@ $sorted = Arr::sortRecursive($array);
 */
 ```
 
-If you would like the results sorted in descending order, you may use the `Arr::sortRecursiveDesc` method.
+Se desejar os resultados ordenados em ordem decrescente, você pode usar o método `Arr::sortRecursiveDesc`.
 
 ```php
 $sorted = Arr::sortRecursiveDesc($array);
@@ -1284,7 +1284,7 @@ $sorted = Arr::sortRecursiveDesc($array);
 <a name="method-array-string"></a>
 #### `Arr::string()` {.collection-method}
 
-The `Arr::string` method retrieves a value from a deeply nested array using "dot" notation (just as [Arr::get()](#method-array-get) does), but throws an `InvalidArgumentException` if the requested value is not a `string`:
+O método `Arr::string` recupera um valor de um array profundamente aninhado usando a notação "dot" (assim como [Arr::get()](#method-array-get)), mas lança uma `InvalidArgumentException` se o valor solicitado não for uma `string`:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1303,7 +1303,7 @@ $value = Arr::string($array, 'languages');
 <a name="method-array-take"></a>
 #### `Arr::take()` {.collection-method}
 
-The `Arr::take` method returns a new array with the specified number of items:
+O método `Arr::take` retorna um novo array com o número especificado de itens:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1315,7 +1315,7 @@ $chunk = Arr::take($array, 3);
 // [0, 1, 2]
 ```
 
-You may also pass a negative integer to take the specified number of items from the end of the array:
+Você também pode passar um inteiro negativo para obter o número especificado de itens a partir do final do array:
 
 ```php
 $array = [0, 1, 2, 3, 4, 5];
@@ -1328,7 +1328,7 @@ $chunk = Arr::take($array, -2);
 <a name="method-array-to-css-classes"></a>
 #### `Arr::toCssClasses()` {.collection-method}
 
-The `Arr::toCssClasses` method conditionally compiles a CSS class string. The method accepts an array of classes where the array key contains the class or classes you wish to add, while the value is a boolean expression. If the array element has a numeric key, it will always be included in the rendered class list:
+O método `Arr::toCssClasses` compila condicionalmente uma string de classes CSS. O método aceita um array de classes em que a chave do array contém a classe ou classes que você deseja adicionar, enquanto o valor é uma expressão booleana. Se o elemento do array tiver uma chave numérica, ele será sempre incluído na lista de classes renderizadas:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1348,7 +1348,7 @@ $classes = Arr::toCssClasses($array);
 <a name="method-array-to-css-styles"></a>
 #### `Arr::toCssStyles()` {.collection-method}
 
-The `Arr::toCssStyles` method conditionally compiles a CSS style string. The method accepts an array of CSS declarations where the array key contains the CSS declaration you wish to add, while the value is a boolean expression. If the array element has a numeric key, it will always be included in the compiled CSS style string:
+O método `Arr::toCssStyles` compila condicionalmente uma string de estilos CSS. O método aceita um array de declarações CSS em que a chave do array contém a declaração CSS que você deseja adicionar, enquanto o valor é uma expressão booleana. Se o elemento do array tiver uma chave numérica, ele será sempre incluído na string de estilos CSS compilada:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1364,12 +1364,12 @@ $classes = Arr::toCssStyles($array);
 */
 ```
 
-This method powers Laravel's functionality allowing [merging classes with a Blade component's attribute bag](/docs/{{version}}/blade#conditionally-merge-classes) as well as the `@class` [Blade directive](/docs/{{version}}/blade#conditional-classes).
+Este método é a base da funcionalidade do Laravel que permite [mesclar classes com a attribute bag de um componente Blade](/docs/{{version}}/blade#conditionally-merge-classes), bem como da [diretiva Blade](/docs/{{version}}/blade#conditional-classes) `@class`.
 
 <a name="method-array-undot"></a>
 #### `Arr::undot()` {.collection-method}
 
-The `Arr::undot` method expands a single-dimensional array that uses "dot" notation into a multi-dimensional array:
+O método `Arr::undot` expande um array unidimensional que usa a notação "dot" em um array multidimensional:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1387,7 +1387,7 @@ $array = Arr::undot($array);
 <a name="method-array-where"></a>
 #### `Arr::where()` {.collection-method}
 
-The `Arr::where` method filters an array using the given closure:
+O método `Arr::where` filtra um array usando o closure fornecido:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1404,7 +1404,7 @@ $filtered = Arr::where($array, function (string|int $value, int $key) {
 <a name="method-array-where-not-null"></a>
 #### `Arr::whereNotNull()` {.collection-method}
 
-The `Arr::whereNotNull` method removes all `null` values from the given array:
+O método `Arr::whereNotNull` remove todos os valores `null` do array fornecido:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1419,7 +1419,7 @@ $filtered = Arr::whereNotNull($array);
 <a name="method-array-wrap"></a>
 #### `Arr::wrap()` {.collection-method}
 
-The `Arr::wrap` method wraps the given value in an array. If the given value is already an array it will be returned without modification:
+O método `Arr::wrap` envolve o valor fornecido em um array. Se o valor fornecido já for um array, ele será retornado sem modificação:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1431,7 +1431,7 @@ $array = Arr::wrap($string);
 // ['Laravel']
 ```
 
-If the given value is `null`, an empty array will be returned:
+Se o valor fornecido for `null`, um array vazio será retornado:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1444,7 +1444,7 @@ $array = Arr::wrap(null);
 <a name="method-data-fill"></a>
 #### `data_fill()` {.collection-method}
 
-The `data_fill` function sets a missing value within a nested array or object using "dot" notation:
+A função `data_fill` define um valor ausente dentro de um array ou objeto aninhado usando a notação "dot":
 
 ```php
 $data = ['products' => ['desk' => ['price' => 100]]];
@@ -1458,7 +1458,7 @@ data_fill($data, 'products.desk.discount', 10);
 // ['products' => ['desk' => ['price' => 100, 'discount' => 10]]]
 ```
 
-This function also accepts asterisks as wildcards and will fill the target accordingly:
+Esta função também aceita asteriscos como curingas e preencherá o destino de acordo:
 
 ```php
 $data = [
@@ -1483,7 +1483,7 @@ data_fill($data, 'products.*.price', 200);
 <a name="method-data-get"></a>
 #### `data_get()` {.collection-method}
 
-The `data_get` function retrieves a value from a nested array or object using "dot" notation:
+A função `data_get` recupera um valor de um array ou objeto aninhado usando a notação "dot":
 
 ```php
 $data = ['products' => ['desk' => ['price' => 100]]];
@@ -1493,7 +1493,7 @@ $price = data_get($data, 'products.desk.price');
 // 100
 ```
 
-The `data_get` function also accepts a default value, which will be returned if the specified key is not found:
+A função `data_get` também aceita um valor padrão, que será retornado se a chave especificada não for encontrada:
 
 ```php
 $discount = data_get($data, 'products.desk.discount', 0);
@@ -1501,7 +1501,7 @@ $discount = data_get($data, 'products.desk.discount', 0);
 // 0
 ```
 
-The function also accepts wildcards using asterisks, which may target any key of the array or object:
+A função também aceita curingas usando asteriscos, que podem ter como destino qualquer chave do array ou objeto:
 
 ```php
 $data = [
@@ -1514,7 +1514,7 @@ data_get($data, '*.name');
 // ['Desk 1', 'Desk 2'];
 ```
 
-The `{first}` and `{last}` placeholders may be used to retrieve the first or last items in an array:
+Os placeholders `{first}` e `{last}` podem ser usados para recuperar o primeiro ou o último itens de um array:
 
 ```php
 $flight = [
@@ -1532,7 +1532,7 @@ data_get($flight, 'segments.{first}.arrival');
 <a name="method-data-set"></a>
 #### `data_set()` {.collection-method}
 
-The `data_set` function sets a value within a nested array or object using "dot" notation:
+A função `data_set` define um valor dentro de um array ou objeto aninhado usando a notação "dot":
 
 ```php
 $data = ['products' => ['desk' => ['price' => 100]]];
@@ -1542,7 +1542,7 @@ data_set($data, 'products.desk.price', 200);
 // ['products' => ['desk' => ['price' => 200]]]
 ```
 
-This function also accepts wildcards using asterisks and will set values on the target accordingly:
+Esta função também aceita curingas usando asteriscos e definirá valores no destino de acordo:
 
 ```php
 $data = [
@@ -1564,7 +1564,7 @@ data_set($data, 'products.*.price', 200);
 */
 ```
 
-By default, any existing values are overwritten. If you wish to only set a value if it doesn't exist, you may pass `false` as the fourth argument to the function:
+Por padrão, quaisquer valores existentes são sobrescritos. Se desejar definir um valor apenas se ele não existir, você pode passar `false` como quarto argumento para a função:
 
 ```php
 $data = ['products' => ['desk' => ['price' => 100]]];
@@ -1577,7 +1577,7 @@ data_set($data, 'products.desk.price', 200, overwrite: false);
 <a name="method-data-forget"></a>
 #### `data_forget()` {.collection-method}
 
-The `data_forget` function removes a value within a nested array or object using "dot" notation:
+A função `data_forget` remove um valor dentro de um array ou objeto aninhado usando a notação "dot":
 
 ```php
 $data = ['products' => ['desk' => ['price' => 100]]];
@@ -1587,7 +1587,7 @@ data_forget($data, 'products.desk.price');
 // ['products' => ['desk' => []]]
 ```
 
-This function also accepts wildcards using asterisks and will remove values on the target accordingly:
+Esta função também aceita curingas usando asteriscos e removerá valores do destino de acordo:
 
 ```php
 $data = [
@@ -1612,7 +1612,7 @@ data_forget($data, 'products.*.price');
 <a name="method-head"></a>
 #### `head()` {.collection-method}
 
-The `head` function returns the first element in the given array. If the array is empty, `false` will be returned:
+A função `head` retorna o primeiro elemento do array fornecido. Se o array estiver vazio, `false` será retornado:
 
 ```php
 $array = [100, 200, 300];
@@ -1625,7 +1625,7 @@ $first = head($array);
 <a name="method-last"></a>
 #### `last()` {.collection-method}
 
-The `last` function returns the last element in the given array. If the array is empty, `false` will be returned:
+A função `last` retorna o último elemento do array fornecido. Se o array estiver vazio, `false` será retornado:
 
 ```php
 $array = [100, 200, 300];
@@ -1636,12 +1636,12 @@ $last = last($array);
 ```
 
 <a name="numbers"></a>
-## Numbers
+## Números
 
 <a name="method-number-abbreviate"></a>
 #### `Number::abbreviate()` {.collection-method}
 
-The `Number::abbreviate` method returns the human-readable format of the provided numerical value, with an abbreviation for the units:
+O método `Number::abbreviate` retorna o formato legível do valor numérico fornecido, com uma abreviação para as unidades:
 
 ```php
 use Illuminate\Support\Number;
@@ -1662,7 +1662,7 @@ $number = Number::abbreviate(1230000, precision: 2);
 <a name="method-number-clamp"></a>
 #### `Number::clamp()` {.collection-method}
 
-The `Number::clamp` method ensures a given number stays within a specified range. If the number is lower than the minimum, the minimum value is returned. If the number is higher than the maximum, the maximum value is returned:
+O método `Number::clamp` garante que um número fornecido permaneça dentro de um intervalo especificado. Se o número for menor que o mínimo, o valor mínimo será retornado. Se o número for maior que o máximo, o valor máximo será retornado:
 
 ```php
 use Illuminate\Support\Number;
@@ -1687,7 +1687,7 @@ $number = Number::clamp(20, min: 10, max: 100);
 <a name="method-number-currency"></a>
 #### `Number::currency()` {.collection-method}
 
-The `Number::currency` method returns the currency representation of the given value as a string:
+O método `Number::currency` retorna a representação monetária do valor fornecido como uma string:
 
 ```php
 use Illuminate\Support\Number;
@@ -1712,7 +1712,7 @@ $currency = Number::currency(1000, in: 'EUR', locale: 'de', precision: 0);
 <a name="method-default-currency"></a>
 #### `Number::defaultCurrency()` {.collection-method}
 
-The `Number::defaultCurrency` method returns the default currency being used by the `Number` class:
+O método `Number::defaultCurrency` retorna a moeda padrão usada pela classe `Number`:
 
 ```php
 use Illuminate\Support\Number;
@@ -1725,7 +1725,7 @@ $currency = Number::defaultCurrency();
 <a name="method-default-locale"></a>
 #### `Number::defaultLocale()` {.collection-method}
 
-The `Number::defaultLocale` method returns the default locale being used by the `Number` class:
+O método `Number::defaultLocale` retorna o locale padrão usado pela classe `Number`:
 
 ```php
 use Illuminate\Support\Number;
@@ -1738,7 +1738,7 @@ $locale = Number::defaultLocale();
 <a name="method-number-file-size"></a>
 #### `Number::fileSize()` {.collection-method}
 
-The `Number::fileSize` method returns the file size representation of the given byte value as a string:
+O método `Number::fileSize` retorna a representação do tamanho do arquivo do valor em bytes fornecido como uma string:
 
 ```php
 use Illuminate\Support\Number;
@@ -1759,7 +1759,7 @@ $size = Number::fileSize(1024, precision: 2);
 <a name="method-number-for-humans"></a>
 #### `Number::forHumans()` {.collection-method}
 
-The `Number::forHumans` method returns the human-readable format of the provided numerical value:
+O método `Number::forHumans` retorna o formato legível do valor numérico fornecido:
 
 ```php
 use Illuminate\Support\Number;
@@ -1780,7 +1780,7 @@ $number = Number::forHumans(1230000, precision: 2);
 <a name="method-number-format"></a>
 #### `Number::format()` {.collection-method}
 
-The `Number::format` method formats the given number into a locale specific string:
+O método `Number::format` formata o número fornecido em uma string específica do locale:
 
 ```php
 use Illuminate\Support\Number;
@@ -1805,7 +1805,7 @@ $number = Number::format(100000, locale: 'de');
 <a name="method-number-ordinal"></a>
 #### `Number::ordinal()` {.collection-method}
 
-The `Number::ordinal` method returns a number's ordinal representation:
+O método `Number::ordinal` retorna a representação ordinal de um número:
 
 ```php
 use Illuminate\Support\Number;
@@ -1826,7 +1826,7 @@ $number = Number::ordinal(21);
 <a name="method-number-pairs"></a>
 #### `Number::pairs()` {.collection-method}
 
-The `Number::pairs` method generates an array of number pairs (sub-ranges) based on a specified range and step value. This method can be useful for dividing a larger range of numbers into smaller, manageable sub-ranges for things like pagination or batching tasks. The `pairs` method returns an array of arrays, where each inner array represents a pair (sub-range) of numbers:
+O método `Number::pairs` gera um array de pares de números (sub-intervalos) com base em um intervalo e um valor de passo especificados. Este método pode ser útil para dividir um intervalo maior de números em sub-intervalos menores e gerenciáveis para tarefas como paginação ou processamento em lote. O método `pairs` retorna um array de arrays, em que cada array interno representa um par (sub-intervalo) de números:
 
 ```php
 use Illuminate\Support\Number;
@@ -1843,7 +1843,7 @@ $result = Number::pairs(25, 10, offset: 0);
 <a name="method-number-parse"></a>
 #### `Number::parse()` {.collection-method}
 
-The `Number::parse` method parses a localized numeric string using PHP's `NumberFormatter`:
+O método `Number::parse` analisa uma string numérica localizada usando o `NumberFormatter` do PHP:
 
 ```php
 use Illuminate\Support\Number;
@@ -1860,7 +1860,7 @@ $result = Number::parse('10,123', locale: 'fr');
 <a name="method-number-parse-int"></a>
 #### `Number::parseInt()` {.collection-method}
 
-The `Number::parseInt` method parse a string into an integer according to the specified locale:
+O método `Number::parseInt` analisa uma string em um inteiro de acordo com o locale especificado:
 
 ```php
 use Illuminate\Support\Number;
@@ -1877,7 +1877,7 @@ $result = Number::parseInt('10,123', locale: 'fr');
 <a name="method-number-parse-float"></a>
 #### `Number::parseFloat()` {.collection-method}
 
-The `Number::parseFloat` method parse a string into a float according to the specified locale:
+O método `Number::parseFloat` analisa uma string em um float de acordo com o locale especificado:
 
 ```php
 use Illuminate\Support\Number;
@@ -1894,7 +1894,7 @@ $result = Number::parseFloat('10', locale: 'fr');
 <a name="method-number-percentage"></a>
 #### `Number::percentage()` {.collection-method}
 
-The `Number::percentage` method returns the percentage representation of the given value as a string:
+O método `Number::percentage` retorna a representação percentual do valor fornecido como uma string:
 
 ```php
 use Illuminate\Support\Number;
@@ -1919,7 +1919,7 @@ $percentage = Number::percentage(10, precision: 2, locale: 'de');
 <a name="method-number-spell"></a>
 #### `Number::spell()` {.collection-method}
 
-The `Number::spell` method transforms the given number into a string of words:
+O método `Number::spell` transforma o número fornecido em uma string de palavras:
 
 ```php
 use Illuminate\Support\Number;
@@ -1933,7 +1933,7 @@ $number = Number::spell(88, locale: 'fr');
 // quatre-vingt-huit
 ```
 
-The `after` argument allows you to specify a value after which all numbers should be spelled out:
+O argumento `after` permite especificar um valor a partir do qual todos os números devem ser escritos por extenso:
 
 ```php
 $number = Number::spell(10, after: 10);
@@ -1945,7 +1945,7 @@ $number = Number::spell(11, after: 10);
 // eleven
 ```
 
-The `until` argument allows you to specify a value before which all numbers should be spelled out:
+O argumento `until` permite especificar um valor até o qual todos os números devem ser escritos por extenso:
 
 ```php
 $number = Number::spell(5, until: 10);
@@ -1960,7 +1960,7 @@ $number = Number::spell(10, until: 10);
 <a name="method-number-spell-ordinal"></a>
 #### `Number::spellOrdinal()` {.collection-method}
 
-The `Number::spellOrdinal` method returns the number's ordinal representation as a string of words:
+O método `Number::spellOrdinal` retorna a representação ordinal do número como uma string de palavras:
 
 ```php
 use Illuminate\Support\Number;
@@ -1981,7 +1981,7 @@ $number = Number::spellOrdinal(21);
 <a name="method-number-trim"></a>
 #### `Number::trim()` {.collection-method}
 
-The `Number::trim` method removes any trailing zero digits after the decimal point of the given number:
+O método `Number::trim` remove quaisquer dígitos zero finais após o ponto decimal do número fornecido:
 
 ```php
 use Illuminate\Support\Number;
@@ -1998,7 +1998,7 @@ $number = Number::trim(12.30);
 <a name="method-number-use-locale"></a>
 #### `Number::useLocale()` {.collection-method}
 
-The `Number::useLocale` method sets the default number locale globally, which affects how numbers and currency are formatted by subsequent invocations to the `Number` class's methods:
+O método `Number::useLocale` define o locale numérico padrão globalmente, o que afeta como números e moedas são formatados por chamadas subsequentes aos métodos da classe `Number`:
 
 ```php
 use Illuminate\Support\Number;
@@ -2015,7 +2015,7 @@ public function boot(): void
 <a name="method-number-with-locale"></a>
 #### `Number::withLocale()` {.collection-method}
 
-The `Number::withLocale` method executes the given closure using the specified locale and then restores the original locale after the callback has executed:
+O método `Number::withLocale` executa o closure fornecido usando o locale especificado e, em seguida, restaura o locale original após a execução do callback:
 
 ```php
 use Illuminate\Support\Number;
@@ -2028,7 +2028,7 @@ $number = Number::withLocale('de', function () {
 <a name="method-number-use-currency"></a>
 #### `Number::useCurrency()` {.collection-method}
 
-The `Number::useCurrency` method sets the default number currency globally, which affects how the currency is formatted by subsequent invocations to the `Number` class's methods:
+O método `Number::useCurrency` define a moeda numérica padrão globalmente, o que afeta como a moeda é formatada por chamadas subsequentes aos métodos da classe `Number`:
 
 ```php
 use Illuminate\Support\Number;
@@ -2045,7 +2045,7 @@ public function boot(): void
 <a name="method-number-with-currency"></a>
 #### `Number::withCurrency()` {.collection-method}
 
-The `Number::withCurrency` method executes the given closure using the specified currency and then restores the original currency after the callback has executed:
+O método `Number::withCurrency` executa o closure fornecido usando a moeda especificada e, em seguida, restaura a moeda original após a execução do callback:
 
 ```php
 use Illuminate\Support\Number;
@@ -2056,12 +2056,12 @@ $number = Number::withCurrency('GBP', function () {
 ```
 
 <a name="paths"></a>
-## Paths
+## Caminhos
 
 <a name="method-app-path"></a>
 #### `app_path()` {.collection-method}
 
-The `app_path` function returns the fully qualified path to your application's `app` directory. You may also use the `app_path` function to generate a fully qualified path to a file relative to the application directory:
+A função `app_path` retorna o caminho completo para o diretório `app` da sua aplicação. Você também pode usar a função `app_path` para gerar um caminho completo para um arquivo relativo ao diretório da aplicação:
 
 ```php
 $path = app_path();
@@ -2072,7 +2072,7 @@ $path = app_path('Http/Controllers/Controller.php');
 <a name="method-base-path"></a>
 #### `base_path()` {.collection-method}
 
-The `base_path` function returns the fully qualified path to your application's root directory. You may also use the `base_path` function to generate a fully qualified path to a given file relative to the project root directory:
+A função `base_path` retorna o caminho completo para o diretório raiz da sua aplicação. Você também pode usar a função `base_path` para gerar um caminho completo para um arquivo fornecido relativo ao diretório raiz do projeto:
 
 ```php
 $path = base_path();
@@ -2083,7 +2083,7 @@ $path = base_path('vendor/bin');
 <a name="method-config-path"></a>
 #### `config_path()` {.collection-method}
 
-The `config_path` function returns the fully qualified path to your application's `config` directory. You may also use the `config_path` function to generate a fully qualified path to a given file within the application's configuration directory:
+A função `config_path` retorna o caminho completo para o diretório `config` da sua aplicação. Você também pode usar a função `config_path` para gerar um caminho completo para um arquivo fornecido dentro do diretório de configuração da aplicação:
 
 ```php
 $path = config_path();
@@ -2094,7 +2094,7 @@ $path = config_path('app.php');
 <a name="method-database-path"></a>
 #### `database_path()` {.collection-method}
 
-The `database_path` function returns the fully qualified path to your application's `database` directory. You may also use the `database_path` function to generate a fully qualified path to a given file within the database directory:
+A função `database_path` retorna o caminho completo para o diretório `database` da sua aplicação. Você também pode usar a função `database_path` para gerar um caminho completo para um arquivo fornecido dentro do diretório de banco de dados:
 
 ```php
 $path = database_path();
@@ -2105,7 +2105,7 @@ $path = database_path('factories/UserFactory.php');
 <a name="method-lang-path"></a>
 #### `lang_path()` {.collection-method}
 
-The `lang_path` function returns the fully qualified path to your application's `lang` directory. You may also use the `lang_path` function to generate a fully qualified path to a given file within the directory:
+A função `lang_path` retorna o caminho completo para o diretório `lang` da sua aplicação. Você também pode usar a função `lang_path` para gerar um caminho completo para um arquivo fornecido dentro do diretório:
 
 ```php
 $path = lang_path();
@@ -2114,12 +2114,12 @@ $path = lang_path('en/messages.php');
 ```
 
 > [!NOTE]
-> By default, the Laravel application skeleton does not include the `lang` directory. If you would like to customize Laravel's language files, you may publish them via the `lang:publish` Artisan command.
+> Por padrão, o esqueleto da aplicação Laravel não inclui o diretório `lang`. Se desejar personalizar os arquivos de idioma do Laravel, você pode publicá-los via o comando Artisan `lang:publish`.
 
 <a name="method-public-path"></a>
 #### `public_path()` {.collection-method}
 
-The `public_path` function returns the fully qualified path to your application's `public` directory. You may also use the `public_path` function to generate a fully qualified path to a given file within the public directory:
+A função `public_path` retorna o caminho completo para o diretório `public` da sua aplicação. Você também pode usar a função `public_path` para gerar um caminho completo para um arquivo fornecido dentro do diretório público:
 
 ```php
 $path = public_path();
@@ -2130,7 +2130,7 @@ $path = public_path('css/app.css');
 <a name="method-resource-path"></a>
 #### `resource_path()` {.collection-method}
 
-The `resource_path` function returns the fully qualified path to your application's `resources` directory. You may also use the `resource_path` function to generate a fully qualified path to a given file within the resources directory:
+A função `resource_path` retorna o caminho completo para o diretório `resources` da sua aplicação. Você também pode usar a função `resource_path` para gerar um caminho completo para um arquivo fornecido dentro do diretório de recursos:
 
 ```php
 $path = resource_path();
@@ -2141,7 +2141,7 @@ $path = resource_path('sass/app.scss');
 <a name="method-storage-path"></a>
 #### `storage_path()` {.collection-method}
 
-The `storage_path` function returns the fully qualified path to your application's `storage` directory. You may also use the `storage_path` function to generate a fully qualified path to a given file within the storage directory:
+A função `storage_path` retorna o caminho completo para o diretório `storage` da sua aplicação. Você também pode usar a função `storage_path` para gerar um caminho completo para um arquivo fornecido dentro do diretório de armazenamento:
 
 ```php
 $path = storage_path();
@@ -2155,7 +2155,7 @@ $path = storage_path('app/file.txt');
 <a name="method-action"></a>
 #### `action()` {.collection-method}
 
-The `action` function generates a URL for the given controller action:
+A função `action` gera uma URL para a ação do controlador fornecida:
 
 ```php
 use App\Http\Controllers\HomeController;
@@ -2163,7 +2163,7 @@ use App\Http\Controllers\HomeController;
 $url = action([HomeController::class, 'index']);
 ```
 
-If the method accepts route parameters, you may pass them as the second argument to the method:
+Se o método aceitar parâmetros de rota, você pode passá-los como segundo argumento para o método:
 
 ```php
 $url = action([UserController::class, 'profile'], ['id' => 1]);
@@ -2172,13 +2172,13 @@ $url = action([UserController::class, 'profile'], ['id' => 1]);
 <a name="method-asset"></a>
 #### `asset()` {.collection-method}
 
-The `asset` function generates a URL for an asset using the current scheme of the request (HTTP or HTTPS):
+A função `asset` gera uma URL para um asset usando o esquema atual da requisição (HTTP ou HTTPS):
 
 ```php
 $url = asset('img/photo.jpg');
 ```
 
-You can configure the asset URL host by setting the `ASSET_URL` variable in your `.env` file. This can be useful if you host your assets on an external service like Amazon S3 or another CDN:
+Você pode configurar o host da URL do asset definindo a variável `ASSET_URL` no seu arquivo `.env`. Isso pode ser útil se hospedar seus assets em um serviço externo como o Amazon S3 ou outro CDN:
 
 ```php
 // ASSET_URL=http://example.com/assets
@@ -2189,19 +2189,19 @@ $url = asset('img/photo.jpg'); // http://example.com/assets/img/photo.jpg
 <a name="method-route"></a>
 #### `route()` {.collection-method}
 
-The `route` function generates a URL for a given [named route](/docs/{{version}}/routing#named-routes):
+A função `route` gera uma URL para uma [rota nomeada](/docs/{{version}}/routing#named-routes) fornecida:
 
 ```php
 $url = route('route.name');
 ```
 
-If the route accepts parameters, you may pass them as the second argument to the function:
+Se a rota aceitar parâmetros, você pode passá-los como segundo argumento para a função:
 
 ```php
 $url = route('route.name', ['id' => 1]);
 ```
 
-By default, the `route` function generates an absolute URL. If you wish to generate a relative URL, you may pass `false` as the third argument to the function:
+Por padrão, a função `route` gera uma URL absoluta. Se desejar gerar uma URL relativa, você pode passar `false` como terceiro argumento para a função:
 
 ```php
 $url = route('route.name', ['id' => 1], false);
@@ -2210,7 +2210,7 @@ $url = route('route.name', ['id' => 1], false);
 <a name="method-secure-asset"></a>
 #### `secure_asset()` {.collection-method}
 
-The `secure_asset` function generates a URL for an asset using HTTPS:
+A função `secure_asset` gera uma URL para um asset usando HTTPS:
 
 ```php
 $url = secure_asset('img/photo.jpg');
@@ -2219,7 +2219,7 @@ $url = secure_asset('img/photo.jpg');
 <a name="method-secure-url"></a>
 #### `secure_url()` {.collection-method}
 
-The `secure_url` function generates a fully qualified HTTPS URL to the given path. Additional URL segments may be passed in the function's second argument:
+A função `secure_url` gera uma URL HTTPS completa para o caminho fornecido. Segmentos adicionais de URL podem ser passados no segundo argumento da função:
 
 ```php
 $url = secure_url('user/profile');
@@ -2230,7 +2230,7 @@ $url = secure_url('user/profile', [1]);
 <a name="method-to-action"></a>
 #### `to_action()` {.collection-method}
 
-The `to_action` function generates a [redirect HTTP response](/docs/{{version}}/responses#redirects) for a given controller action:
+A função `to_action` gera uma [resposta HTTP de redirecionamento](/docs/{{version}}/responses#redirects) para uma ação de controlador fornecida:
 
 ```php
 use App\Http\Controllers\UserController;
@@ -2238,7 +2238,7 @@ use App\Http\Controllers\UserController;
 return to_action([UserController::class, 'show'], ['user' => 1]);
 ```
 
-If necessary, you may pass the HTTP status code that should be assigned to the redirect and any additional response headers as the third and fourth arguments to the `to_action` method:
+Se necessário, você pode passar o código de status HTTP que deve ser atribuído ao redirecionamento e quaisquer cabeçalhos de resposta adicionais como o terceiro e o quarto argumentos para o método `to_action`:
 
 ```php
 return to_action(
@@ -2252,13 +2252,13 @@ return to_action(
 <a name="method-to-route"></a>
 #### `to_route()` {.collection-method}
 
-The `to_route` function generates a [redirect HTTP response](/docs/{{version}}/responses#redirects) for a given [named route](/docs/{{version}}/routing#named-routes):
+A função `to_route` gera uma [resposta HTTP de redirecionamento](/docs/{{version}}/responses#redirects) para uma [rota nomeada](/docs/{{version}}/routing#named-routes) fornecida:
 
 ```php
 return to_route('users.show', ['user' => 1]);
 ```
 
-If necessary, you may pass the HTTP status code that should be assigned to the redirect and any additional response headers as the third and fourth arguments to the `to_route` method:
+Se necessário, você pode passar o código de status HTTP que deve ser atribuído ao redirecionamento e quaisquer cabeçalhos de resposta adicionais como o terceiro e o quarto argumentos para o método `to_route`:
 
 ```php
 return to_route('users.show', ['user' => 1], 302, ['X-Framework' => 'Laravel']);
@@ -2267,7 +2267,7 @@ return to_route('users.show', ['user' => 1], 302, ['X-Framework' => 'Laravel']);
 <a name="method-uri"></a>
 #### `uri()` {.collection-method}
 
-The `uri` function generates a [fluent URI instance](#uri) for the given URI:
+A função `uri` gera uma [instância fluente de URI](#uri) para a URI fornecida:
 
 ```php
 $uri = uri('https://example.com')
@@ -2275,7 +2275,7 @@ $uri = uri('https://example.com')
     ->withQuery(['page' => 1]);
 ```
 
-If the `uri` function is given an array containing a callable controller and method pair, the function will create a `Uri` instance for the controller method's route path:
+Se a função `uri` receber um array contendo um par controlador invocável e método, a função criará uma instância de `Uri` para o caminho da rota do método do controlador:
 
 ```php
 use App\Http\Controllers\UserController;
@@ -2283,7 +2283,7 @@ use App\Http\Controllers\UserController;
 $uri = uri([UserController::class, 'show'], ['user' => $user]);
 ```
 
-If the controller is invokable, you may simply provide the controller class name:
+Se o controlador for invocável, você pode simplesmente fornecer o nome da classe do controlador:
 
 ```php
 use App\Http\Controllers\UserIndexController;
@@ -2291,7 +2291,7 @@ use App\Http\Controllers\UserIndexController;
 $uri = uri(UserIndexController::class);
 ```
 
-If the value given to the `uri` function matches the name of a [named route](/docs/{{version}}/routing#named-routes), a `Uri` instance will be generated for that route's path:
+Se o valor fornecido à função `uri` corresponder ao nome de uma [rota nomeada](/docs/{{version}}/routing#named-routes), uma instância de `Uri` será gerada para o caminho dessa rota:
 
 ```php
 $uri = uri('users.show', ['user' => $user]);
@@ -2300,7 +2300,7 @@ $uri = uri('users.show', ['user' => $user]);
 <a name="method-url"></a>
 #### `url()` {.collection-method}
 
-The `url` function generates a fully qualified URL to the given path:
+A função `url` gera uma URL completa para o caminho fornecido:
 
 ```php
 $url = url('user/profile');
@@ -2308,7 +2308,7 @@ $url = url('user/profile');
 $url = url('user/profile', [1]);
 ```
 
-If no path is provided, an `Illuminate\Routing\UrlGenerator` instance is returned:
+Se nenhum caminho for fornecido, uma instância de `Illuminate\Routing\UrlGenerator` será retornada:
 
 ```php
 $current = url()->current();
@@ -2318,21 +2318,21 @@ $full = url()->full();
 $previous = url()->previous();
 ```
 
-For more information on working with the `url` function, consult the [URL generation documentation](/docs/{{version}}/urls#generating-urls).
+Para mais informações sobre como trabalhar com a função `url`, consulte a [documentação de geração de URLs](/docs/{{version}}/urls#generating-urls).
 
 <a name="miscellaneous"></a>
-## Miscellaneous
+## Diversos
 
 <a name="method-abort"></a>
 #### `abort()` {.collection-method}
 
-The `abort` function throws [an HTTP exception](/docs/{{version}}/errors#http-exceptions) which will be rendered by the [exception handler](/docs/{{version}}/errors#handling-exceptions):
+A função `abort` lança [uma exceção HTTP](/docs/{{version}}/errors#http-exceptions) que será renderizada pelo [manipulador de exceções](/docs/{{version}}/errors#handling-exceptions):
 
 ```php
 abort(403);
 ```
 
-You may also provide the exception's message and custom HTTP response headers that should be sent to the browser:
+Você também pode fornecer a mensagem da exceção e cabeçalhos de resposta HTTP personalizados que devem ser enviados ao navegador:
 
 ```php
 abort(403, 'Unauthorized.', $headers);
@@ -2341,35 +2341,35 @@ abort(403, 'Unauthorized.', $headers);
 <a name="method-abort-if"></a>
 #### `abort_if()` {.collection-method}
 
-The `abort_if` function throws an HTTP exception if a given boolean expression evaluates to `true`:
+A função `abort_if` lança uma exceção HTTP se uma determinada expressão booleana for avaliada como `true`:
 
 ```php
 abort_if(! Auth::user()->isAdmin(), 403);
 ```
 
-Like the `abort` method, you may also provide the exception's response text as the third argument and an array of custom response headers as the fourth argument to the function.
+Como o método `abort`, você também pode fornecer o texto da resposta da exceção como terceiro argumento e um array de cabeçalhos de resposta personalizados como quarto argumento para a função.
 
 <a name="method-abort-unless"></a>
 #### `abort_unless()` {.collection-method}
 
-The `abort_unless` function throws an HTTP exception if a given boolean expression evaluates to `false`:
+A função `abort_unless` lança uma exceção HTTP se uma determinada expressão booleana for avaliada como `false`:
 
 ```php
 abort_unless(Auth::user()->isAdmin(), 403);
 ```
 
-Like the `abort` method, you may also provide the exception's response text as the third argument and an array of custom response headers as the fourth argument to the function.
+Como o método `abort`, você também pode fornecer o texto da resposta da exceção como terceiro argumento e um array de cabeçalhos de resposta personalizados como quarto argumento para a função.
 
 <a name="method-app"></a>
 #### `app()` {.collection-method}
 
-The `app` function returns the [service container](/docs/{{version}}/container) instance:
+A função `app` retorna a instância do [service container](/docs/{{version}}/container):
 
 ```php
 $container = app();
 ```
 
-You may pass a class or interface name to resolve it from the container:
+Você pode passar o nome de uma classe ou interface para resolvê-lo a partir do container:
 
 ```php
 $api = app('HelpSpot\API');
@@ -2378,13 +2378,13 @@ $api = app('HelpSpot\API');
 <a name="method-auth"></a>
 #### `auth()` {.collection-method}
 
-The `auth` function returns an [authenticator](/docs/{{version}}/authentication) instance. You may use it as an alternative to the `Auth` facade:
+A função `auth` retorna uma instância de [autenticador](/docs/{{version}}/authentication). Você pode usá-la como alternativa à facade `Auth`:
 
 ```php
 $user = auth()->user();
 ```
 
-If needed, you may specify which guard instance you would like to access:
+Se necessário, você pode especificar qual instância de guard deseja acessar:
 
 ```php
 $user = auth('admin')->user();
@@ -2393,7 +2393,7 @@ $user = auth('admin')->user();
 <a name="method-back"></a>
 #### `back()` {.collection-method}
 
-The `back` function generates a [redirect HTTP response](/docs/{{version}}/responses#redirects) to the user's previous location:
+A função `back` gera uma [resposta HTTP de redirecionamento](/docs/{{version}}/responses#redirects) para a localização anterior do usuário:
 
 ```php
 return back($status = 302, $headers = [], $fallback = '/');
@@ -2404,7 +2404,7 @@ return back();
 <a name="method-bcrypt"></a>
 #### `bcrypt()` {.collection-method}
 
-The `bcrypt` function [hashes](/docs/{{version}}/hashing) the given value using Bcrypt. You may use this function as an alternative to the `Hash` facade:
+A função `bcrypt` [aplica hash](/docs/{{version}}/hashing) ao valor fornecido usando Bcrypt. Você pode usar esta função como alternativa à facade `Hash`:
 
 ```php
 $password = bcrypt('my-secret-password');
@@ -2413,7 +2413,7 @@ $password = bcrypt('my-secret-password');
 <a name="method-blank"></a>
 #### `blank()` {.collection-method}
 
-The `blank` function determines whether the given value is "blank":
+A função `blank` determina se o valor fornecido é "blank":
 
 ```php
 blank('');
@@ -2430,12 +2430,12 @@ blank(false);
 // false
 ```
 
-For the inverse of `blank`, see the [filled](#method-filled) function.
+Para o inverso de `blank`, consulte a função [filled](#method-filled).
 
 <a name="method-broadcast"></a>
 #### `broadcast()` {.collection-method}
 
-The `broadcast` function [broadcasts](/docs/{{version}}/broadcasting) the given [event](/docs/{{version}}/events) to its listeners:
+A função `broadcast` [transmite](/docs/{{version}}/broadcasting) o [evento](/docs/{{version}}/events) fornecido para seus listeners:
 
 ```php
 broadcast(new UserRegistered($user));
@@ -2446,7 +2446,7 @@ broadcast(new UserRegistered($user))->toOthers();
 <a name="method-broadcast-if"></a>
 #### `broadcast_if()` {.collection-method}
 
-The `broadcast_if` function [broadcasts](/docs/{{version}}/broadcasting) the given [event](/docs/{{version}}/events) to its listeners if a given boolean expression evaluates to `true`:
+A função `broadcast_if` [transmite](/docs/{{version}}/broadcasting) o [evento](/docs/{{version}}/events) fornecido para seus listeners se uma determinada expressão booleana for avaliada como `true`:
 
 ```php
 broadcast_if($user->isActive(), new UserRegistered($user));
@@ -2457,7 +2457,7 @@ broadcast_if($user->isActive(), new UserRegistered($user))->toOthers();
 <a name="method-broadcast-unless"></a>
 #### `broadcast_unless()` {.collection-method}
 
-The `broadcast_unless` function [broadcasts](/docs/{{version}}/broadcasting) the given [event](/docs/{{version}}/events) to its listeners if a given boolean expression evaluates to `false`:
+A função `broadcast_unless` [transmite](/docs/{{version}}/broadcasting) o [evento](/docs/{{version}}/events) fornecido para seus listeners se uma determinada expressão booleana for avaliada como `false`:
 
 ```php
 broadcast_unless($user->isBanned(), new UserRegistered($user));
@@ -2468,7 +2468,7 @@ broadcast_unless($user->isBanned(), new UserRegistered($user))->toOthers();
 <a name="method-cache"></a>
 #### `cache()` {.collection-method}
 
-The `cache` function may be used to get values from the [cache](/docs/{{version}}/cache). If the given key does not exist in the cache, an optional default value will be returned:
+A função `cache` pode ser usada para obter valores do [cache](/docs/{{version}}/cache). Se a chave fornecida não existir no cache, um valor padrão opcional será retornado:
 
 ```php
 $value = cache('key');
@@ -2476,7 +2476,7 @@ $value = cache('key');
 $value = cache('key', 'default');
 ```
 
-You may add items to the cache by passing an array of key / value pairs to the function. You should also pass the number of seconds or duration the cached value should be considered valid:
+Você pode adicionar itens ao cache passando um array de pares chave / valor para a função. Você também deve passar o número de segundos ou a duração durante a qual o valor em cache deve ser considerado válido:
 
 ```php
 cache(['key' => 'value'], 300);
@@ -2487,7 +2487,7 @@ cache(['key' => 'value'], now()->plus(seconds: 10));
 <a name="method-class-uses-recursive"></a>
 #### `class_uses_recursive()` {.collection-method}
 
-The `class_uses_recursive` function returns all traits used by a class, including traits used by all of its parent classes:
+A função `class_uses_recursive` retorna todas as traits usadas por uma classe, incluindo as traits usadas por todas as suas classes pai:
 
 ```php
 $traits = class_uses_recursive(App\Models\User::class);
@@ -2496,7 +2496,7 @@ $traits = class_uses_recursive(App\Models\User::class);
 <a name="method-collect"></a>
 #### `collect()` {.collection-method}
 
-The `collect` function creates a [collection](/docs/{{version}}/collections) instance from the given value:
+A função `collect` cria uma instância de [coleção](/docs/{{version}}/collections) a partir do valor fornecido:
 
 ```php
 $collection = collect(['Taylor', 'Abigail']);
@@ -2505,7 +2505,7 @@ $collection = collect(['Taylor', 'Abigail']);
 <a name="method-config"></a>
 #### `config()` {.collection-method}
 
-The `config` function gets the value of a [configuration](/docs/{{version}}/configuration) variable. The configuration values may be accessed using "dot" syntax, which includes the name of the file and the option you wish to access. You may also provide a default value that will be returned if the configuration option does not exist:
+A função `config` obtém o valor de uma variável de [configuração](/docs/{{version}}/configuration). Os valores de configuração podem ser acessados usando a sintaxe "dot", que inclui o nome do arquivo e a opção que você deseja acessar. Você também pode fornecer um valor padrão que será retornado se a opção de configuração não existir:
 
 ```php
 $value = config('app.timezone');
@@ -2513,7 +2513,7 @@ $value = config('app.timezone');
 $value = config('app.timezone', $default);
 ```
 
-You may set configuration variables at runtime by passing an array of key / value pairs. However, note that this function only affects the configuration value for the current request and does not update your actual configuration values:
+Você pode definir variáveis de configuração em tempo de execução passando um array de pares chave / valor. No entanto, observe que esta função afeta apenas o valor de configuração da requisição atual e não atualiza seus valores de configuração reais:
 
 ```php
 config(['app.debug' => true]);
@@ -2522,7 +2522,7 @@ config(['app.debug' => true]);
 <a name="method-context"></a>
 #### `context()` {.collection-method}
 
-The `context` function gets the value from the current [context](/docs/{{version}}/context). You may also provide a default value that will be returned if the context key does not exist:
+A função `context` obtém o valor do [contexto](/docs/{{version}}/context) atual. Você também pode fornecer um valor padrão que será retornado se a chave de contexto não existir:
 
 ```php
 $value = context('trace_id');
@@ -2530,7 +2530,7 @@ $value = context('trace_id');
 $value = context('trace_id', $default);
 ```
 
-You may set context values by passing an array of key / value pairs:
+Você pode definir valores de contexto passando um array de pares chave / valor:
 
 ```php
 use Illuminate\Support\Str;
@@ -2541,7 +2541,7 @@ context(['trace_id' => Str::uuid()->toString()]);
 <a name="method-cookie"></a>
 #### `cookie()` {.collection-method}
 
-The `cookie` function creates a new [cookie](/docs/{{version}}/requests#cookies) instance:
+A função `cookie` cria uma nova instância de [cookie](/docs/{{version}}/requests#cookies):
 
 ```php
 $cookie = cookie('name', 'value', $minutes);
@@ -2550,7 +2550,7 @@ $cookie = cookie('name', 'value', $minutes);
 <a name="method-csrf-field"></a>
 #### `csrf_field()` {.collection-method}
 
-The `csrf_field` function generates an HTML `hidden` input field containing the value of the CSRF token. For example, using [Blade syntax](/docs/{{version}}/blade):
+A função `csrf_field` gera um campo de entrada `hidden` HTML contendo o valor do token CSRF. Por exemplo, usando a [sintaxe Blade](/docs/{{version}}/blade):
 
 ```blade
 {{ csrf_field() }}
@@ -2559,7 +2559,7 @@ The `csrf_field` function generates an HTML `hidden` input field containing the 
 <a name="method-csrf-token"></a>
 #### `csrf_token()` {.collection-method}
 
-The `csrf_token` function retrieves the value of the current CSRF token:
+A função `csrf_token` recupera o valor do token CSRF atual:
 
 ```php
 $token = csrf_token();
@@ -2568,18 +2568,18 @@ $token = csrf_token();
 <a name="method-decrypt"></a>
 #### `decrypt()` {.collection-method}
 
-The `decrypt` function [decrypts](/docs/{{version}}/encryption) the given value. You may use this function as an alternative to the `Crypt` facade:
+A função `decrypt` [descriptografa](/docs/{{version}}/encryption) o valor fornecido. Você pode usar esta função como alternativa à facade `Crypt`:
 
 ```php
 $password = decrypt($value);
 ```
 
-For the inverse of `decrypt`, see the [encrypt](#method-encrypt) function.
+Para o inverso de `decrypt`, consulte a função [encrypt](#method-encrypt).
 
 <a name="method-dd"></a>
 #### `dd()` {.collection-method}
 
-The `dd` function dumps the given variables and ends the execution of the script:
+A função `dd` despeja as variáveis fornecidas e encerra a execução do script:
 
 ```php
 dd($value);
@@ -2587,12 +2587,12 @@ dd($value);
 dd($value1, $value2, $value3, ...);
 ```
 
-If you do not want to halt the execution of your script, use the [dump](#method-dump) function instead.
+Se não desejar interromper a execução do seu script, use a função [dump](#method-dump) em vez disso.
 
 <a name="method-dispatch"></a>
 #### `dispatch()` {.collection-method}
 
-The `dispatch` function pushes the given [job](/docs/{{version}}/queues#creating-jobs) onto the Laravel [job queue](/docs/{{version}}/queues):
+A função `dispatch` coloca o [job](/docs/{{version}}/queues#creating-jobs) fornecido na [fila de jobs](/docs/{{version}}/queues) do Laravel:
 
 ```php
 dispatch(new App\Jobs\SendEmails);
@@ -2601,7 +2601,7 @@ dispatch(new App\Jobs\SendEmails);
 <a name="method-dispatch-sync"></a>
 #### `dispatch_sync()` {.collection-method}
 
-The `dispatch_sync` function pushes the given job to the [sync](/docs/{{version}}/queues#synchronous-dispatching) queue so that it is processed immediately:
+A função `dispatch_sync` coloca o job fornecido na fila [sync](/docs/{{version}}/queues#synchronous-dispatching) para que seja processado imediatamente:
 
 ```php
 dispatch_sync(new App\Jobs\SendEmails);
@@ -2610,7 +2610,7 @@ dispatch_sync(new App\Jobs\SendEmails);
 <a name="method-dump"></a>
 #### `dump()` {.collection-method}
 
-The `dump` function dumps the given variables:
+A função `dump` despeja as variáveis fornecidas:
 
 ```php
 dump($value);
@@ -2618,23 +2618,23 @@ dump($value);
 dump($value1, $value2, $value3, ...);
 ```
 
-If you want to stop executing the script after dumping the variables, use the [dd](#method-dd) function instead.
+Se desejar parar de executar o script após despejar as variáveis, use a função [dd](#method-dd) em vez disso.
 
 <a name="method-encrypt"></a>
 #### `encrypt()` {.collection-method}
 
-The `encrypt` function [encrypts](/docs/{{version}}/encryption) the given value. You may use this function as an alternative to the `Crypt` facade:
+A função `encrypt` [criptografa](/docs/{{version}}/encryption) o valor fornecido. Você pode usar esta função como alternativa à facade `Crypt`:
 
 ```php
 $secret = encrypt('my-secret-value');
 ```
 
-For the inverse of `encrypt`, see the [decrypt](#method-decrypt) function.
+Para o inverso de `encrypt`, consulte a função [decrypt](#method-decrypt).
 
 <a name="method-env"></a>
 #### `env()` {.collection-method}
 
-The `env` function retrieves the value of an [environment variable](/docs/{{version}}/configuration#environment-configuration) or returns a default value:
+A função `env` recupera o valor de uma [variável de ambiente](/docs/{{version}}/configuration#environment-configuration) ou retorna um valor padrão:
 
 ```php
 $env = env('APP_ENV');
@@ -2643,12 +2643,12 @@ $env = env('APP_ENV', 'production');
 ```
 
 > [!WARNING]
-> If you execute the `config:cache` command during your deployment process, you should be sure that you are only calling the `env` function from within your configuration files. Once the configuration has been cached, the `.env` file will not be loaded and all calls to the `env` function will return external environment variables such as server-level or system-level environment variables or `null`.
+> Se executar o comando `config:cache` durante o processo de implantação, certifique-se de chamar a função `env` apenas dentro dos seus arquivos de configuração. Depois que a configuração for armazenada em cache, o arquivo `.env` não será carregado e todas as chamadas à função `env` retornarão variáveis de ambiente externas, como variáveis de servidor ou de sistema, ou `null`.
 
 <a name="method-event"></a>
 #### `event()` {.collection-method}
 
-The `event` function dispatches the given [event](/docs/{{version}}/events) to its listeners:
+A função `event` despacha o [evento](/docs/{{version}}/events) fornecido para seus listeners:
 
 ```php
 event(new UserRegistered($user));
@@ -2657,7 +2657,7 @@ event(new UserRegistered($user));
 <a name="method-fake"></a>
 #### `fake()` {.collection-method}
 
-The `fake` function resolves a [Faker](https://github.com/FakerPHP/Faker) singleton from the container, which can be useful when creating fake data in model factories, database seeding, tests, and prototyping views:
+A função `fake` resolve um singleton [Faker](https://github.com/FakerPHP/Faker) a partir do container, o que pode ser útil ao criar dados fictícios em factories de modelos, seeding de banco de dados, testes e protótipos de views:
 
 ```blade
 @for ($i = 0; $i < 10; $i++)
@@ -2671,7 +2671,7 @@ The `fake` function resolves a [Faker](https://github.com/FakerPHP/Faker) single
 @endfor
 ```
 
-By default, the `fake` function will utilize the `app.faker_locale` configuration option in your `config/app.php` configuration. Typically, this configuration option is set via the `APP_FAKER_LOCALE` environment variable. You may also specify the locale by passing it to the `fake` function. Each locale will resolve an individual singleton:
+Por padrão, a função `fake` utilizará a opção de configuração `app.faker_locale` na sua configuração `config/app.php`. Normalmente, essa opção de configuração é definida via a variável de ambiente `APP_FAKER_LOCALE`. Você também pode especificar o locale passando-o para a função `fake`. Cada locale resolverá um singleton individual:
 
 ```php
 fake('nl_NL')->name();
@@ -2680,7 +2680,7 @@ fake('nl_NL')->name();
 <a name="method-filled"></a>
 #### `filled()` {.collection-method}
 
-The `filled` function determines whether the given value is not "blank":
+A função `filled` determina se o valor fornecido não é "blank":
 
 ```php
 filled(0);
@@ -2697,18 +2697,18 @@ filled(collect());
 // false
 ```
 
-For the inverse of `filled`, see the [blank](#method-blank) function.
+Para o inverso de `filled`, consulte a função [blank](#method-blank).
 
 <a name="method-info"></a>
 #### `info()` {.collection-method}
 
-The `info` function will write information to your application's [log](/docs/{{version}}/logging):
+A função `info` gravará informações no [log](/docs/{{version}}/logging) da sua aplicação:
 
 ```php
 info('Some helpful information!');
 ```
 
-An array of contextual data may also be passed to the function:
+Um array de dados contextuais também pode ser passado para a função:
 
 ```php
 info('User login attempt failed.', ['id' => $user->id]);
@@ -2717,7 +2717,7 @@ info('User login attempt failed.', ['id' => $user->id]);
 <a name="method-literal"></a>
 #### `literal()` {.collection-method}
 
-The `literal` function creates a new [stdClass](https://www.php.net/manual/en/class.stdclass.php) instance with the given named arguments as properties:
+A função `literal` cria uma nova instância de [stdClass](https://www.php.net/manual/en/class.stdclass.php) com os argumentos nomeados fornecidos como propriedades:
 
 ```php
 $obj = literal(
@@ -2732,19 +2732,19 @@ $obj->languages; // ['PHP', 'Ruby']
 <a name="method-logger"></a>
 #### `logger()` {.collection-method}
 
-The `logger` function can be used to write a `debug` level message to the [log](/docs/{{version}}/logging):
+A função `logger` pode ser usada para gravar uma mensagem de nível `debug` no [log](/docs/{{version}}/logging):
 
 ```php
 logger('Debug message');
 ```
 
-An array of contextual data may also be passed to the function:
+Um array de dados contextuais também pode ser passado para a função:
 
 ```php
 logger('User has logged in.', ['id' => $user->id]);
 ```
 
-A [logger](/docs/{{version}}/logging) instance will be returned if no value is passed to the function:
+Uma instância de [logger](/docs/{{version}}/logging) será retornada se nenhum valor for passado para a função:
 
 ```php
 logger()->error('You are not allowed here.');
@@ -2753,7 +2753,7 @@ logger()->error('You are not allowed here.');
 <a name="method-method-field"></a>
 #### `method_field()` {.collection-method}
 
-The `method_field` function generates an HTML `hidden` input field containing the spoofed value of the form's HTTP verb. For example, using [Blade syntax](/docs/{{version}}/blade):
+A função `method_field` gera um campo de entrada `hidden` HTML contendo o valor falsificado do verbo HTTP do formulário. Por exemplo, usando a [sintaxe Blade](/docs/{{version}}/blade):
 
 ```blade
 <form method="POST">
@@ -2764,7 +2764,7 @@ The `method_field` function generates an HTML `hidden` input field containing th
 <a name="method-now"></a>
 #### `now()` {.collection-method}
 
-The `now` function creates a new `Illuminate\Support\Carbon` instance for the current time:
+A função `now` cria uma nova instância de `Illuminate\Support\Carbon` para o momento atual:
 
 ```php
 $now = now();
@@ -2773,7 +2773,7 @@ $now = now();
 <a name="method-old"></a>
 #### `old()` {.collection-method}
 
-The `old` function [retrieves](/docs/{{version}}/requests#retrieving-input) an [old input](/docs/{{version}}/requests#old-input) value flashed into the session:
+A função `old` [recupera](/docs/{{version}}/requests#retrieving-input) um valor de [entrada antiga](/docs/{{version}}/requests#old-input) enviado para a sessão:
 
 ```php
 $value = old('value');
@@ -2781,7 +2781,7 @@ $value = old('value');
 $value = old('value', 'default');
 ```
 
-Since the "default value" provided as the second argument to the `old` function is often an attribute of an Eloquent model, Laravel allows you to simply pass the entire Eloquent model as the second argument to the `old` function. When doing so, Laravel will assume the first argument provided to the `old` function is the name of the Eloquent attribute that should be considered the "default value":
+Como o "valor padrão" fornecido como segundo argumento para a função `old` é frequentemente um atributo de um modelo Eloquent, o Laravel permite simplesmente passar o modelo Eloquent inteiro como segundo argumento para a função `old`. Ao fazer isso, o Laravel assumirá que o primeiro argumento fornecido à função `old` é o nome do atributo Eloquent que deve ser considerado o "valor padrão":
 
 ```blade
 {{ old('name', $user->name) }}
@@ -2794,7 +2794,7 @@ Since the "default value" provided as the second argument to the `old` function 
 <a name="method-once"></a>
 #### `once()` {.collection-method}
 
-The `once` function executes the given callback and caches the result in memory for the duration of the request. Any subsequent calls to the `once` function with the same callback will return the previously cached result:
+A função `once` executa o callback fornecido e armazena o resultado em cache na memória durante a requisição. Chamadas subsequentes à função `once` com o mesmo callback retornarão o resultado armazenado anteriormente:
 
 ```php
 function random(): int
@@ -2809,7 +2809,7 @@ random(); // 123 (cached result)
 random(); // 123 (cached result)
 ```
 
-When the `once` function is executed from within an object instance, the cached result will be unique to that object instance:
+Quando a função `once` é executada dentro de uma instância de objeto, o resultado em cache será exclusivo dessa instância de objeto:
 
 ```php
 <?php
@@ -2835,7 +2835,7 @@ $secondService->all(); // (cached result)
 <a name="method-optional"></a>
 #### `optional()` {.collection-method}
 
-The `optional` function accepts any argument and allows you to access properties or call methods on that object. If the given object is `null`, properties and methods will return `null` instead of causing an error:
+A função `optional` aceita qualquer argumento e permite acessar propriedades ou chamar métodos nesse objeto. Se o objeto fornecido for `null`, propriedades e métodos retornarão `null` em vez de causar um erro:
 
 ```php
 return optional($user->address)->street;
@@ -2843,7 +2843,7 @@ return optional($user->address)->street;
 {!! old('name', optional($user)->name) !!}
 ```
 
-The `optional` function also accepts a closure as its second argument. The closure will be invoked if the value provided as the first argument is not null:
+A função `optional` também aceita um closure como seu segundo argumento. O closure será invocado se o valor fornecido como primeiro argumento não for null:
 
 ```php
 return optional(User::find($id), function (User $user) {
@@ -2854,7 +2854,7 @@ return optional(User::find($id), function (User $user) {
 <a name="method-policy"></a>
 #### `policy()` {.collection-method}
 
-The `policy` method retrieves a [policy](/docs/{{version}}/authorization#creating-policies) instance for a given class:
+O método `policy` recupera uma instância de [policy](/docs/{{version}}/authorization#creating-policies) para uma classe fornecida:
 
 ```php
 $policy = policy(App\Models\User::class);
@@ -2863,7 +2863,7 @@ $policy = policy(App\Models\User::class);
 <a name="method-redirect"></a>
 #### `redirect()` {.collection-method}
 
-The `redirect` function returns a [redirect HTTP response](/docs/{{version}}/responses#redirects), or returns the redirector instance if called with no arguments:
+A função `redirect` retorna uma [resposta HTTP de redirecionamento](/docs/{{version}}/responses#redirects), ou retorna a instância do redirecionador se chamada sem argumentos:
 
 ```php
 return redirect($to = null, $status = 302, $headers = [], $secure = null);
@@ -2876,13 +2876,13 @@ return redirect()->route('route.name');
 <a name="method-report"></a>
 #### `report()` {.collection-method}
 
-The `report` function will report an exception using your [exception handler](/docs/{{version}}/errors#handling-exceptions):
+A função `report` relatará uma exceção usando seu [manipulador de exceções](/docs/{{version}}/errors#handling-exceptions):
 
 ```php
 report($e);
 ```
 
-The `report` function also accepts a string as an argument. When a string is given to the function, the function will create an exception with the given string as its message:
+A função `report` também aceita uma string como argumento. Quando uma string é fornecida à função, a função criará uma exceção com essa string como mensagem:
 
 ```php
 report('Something went wrong.');
@@ -2891,7 +2891,7 @@ report('Something went wrong.');
 <a name="method-report-if"></a>
 #### `report_if()` {.collection-method}
 
-The `report_if` function will report an exception using your [exception handler](/docs/{{version}}/errors#handling-exceptions) if a given boolean expression evaluates to `true`:
+A função `report_if` relatará uma exceção usando seu [manipulador de exceções](/docs/{{version}}/errors#handling-exceptions) se uma determinada expressão booleana for avaliada como `true`:
 
 ```php
 report_if($shouldReport, $e);
@@ -2902,7 +2902,7 @@ report_if($shouldReport, 'Something went wrong.');
 <a name="method-report-unless"></a>
 #### `report_unless()` {.collection-method}
 
-The `report_unless` function will report an exception using your [exception handler](/docs/{{version}}/errors#handling-exceptions) if a given boolean expression evaluates to `false`:
+A função `report_unless` relatará uma exceção usando seu [manipulador de exceções](/docs/{{version}}/errors#handling-exceptions) se uma determinada expressão booleana for avaliada como `false`:
 
 ```php
 report_unless($reportingDisabled, $e);
@@ -2913,7 +2913,7 @@ report_unless($reportingDisabled, 'Something went wrong.');
 <a name="method-request"></a>
 #### `request()` {.collection-method}
 
-The `request` function returns the current [request](/docs/{{version}}/requests) instance or obtains an input field's value from the current request:
+A função `request` retorna a instância da [requisição](/docs/{{version}}/requests) atual ou obtém o valor de um campo de entrada da requisição atual:
 
 ```php
 $request = request();
@@ -2924,7 +2924,7 @@ $value = request('key', $default);
 <a name="method-rescue"></a>
 #### `rescue()` {.collection-method}
 
-The `rescue` function executes the given closure and catches any exceptions that occur during its execution. All exceptions that are caught will be sent to your [exception handler](/docs/{{version}}/errors#handling-exceptions); however, the request will continue processing:
+A função `rescue` executa o closure fornecido e captura quaisquer exceções que ocorram durante sua execução. Todas as exceções capturadas serão enviadas ao seu [manipulador de exceções](/docs/{{version}}/errors#handling-exceptions); no entanto, a requisição continuará sendo processada:
 
 ```php
 return rescue(function () {
@@ -2932,7 +2932,7 @@ return rescue(function () {
 });
 ```
 
-You may also pass a second argument to the `rescue` function. This argument will be the "default" value that should be returned if an exception occurs while executing the closure:
+Você também pode passar um segundo argumento para a função `rescue`. Esse argumento será o valor "padrão" que deve ser retornado se ocorrer uma exceção durante a execução do closure:
 
 ```php
 return rescue(function () {
@@ -2946,7 +2946,7 @@ return rescue(function () {
 });
 ```
 
-A `report` argument may be provided to the `rescue` function to determine if the exception should be reported via the `report` function:
+Um argumento `report` pode ser fornecido à função `rescue` para determinar se a exceção deve ser relatada via a função `report`:
 
 ```php
 return rescue(function () {
@@ -2959,7 +2959,7 @@ return rescue(function () {
 <a name="method-resolve"></a>
 #### `resolve()` {.collection-method}
 
-The `resolve` function resolves a given class or interface name to an instance using the [service container](/docs/{{version}}/container):
+A função `resolve` resolve um nome de classe ou interface fornecido em uma instância usando o [service container](/docs/{{version}}/container):
 
 ```php
 $api = resolve('HelpSpot\API');
@@ -2968,7 +2968,7 @@ $api = resolve('HelpSpot\API');
 <a name="method-response"></a>
 #### `response()` {.collection-method}
 
-The `response` function creates a [response](/docs/{{version}}/responses) instance or obtains an instance of the response factory:
+A função `response` cria uma instância de [resposta](/docs/{{version}}/responses) ou obtém uma instância da factory de respostas:
 
 ```php
 return response('Hello World', 200, $headers);
@@ -2979,7 +2979,7 @@ return response()->json(['foo' => 'bar'], 200, $headers);
 <a name="method-retry"></a>
 #### `retry()` {.collection-method}
 
-The `retry` function attempts to execute the given callback until the given maximum attempt threshold is met. If the callback does not throw an exception, its return value will be returned. If the callback throws an exception, it will automatically be retried. If the maximum attempt count is exceeded, the exception will be thrown:
+A função `retry` tenta executar o callback fornecido até que o limite máximo de tentativas seja atingido. Se o callback não lançar uma exceção, seu valor de retorno será retornado. Se o callback lançar uma exceção, ele será repetido automaticamente. Se o número máximo de tentativas for excedido, a exceção será lançada:
 
 ```php
 return retry(5, function () {
@@ -2987,7 +2987,7 @@ return retry(5, function () {
 }, 100);
 ```
 
-The sleep duration also accepts a `CarbonInterval` instance:
+A duração do sleep também aceita uma instância de `CarbonInterval`:
 
 ```php
 use function Illuminate\Support\seconds;
@@ -2997,7 +2997,7 @@ return retry(5, function () {
 }, seconds(5));
 ```
 
-If you would like to manually calculate the number of milliseconds to sleep between attempts, you may pass a closure as the third argument to the `retry` function:
+Se desejar calcular manualmente o número de milissegundos de sleep entre tentativas, você pode passar um closure como terceiro argumento para a função `retry`:
 
 ```php
 use Exception;
@@ -3009,7 +3009,7 @@ return retry(5, function () {
 });
 ```
 
-For convenience, you may provide an array as the first argument to the `retry` function. This array will be used to determine how many milliseconds to sleep between subsequent attempts:
+Para conveniência, você pode fornecer um array como primeiro argumento para a função `retry`. Esse array será usado para determinar quantos milissegundos dormir entre tentativas subsequentes:
 
 ```php
 return retry([100, 200], function () {
@@ -3017,7 +3017,7 @@ return retry([100, 200], function () {
 });
 ```
 
-To only retry under specific conditions, you may pass a closure as the fourth argument to the `retry` function:
+Para repetir apenas sob condições específicas, você pode passar um closure como quarto argumento para a função `retry`:
 
 ```php
 use App\Exceptions\TemporaryException;
@@ -3033,19 +3033,19 @@ return retry(5, function () {
 <a name="method-session"></a>
 #### `session()` {.collection-method}
 
-The `session` function may be used to get or set [session](/docs/{{version}}/session) values:
+A função `session` pode ser usada para obter ou definir valores de [sessão](/docs/{{version}}/session):
 
 ```php
 $value = session('key');
 ```
 
-You may set values by passing an array of key / value pairs to the function:
+Você pode definir valores passando um array de pares chave / valor para a função:
 
 ```php
 session(['chairs' => 7, 'instruments' => 3]);
 ```
 
-The session store will be returned if no value is passed to the function:
+A store de sessão será retornada se nenhum valor for passado para a função:
 
 ```php
 $value = session()->get('key');
@@ -3056,7 +3056,7 @@ session()->put('key', $value);
 <a name="method-tap"></a>
 #### `tap()` {.collection-method}
 
-The `tap` function accepts two arguments: an arbitrary `$value` and a closure. The `$value` will be passed to the closure and then be returned by the `tap` function. The return value of the closure is irrelevant:
+A função `tap` aceita dois argumentos: um `$value` arbitrário e um closure. O `$value` será passado para o closure e, em seguida, retornado pela função `tap`. O valor de retorno do closure é irrelevante:
 
 ```php
 $user = tap(User::first(), function (User $user) {
@@ -3066,7 +3066,7 @@ $user = tap(User::first(), function (User $user) {
 });
 ```
 
-If no closure is passed to the `tap` function, you may call any method on the given `$value`. The return value of the method you call will always be `$value`, regardless of what the method actually returns in its definition. For example, the Eloquent `update` method typically returns an integer. However, we can force the method to return the model itself by chaining the `update` method call through the `tap` function:
+Se nenhum closure for passado para a função `tap`, você pode chamar qualquer método no `$value` fornecido. O valor de retorno do método chamado será sempre `$value`, independentemente do que o método realmente retorne em sua definição. Por exemplo, o método `update` do Eloquent normalmente retorna um inteiro. No entanto, podemos forçar o método a retornar o próprio modelo encadeando a chamada ao método `update` através da função `tap`:
 
 ```php
 $user = tap($user)->update([
@@ -3075,7 +3075,7 @@ $user = tap($user)->update([
 ]);
 ```
 
-To add a `tap` method to a class, you may add the `Illuminate\Support\Traits\Tappable` trait to the class. The `tap` method of this trait accepts a Closure as its only argument. The object instance itself will be passed to the Closure and then be returned by the `tap` method:
+Para adicionar um método `tap` a uma classe, você pode adicionar a trait `Illuminate\Support\Traits\Tappable` à classe. O método `tap` dessa trait aceita um Closure como seu único argumento. A própria instância do objeto será passada para o Closure e, em seguida, retornada pelo método `tap`:
 
 ```php
 return $user->tap(function (User $user) {
@@ -3086,7 +3086,7 @@ return $user->tap(function (User $user) {
 <a name="method-throw-if"></a>
 #### `throw_if()` {.collection-method}
 
-The `throw_if` function throws the given exception if a given boolean expression evaluates to `true`:
+A função `throw_if` lança a exceção fornecida se uma determinada expressão booleana for avaliada como `true`:
 
 ```php
 throw_if(! Auth::user()->isAdmin(), AuthorizationException::class);
@@ -3101,7 +3101,7 @@ throw_if(
 <a name="method-throw-unless"></a>
 #### `throw_unless()` {.collection-method}
 
-The `throw_unless` function throws the given exception if a given boolean expression evaluates to `false`:
+A função `throw_unless` lança a exceção fornecida se uma determinada expressão booleana for avaliada como `false`:
 
 ```php
 throw_unless(Auth::user()->isAdmin(), AuthorizationException::class);
@@ -3116,7 +3116,7 @@ throw_unless(
 <a name="method-today"></a>
 #### `today()` {.collection-method}
 
-The `today` function creates a new `Illuminate\Support\Carbon` instance for the current date:
+A função `today` cria uma nova instância de `Illuminate\Support\Carbon` para a data atual:
 
 ```php
 $today = today();
@@ -3125,7 +3125,7 @@ $today = today();
 <a name="method-trait-uses-recursive"></a>
 #### `trait_uses_recursive()` {.collection-method}
 
-The `trait_uses_recursive` function returns all traits used by a trait:
+A função `trait_uses_recursive` retorna todas as traits usadas por uma trait:
 
 ```php
 $traits = trait_uses_recursive(\Illuminate\Notifications\Notifiable::class);
@@ -3134,7 +3134,7 @@ $traits = trait_uses_recursive(\Illuminate\Notifications\Notifiable::class);
 <a name="method-transform"></a>
 #### `transform()` {.collection-method}
 
-The `transform` function executes a closure on a given value if the value is not [blank](#method-blank) and then returns the return value of the closure:
+A função `transform` executa um closure em um valor fornecido se o valor não for [blank](#method-blank) e, em seguida, retorna o valor de retorno do closure:
 
 ```php
 $callback = function (int $value) {
@@ -3146,7 +3146,7 @@ $result = transform(5, $callback);
 // 10
 ```
 
-A default value or closure may be passed as the third argument to the function. This value will be returned if the given value is blank:
+Um valor padrão ou closure pode ser passado como terceiro argumento para a função. Esse valor será retornado se o valor fornecido for blank:
 
 ```php
 $result = transform(null, $callback, 'The value is blank');
@@ -3157,7 +3157,7 @@ $result = transform(null, $callback, 'The value is blank');
 <a name="method-validator"></a>
 #### `validator()` {.collection-method}
 
-The `validator` function creates a new [validator](/docs/{{version}}/validation) instance with the given arguments. You may use it as an alternative to the `Validator` facade:
+A função `validator` cria uma nova instância de [validador](/docs/{{version}}/validation) com os argumentos fornecidos. Você pode usá-la como alternativa à facade `Validator`:
 
 ```php
 $validator = validator($data, $rules, $messages);
@@ -3166,7 +3166,7 @@ $validator = validator($data, $rules, $messages);
 <a name="method-value"></a>
 #### `value()` {.collection-method}
 
-The `value` function returns the value it is given. However, if you pass a closure to the function, the closure will be executed and its returned value will be returned:
+A função `value` retorna o valor que recebe. No entanto, se você passar um closure para a função, o closure será executado e seu valor retornado será retornado:
 
 ```php
 $result = value(true);
@@ -3180,7 +3180,7 @@ $result = value(function () {
 // false
 ```
 
-Additional arguments may be passed to the `value` function. If the first argument is a closure then the additional parameters will be passed to the closure as arguments, otherwise they will be ignored:
+Argumentos adicionais podem ser passados para a função `value`. Se o primeiro argumento for um closure, os parâmetros adicionais serão passados para o closure como argumentos; caso contrário, serão ignorados:
 
 ```php
 $result = value(function (string $name) {
@@ -3193,7 +3193,7 @@ $result = value(function (string $name) {
 <a name="method-view"></a>
 #### `view()` {.collection-method}
 
-The `view` function retrieves a [view](/docs/{{version}}/views) instance:
+A função `view` recupera uma instância de [view](/docs/{{version}}/views):
 
 ```php
 return view('auth.login');
@@ -3202,7 +3202,7 @@ return view('auth.login');
 <a name="method-with"></a>
 #### `with()` {.collection-method}
 
-The `with` function returns the value it is given. If a closure is passed as the second argument to the function, the closure will be executed and its returned value will be returned:
+A função `with` retorna o valor que recebe. Se um closure for passado como segundo argumento para a função, o closure será executado e seu valor retornado será retornado:
 
 ```php
 $callback = function (mixed $value) {
@@ -3225,7 +3225,7 @@ $result = with(5, null);
 <a name="method-when"></a>
 #### `when()` {.collection-method}
 
-The `when` function returns the value it is given if a given condition evaluates to `true`. Otherwise, `null` is returned. If a closure is passed as the second argument to the function, the closure will be executed and its returned value will be returned:
+A função `when` retorna o valor que recebe se uma determinada condição for avaliada como `true`. Caso contrário, `null` é retornado. Se um closure for passado como segundo argumento para a função, o closure será executado e seu valor retornado será retornado:
 
 ```php
 $value = when(true, 'Hello World');
@@ -3233,7 +3233,7 @@ $value = when(true, 'Hello World');
 $value = when(true, fn () => 'Hello World');
 ```
 
-The `when` function is primarily useful for conditionally rendering HTML attributes:
+A função `when` é principalmente útil para renderizar condicionalmente atributos HTML:
 
 ```blade
 <div {!! when($condition, 'wire:poll="calculate"') !!}>
@@ -3242,12 +3242,12 @@ The `when` function is primarily useful for conditionally rendering HTML attribu
 ```
 
 <a name="other-utilities"></a>
-## Other Utilities
+## Outros Utilitários
 
 <a name="benchmarking"></a>
 ### Benchmarking
 
-Sometimes you may wish to quickly test the performance of certain parts of your application. On those occasions, you may utilize the `Benchmark` support class to measure the number of milliseconds it takes for the given callbacks to complete:
+Às vezes, você pode desejar testar rapidamente o desempenho de determinadas partes da sua aplicação. Nessas ocasiões, você pode utilizar a classe de suporte `Benchmark` para medir o número de milissegundos que os callbacks fornecidos levam para concluir:
 
 ```php
 <?php
@@ -3263,30 +3263,30 @@ Benchmark::dd([
 ]);
 ```
 
-By default, the given callbacks will be executed once (one iteration), and their duration will be displayed in the browser / console.
+Por padrão, os callbacks fornecidos serão executados uma vez (uma iteração), e sua duração será exibida no navegador / console.
 
-To invoke a callback more than once, you may specify the number of iterations that the callback should be invoked as the second argument to the method. When executing a callback more than once, the `Benchmark` class will return the average number of milliseconds it took to execute the callback across all iterations:
+Para invocar um callback mais de uma vez, você pode especificar o número de iterações em que o callback deve ser invocado como segundo argumento para o método. Ao executar um callback mais de uma vez, a classe `Benchmark` retornará o número médio de milissegundos que levou para executar o callback em todas as iterações:
 
 ```php
 Benchmark::dd(fn () => User::count(), iterations: 10); // 0.5 ms
 ```
 
-Sometimes, you may want to benchmark the execution of a callback while still obtaining the value returned by the callback. The `value` method will return a tuple containing the value returned by the callback and the number of milliseconds it took to execute the callback:
+Às vezes, você pode querer medir o desempenho da execução de um callback e ainda obter o valor retornado pelo callback. O método `value` retornará uma tupla contendo o valor retornado pelo callback e o número de milissegundos que levou para executar o callback:
 
 ```php
 [$count, $duration] = Benchmark::value(fn () => User::count());
 ```
 
 <a name="dates"></a>
-### Dates and Time
+### Datas e Hora
 
-Laravel includes [Carbon](https://carbon.nesbot.com/guide/getting-started/introduction.html), a powerful date and time manipulation library. To create a new `Carbon` instance, you may invoke the `now` function. This function is globally available within your Laravel application:
+O Laravel inclui o [Carbon](https://carbon.nesbot.com/guide/getting-started/introduction.html), uma poderosa biblioteca de manipulação de datas e horas. Para criar uma nova instância de `Carbon`, você pode invocar a função `now`. Esta função está disponível globalmente dentro da sua aplicação Laravel:
 
 ```php
 $now = now();
 ```
 
-Or, you may create a new `Carbon` instance using the `Illuminate\Support\Carbon` class:
+Ou você pode criar uma nova instância de `Carbon` usando a classe `Illuminate\Support\Carbon`:
 
 ```php
 use Illuminate\Support\Carbon;
@@ -3294,7 +3294,7 @@ use Illuminate\Support\Carbon;
 $now = Carbon::now();
 ```
 
-Laravel also augments `Carbon` instances with `plus` and `minus` methods, allowing easy manipulation of the instance's date and time:
+O Laravel também aprimora as instâncias de `Carbon` com os métodos `plus` e `minus`, permitindo manipular facilmente a data e a hora da instância:
 
 ```php
 return now()->plus(minutes: 5);
@@ -3306,12 +3306,12 @@ return now()->minus(hours: 8);
 return now()->minus(weeks: 4);
 ```
 
-For a thorough discussion of Carbon and its features, please consult the [official Carbon documentation](https://carbon.nesbot.com/guide/getting-started/introduction.html).
+Para uma discussão completa sobre o Carbon e seus recursos, consulte a [documentação oficial do Carbon](https://carbon.nesbot.com/guide/getting-started/introduction.html).
 
 <a name="interval-functions"></a>
-#### Interval Functions
+#### Funções de Intervalo
 
-Laravel also offers `milliseconds`, `seconds`, `minutes`, `hours`, `days`, `weeks`, `months`, and `years` functions that return `CarbonInterval` instances, which extend PHP's [DateInterval](https://www.php.net/manual/en/class.dateinterval.php) class. These functions may be used anywhere that Laravel accepts a `DateInterval` instance:
+O Laravel também oferece as funções `milliseconds`, `seconds`, `minutes`, `hours`, `days`, `weeks`, `months` e `years`, que retornam instâncias de `CarbonInterval`, que estendem a classe [DateInterval](https://www.php.net/manual/en/class.dateinterval.php) do PHP. Essas funções podem ser usadas em qualquer lugar em que o Laravel aceite uma instância de `DateInterval`:
 
 ```php
 use Illuminate\Support\Facades\Cache;
@@ -3322,11 +3322,11 @@ Cache::put('metrics', $metrics, minutes(10));
 ```
 
 <a name="deferred-functions"></a>
-### Deferred Functions
+### Funções Diferidas
 
-While Laravel's [queued jobs](/docs/{{version}}/queues) allow you to queue tasks for background processing, sometimes you may have simple tasks you would like to defer without configuring or maintaining a long-running queue worker.
+Embora os [jobs enfileirados](/docs/{{version}}/queues) do Laravel permitam colocar tarefas em fila para processamento em segundo plano, às vezes você pode ter tarefas simples que gostaria de adiar sem configurar ou manter um worker de fila de longa duração.
 
-Deferred functions allow you to defer the execution of a closure until after the HTTP response has been sent to the user, keeping your application feeling fast and responsive. To defer the execution of a closure, simply pass the closure to the `Illuminate\Support\defer` function:
+As funções diferidas permitem adiar a execução de um closure até depois que a resposta HTTP tiver sido enviada ao usuário, mantendo sua aplicação rápida e responsiva. Para adiar a execução de um closure, basta passar o closure para a função `Illuminate\Support\defer`:
 
 ```php
 use App\Services\Metrics;
@@ -3343,19 +3343,19 @@ Route::post('/orders', function (Request $request) {
 });
 ```
 
-By default, deferred functions will only be executed if the HTTP response, Artisan command, or queued job from which `Illuminate\Support\defer` is invoked completes successfully. This means that deferred functions will not be executed if a request results in a `4xx` or `5xx` HTTP response. If you would like a deferred function to always execute, you may chain the `always` method onto your deferred function:
+Por padrão, as funções diferidas só serão executadas se a resposta HTTP, o comando Artisan ou o job enfileirado a partir do qual `Illuminate\Support\defer` é invocado for concluído com sucesso. Isso significa que as funções diferidas não serão executadas se uma requisição resultar em uma resposta HTTP `4xx` ou `5xx`. Se desejar que uma função diferida seja sempre executada, você pode encadear o método `always` à sua função diferida:
 
 ```php
 defer(fn () => Metrics::reportOrder($order))->always();
 ```
 
 > [!WARNING]
-> If you have the [Swoole PHP extension](https://www.php.net/manual/en/book.swoole.php) installed, Laravel's `defer` function may conflict with Swoole's own global `defer` function, leading to web server errors. Make sure you call Laravel's `defer` helper by explicitly namespacing it: `use function Illuminate\Support\defer;`
+> Se tiver a [extensão PHP Swoole](https://www.php.net/manual/en/book.swoole.php) instalada, a função `defer` do Laravel pode entrar em conflito com a própria função global `defer` do Swoole, levando a erros no servidor web. Certifique-se de chamar o helper `defer` do Laravel especificando explicitamente o namespace: `use function Illuminate\Support\defer;`
 
 <a name="cancelling-deferred-functions"></a>
-#### Cancelling Deferred Functions
+#### Cancelando Funções Diferidas
 
-If you need to cancel a deferred function before it is executed, you can use the `forget` method to cancel the function by its name. To name a deferred function, provide a second argument to the `Illuminate\Support\defer` function:
+Se precisar cancelar uma função diferida antes de ela ser executada, você pode usar o método `forget` para cancelar a função pelo seu nome. Para nomear uma função diferida, forneça um segundo argumento para a função `Illuminate\Support\defer`:
 
 ```php
 defer(fn () => Metrics::report(), 'reportMetrics');
@@ -3364,9 +3364,9 @@ defer()->forget('reportMetrics');
 ```
 
 <a name="disabling-deferred-functions-in-tests"></a>
-#### Disabling Deferred Functions in Tests
+#### Desativando Funções Diferidas em Testes
 
-When writing tests, it may be useful to disable deferred functions. You may call `withoutDefer` in your test to instruct Laravel to invoke all deferred functions immediately:
+Ao escrever testes, pode ser útil desativar as funções diferidas. Você pode chamar `withoutDefer` no seu teste para instruir o Laravel a invocar todas as funções diferidas imediatamente:
 
 ```php tab=Pest
 test('without defer', function () {
@@ -3390,7 +3390,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-If you would like to disable deferred functions for all tests within a test case, you may call the `withoutDefer` method from the `setUp` method on your base `TestCase` class:
+Se desejar desativar as funções diferidas para todos os testes dentro de um caso de teste, você pode chamar o método `withoutDefer` a partir do método `setUp` da sua classe `TestCase` base:
 
 ```php
 <?php
@@ -3413,7 +3413,7 @@ abstract class TestCase extends BaseTestCase
 <a name="lottery"></a>
 ### Lottery
 
-Laravel's lottery class may be used to execute callbacks based on a set of given odds. This can be particularly useful when you only want to execute code for a percentage of your incoming requests:
+A classe lottery do Laravel pode ser usada para executar callbacks com base em um conjunto de chances fornecido. Isso pode ser particularmente útil quando você deseja executar código apenas para uma porcentagem das suas requisições recebidas:
 
 ```php
 use Illuminate\Support\Lottery;
@@ -3424,7 +3424,7 @@ Lottery::odds(1, 20)
     ->choose();
 ```
 
-You may combine Laravel's lottery class with other Laravel features. For example, you may wish to only report a small percentage of slow queries to your exception handler. And, since the lottery class is callable, we may pass an instance of the class into any method that accepts callables:
+Você pode combinar a classe lottery do Laravel com outros recursos do Laravel. Por exemplo, você pode desejar relatar apenas uma pequena porcentagem de consultas lentas ao seu manipulador de exceções. E, como a classe lottery é invocável, podemos passar uma instância da classe para qualquer método que aceite callables:
 
 ```php
 use Carbon\CarbonInterval;
@@ -3438,9 +3438,9 @@ DB::whenQueryingForLongerThan(
 ```
 
 <a name="testing-lotteries"></a>
-#### Testing Lotteries
+#### Testando Lotteries
 
-Laravel provides some simple methods to allow you to easily test your application's lottery invocations:
+O Laravel fornece alguns métodos simples para permitir testar facilmente as invocações de lottery da sua aplicação:
 
 ```php
 // Lottery will always win...
@@ -3459,7 +3459,7 @@ Lottery::determineResultsNormally();
 <a name="pipeline"></a>
 ### Pipeline
 
-Laravel's `Pipeline` facade provides a convenient way to "pipe" a given input through a series of invokable classes, closures, or callables, giving each class the opportunity to inspect or modify the input and invoke the next callable in the pipeline:
+A facade `Pipeline` do Laravel fornece uma maneira conveniente de "canalizar" uma entrada fornecida por uma série de classes invocáveis, closures ou callables, dando a cada classe a oportunidade de inspecionar ou modificar a entrada e invocar o próximo callable no pipeline:
 
 ```php
 use Closure;
@@ -3482,11 +3482,11 @@ $user = Pipeline::send($user)
     ->then(fn (User $user) => $user);
 ```
 
-As you can see, each invokable class or closure in the pipeline is provided the input and a `$next` closure. Invoking the `$next` closure will invoke the next callable in the pipeline. As you may have noticed, this is very similar to [middleware](/docs/{{version}}/middleware).
+Como você pode ver, cada classe invocável ou closure no pipeline recebe a entrada e um closure `$next`. Invocar o closure `$next` invocará o próximo callable no pipeline. Como você pode ter notado, isso é muito semelhante ao [middleware](/docs/{{version}}/middleware).
 
-When the last callable in the pipeline invokes the `$next` closure, the callable provided to the `then` method will be invoked. Typically, this callable will simply return the given input. For convenience, if you simply want to return the input after it has been processed, you may use the `thenReturn` method.
+Quando o último callable no pipeline invoca o closure `$next`, o callable fornecido ao método `then` será invocado. Normalmente, esse callable simplesmente retornará a entrada fornecida. Para conveniência, se você simplesmente desejar retornar a entrada após ela ter sido processada, você pode usar o método `thenReturn`.
 
-Of course, as discussed previously, you are not limited to providing closures to your pipeline. You may also provide invokable classes. If a class name is provided, the class will be instantiated via Laravel's [service container](/docs/{{version}}/container), allowing dependencies to be injected into the invokable class:
+Claro, como discutido anteriormente, você não está limitado a fornecer closures ao seu pipeline. Você também pode fornecer classes invocáveis. Se um nome de classe for fornecido, a classe será instanciada via o [service container](/docs/{{version}}/container) do Laravel, permitindo que dependências sejam injetadas na classe invocável:
 
 ```php
 $user = Pipeline::send($user)
@@ -3498,7 +3498,7 @@ $user = Pipeline::send($user)
     ->thenReturn();
 ```
 
-The `withinTransaction` method may be invoked on the pipeline to automatically wrap all steps of the pipeline within a single database transaction:
+O método `withinTransaction` pode ser invocado no pipeline para envolver automaticamente todas as etapas do pipeline dentro de uma única transação de banco de dados:
 
 ```php
 $user = Pipeline::send($user)
@@ -3514,7 +3514,7 @@ $user = Pipeline::send($user)
 <a name="sleep"></a>
 ### Sleep
 
-Laravel's `Sleep` class is a light-weight wrapper around PHP's native `sleep` and `usleep` functions, offering greater testability while also exposing a developer friendly API for working with time:
+A classe `Sleep` do Laravel é um wrapper leve em torno das funções nativas `sleep` e `usleep` do PHP, oferecendo maior testabilidade e, ao mesmo tempo, expondo uma API amigável ao desenvolvedor para trabalhar com tempo:
 
 ```php
 use Illuminate\Support\Sleep;
@@ -3528,7 +3528,7 @@ while ($waiting) {
 }
 ```
 
-The `Sleep` class offers a variety of methods that allow you to work with different units of time:
+A classe `Sleep` oferece uma variedade de métodos que permitem trabalhar com diferentes unidades de tempo:
 
 ```php
 // Return a value after sleeping...
@@ -3559,16 +3559,16 @@ Sleep::sleep(2);
 Sleep::usleep(5000);
 ```
 
-To easily combine units of time, you may use the `and` method:
+Para combinar facilmente unidades de tempo, você pode usar o método `and`:
 
 ```php
 Sleep::for(1)->second()->and(10)->milliseconds();
 ```
 
 <a name="testing-sleep"></a>
-#### Testing Sleep
+#### Testando Sleep
 
-When testing code that utilizes the `Sleep` class or PHP's native sleep functions, your test will pause execution. As you might expect, this makes your test suite significantly slower. For example, imagine you are testing the following code:
+Ao testar código que utiliza a classe `Sleep` ou as funções nativas de sleep do PHP, seu teste pausará a execução. Como você pode esperar, isso torna sua suíte de testes significativamente mais lenta. Por exemplo, imagine que você está testando o seguinte código:
 
 ```php
 $waiting = /* ... */;
@@ -3582,7 +3582,7 @@ while ($waiting) {
 }
 ```
 
-Typically, testing this code would take _at least_ one second. Luckily, the `Sleep` class allows us to "fake" sleeping so that our test suite stays fast:
+Normalmente, testar esse código levaria _pelo menos_ um segundo. Felizmente, a classe `Sleep` permite "falsificar" o sleep para que sua suíte de testes permaneça rápida:
 
 ```php tab=Pest
 it('waits until ready', function () {
@@ -3601,9 +3601,9 @@ public function test_it_waits_until_ready()
 }
 ```
 
-When faking the `Sleep` class, the actual execution pause is bypassed, leading to a substantially faster test.
+Ao falsificar a classe `Sleep`, a pausa real da execução é ignorada, levando a um teste substancialmente mais rápido.
 
-Once the `Sleep` class has been faked, it is possible to make assertions against the expected "sleeps" that should have occurred. To illustrate this, let's imagine we are testing code that pauses execution three times, with each pause increasing by a single second. Using the `assertSequence` method, we can assert that our code "slept" for the proper amount of time while keeping our test fast:
+Depois que a classe `Sleep` tiver sido falsificada, é possível fazer afirmações sobre os "sleeps" esperados que deveriam ter ocorrido. Para ilustrar isso, vamos imaginar que estamos testando código que pausa a execução três vezes, com cada pausa aumentando em um segundo. Usando o método `assertSequence`, podemos afirmar que nosso código "dormiu" pelo tempo adequado, mantendo nosso teste rápido:
 
 ```php tab=Pest
 it('checks if ready three times', function () {
@@ -3634,7 +3634,7 @@ public function test_it_checks_if_ready_three_times()
 }
 ```
 
-Of course, the `Sleep` class offers a variety of other assertions you may use when testing:
+Claro, a classe `Sleep` oferece uma variedade de outras afirmações que você pode usar ao testar:
 
 ```php
 use Carbon\CarbonInterval as Duration;
@@ -3655,7 +3655,7 @@ Sleep::assertNeverSlept();
 Sleep::assertInsomniac();
 ```
 
-Sometimes it may be useful to perform an action whenever a fake sleep occurs. To achieve this, you may provide a callback to the `whenFakingSleep` method. In the following example, we use Laravel's [time manipulation helpers](/docs/{{version}}/mocking#interacting-with-time) to instantly progress time by the duration of each sleep:
+Às vezes, pode ser útil executar uma ação sempre que um sleep falsificado ocorrer. Para isso, você pode fornecer um callback para o método `whenFakingSleep`. No exemplo a seguir, usamos os [helpers de manipulação de tempo](/docs/{{version}}/mocking#interacting-with-time) do Laravel para avançar instantaneamente o tempo pela duração de cada sleep:
 
 ```php
 use Carbon\CarbonInterval as Duration;
@@ -3670,7 +3670,7 @@ Sleep::whenFakingSleep(function (Duration $duration) {
 });
 ```
 
-As progressing time is a common requirement, the `fake` method accepts a `syncWithCarbon` argument to keep Carbon in sync when sleeping within a test:
+Como avançar o tempo é um requisito comum, o método `fake` aceita um argumento `syncWithCarbon` para manter o Carbon sincronizado ao dormir dentro de um teste:
 
 ```php
 Sleep::fake(syncWithCarbon: true);
@@ -3682,16 +3682,16 @@ Sleep::for(1)->second();
 $start->diffForHumans(); // 1 second ago
 ```
 
-Laravel uses the `Sleep` class internally whenever it is pausing execution. For example, the [retry](#method-retry) helper uses the `Sleep` class when sleeping, allowing for improved testability when using that helper.
+O Laravel usa a classe `Sleep` internamente sempre que pausa a execução. Por exemplo, o helper [retry](#method-retry) usa a classe `Sleep` ao dormir, permitindo maior testabilidade ao usar esse helper.
 
 <a name="timebox"></a>
 ### Timebox
 
-Laravel's `Timebox` class ensures that the given callback always takes a fixed amount of time to execute, even if its actual execution completes sooner. This is particularly useful for cryptographic operations and user authentication checks, where attackers might exploit variations in execution time to infer sensitive information.
+A classe `Timebox` do Laravel garante que o callback fornecido leve sempre uma quantidade fixa de tempo para ser executado, mesmo se sua execução real for concluída mais cedo. Isso é particularmente útil para operações criptográficas e verificações de autenticação do usuário, em que atacantes podem explorar variações no tempo de execução para inferir informações sensíveis.
 
-If the execution exceeds the fixed duration, `Timebox` has no effect. It is up to the developer to choose a sufficiently long time as the fixed duration to account for worst-case scenarios.
+Se a execução exceder a duração fixa, `Timebox` não tem efeito. Cabe ao desenvolvedor escolher um tempo suficientemente longo como duração fixa para levar em conta os piores cenários.
 
-The call method accepts a closure and a time limit in microseconds, and then executes the closure and waits until the time limit is reached:
+O método call aceita um closure e um limite de tempo em microssegundos, e então executa o closure e aguarda até que o limite de tempo seja atingido:
 
 ```php
 use Illuminate\Support\Timebox;
@@ -3701,14 +3701,14 @@ use Illuminate\Support\Timebox;
 }, microseconds: 10000);
 ```
 
-If an exception is thrown within the closure, this class will respect the defined delay and re-throw the exception after the delay.
+Se uma exceção for lançada dentro do closure, esta classe respeitará o atraso definido e relançará a exceção após o atraso.
 
 <a name="uri"></a>
 ### URI
 
-Laravel's `Uri` class provides a convenient and fluent interface for creating and manipulating URIs. This class wraps the functionality provided by the underlying League URI package and integrates seamlessly with Laravel's routing system.
+A classe `Uri` do Laravel fornece uma interface conveniente e fluente para criar e manipular URIs. Esta classe encapsula a funcionalidade fornecida pelo pacote subjacente League URI e se integra perfeitamente ao sistema de roteamento do Laravel.
 
-You can create a `Uri` instance easily using static methods:
+Você pode criar uma instância de `Uri` facilmente usando métodos estáticos:
 
 ```php
 use App\Http\Controllers\UserController;
@@ -3730,7 +3730,7 @@ $uri = Uri::action(InvokableController::class);
 $uri = $request->uri();
 ```
 
-Once you have a URI instance, you can fluently modify it:
+Depois de ter uma instância de URI, você pode modificá-la fluentemente:
 
 ```php
 $uri = Uri::of('https://example.com')
@@ -3743,9 +3743,9 @@ $uri = Uri::of('https://example.com')
 ```
 
 <a name="inspecting-uris"></a>
-#### Inspecting URIs
+#### Inspecionando URIs
 
-The `Uri` class also allows you to easily inspect the various components of the underlying URI:
+A classe `Uri` também permite inspecionar facilmente os vários componentes da URI subjacente:
 
 ```php
 $origin = $uri->origin();
@@ -3760,42 +3760,42 @@ $fragment = $uri->fragment();
 ```
 
 <a name="manipulating-query-strings"></a>
-#### Manipulating Query Strings
+#### Manipulando Query Strings
 
-The `Uri` class offers several methods that may be used to manipulate a URI's query string. The `withQuery` method may be used to merge additional query string parameters into the existing query string:
+A classe `Uri` oferece vários métodos que podem ser usados para manipular a query string de uma URI. O método `withQuery` pode ser usado para mesclar parâmetros adicionais da query string na query string existente:
 
 ```php
 $uri = $uri->withQuery(['sort' => 'name']);
 ```
 
-The `withQueryIfMissing` method may be used to merge additional query string parameters into the existing query string if the given keys do not already exist in the query string:
+O método `withQueryIfMissing` pode ser usado para mesclar parâmetros adicionais da query string na query string existente se as chaves fornecidas ainda não existirem na query string:
 
 ```php
 $uri = $uri->withQueryIfMissing(['page' => 1]);
 ```
 
-The `replaceQuery` method may be used to complete replace the existing query string with a new one:
+O método `replaceQuery` pode ser usado para substituir completamente a query string existente por uma nova:
 
 ```php
 $uri = $uri->replaceQuery(['page' => 1]);
 ```
 
-The `pushOntoQuery` method may be used to push additional parameters onto a query string parameter that has an array value:
+O método `pushOntoQuery` pode ser usado para adicionar parâmetros adicionais a um parâmetro da query string que tenha um valor em array:
 
 ```php
 $uri = $uri->pushOntoQuery('filter', ['active', 'pending']);
 ```
 
-The `withoutQuery` method may be used to remove parameters from the query string:
+O método `withoutQuery` pode ser usado para remover parâmetros da query string:
 
 ```php
 $uri = $uri->withoutQuery(['page']);
 ```
 
 <a name="generating-responses-from-uris"></a>
-#### Generating Responses From URIs
+#### Gerando Respostas a Partir de URIs
 
-The `redirect` method may be used to generate a `RedirectResponse` instance to the given URI:
+O método `redirect` pode ser usado para gerar uma instância de `RedirectResponse` para a URI fornecida:
 
 ```php
 $uri = Uri::of('https://example.com');
@@ -3803,7 +3803,7 @@ $uri = Uri::of('https://example.com');
 return $uri->redirect();
 ```
 
-Or, you may simply return the `Uri` instance from a route or controller action, which will automatically generate a redirect response to the returned URI:
+Ou você pode simplesmente retornar a instância de `Uri` de uma rota ou ação de controlador, o que gerará automaticamente uma resposta de redirecionamento para a URI retornada:
 
 ```php
 use Illuminate\Support\Facades\Route;

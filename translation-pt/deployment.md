@@ -1,36 +1,36 @@
-# Deployment
+# Implantação
 
-- [Introduction](#introduction)
-- [Server Requirements](#server-requirements)
-    - [Laravel PHP Requirements](#laravel-php-requirements)
-- [Server Configuration](#server-configuration)
+- [Introdução](#introduction)
+- [Requisitos do Servidor](#server-requirements)
+    - [Requisitos PHP do Laravel](#laravel-php-requirements)
+- [Configuração do Servidor](#server-configuration)
     - [Nginx](#nginx)
     - [FrankenPHP](#frankenphp)
-    - [Directory Permissions](#directory-permissions)
-- [Optimization](#optimization)
-    - [Caching Configuration](#optimizing-configuration-loading)
-    - [Caching Events](#caching-events)
-    - [Caching Routes](#optimizing-route-loading)
-    - [Caching Views](#optimizing-view-loading)
-- [Reloading Services](#reloading-services)
-- [Debug Mode](#debug-mode)
-- [The Health Route](#the-health-route)
-- [Deploying With Laravel Cloud or Forge](#deploying-with-cloud-or-forge)
+    - [Permissões de Diretório](#directory-permissions)
+- [Otimização](#optimization)
+    - [Armazenando a Configuração em Cache](#optimizing-configuration-loading)
+    - [Armazenando Eventos em Cache](#caching-events)
+    - [Armazenando Rotas em Cache](#optimizing-route-loading)
+    - [Armazenando Views em Cache](#optimizing-view-loading)
+- [Recarregando Serviços](#reloading-services)
+- [Modo de Depuração](#debug-mode)
+- [A Rota de Verificação de Integridade](#the-health-route)
+- [Implantação com o Laravel Cloud ou o Forge](#deploying-with-cloud-or-forge)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-When you're ready to deploy your Laravel application to production, there are some important things you can do to make sure your application is running as efficiently as possible. In this document, we'll cover some great starting points for making sure your Laravel application is deployed properly.
+Quando você estiver pronto para implantar sua aplicação Laravel em produção, há algumas coisas importantes que você pode fazer para garantir que sua aplicação esteja funcionando da forma mais eficiente possível. Neste documento, abordaremos alguns pontos de partida excelentes para garantir que sua aplicação Laravel seja implantada corretamente.
 
 <a name="server-requirements"></a>
-## Server Requirements
+## Requisitos do Servidor
 
 <a name="laravel-php-requirements"></a>
-### Laravel PHP Requirements
+### Requisitos PHP do Laravel
 
-Laravel 13 requires PHP 8.3 or higher. Your server must be running a supported version of PHP and have the PHP extensions required by the Laravel framework.
+O Laravel 13 requer o PHP 8.3 ou superior. Seu servidor deve estar executando uma versão compatível do PHP e ter as extensões PHP exigidas pelo framework Laravel.
 
-For Laravel 13, the minimum PHP requirement is:
+Para o Laravel 13, o requisito mínimo de PHP é:
 
 <div class="content-list" markdown="1">
 
@@ -38,43 +38,43 @@ For Laravel 13, the minimum PHP requirement is:
 
 </div>
 
-Laravel also requires the following PHP extensions:
+O Laravel também requer as seguintes extensões PHP:
 
 <div class="content-list" markdown="1">
 
-- Ctype PHP Extension
-- cURL PHP Extension
-- DOM PHP Extension
-- Fileinfo PHP Extension
-- Filter PHP Extension
-- Hash PHP Extension
-- Mbstring PHP Extension
-- OpenSSL PHP Extension
-- PCRE PHP Extension
-- PDO PHP Extension
-- Session PHP Extension
-- Tokenizer PHP Extension
-- XML PHP Extension
+- Extensão PHP Ctype
+- Extensão PHP cURL
+- Extensão PHP DOM
+- Extensão PHP Fileinfo
+- Extensão PHP Filter
+- Extensão PHP Hash
+- Extensão PHP Mbstring
+- Extensão PHP OpenSSL
+- Extensão PHP PCRE
+- Extensão PHP PDO
+- Extensão PHP Session
+- Extensão PHP Tokenizer
+- Extensão PHP XML
 
 </div>
 
-You can check the PHP version installed on your server with:
+Você pode verificar a versão do PHP instalada no seu servidor com:
 
 ```shell
 php -v
 ```
 
-Your PHP version must be 8.3 or higher to run Laravel 13.
+Sua versão do PHP deve ser 8.3 ou superior para executar o Laravel 13.
 
 <a name="server-configuration"></a>
-## Server Configuration
+## Configuração do Servidor
 
 <a name="nginx"></a>
 ### Nginx
 
-If you are deploying your application to a server that is running Nginx, you may use the following configuration file as a starting point for configuring your web server. Most likely, this file will need to be customized depending on your server's configuration. **If you would like assistance in managing your server, consider using a fully-managed Laravel platform like [Laravel Cloud](https://cloud.laravel.com).**
+Se você estiver implantando sua aplicação em um servidor que executa o Nginx, pode usar o seguinte arquivo de configuração como ponto de partida para configurar seu servidor web. Provavelmente, esse arquivo precisará ser personalizado de acordo com a configuração do seu servidor. **Se você quiser ajuda para gerenciar seu servidor, considere usar uma plataforma Laravel totalmente gerenciada, como o [Laravel Cloud](https://cloud.laravel.com).**
 
-Please ensure, like the configuration below, your web server directs all requests to your application's `public/index.php` file. You should never attempt to move the `index.php` file to your project's root, as serving the application from the project root will expose many sensitive configuration files to the public Internet:
+Certifique-se, como na configuração abaixo, de que seu servidor web direciona todas as requisições para o arquivo `public/index.php` da sua aplicação. Você nunca deve tentar mover o arquivo `index.php` para a raiz do seu projeto, pois servir a aplicação a partir da raiz do projeto exporá muitos arquivos de configuração confidenciais à Internet pública:
 
 ```nginx
 server {
@@ -122,109 +122,109 @@ server {
 <a name="frankenphp"></a>
 ### FrankenPHP
 
-[FrankenPHP](https://frankenphp.dev/) may also be used to serve your Laravel applications. FrankenPHP is a modern PHP application server written in Go. To serve a Laravel PHP application using FrankenPHP, you may simply invoke its `php-server` command:
+O [FrankenPHP](https://frankenphp.dev/) também pode ser usado para servir suas aplicações Laravel. O FrankenPHP é um servidor de aplicações PHP moderno escrito em Go. Para servir uma aplicação PHP Laravel usando o FrankenPHP, você pode simplesmente invocar seu comando `php-server`:
 
 ```shell
 frankenphp php-server -r public/
 ```
 
-To take advantage of more powerful features supported by FrankenPHP, such as its [Laravel Octane](/docs/{{version}}/octane) integration, HTTP/3, modern compression, or the ability to package Laravel applications as standalone binaries, please consult FrankenPHP's [Laravel documentation](https://frankenphp.dev/docs/laravel/).
+Para aproveitar recursos mais poderosos compatíveis com o FrankenPHP, como sua integração com o [Laravel Octane](/docs/{{version}}/octane), HTTP/3, compactação moderna ou a capacidade de empacotar aplicações Laravel como binários independentes, consulte a [documentação do FrankenPHP para Laravel](https://frankenphp.dev/docs/laravel/).
 
 <a name="directory-permissions"></a>
-### Directory Permissions
+### Permissões de Diretório
 
-Laravel will need to write to the `bootstrap/cache` and `storage` directories, so you should ensure the web server process owner has permission to write to these directories.
+O Laravel precisará escrever nos diretórios `bootstrap/cache` e `storage`, então você deve garantir que o proprietário do processo do servidor web tenha permissão para escrever nesses diretórios.
 
 <a name="optimization"></a>
-## Optimization
+## Otimização
 
-When deploying your application to production, there are a variety of files that should be cached, including your configuration, events, routes, and views. Laravel provides a single, convenient `optimize` Artisan command that will cache all of these files. This command should typically be invoked as part of your application's deployment process:
+Ao implantar sua aplicação em produção, há vários arquivos que devem ser armazenados em cache, incluindo sua configuração, eventos, rotas e views. O Laravel fornece um único e conveniente comando Artisan `optimize` que armazenará todos esses arquivos em cache. Esse comando normalmente deve ser invocado como parte do processo de implantação da sua aplicação:
 
 ```shell
 php artisan optimize
 ```
 
-The `optimize:clear` method may be used to remove all of the cache files generated by the `optimize` command as well as all keys in the default cache driver:
+O método `optimize:clear` pode ser usado para remover todos os arquivos de cache gerados pelo comando `optimize`, bem como todas as chaves no driver de cache padrão:
 
 ```shell
 php artisan optimize:clear
 ```
 
-In the following documentation, we will discuss each of the granular optimization commands that are executed by the `optimize` command.
+Na documentação a seguir, discutiremos cada um dos comandos de otimização detalhados executados pelo comando `optimize`.
 
 <a name="optimizing-configuration-loading"></a>
-### Caching Configuration
+### Armazenando a Configuração em Cache
 
-When deploying your application to production, you should make sure that you run the `config:cache` Artisan command during your deployment process:
+Ao implantar sua aplicação em produção, certifique-se de executar o comando Artisan `config:cache` durante o processo de implantação:
 
 ```shell
 php artisan config:cache
 ```
 
-This command will combine all of Laravel's configuration files into a single, cached file, which greatly reduces the number of trips the framework must make to the filesystem when loading your configuration values.
+Esse comando combinará todos os arquivos de configuração do Laravel em um único arquivo em cache, o que reduz bastante o número de acessos do framework ao sistema de arquivos ao carregar seus valores de configuração.
 
 > [!WARNING]
-> If you execute the `config:cache` command during your deployment process, you should be sure that you are only calling the `env` function from within your configuration files. Once the configuration has been cached, the `.env` file will not be loaded and all calls to the `env` function for `.env` variables will return `null`.
+> Se você executar o comando `config:cache` durante o processo de implantação, certifique-se de chamar a função `env` apenas de dentro dos seus arquivos de configuração. Depois que a configuração for armazenada em cache, o arquivo `.env` não será carregado e todas as chamadas à função `env` para variáveis `.env` retornarão `null`.
 
 <a name="caching-events"></a>
-### Caching Events
+### Armazenando Eventos em Cache
 
-You should cache your application's auto-discovered event to listener mappings during your deployment process. This can be accomplished by invoking the `event:cache` Artisan command during deployment:
+Você deve armazenar em cache os mapeamentos de eventos para listeners descobertos automaticamente da sua aplicação durante o processo de implantação. Isso pode ser feito invocando o comando Artisan `event:cache` durante a implantação:
 
 ```shell
 php artisan event:cache
 ```
 
 <a name="optimizing-route-loading"></a>
-### Caching Routes
+### Armazenando Rotas em Cache
 
-If you are building a large application with many routes, you should make sure that you are running the `route:cache` Artisan command during your deployment process:
+Se você estiver construindo uma aplicação grande com muitas rotas, certifique-se de executar o comando Artisan `route:cache` durante o processo de implantação:
 
 ```shell
 php artisan route:cache
 ```
 
-This command reduces all of your route registrations into a single method call within a cached file, improving the performance of route registration when registering hundreds of routes.
+Esse comando reduz todos os registros de rotas a uma única chamada de método dentro de um arquivo em cache, melhorando o desempenho do registro de rotas ao registrar centenas de rotas.
 
 <a name="optimizing-view-loading"></a>
-### Caching Views
+### Armazenando Views em Cache
 
-When deploying your application to production, you should make sure that you run the `view:cache` Artisan command during your deployment process:
+Ao implantar sua aplicação em produção, certifique-se de executar o comando Artisan `view:cache` durante o processo de implantação:
 
 ```shell
 php artisan view:cache
 ```
 
-This command precompiles all your Blade views so they are not compiled on demand, improving the performance of each request that returns a view.
+Esse comando pré-compila todas as suas views Blade para que não sejam compiladas sob demanda, melhorando o desempenho de cada requisição que retorna uma view.
 
 <a name="reloading-services"></a>
-## Reloading Services
+## Recarregando Serviços
 
 > [!NOTE]
-> When deploying to [Laravel Cloud](https://cloud.laravel.com), it is not necessary to use the `reload` command, as gracefully reloading of all services is handled automatically.
+> Ao implantar no [Laravel Cloud](https://cloud.laravel.com), não é necessário usar o comando `reload`, pois o recarregamento suave de todos os serviços é tratado automaticamente.
 
-After deploying a new version of your application, any long-running services such as queue workers, Laravel Reverb, or Laravel Octane should be reloaded / restarted to use the new code. Laravel provides a single `reload` Artisan command that will terminate these services:
+Após implantar uma nova versão da sua aplicação, quaisquer serviços de longa execução, como workers de fila, Laravel Reverb ou Laravel Octane, devem ser recarregados/reiniciados para usar o novo código. O Laravel fornece um único comando Artisan `reload` que encerrará esses serviços:
 
 ```shell
 php artisan reload
 ```
 
-If you are not using [Laravel Cloud](https://cloud.laravel.com), you should manually configure a process monitor that can detect when your reloadable processes exit and automatically restart them.
+Se você não estiver usando o [Laravel Cloud](https://cloud.laravel.com), você deve configurar manualmente um monitor de processos que possa detectar quando seus processos recarregáveis forem encerrados e reiniciá-los automaticamente.
 
 <a name="debug-mode"></a>
-## Debug Mode
+## Modo de Depuração
 
-The debug option in your `config/app.php` configuration file determines how much information about an error is actually displayed to the user. By default, this option is set to respect the value of the `APP_DEBUG` environment variable, which is stored in your application's `.env` file.
+A opção de depuração no seu arquivo de configuração `config/app.php` determina quantas informações sobre um erro são realmente exibidas ao usuário. Por padrão, essa opção é definida para respeitar o valor da variável de ambiente `APP_DEBUG`, armazenada no arquivo `.env` da sua aplicação.
 
 > [!WARNING]
-> **In your production environment, this value should always be `false`. If the `APP_DEBUG` variable is set to `true` in production, you risk exposing sensitive configuration values to your application's end users.**
+> **No seu ambiente de produção, esse valor deve ser sempre `false`. Se a variável `APP_DEBUG` estiver definida como `true` em produção, você corre o risco de expor valores de configuração confidenciais aos usuários finais da sua aplicação.**
 
 <a name="the-health-route"></a>
-## The Health Route
+## A Rota de Verificação de Integridade
 
-Laravel includes a built-in health check route that can be used to monitor the status of your application. In production, this route may be used to report the status of your application to an uptime monitor, load balancer, or orchestration system such as Kubernetes.
+O Laravel inclui uma rota de verificação de integridade integrada que pode ser usada para monitorar o status da sua aplicação. Em produção, essa rota pode ser usada para informar o status da sua aplicação a um monitor de disponibilidade, balanceador de carga ou sistema de orquestração, como o Kubernetes.
 
-By default, the health check route is served at `/up` and will return a 200 HTTP response if the application has booted without exceptions. Otherwise, a 500 HTTP response will be returned. You may configure the URI for this route in your application's `bootstrap/app` file:
+Por padrão, a rota de verificação de integridade é servida em `/up` e retornará uma resposta HTTP 200 se a aplicação tiver sido inicializada sem exceções. Caso contrário, uma resposta HTTP 500 será retornada. Você pode configurar a URI dessa rota no arquivo `bootstrap/app` da sua aplicação:
 
 ```php
 ->withRouting(
@@ -235,21 +235,21 @@ By default, the health check route is served at `/up` and will return a 200 HTTP
 )
 ```
 
-When HTTP requests are made to this route, Laravel will also dispatch a `Illuminate\Foundation\Events\DiagnosingHealth` event, allowing you to perform additional health checks relevant to your application. Within a [listener](/docs/{{version}}/events) for this event, you may check your application's database or cache status. If you detect a problem with your application, you may simply throw an exception from the listener.
+Quando requisições HTTP são feitas a essa rota, o Laravel também disparará um evento `Illuminate\Foundation\Events\DiagnosingHealth`, permitindo que você execute verificações de integridade adicionais relevantes para sua aplicação. Dentro de um [listener](/docs/{{version}}/events) para esse evento, você pode verificar o status do banco de dados ou do cache da sua aplicação. Se você detectar um problema na sua aplicação, basta lançar uma exceção a partir do listener.
 
 <a name="deploying-with-cloud-or-forge"></a>
-## Deploying With Laravel Cloud or Forge
+## Implantação com o Laravel Cloud ou o Forge
 
 <a name="laravel-cloud"></a>
 #### Laravel Cloud
 
-If you would like a fully-managed, auto-scaling deployment platform tuned for Laravel, check out [Laravel Cloud](https://cloud.laravel.com). Laravel Cloud is a robust deployment platform for Laravel, offering managed compute, databases, caches, and object storage.
+Se você quiser uma plataforma de implantação totalmente gerenciada e com escala automática, ajustada para o Laravel, conheça o [Laravel Cloud](https://cloud.laravel.com). O Laravel Cloud é uma plataforma de implantação robusta para o Laravel, que oferece computação gerenciada, bancos de dados, caches e armazenamento de objetos.
 
-Launch your Laravel application on Cloud and fall in love with the scalable simplicity. Laravel Cloud is fine-tuned by Laravel's creators to work seamlessly with the framework so you can keep writing your Laravel applications exactly like you're used to.
+Lance sua aplicação Laravel no Cloud e apaixone-se pela simplicidade escalável. O Laravel Cloud foi ajustado pelos criadores do Laravel para funcionar perfeitamente com o framework, para que você possa continuar escrevendo suas aplicações Laravel exatamente como está acostumado.
 
 <a name="laravel-forge"></a>
 #### Laravel Forge
 
-If you prefer to manage your own servers but aren't comfortable configuring all of the various services needed to run a robust Laravel application, [Laravel Forge](https://forge.laravel.com) is a VPS server management platform for Laravel applications.
+Se você prefere gerenciar seus próprios servidores, mas não se sente confortável configurando todos os vários serviços necessários para executar uma aplicação Laravel robusta, o [Laravel Forge](https://forge.laravel.com) é uma plataforma de gerenciamento de servidores VPS para aplicações Laravel.
 
-Laravel Forge can create servers on various infrastructure providers such as DigitalOcean, Linode, AWS, and more. In addition, Forge installs and manages all of the tools needed to build robust Laravel applications, such as Nginx, MySQL, Redis, Memcached, Beanstalk, and more.
+O Laravel Forge pode criar servidores em vários provedores de infraestrutura, como DigitalOcean, Linode, AWS e outros. Além disso, o Forge instala e gerencia todas as ferramentas necessárias para criar aplicações Laravel robustas, como Nginx, MySQL, Redis, Memcached, Beanstalk e outros.

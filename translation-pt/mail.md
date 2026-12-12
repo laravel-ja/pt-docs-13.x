@@ -1,71 +1,71 @@
-# Mail
+# E-mail
 
-- [Introduction](#introduction)
-    - [Configuration](#configuration)
-    - [Driver Prerequisites](#driver-prerequisites)
-    - [Failover Configuration](#failover-configuration)
-    - [Round Robin Configuration](#round-robin-configuration)
-- [Generating Mailables](#generating-mailables)
-- [Writing Mailables](#writing-mailables)
-    - [Configuring the Sender](#configuring-the-sender)
-    - [Configuring the View](#configuring-the-view)
-    - [View Data](#view-data)
-    - [Attachments](#attachments)
-    - [Inline Attachments](#inline-attachments)
-    - [Attachable Objects](#attachable-objects)
-    - [Headers](#headers)
-    - [Tags and Metadata](#tags-and-metadata)
-    - [Customizing the Symfony Message](#customizing-the-symfony-message)
-- [Markdown Mailables](#markdown-mailables)
-    - [Generating Markdown Mailables](#generating-markdown-mailables)
-    - [Writing Markdown Messages](#writing-markdown-messages)
-    - [Customizing the Components](#customizing-the-components)
-- [Sending Mail](#sending-mail)
-    - [Queueing Mail](#queueing-mail)
-- [Rendering Mailables](#rendering-mailables)
-    - [Previewing Mailables in the Browser](#previewing-mailables-in-the-browser)
-- [Localizing Mailables](#localizing-mailables)
-- [Testing](#testing-mailables)
-    - [Testing Mailable Content](#testing-mailable-content)
-    - [Testing Mailable Sending](#testing-mailable-sending)
-- [Mail and Local Development](#mail-and-local-development)
-- [Events](#events)
-- [Custom Transports](#custom-transports)
-    - [Additional Symfony Transports](#additional-symfony-transports)
+- [Introdução](#introduction)
+    - [Configuração](#configuration)
+    - [Pré-requisitos de Driver](#driver-prerequisites)
+    - [Configuração de Failover](#failover-configuration)
+    - [Configuração Round Robin](#round-robin-configuration)
+- [Gerando Mailables](#generating-mailables)
+- [Escrevendo Mailables](#writing-mailables)
+    - [Configurando o Remetente](#configuring-the-sender)
+    - [Configurando a View](#configuring-the-view)
+    - [Dados da View](#view-data)
+    - [Anexos](#attachments)
+    - [Anexos Inline](#inline-attachments)
+    - [Objetos Anexáveis](#attachable-objects)
+    - [Cabeçalhos](#headers)
+    - [Tags e Metadados](#tags-and-metadata)
+    - [Personalizando a Mensagem do Symfony](#customizing-the-symfony-message)
+- [Mailables em Markdown](#markdown-mailables)
+    - [Gerando Mailables em Markdown](#generating-markdown-mailables)
+    - [Escrevendo Mensagens em Markdown](#writing-markdown-messages)
+    - [Personalizando os Componentes](#customizing-the-components)
+- [Enviando E-mail](#sending-mail)
+    - [Colocando o E-mail na Fila](#queueing-mail)
+- [Renderizando Mailables](#rendering-mailables)
+    - [Visualizando Mailables no Navegador](#previewing-mailables-in-the-browser)
+- [Localizando Mailables](#localizing-mailables)
+- [Testes](#testing-mailables)
+    - [Testando o Conteúdo do Mailable](#testing-mailable-content)
+    - [Testando o Envio do Mailable](#testing-mailable-sending)
+- [E-mail e Desenvolvimento Local](#mail-and-local-development)
+- [Eventos](#events)
+- [Transportes Personalizados](#custom-transports)
+    - [Transportes Adicionais do Symfony](#additional-symfony-transports)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-Sending email doesn't have to be complicated. Laravel provides a clean, simple email API powered by the popular [Symfony Mailer](https://symfony.com/doc/current/mailer.html) component. Laravel and Symfony Mailer provide drivers for sending email via SMTP, Cloudflare, Mailgun, Postmark, Resend, Amazon SES, and `sendmail`, allowing you to quickly get started sending mail through a local or cloud-based service of your choice.
+Enviar e-mails não precisa ser complicado. O Laravel fornece uma API de e-mail simples e limpa, impulsionada pelo popular componente [Symfony Mailer](https://symfony.com/doc/current/mailer.html). Laravel e Symfony Mailer fornecem drivers para enviar e-mails via SMTP, Cloudflare, Mailgun, Postmark, Resend, Amazon SES e `sendmail`, permitindo que você comece rapidamente a enviar e-mails por um serviço local ou baseado em nuvem de sua escolha.
 
 <a name="configuration"></a>
-### Configuration
+### Configuração
 
-Laravel's email services may be configured via your application's `config/mail.php` configuration file. Each mailer configured within this file may have its own unique configuration and even its own unique "transport", allowing your application to use different email services to send certain email messages. For example, your application might use Postmark to send transactional emails while using Amazon SES to send bulk emails.
+Os serviços de e-mail do Laravel podem ser configurados por meio do arquivo de configuração `config/mail.php` da sua aplicação. Cada mailer configurado dentro desse arquivo pode ter sua própria configuração exclusiva e até mesmo seu próprio "transporte" exclusivo, permitindo que sua aplicação use diferentes serviços de e-mail para enviar determinadas mensagens de e-mail. Por exemplo, sua aplicação pode usar o Postmark para enviar e-mails transacionais enquanto usa o Amazon SES para enviar e-mails em massa.
 
-Within your `mail` configuration file, you will find a `mailers` configuration array. This array contains a sample configuration entry for each of the major mail drivers / transports supported by Laravel, while the `default` configuration value determines which mailer will be used by default when your application needs to send an email message.
+Dentro do seu arquivo de configuração `mail`, você encontrará um array de configuração `mailers`. Esse array contém uma entrada de configuração de exemplo para cada um dos principais drivers / transportes de e-mail com suporte do Laravel, enquanto o valor de configuração `default` determina qual mailer será usado por padrão quando sua aplicação precisar enviar uma mensagem de e-mail.
 
 <a name="driver-prerequisites"></a>
-### Driver / Transport Prerequisites
+### Pré-requisitos de Driver / Transporte
 
-The API based drivers such as Mailgun, Postmark, and Resend are often simpler and faster than sending mail via SMTP servers. Whenever possible, we recommend that you use one of these drivers.
+Os drivers baseados em API, como Mailgun, Postmark e Resend, geralmente são mais simples e rápidos do que enviar e-mails via servidores SMTP. Sempre que possível, recomendamos que você use um desses drivers.
 
 <a name="cloudflare-driver"></a>
-#### Cloudflare Driver
+#### Driver do Cloudflare
 
-To use the Cloudflare driver, install Symfony's HTTP Client via Composer:
+Para usar o driver do Cloudflare, instale o HTTP Client do Symfony via Composer:
 
 ```shell
 composer require symfony/http-client
 ```
 
-Next, you will need to make two changes in your application's `config/mail.php` configuration file. First, set your default mailer to `cloudflare`:
+Em seguida, você precisará fazer duas alterações no arquivo de configuração `config/mail.php` da sua aplicação. Primeiro, defina seu mailer padrão como `cloudflare`:
 
 ```php
 'default' => env('MAIL_MAILER', 'cloudflare'),
 ```
 
-Second, add the following configuration array to your array of `mailers`:
+Segundo, adicione o seguinte array de configuração ao seu array de `mailers`:
 
 ```php
 'cloudflare' => [
@@ -73,7 +73,7 @@ Second, add the following configuration array to your array of `mailers`:
 ],
 ```
 
-After configuring your application's default mailer, add the following options to your `config/services.php` configuration file:
+Depois de configurar o mailer padrão da sua aplicação, adicione as seguintes opções ao arquivo de configuração `config/services.php`:
 
 ```php
 'cloudflare' => [
@@ -83,21 +83,21 @@ After configuring your application's default mailer, add the following options t
 ```
 
 <a name="mailgun-driver"></a>
-#### Mailgun Driver
+#### Driver do Mailgun
 
-To use the Mailgun driver, install Symfony's Mailgun Mailer transport via Composer:
+Para usar o driver do Mailgun, instale o transporte Mailgun Mailer do Symfony via Composer:
 
 ```shell
 composer require symfony/mailgun-mailer symfony/http-client
 ```
 
-Next, you will need to make two changes in your application's `config/mail.php` configuration file. First, set your default mailer to `mailgun`:
+Em seguida, você precisará fazer duas alterações no arquivo de configuração `config/mail.php` da sua aplicação. Primeiro, defina seu mailer padrão como `mailgun`:
 
 ```php
 'default' => env('MAIL_MAILER', 'mailgun'),
 ```
 
-Second, add the following configuration array to your array of `mailers`:
+Segundo, adicione o seguinte array de configuração ao seu array de `mailers`:
 
 ```php
 'mailgun' => [
@@ -108,7 +108,7 @@ Second, add the following configuration array to your array of `mailers`:
 ],
 ```
 
-After configuring your application's default mailer, add the following options to your `config/services.php` configuration file:
+Depois de configurar o mailer padrão da sua aplicação, adicione as seguintes opções ao arquivo de configuração `config/services.php`:
 
 ```php
 'mailgun' => [
@@ -119,7 +119,7 @@ After configuring your application's default mailer, add the following options t
 ],
 ```
 
-If you are not using the United States [Mailgun region](https://documentation.mailgun.com/docs/mailgun/api-reference/api-overview#mailgun-regions), you may define your region's endpoint in the `services` configuration file:
+Se você não estiver usando a [região do Mailgun](https://documentation.mailgun.com/docs/mailgun/api-reference/api-overview#mailgun-regions) dos Estados Unidos, poderá definir o endpoint da sua região no arquivo de configuração `services`:
 
 ```php
 'mailgun' => [
@@ -131,15 +131,15 @@ If you are not using the United States [Mailgun region](https://documentation.ma
 ```
 
 <a name="postmark-driver"></a>
-#### Postmark Driver
+#### Driver do Postmark
 
-To use the [Postmark](https://postmarkapp.com/) driver, install Symfony's Postmark Mailer transport via Composer:
+Para usar o driver do [Postmark](https://postmarkapp.com/), instale o transporte Postmark Mailer do Symfony via Composer:
 
 ```shell
 composer require symfony/postmark-mailer symfony/http-client
 ```
 
-Next, set the `default` option in your application's `config/mail.php` configuration file to `postmark`. After configuring your application's default mailer, ensure that your `config/services.php` configuration file contains the following options:
+Em seguida, defina a opção `default` no arquivo de configuração `config/mail.php` da sua aplicação como `postmark`. Depois de configurar o mailer padrão da sua aplicação, certifique-se de que seu arquivo de configuração `config/services.php` contém as seguintes opções:
 
 ```php
 'postmark' => [
@@ -147,7 +147,7 @@ Next, set the `default` option in your application's `config/mail.php` configura
 ],
 ```
 
-If you would like to specify the Postmark message stream that should be used by a given mailer, you may add the `message_stream_id` configuration option to the mailer's configuration array. This configuration array can be found in your application's `config/mail.php` configuration file:
+Se você quiser especificar o stream de mensagens do Postmark que deve ser usado por um determinado mailer, poderá adicionar a opção de configuração `message_stream_id` ao array de configuração do mailer. Esse array de configuração pode ser encontrado no arquivo de configuração `config/mail.php` da sua aplicação:
 
 ```php
 'postmark' => [
@@ -159,18 +159,18 @@ If you would like to specify the Postmark message stream that should be used by 
 ],
 ```
 
-This way you are also able to set up multiple Postmark mailers with different message streams.
+Dessa forma, você também pode configurar vários mailers do Postmark com diferentes streams de mensagens.
 
 <a name="resend-driver"></a>
-#### Resend Driver
+#### Driver do Resend
 
-To use the [Resend](https://resend.com/) driver, install Resend's PHP SDK via Composer:
+Para usar o driver do [Resend](https://resend.com/), instale o PHP SDK do Resend via Composer:
 
 ```shell
 composer require resend/resend-php
 ```
 
-Next, set the `default` option in your application's `config/mail.php` configuration file to `resend`. After configuring your application's default mailer, ensure that your `config/services.php` configuration file contains the following options:
+Em seguida, defina a opção `default` no arquivo de configuração `config/mail.php` da sua aplicação como `resend`. Depois de configurar o mailer padrão da sua aplicação, certifique-se de que seu arquivo de configuração `config/services.php` contém as seguintes opções:
 
 ```php
 'resend' => [
@@ -179,15 +179,15 @@ Next, set the `default` option in your application's `config/mail.php` configura
 ```
 
 <a name="ses-driver"></a>
-#### SES Driver
+#### Driver do SES
 
-To use the Amazon SES driver you must first install the Amazon AWS SDK for PHP. You may install this library via the Composer package manager:
+Para usar o driver do Amazon SES, primeiro você deve instalar o Amazon AWS SDK para PHP. Você pode instalar essa biblioteca por meio do gerenciador de pacotes Composer:
 
 ```shell
 composer require aws/aws-sdk-php
 ```
 
-Next, set the `default` option in your `config/mail.php` configuration file to `ses` and verify that your `config/services.php` configuration file contains the following options:
+Em seguida, defina a opção `default` no arquivo `config/mail.php` como `ses` e verifique se seu arquivo `config/services.php` contém as seguintes opções:
 
 ```php
 'ses' => [
@@ -197,7 +197,7 @@ Next, set the `default` option in your `config/mail.php` configuration file to `
 ],
 ```
 
-To utilize AWS [temporary credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.html) via a session token, you may add a `token` key to your application's SES configuration:
+Para utilizar [credenciais temporárias](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.html) da AWS por meio de um token de sessão, você pode adicionar uma chave `token` à configuração do SES da sua aplicação:
 
 ```php
 'ses' => [
@@ -208,7 +208,7 @@ To utilize AWS [temporary credentials](https://docs.aws.amazon.com/IAM/latest/Us
 ],
 ```
 
-To interact with SES's [subscription management features](https://docs.aws.amazon.com/ses/latest/dg/sending-email-subscription-management.html), you may return the `X-Ses-List-Management-Options` header in the array returned by the [headers](#headers) method of a mail message:
+Para interagir com os [recursos de gerenciamento de assinatura](https://docs.aws.amazon.com/ses/latest/dg/sending-email-subscription-management.html) do SES, você pode retornar o cabeçalho `X-Ses-List-Management-Options` no array retornado pelo método [headers](#headers) de uma mensagem de e-mail:
 
 ```php
 /**
@@ -224,7 +224,7 @@ public function headers(): Headers
 }
 ```
 
-To send an email through an SES [tenant](https://docs.aws.amazon.com/ses/latest/dg/tenants.html), you may return the `X-Ses-Tenant-Name` header from the `headers` method. Laravel will pass the header value as the `TenantName` option to SES when sending the message:
+Para enviar um e-mail por meio de um [tenant](https://docs.aws.amazon.com/ses/latest/dg/tenants.html) do SES, você pode retornar o cabeçalho `X-Ses-Tenant-Name` do método `headers`. O Laravel passará o valor do cabeçalho como a opção `TenantName` para o SES ao enviar a mensagem:
 
 ```php
 public function headers(): Headers
@@ -237,7 +237,7 @@ public function headers(): Headers
 }
 ```
 
-If you would like to define [additional options](https://docs.aws.amazon.com/aws-sdk-php/v3/api/api-sesv2-2019-09-27.html#sendemail) that Laravel should pass to the AWS SDK's `SendEmail` method when sending an email, you may define an `options` array within your `ses` configuration:
+Se você quiser definir [opções adicionais](https://docs.aws.amazon.com/aws-sdk-php/v3/api/api-sesv2-2019-09-27.html#sendemail) que o Laravel deve passar para o método `SendEmail` do AWS SDK ao enviar um e-mail, você pode definir um array `options` dentro da sua configuração `ses`:
 
 ```php
 'ses' => [
@@ -254,11 +254,11 @@ If you would like to define [additional options](https://docs.aws.amazon.com/aws
 ```
 
 <a name="failover-configuration"></a>
-### Failover Configuration
+### Configuração de Failover
 
-Sometimes, an external service you have configured to send your application's mail may be down. In these cases, it can be useful to define one or more backup mail delivery configurations that will be used in case your primary delivery driver is down.
+Às vezes, um serviço externo que você configurou para enviar os e-mails da sua aplicação pode estar fora do ar. Nesses casos, pode ser útil definir uma ou mais configurações de entrega de e-mail de backup que serão usadas caso seu driver de entrega principal esteja fora do ar.
 
-To accomplish this, you should define a mailer within your application's `mail` configuration file that uses the `failover` transport. The configuration array for your application's `failover` mailer should contain an array of `mailers` that reference the order in which configured mailers should be chosen for delivery:
+Para isso, você deve definir um mailer dentro do arquivo de configuração `mail` da sua aplicação que use o transporte `failover`. O array de configuração do mailer `failover` da sua aplicação deve conter um array de `mailers` que referencie a ordem em que os mailers configurados devem ser escolhidos para entrega:
 
 ```php
 'mailers' => [
@@ -276,16 +276,16 @@ To accomplish this, you should define a mailer within your application's `mail` 
 ],
 ```
 
-Once you have configured a mailer that uses the `failover` transport, you will need to set the failover mailer as your default mailer in your application's `.env` file to make use of the failover functionality:
+Depois de configurar um mailer que usa o transporte `failover`, você precisará definir o mailer de failover como seu mailer padrão no arquivo `.env` da sua aplicação para usar a funcionalidade de failover:
 
 ```ini
 MAIL_MAILER=failover
 ```
 
 <a name="round-robin-configuration"></a>
-### Round Robin Configuration
+### Configuração Round Robin
 
-The `roundrobin` transport allows you to distribute your mailing workload across multiple mailers. To get started, define a mailer within your application's `mail` configuration file that uses the `roundrobin` transport. The configuration array for your application's `roundrobin` mailer should contain an array of `mailers` that reference which configured mailers should be used for delivery:
+O transporte `roundrobin` permite distribuir sua carga de trabalho de envio de e-mails entre vários mailers. Para começar, defina um mailer dentro do arquivo de configuração `mail` da sua aplicação que use o transporte `roundrobin`. O array de configuração do mailer `roundrobin` da sua aplicação deve conter um array de `mailers` que referencie quais mailers configurados devem ser usados para entrega:
 
 ```php
 'mailers' => [
@@ -302,37 +302,37 @@ The `roundrobin` transport allows you to distribute your mailing workload across
 ],
 ```
 
-Once your round robin mailer has been defined, you should set this mailer as the default mailer used by your application by specifying its name as the value of the `default` configuration key within your application's `mail` configuration file:
+Depois que seu mailer round robin for definido, você deve definir esse mailer como o mailer padrão usado pela sua aplicação especificando seu nome como valor da chave de configuração `default` dentro do arquivo de configuração `mail` da sua aplicação:
 
 ```php
 'default' => env('MAIL_MAILER', 'roundrobin'),
 ```
 
-The round robin transport selects a random mailer from the list of configured mailers and then switches to the next available mailer for each subsequent email. In contrast to `failover` transport, which helps to achieve *[high availability](https://en.wikipedia.org/wiki/High_availability)*, the `roundrobin` transport provides *[load balancing](https://en.wikipedia.org/wiki/Load_balancing_(computing))*.
+O transporte round robin seleciona um mailer aleatório da lista de mailers configurados e depois muda para o próximo mailer disponível para cada e-mail subsequente. Em contraste com o transporte `failover`, que ajuda a alcançar *[alta disponibilidade](https://en.wikipedia.org/wiki/High_availability)*, o transporte `roundrobin` fornece *[balanceamento de carga](https://en.wikipedia.org/wiki/Load_balancing_(computing))*.
 
 <a name="generating-mailables"></a>
-## Generating Mailables
+## Gerando Mailables
 
-When building Laravel applications, each type of email sent by your application is represented as a "mailable" class. These classes are stored in the `app/Mail` directory. Don't worry if you don't see this directory in your application, since it will be generated for you when you create your first mailable class using the `make:mail` Artisan command:
+Ao criar aplicações Laravel, cada tipo de e-mail enviado pela sua aplicação é representado como uma classe "mailable". Essas classes são armazenadas no diretório `app/Mail`. Não se preocupe se você não vir esse diretório na sua aplicação, pois ele será gerado para você quando você criar sua primeira classe mailable usando o comando Artisan `make:mail`:
 
 ```shell
 php artisan make:mail OrderShipped
 ```
 
 <a name="writing-mailables"></a>
-## Writing Mailables
+## Escrevendo Mailables
 
-Once you have generated a mailable class, open it up so we can explore its contents. Mailable class configuration is done in several methods, including the `envelope`, `content`, and `attachments` methods.
+Depois de gerar uma classe mailable, abra-a para explorarmos seu conteúdo. A configuração da classe mailable é feita em vários métodos, incluindo os métodos `envelope`, `content` e `attachments`.
 
-The `envelope` method returns an `Illuminate\Mail\Mailables\Envelope` object that defines the subject and, sometimes, the recipients of the message. The `content` method returns an `Illuminate\Mail\Mailables\Content` object that defines the [Blade template](/docs/{{version}}/blade) that will be used to generate the message content.
+O método `envelope` retorna um objeto `Illuminate\Mail\Mailables\Envelope` que define o assunto e, às vezes, os destinatários da mensagem. O método `content` retorna um objeto `Illuminate\Mail\Mailables\Content` que define o [template Blade](/docs/{{version}}/blade) que será usado para gerar o conteúdo da mensagem.
 
 <a name="configuring-the-sender"></a>
-### Configuring the Sender
+### Configurando o Remetente
 
 <a name="using-the-envelope"></a>
-#### Using the Envelope
+#### Usando o Envelope
 
-First, let's explore configuring the sender of the email. Or, in other words, who the email is going to be "from". There are two ways to configure the sender. First, you may specify the "from" address on your message's envelope:
+Primeiro, vamos explorar como configurar o remetente do e-mail. Ou, em outras palavras, quem é o e-mail "de". Existem duas maneiras de configurar o remetente. Primeiro, você pode especificar o endereço "from" no envelope da sua mensagem:
 
 ```php
 use Illuminate\Mail\Mailables\Address;
@@ -350,7 +350,7 @@ public function envelope(): Envelope
 }
 ```
 
-If you would like, you may also specify a `replyTo` address:
+Se quiser, você também pode especificar um endereço `replyTo`:
 
 ```php
 return new Envelope(
@@ -363,9 +363,9 @@ return new Envelope(
 ```
 
 <a name="using-a-global-from-address"></a>
-#### Using a Global `from` Address
+#### Usando um Endereço `from` Global
 
-However, if your application uses the same "from" address for all of its emails, it can become cumbersome to add it to each mailable class you generate. Instead, you may specify a global "from" address in your `config/mail.php` configuration file. This address will be used if no other "from" address is specified within the mailable class:
+No entanto, se sua aplicação usa o mesmo endereço "from" para todos os seus e-mails, adicionar esse endereço a cada classe mailable gerada pode se tornar trabalhoso. Em vez disso, você pode especificar um endereço "from" global no seu arquivo de configuração `config/mail.php`. Esse endereço será usado se nenhum outro endereço "from" for especificado dentro da classe mailable:
 
 ```php
 'from' => [
@@ -374,7 +374,7 @@ However, if your application uses the same "from" address for all of its emails,
 ],
 ```
 
-In addition, you may define a global "reply_to" address within your `config/mail.php` configuration file:
+Além disso, você pode definir um endereço global "reply_to" dentro do seu arquivo de configuração `config/mail.php`:
 
 ```php
 'reply_to' => [
@@ -384,9 +384,9 @@ In addition, you may define a global "reply_to" address within your `config/mail
 ```
 
 <a name="configuring-the-view"></a>
-### Configuring the View
+### Configurando a View
 
-Within a mailable class's `content` method, you may define the `view`, or which template should be used when rendering the email's contents. Since each email typically uses a [Blade template](/docs/{{version}}/blade) to render its contents, you have the full power and convenience of the Blade templating engine when building your email's HTML:
+Dentro do método `content` de uma classe mailable, você pode definir a `view`, ou qual template deve ser usado ao renderizar o conteúdo do e-mail. Como cada e-mail normalmente usa um [template Blade](/docs/{{version}}/blade) para renderizar seu conteúdo, você tem todo o poder e a conveniência do mecanismo de templates do Blade ao criar o HTML do seu e-mail:
 
 ```php
 /**
@@ -401,12 +401,12 @@ public function content(): Content
 ```
 
 > [!NOTE]
-> You may wish to create a `resources/views/mail` directory to house all of your email templates; however, you are free to place them wherever you wish within your `resources/views` directory.
+> Você pode querer criar um diretório `resources/views/mail` para abrigar todos os seus templates de e-mail; no entanto, você pode colocá-los onde quiser dentro do seu diretório `resources/views`.
 
 <a name="plain-text-emails"></a>
-#### Plain Text Emails
+#### E-mails em Texto Simples
 
-If you would like to define a plain-text version of your email, you may specify the plain-text template when creating the message's `Content` definition. Like the `view` parameter, the `text` parameter should be a template name which will be used to render the contents of the email. You are free to define both an HTML and plain-text version of your message:
+Se você quiser definir uma versão em texto simples do seu e-mail, poderá especificar o template em texto simples ao criar a definição `Content` da mensagem. Assim como o parâmetro `view`, o parâmetro `text` deve ser um nome de template que será usado para renderizar o conteúdo do e-mail. Você pode definir tanto uma versão em HTML quanto em texto simples da sua mensagem:
 
 ```php
 /**
@@ -421,7 +421,7 @@ public function content(): Content
 }
 ```
 
-For clarity, the `html` parameter may be used as an alias of the `view` parameter:
+Para maior clareza, o parâmetro `html` pode ser usado como um alias do parâmetro `view`:
 
 ```php
 return new Content(
@@ -431,12 +431,12 @@ return new Content(
 ```
 
 <a name="view-data"></a>
-### View Data
+### Dados da View
 
 <a name="via-public-properties"></a>
-#### Via Public Properties
+#### Via Propriedades Públicas
 
-Typically, you will want to pass some data to your view that you can utilize when rendering the email's HTML. There are two ways you may make data available to your view. First, any public property defined on your mailable class will automatically be made available to the view. So, for example, you may pass data into your mailable class's constructor and set that data to public properties defined on the class:
+Normalmente, você vai querer passar alguns dados para sua view que possa utilizar ao renderizar o HTML do e-mail. Existem duas maneiras de disponibilizar dados para sua view. Primeiro, qualquer propriedade pública definida na sua classe mailable ficará automaticamente disponível para a view. Por exemplo, você pode passar dados para o construtor da sua classe mailable e definir esses dados em propriedades públicas definidas na classe:
 
 ```php
 <?php
@@ -472,7 +472,7 @@ class OrderShipped extends Mailable
 }
 ```
 
-Once the data has been set to a public property, it will automatically be available in your view, so you may access it like you would access any other data in your Blade templates:
+Depois que os dados forem definidos em uma propriedade pública, eles ficarão automaticamente disponíveis na sua view, então você pode acessá-los como acessaria quaisquer outros dados nos seus templates Blade:
 
 ```blade
 <div>
@@ -481,9 +481,9 @@ Once the data has been set to a public property, it will automatically be availa
 ```
 
 <a name="via-the-with-parameter"></a>
-#### Via the `with` Parameter:
+#### Via o Parâmetro `with`:
 
-If you would like to customize the format of your email's data before it is sent to the template, you may manually pass your data to the view via the `Content` definition's `with` parameter. Typically, you will still pass data via the mailable class's constructor; however, you should set this data to `protected` or `private` properties so the data is not automatically made available to the template:
+Se você quiser personalizar o formato dos dados do seu e-mail antes de eles serem enviados para o template, poderá passar manualmente seus dados para a view por meio do parâmetro `with` da definição `Content`. Normalmente, você ainda passará dados pelo construtor da classe mailable; no entanto, você deve definir esses dados em propriedades `protected` ou `private` para que os dados não fiquem automaticamente disponíveis para o template:
 
 ```php
 <?php
@@ -523,7 +523,7 @@ class OrderShipped extends Mailable
 }
 ```
 
-Once the data has been passed via the `with` parameter, it will automatically be available in your view, so you may access it like you would access any other data in your Blade templates:
+Depois que os dados forem passados pelo parâmetro `with`, eles ficarão automaticamente disponíveis na sua view, então você pode acessá-los como acessaria quaisquer outros dados nos seus templates Blade:
 
 ```blade
 <div>
@@ -532,9 +532,9 @@ Once the data has been passed via the `with` parameter, it will automatically be
 ```
 
 <a name="attachments"></a>
-### Attachments
+### Anexos
 
-To add attachments to an email, you will add attachments to the array returned by the message's `attachments` method. First, you may add an attachment by providing a file path to the `fromPath` method provided by the `Attachment` class:
+Para adicionar anexos a um e-mail, você adicionará anexos ao array retornado pelo método `attachments` da mensagem. Primeiro, você pode adicionar um anexo fornecendo um caminho de arquivo para o método `fromPath` fornecido pela classe `Attachment`:
 
 ```php
 use Illuminate\Mail\Mailables\Attachment;
@@ -552,7 +552,7 @@ public function attachments(): array
 }
 ```
 
-When attaching files to a message, you may also specify the display name and / or MIME type for the attachment using the `as` and `withMime` methods:
+Ao anexar arquivos a uma mensagem, você também pode especificar o nome de exibição e/ou o tipo MIME do anexo usando os métodos `as` e `withMime`:
 
 ```php
 /**
@@ -571,9 +571,9 @@ public function attachments(): array
 ```
 
 <a name="attaching-files-from-disk"></a>
-#### Attaching Files From Disk
+#### Anexando Arquivos do Disco
 
-If you have stored a file on one of your [filesystem disks](/docs/{{version}}/filesystem), you may attach it to the email using the `fromStorage` attachment method:
+Se você armazenou um arquivo em um dos seus [discos do filesystem](/docs/{{version}}/filesystem), poderá anexá-lo ao e-mail usando o método de anexo `fromStorage`:
 
 ```php
 /**
@@ -589,7 +589,7 @@ public function attachments(): array
 }
 ```
 
-Of course, you may also specify the attachment's name and MIME type:
+É claro que você também pode especificar o nome e o tipo MIME do anexo:
 
 ```php
 /**
@@ -607,7 +607,7 @@ public function attachments(): array
 }
 ```
 
-The `fromStorageDisk` method may be used if you need to specify a storage disk other than your default disk:
+O método `fromStorageDisk` pode ser usado se você precisar especificar um disco de armazenamento diferente do seu disco padrão:
 
 ```php
 /**
@@ -626,9 +626,9 @@ public function attachments(): array
 ```
 
 <a name="raw-data-attachments"></a>
-#### Raw Data Attachments
+#### Anexos de Dados Brutos
 
-The `fromData` attachment method may be used to attach a raw string of bytes as an attachment. For example, you might use this method if you have generated a PDF in memory and want to attach it to the email without writing it to disk. The `fromData` method accepts a closure which resolves the raw data bytes as well as the name that the attachment should be assigned:
+O método de anexo `fromData` pode ser usado para anexar uma string bruta de bytes como um anexo. Por exemplo, você pode usar esse método se tiver gerado um PDF em memória e quiser anexá-lo ao e-mail sem gravá-lo em disco. O método `fromData` aceita um closure que resolve os bytes de dados brutos, bem como o nome que deve ser atribuído ao anexo:
 
 ```php
 /**
@@ -646,9 +646,9 @@ public function attachments(): array
 ```
 
 <a name="inline-attachments"></a>
-### Inline Attachments
+### Anexos Inline
 
-Embedding inline images into your emails is typically cumbersome; however, Laravel provides a convenient way to attach images to your emails. To embed an inline image, use the `embed` method on the `$message` variable within your email template. Laravel automatically makes the `$message` variable available to all of your email templates, so you don't need to worry about passing it in manually:
+Incorporar imagens inline nos seus e-mails geralmente é trabalhoso; no entanto, o Laravel fornece uma maneira conveniente de anexar imagens aos seus e-mails. Para incorporar uma imagem inline, use o método `embed` na variável `$message` dentro do seu template de e-mail. O Laravel disponibiliza automaticamente a variável `$message` para todos os seus templates de e-mail, então você não precisa se preocupar em passá-la manualmente:
 
 ```blade
 <body>
@@ -659,12 +659,12 @@ Embedding inline images into your emails is typically cumbersome; however, Larav
 ```
 
 > [!WARNING]
-> The `$message` variable is not available in plain-text message templates since plain-text messages do not utilize inline attachments.
+> A variável `$message` não está disponível em templates de mensagens em texto simples, pois mensagens em texto simples não utilizam anexos inline.
 
 <a name="embedding-raw-data-attachments"></a>
-#### Embedding Raw Data Attachments
+#### Incorporando Anexos de Dados Brutos
 
-If you already have a raw image data string you wish to embed into an email template, you may call the `embedData` method on the `$message` variable. When calling the `embedData` method, you will need to provide a filename that should be assigned to the embedded image:
+Se você já tiver uma string de dados de imagem brutos que deseja incorporar a um template de e-mail, poderá chamar o método `embedData` na variável `$message`. Ao chamar o método `embedData`, você precisará fornecer um nome de arquivo que deve ser atribuído à imagem incorporada:
 
 ```blade
 <body>
@@ -675,11 +675,11 @@ If you already have a raw image data string you wish to embed into an email temp
 ```
 
 <a name="attachable-objects"></a>
-### Attachable Objects
+### Objetos Anexáveis
 
-While attaching files to messages via simple string paths is often sufficient, in many cases the attachable entities within your application are represented by classes. For example, if your application is attaching a photo to a message, your application may also have a `Photo` model that represents that photo. When that is the case, wouldn't it be convenient to simply pass the `Photo` model to the `attach` method? Attachable objects allow you to do just that.
+Embora anexar arquivos a mensagens por meio de caminhos de string simples geralmente seja suficiente, em muitos casos as entidades anexáveis dentro da sua aplicação são representadas por classes. Por exemplo, se sua aplicação estiver anexando uma foto a uma mensagem, sua aplicação também pode ter um modelo `Photo` que representa essa foto. Nesse caso, não seria conveniente simplesmente passar o modelo `Photo` para o método `attach`? Os objetos anexáveis permitem que você faça exatamente isso.
 
-To get started, implement the `Illuminate\Contracts\Mail\Attachable` interface on the object that will be attachable to messages. This interface dictates that your class defines a `toMailAttachment` method that returns an `Illuminate\Mail\Attachment` instance:
+Para começar, implemente a interface `Illuminate\Contracts\Mail\Attachable` no objeto que será anexável a mensagens. Essa interface determina que sua classe define um método `toMailAttachment` que retorna uma instância de `Illuminate\Mail\Attachment`:
 
 ```php
 <?php
@@ -702,7 +702,7 @@ class Photo extends Model implements Attachable
 }
 ```
 
-Once you have defined your attachable object, you may return an instance of that object from the `attachments` method when building an email message:
+Depois de definir seu objeto anexável, você pode retornar uma instância desse objeto do método `attachments` ao criar uma mensagem de e-mail:
 
 ```php
 /**
@@ -716,7 +716,7 @@ public function attachments(): array
 }
 ```
 
-Of course, attachment data may be stored on a remote file storage service such as Amazon S3. So, Laravel also allows you to generate attachment instances from data that is stored on one of your application's [filesystem disks](/docs/{{version}}/filesystem):
+É claro que os dados do anexo podem ser armazenados em um serviço remoto de armazenamento de arquivos, como o Amazon S3. Portanto, o Laravel também permite gerar instâncias de anexo a partir de dados armazenados em um dos [discos do filesystem](/docs/{{version}}/filesystem) da sua aplicação:
 
 ```php
 // Create an attachment from a file on your default disk...
@@ -726,13 +726,13 @@ return Attachment::fromStorage($this->path);
 return Attachment::fromStorageDisk('backblaze', $this->path);
 ```
 
-In addition, you may create attachment instances via data that you have in memory. To accomplish this, provide a closure to the `fromData` method. The closure should return the raw data that represents the attachment:
+Além disso, você pode criar instâncias de anexo por meio de dados que você tem em memória. Para isso, forneça um closure ao método `fromData`. O closure deve retornar os dados brutos que representam o anexo:
 
 ```php
 return Attachment::fromData(fn () => $this->content, 'Photo Name');
 ```
 
-Laravel also provides additional methods that you may use to customize your attachments. For example, you may use the `as` and `withMime` methods to customize the file's name and MIME type:
+O Laravel também fornece métodos adicionais que você pode usar para personalizar seus anexos. Por exemplo, você pode usar os métodos `as` e `withMime` para personalizar o nome do arquivo e o tipo MIME:
 
 ```php
 return Attachment::fromPath('/path/to/file')
@@ -741,11 +741,11 @@ return Attachment::fromPath('/path/to/file')
 ```
 
 <a name="headers"></a>
-### Headers
+### Cabeçalhos
 
-Sometimes you may need to attach additional headers to the outgoing message. For instance, you may need to set a custom `Message-Id` or other arbitrary text headers.
+Às vezes você pode precisar anexar cabeçalhos adicionais à mensagem de saída. Por exemplo, você pode precisar definir um `Message-Id` personalizado ou outros cabeçalhos de texto arbitrários.
 
-To accomplish this, define a `headers` method on your mailable. The `headers` method should return an `Illuminate\Mail\Mailables\Headers` instance. This class accepts `messageId`, `references`, and `text` parameters. Of course, you may provide only the parameters you need for your particular message:
+Para isso, defina um método `headers` no seu mailable. O método `headers` deve retornar uma instância de `Illuminate\Mail\Mailables\Headers`. Essa classe aceita os parâmetros `messageId`, `references` e `text`. É claro que você pode fornecer apenas os parâmetros de que precisa para sua mensagem específica:
 
 ```php
 use Illuminate\Mail\Mailables\Headers;
@@ -766,9 +766,9 @@ public function headers(): Headers
 ```
 
 <a name="tags-and-metadata"></a>
-### Tags and Metadata
+### Tags e Metadados
 
-Some third-party email providers such as Mailgun and Postmark support message "tags" and "metadata", which may be used to group and track emails sent by your application. You may add tags and metadata to an email message via your `Envelope` definition:
+Alguns provedores de e-mail de terceiros, como Mailgun e Postmark, suportam "tags" e "metadados" de mensagens, que podem ser usados para agrupar e rastrear e-mails enviados pela sua aplicação. Você pode adicionar tags e metadados a uma mensagem de e-mail por meio da sua definição `Envelope`:
 
 ```php
 use Illuminate\Mail\Mailables\Envelope;
@@ -790,14 +790,14 @@ public function envelope(): Envelope
 }
 ```
 
-If your application is using the Mailgun driver, you may consult Mailgun's documentation for more information on [tags](https://documentation.mailgun.com/docs/mailgun/user-manual/tracking-messages/#tags) and [metadata](https://documentation.mailgun.com/docs/mailgun/user-manual/sending-messages/#attaching-metadata-to-messages). Likewise, the Postmark documentation may also be consulted for more information on their support for [tags](https://postmarkapp.com/blog/tags-support-for-smtp) and [metadata](https://postmarkapp.com/support/article/1125-custom-metadata-faq).
+Se sua aplicação estiver usando o driver do Mailgun, consulte a documentação do Mailgun para obter mais informações sobre [tags](https://documentation.mailgun.com/docs/mailgun/user-manual/tracking-messages/#tags) e [metadados](https://documentation.mailgun.com/docs/mailgun/user-manual/sending-messages/#attaching-metadata-to-messages). Da mesma forma, a documentação do Postmark também pode ser consultada para obter mais informações sobre o suporte deles a [tags](https://postmarkapp.com/blog/tags-support-for-smtp) e [metadados](https://postmarkapp.com/support/article/1125-custom-metadata-faq).
 
-If your application is using Amazon SES to send emails, you should use the `metadata` method to attach [SES "tags"](https://docs.aws.amazon.com/ses/latest/APIReference/API_MessageTag.html) to the message.
+Se sua aplicação estiver usando o Amazon SES para enviar e-mails, você deve usar o método `metadata` para anexar [tags do SES](https://docs.aws.amazon.com/ses/latest/APIReference/API_MessageTag.html) à mensagem.
 
 <a name="customizing-the-symfony-message"></a>
-### Customizing the Symfony Message
+### Personalizando a Mensagem do Symfony
 
-Laravel's mail capabilities are powered by Symfony Mailer. Laravel allows you to register custom callbacks that will be invoked with the Symfony Message instance before sending the message. This gives you an opportunity to deeply customize the message before it is sent. To accomplish this, define a `using` parameter on your `Envelope` definition:
+Os recursos de e-mail do Laravel são impulsionados pelo Symfony Mailer. O Laravel permite registrar callbacks personalizados que serão invocados com a instância da Mensagem do Symfony antes do envio da mensagem. Isso lhe dá a oportunidade de personalizar profundamente a mensagem antes de ela ser enviada. Para isso, defina um parâmetro `using` na sua definição `Envelope`:
 
 ```php
 use Illuminate\Mail\Mailables\Envelope;
@@ -820,20 +820,20 @@ public function envelope(): Envelope
 ```
 
 <a name="markdown-mailables"></a>
-## Markdown Mailables
+## Mailables em Markdown
 
-Markdown mailable messages allow you to take advantage of the pre-built templates and components of [mail notifications](/docs/{{version}}/notifications#mail-notifications) in your mailables. Since the messages are written in Markdown, Laravel is able to render beautiful, responsive HTML templates for the messages while also automatically generating a plain-text counterpart.
+Mensagens mailable em Markdown permitem aproveitar os templates e componentes pré-construídos das [notificações de e-mail](/docs/{{version}}/notifications#mail-notifications) nos seus mailables. Como as mensagens são escritas em Markdown, o Laravel consegue renderizar templates HTML bonitos e responsivos para as mensagens, além de gerar automaticamente uma versão equivalente em texto simples.
 
 <a name="generating-markdown-mailables"></a>
-### Generating Markdown Mailables
+### Gerando Mailables em Markdown
 
-To generate a mailable with a corresponding Markdown template, you may use the `--markdown` option of the `make:mail` Artisan command:
+Para gerar um mailable com um template Markdown correspondente, você pode usar a opção `--markdown` do comando Artisan `make:mail`:
 
 ```shell
 php artisan make:mail OrderShipped --markdown=mail.orders.shipped
 ```
 
-Then, when configuring the mailable `Content` definition within its `content` method, use the `markdown` parameter instead of the `view` parameter:
+Então, ao configurar a definição `Content` do mailable dentro do seu método `content`, use o parâmetro `markdown` em vez do parâmetro `view`:
 
 ```php
 use Illuminate\Mail\Mailables\Content;
@@ -853,9 +853,9 @@ public function content(): Content
 ```
 
 <a name="writing-markdown-messages"></a>
-### Writing Markdown Messages
+### Escrevendo Mensagens em Markdown
 
-Markdown mailables use a combination of Blade components and Markdown syntax which allow you to easily construct mail messages while leveraging Laravel's pre-built email UI components:
+Mailables em Markdown usam uma combinação de componentes Blade e sintaxe Markdown que permitem construir mensagens de e-mail facilmente, aproveitando os componentes de UI de e-mail pré-construídos do Laravel:
 
 ```blade
 <x-mail::message>
@@ -873,15 +873,15 @@ Thanks,<br>
 ```
 
 > [!NOTE]
-> Do not use excess indentation when writing Markdown emails. Per Markdown standards, Markdown parsers will render indented content as code blocks.
+> Não use indentação excessiva ao escrever e-mails em Markdown. De acordo com os padrões do Markdown, os analisadores de Markdown renderizarão o conteúdo indentado como blocos de código.
 
 > [!WARNING]
-> Blade's `{{ }}` echo statements escape HTML but not Markdown, so Markdown syntax within user-supplied data, such as links and images, will be rendered in the email. To escape link and image syntax, invoke `Illuminate\Mail\Markdown::withSecuredEncoding()` in the `boot` method of your `AppServiceProvider`.
+> As declarações echo `{{ }}` do Blade escapam HTML, mas não Markdown, então a sintaxe Markdown dentro de dados fornecidos pelo usuário, como links e imagens, será renderizada no e-mail. Para escapar a sintaxe de links e imagens, invoque `Illuminate\Mail\Markdown::withSecuredEncoding()` no método `boot` do seu `AppServiceProvider`.
 
 <a name="button-component"></a>
-#### Button Component
+#### Componente de Botão
 
-The button component renders a centered button link. The component accepts two arguments, a `url` and an optional `color`. Supported colors are `primary`, `success`, and `error`. You may add as many button components to a message as you wish:
+O componente de botão renderiza um link de botão centralizado. O componente aceita dois argumentos, uma `url` e uma `color` opcional. As cores suportadas são `primary`, `success` e `error`. Você pode adicionar quantos componentes de botão quiser a uma mensagem:
 
 ```blade
 <x-mail::button :url="$url" color="success">
@@ -890,9 +890,9 @@ View Order
 ```
 
 <a name="panel-component"></a>
-#### Panel Component
+#### Componente de Painel
 
-The panel component renders the given block of text in a panel that has a slightly different background color than the rest of the message. This allows you to draw attention to a given block of text:
+O componente de painel renderiza o bloco de texto fornecido em um painel que tem uma cor de fundo ligeiramente diferente do restante da mensagem. Isso permite chamar a atenção para um determinado bloco de texto:
 
 ```blade
 <x-mail::panel>
@@ -901,9 +901,9 @@ This is the panel content.
 ```
 
 <a name="table-component"></a>
-#### Table Component
+#### Componente de Tabela
 
-The table component allows you to transform a Markdown table into an HTML table. The component accepts the Markdown table as its content. Table column alignment is supported using the default Markdown table alignment syntax:
+O componente de tabela permite transformar uma tabela Markdown em uma tabela HTML. O componente aceita a tabela Markdown como seu conteúdo. O alinhamento das colunas da tabela é suportado usando a sintaxe padrão de alinhamento de tabelas do Markdown:
 
 ```blade
 <x-mail::table>
@@ -915,29 +915,29 @@ The table component allows you to transform a Markdown table into an HTML table.
 ```
 
 <a name="customizing-the-components"></a>
-### Customizing the Components
+### Personalizando os Componentes
 
-You may export all of the Markdown mail components to your own application for customization. To export the components, use the `vendor:publish` Artisan command to publish the `laravel-mail` asset tag:
+Você pode exportar todos os componentes de e-mail em Markdown para sua própria aplicação para personalização. Para exportar os componentes, use o comando Artisan `vendor:publish` para publicar a tag de asset `laravel-mail`:
 
 ```shell
 php artisan vendor:publish --tag=laravel-mail
 ```
 
-This command will publish the Markdown mail components to the `resources/views/vendor/mail` directory. The `mail` directory will contain an `html` and a `text` directory, each containing their respective representations of every available component. You are free to customize these components however you like.
+Esse comando publicará os componentes de e-mail em Markdown no diretório `resources/views/vendor/mail`. O diretório `mail` conterá um diretório `html` e um diretório `text`, cada um contendo suas respectivas representações de cada componente disponível. Você pode personalizar esses componentes como quiser.
 
 <a name="customizing-the-css"></a>
-#### Customizing the CSS
+#### Personalizando o CSS
 
-After exporting the components, the `resources/views/vendor/mail/html/themes` directory will contain a `default.css` file. You may customize the CSS in this file and your styles will automatically be converted to inline CSS styles within the HTML representations of your Markdown mail messages.
+Depois de exportar os componentes, o diretório `resources/views/vendor/mail/html/themes` conterá um arquivo `default.css`. Você pode personalizar o CSS nesse arquivo e seus estilos serão convertidos automaticamente em estilos CSS inline dentro das representações HTML das suas mensagens de e-mail em Markdown.
 
-If you would like to build an entirely new theme for Laravel's Markdown components, you may place a CSS file within the `html/themes` directory. After naming and saving your CSS file, update the `theme` option of your application's `config/mail.php` configuration file to match the name of your new theme.
+Se você quiser criar um tema totalmente novo para os componentes Markdown do Laravel, poderá colocar um arquivo CSS dentro do diretório `html/themes`. Depois de nomear e salvar seu arquivo CSS, atualize a opção `theme` do arquivo de configuração `config/mail.php` da sua aplicação para corresponder ao nome do seu novo tema.
 
-To customize the theme for an individual mailable, you may set the `$theme` property of the mailable class to the name of the theme that should be used when sending that mailable.
+Para personalizar o tema de um mailable individual, você pode definir a propriedade `$theme` da classe mailable com o nome do tema que deve ser usado ao enviar esse mailable.
 
 <a name="sending-mail"></a>
-## Sending Mail
+## Enviando E-mail
 
-To send a message, use the `to` method on the `Mail` [facade](/docs/{{version}}/facades). The `to` method accepts an email address, a user instance, or a collection of users. If you pass an object or collection of objects, the mailer will automatically use their `email` and `name` properties when determining the email's recipients, so make sure these attributes are available on your objects. Once you have specified your recipients, you may pass an instance of your mailable class to the `send` method:
+Para enviar uma mensagem, use o método `to` na [facade](/docs/{{version}}/facades) `Mail`. O método `to` aceita um endereço de e-mail, uma instância de usuário ou uma coleção de usuários. Se você passar um objeto ou uma coleção de objetos, o mailer usará automaticamente suas propriedades `email` e `name` ao determinar os destinatários do e-mail, então certifique-se de que esses atributos estejam disponíveis nos seus objetos. Depois de especificar seus destinatários, você pode passar uma instância da sua classe mailable para o método `send`:
 
 ```php
 <?php
@@ -968,7 +968,7 @@ class OrderShipmentController extends Controller
 }
 ```
 
-You are not limited to just specifying the "to" recipients when sending a message. You are free to set "to", "cc", and "bcc" recipients by chaining their respective methods together:
+Você não está limitado apenas a especificar os destinatários "to" ao enviar uma mensagem. Você pode definir destinatários "to", "cc" e "bcc" encadeando seus respectivos métodos:
 
 ```php
 Mail::to($request->user())
@@ -978,9 +978,9 @@ Mail::to($request->user())
 ```
 
 <a name="looping-over-recipients"></a>
-#### Looping Over Recipients
+#### Iterando sobre os Destinatários
 
-Occasionally, you may need to send a mailable to a list of recipients by iterating over an array of recipients / email addresses. However, since the `to` method appends email addresses to the mailable's list of recipients, each iteration through the loop will send another email to every previous recipient. Therefore, you should always re-create the mailable instance for each recipient:
+Ocasionalmente, você pode precisar enviar um mailable para uma lista de destinatários iterando sobre um array de destinatários / endereços de e-mail. No entanto, como o método `to` adiciona endereços de e-mail à lista de destinatários do mailable, cada iteração pelo loop enviará outro e-mail para cada destinatário anterior. Portanto, você deve sempre recriar a instância do mailable para cada destinatário:
 
 ```php
 foreach (['taylor@example.com', 'dries@example.com'] as $recipient) {
@@ -989,9 +989,9 @@ foreach (['taylor@example.com', 'dries@example.com'] as $recipient) {
 ```
 
 <a name="sending-mail-via-a-specific-mailer"></a>
-#### Sending Mail via a Specific Mailer
+#### Enviando E-mail via um Mailer Específico
 
-By default, Laravel will send email using the mailer configured as the `default` mailer in your application's `mail` configuration file. However, you may use the `mailer` method to send a message using a specific mailer configuration:
+Por padrão, o Laravel enviará e-mails usando o mailer configurado como mailer `default` no arquivo de configuração `mail` da sua aplicação. No entanto, você pode usar o método `mailer` para enviar uma mensagem usando uma configuração específica de mailer:
 
 ```php
 Mail::mailer('postmark')
@@ -1000,12 +1000,12 @@ Mail::mailer('postmark')
 ```
 
 <a name="queueing-mail"></a>
-### Queueing Mail
+### Colocando o E-mail na Fila
 
 <a name="queueing-a-mail-message"></a>
-#### Queueing a Mail Message
+#### Colocando uma Mensagem de E-mail na Fila
 
-Since sending email messages can negatively impact the response time of your application, many developers choose to queue email messages for background sending. Laravel makes this easy using its built-in [unified queue API](/docs/{{version}}/queues). To queue a mail message, use the `queue` method on the `Mail` facade after specifying the message's recipients:
+Como enviar mensagens de e-mail pode impactar negativamente o tempo de resposta da sua aplicação, muitos desenvolvedores optam por colocar mensagens de e-mail na fila para envio em segundo plano. O Laravel torna isso fácil usando sua [API de fila unificada](/docs/{{version}}/queues) integrada. Para colocar uma mensagem de e-mail na fila, use o método `queue` na facade `Mail` depois de especificar os destinatários da mensagem:
 
 ```php
 Mail::to($request->user())
@@ -1014,12 +1014,12 @@ Mail::to($request->user())
     ->queue(new OrderShipped($order));
 ```
 
-This method will automatically take care of pushing a job onto the queue so the message is sent in the background. You will need to [configure your queues](/docs/{{version}}/queues) before using this feature.
+Esse método cuidará automaticamente de enviar um job para a fila para que a mensagem seja enviada em segundo plano. Você precisará [configurar suas filas](/docs/{{version}}/queues) antes de usar esse recurso.
 
 <a name="delayed-message-queueing"></a>
-#### Delayed Message Queueing
+#### Enfileirando Mensagens com Atraso
 
-If you wish to delay the delivery of a queued email message, you may use the `later` method. As its first argument, the `later` method accepts a `DateTime` instance indicating when the message should be sent:
+Se você quiser atrasar a entrega de uma mensagem de e-mail enfileirada, poderá usar o método `later`. Como seu primeiro argumento, o método `later` aceita uma instância `DateTime` indicando quando a mensagem deve ser enviada:
 
 ```php
 Mail::to($request->user())
@@ -1029,9 +1029,9 @@ Mail::to($request->user())
 ```
 
 <a name="pushing-to-specific-queues"></a>
-#### Pushing to Specific Queues
+#### Enviando para Filas Específicas
 
-Since all mailable classes generated using the `make:mail` command make use of the `Illuminate\Bus\Queueable` trait, you may call the `onQueue` and `onConnection` methods on any mailable class instance, allowing you to specify the connection and queue name for the message:
+Como todas as classes mailable geradas usando o comando `make:mail` usam o trait `Illuminate\Bus\Queueable`, você pode chamar os métodos `onQueue` e `onConnection` em qualquer instância de classe mailable, permitindo especificar a conexão e o nome da fila da mensagem:
 
 ```php
 $message = (new OrderShipped($order))
@@ -1044,7 +1044,7 @@ Mail::to($request->user())
     ->queue($message);
 ```
 
-Alternatively, you may specify the connection and queue using the `Connection` and `Queue` attributes on the mailable class:
+Alternativamente, você pode especificar a conexão e a fila usando os atributos `Connection` e `Queue` na classe mailable:
 
 ```php
 use Illuminate\Queue\Attributes\Connection;
@@ -1059,9 +1059,9 @@ class OrderShipped extends Mailable
 ```
 
 <a name="queueing-by-default"></a>
-#### Queueing by Default
+#### Enfileirando por Padrão
 
-If you have mailable classes that you want to always be queued, you may implement the `ShouldQueue` contract on the class. Now, even if you call the `send` method when mailing, the mailable will still be queued since it implements the contract:
+Se você tiver classes mailable que deseja que estejam sempre enfileiradas, poderá implementar o contrato `ShouldQueue` na classe. Agora, mesmo que você chame o método `send` ao enviar e-mail, o mailable ainda estará enfileirado, pois implementa o contrato:
 
 ```php
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -1073,11 +1073,11 @@ class OrderShipped extends Mailable implements ShouldQueue
 ```
 
 <a name="queued-mailables-and-database-transactions"></a>
-#### Queued Mailables and Database Transactions
+#### Mailables Enfileirados e Transações do Banco de Dados
 
-When queued mailables are dispatched within database transactions, they may be processed by the queue before the database transaction has committed. When this happens, any updates you have made to models or database records during the database transaction may not yet be reflected in the database. In addition, any models or database records created within the transaction may not exist in the database. If your mailable depends on these models, unexpected errors can occur when the job that sends the queued mailable is processed.
+Quando mailables enfileirados são despachados dentro de transações do banco de dados, eles podem ser processados pela fila antes que a transação do banco de dados seja confirmada. Quando isso acontece, quaisquer atualizações que você tenha feito em modelos ou registros do banco de dados durante a transação do banco de dados podem ainda não estar refletidas no banco de dados. Além disso, quaisquer modelos ou registros do banco de dados criados dentro da transação podem não existir no banco de dados. Se seu mailable depender desses modelos, erros inesperados poderão ocorrer quando o job que envia o mailable enfileirado for processado.
 
-If your queue connection's `after_commit` configuration option is set to `false`, you may still indicate that a particular queued mailable should be dispatched after all open database transactions have been committed by calling the `afterCommit` method when sending the mail message:
+Se a opção de configuração `after_commit` da sua conexão de fila estiver definida como `false`, você ainda pode indicar que um determinado mailable enfileirado deve ser despachado depois que todas as transações abertas do banco de dados forem confirmadas, chamando o método `afterCommit` ao enviar a mensagem de e-mail:
 
 ```php
 Mail::to($request->user())->send(
@@ -1085,7 +1085,7 @@ Mail::to($request->user())->send(
 );
 ```
 
-Alternatively, you may call the `afterCommit` method from your mailable's constructor:
+Alternativamente, você pode chamar o método `afterCommit` a partir do construtor do seu mailable:
 
 ```php
 <?php
@@ -1112,12 +1112,12 @@ class OrderShipped extends Mailable implements ShouldQueue
 ```
 
 > [!NOTE]
-> To learn more about working around these issues, please review the documentation regarding [queued jobs and database transactions](/docs/{{version}}/queues#jobs-and-database-transactions).
+> Para saber mais sobre como contornar esses problemas, consulte a documentação sobre [jobs enfileirados e transações do banco de dados](/docs/{{version}}/queues#jobs-and-database-transactions).
 
 <a name="queued-email-failures"></a>
-#### Queued Email Failures
+#### Falhas em E-mails Enfileirados
 
-When a queued email fails, the `failed` method on the queued mailable class will be invoked if it has been defined. The `Throwable` instance that caused the queued email to fail will be passed to the `failed` method:
+Quando um e-mail enfileirado falha, o método `failed` da classe mailable enfileirada será invocado, se tiver sido definido. A instância `Throwable` que causou a falha do e-mail enfileirado será passada para o método `failed`:
 
 ```php
 <?php
@@ -1144,9 +1144,9 @@ class OrderDelayed extends Mailable implements ShouldQueue
 ```
 
 <a name="rendering-mailables"></a>
-## Rendering Mailables
+## Renderizando Mailables
 
-Sometimes you may wish to capture the HTML content of a mailable without sending it. To accomplish this, you may call the `render` method of the mailable. This method will return the evaluated HTML content of the mailable as a string:
+Às vezes você pode querer capturar o conteúdo HTML de um mailable sem enviá-lo. Para isso, você pode chamar o método `render` do mailable. Esse método retornará o conteúdo HTML avaliado do mailable como uma string:
 
 ```php
 use App\Mail\InvoicePaid;
@@ -1158,9 +1158,9 @@ return (new InvoicePaid($invoice))->render();
 ```
 
 <a name="previewing-mailables-in-the-browser"></a>
-### Previewing Mailables in the Browser
+### Visualizando Mailables no Navegador
 
-When designing a mailable's template, it is convenient to quickly preview the rendered mailable in your browser like a typical Blade template. For this reason, Laravel allows you to return any mailable directly from a route closure or controller. When a mailable is returned, it will be rendered and displayed in the browser, allowing you to quickly preview its design without needing to send it to an actual email address:
+Ao projetar o template de um mailable, é conveniente visualizar rapidamente o mailable renderizado no seu navegador, como um template Blade típico. Por esse motivo, o Laravel permite retornar qualquer mailable diretamente de um closure de rota ou controlador. Quando um mailable é retornado, ele será renderizado e exibido no navegador, permitindo que você visualize rapidamente seu design sem precisar enviá-lo para um endereço de e-mail real:
 
 ```php
 Route::get('/mailable', function () {
@@ -1171,11 +1171,11 @@ Route::get('/mailable', function () {
 ```
 
 <a name="localizing-mailables"></a>
-## Localizing Mailables
+## Localizando Mailables
 
-Laravel allows you to send mailables in a locale other than the request's current locale, and will even remember this locale if the mail is queued.
+O Laravel permite enviar mailables em um locale diferente do locale atual da requisição, e até mesmo lembrará esse locale se o e-mail for colocado na fila.
 
-To accomplish this, the `Mail` facade offers a `locale` method to set the desired language. The application will change into this locale when the mailable's template is being evaluated and then revert back to the previous locale when evaluation is complete:
+Para isso, a facade `Mail` oferece um método `locale` para definir o idioma desejado. A aplicação mudará para esse locale quando o template do mailable estiver sendo avaliado e depois voltará ao locale anterior quando a avaliação for concluída:
 
 ```php
 Mail::to($request->user())->locale('es')->send(
@@ -1184,9 +1184,9 @@ Mail::to($request->user())->locale('es')->send(
 ```
 
 <a name="user-preferred-locales"></a>
-#### User Preferred Locales
+#### Locales Preferidos do Usuário
 
-Sometimes, applications store each user's preferred locale. By implementing the `HasLocalePreference` contract on one or more of your models, you may instruct Laravel to use this stored locale when sending mail:
+Às vezes, as aplicações armazenam o locale preferido de cada usuário. Ao implementar o contrato `HasLocalePreference` em um ou mais dos seus modelos, você pode instruir o Laravel a usar esse locale armazenado ao enviar e-mails:
 
 ```php
 use Illuminate\Contracts\Translation\HasLocalePreference;
@@ -1203,19 +1203,19 @@ class User extends Model implements HasLocalePreference
 }
 ```
 
-Once you have implemented the interface, Laravel will automatically use the preferred locale when sending mailables and notifications to the model. Therefore, there is no need to call the `locale` method when using this interface:
+Depois de implementar a interface, o Laravel usará automaticamente o locale preferido ao enviar mailables e notificações para o modelo. Portanto, não há necessidade de chamar o método `locale` ao usar essa interface:
 
 ```php
 Mail::to($request->user())->send(new OrderShipped($order));
 ```
 
 <a name="testing-mailables"></a>
-## Testing
+## Testes
 
 <a name="testing-mailable-content"></a>
-### Testing Mailable Content
+### Testando o Conteúdo do Mailable
 
-Laravel provides a variety of methods for inspecting your mailable's structure. In addition, Laravel provides several convenient methods for testing that your mailable contains the content that you expect:
+O Laravel fornece vários métodos para inspecionar a estrutura do seu mailable. Além disso, o Laravel fornece vários métodos convenientes para testar se seu mailable contém o conteúdo que você espera:
 
 ```php tab=Pest
 use App\Mail\InvoicePaid;
@@ -1286,14 +1286,14 @@ public function test_mailable_content(): void
 }
 ```
 
-As you might expect, the "HTML" assertions assert that the HTML version of your mailable contains a given string, while the "text" assertions assert that the plain-text version of your mailable contains a given string.
+Como você pode imaginar, as asserções "HTML" afirmam que a versão HTML do seu mailable contém uma determinada string, enquanto as asserções "text" afirmam que a versão em texto simples do seu mailable contém uma determinada string.
 
 <a name="testing-mailable-sending"></a>
-### Testing Mailable Sending
+### Testando o Envio do Mailable
 
-We suggest testing the content of your mailables separately from your tests that assert that a given mailable was "sent" to a specific user. Typically, the content of mailables is not relevant to the code you are testing, and it is sufficient to simply assert that Laravel was instructed to send a given mailable.
+Sugerimos testar o conteúdo dos seus mailables separadamente dos seus testes que afirmam que um determinado mailable foi "enviado" para um usuário específico. Normalmente, o conteúdo dos mailables não é relevante para o código que você está testando, e é suficiente simplesmente afirmar que o Laravel foi instruído a enviar um determinado mailable.
 
-You may use the `Mail` facade's `fake` method to prevent mail from being sent. After calling the `Mail` facade's `fake` method, you may then assert that mailables were instructed to be sent to users and even inspect the data the mailables received:
+Você pode usar o método `fake` da facade `Mail` para impedir que e-mails sejam enviados. Depois de chamar o método `fake` da facade `Mail`, você pode então afirmar que mailables foram instruídos a serem enviados para usuários e até mesmo inspecionar os dados que os mailables receberam:
 
 ```php tab=Pest
 <?php
@@ -1382,7 +1382,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-If you are queueing mailables for delivery in the background, you should use the `assertQueued` method instead of `assertSent`:
+Se você estiver colocando mailables na fila para entrega em segundo plano, deverá usar o método `assertQueued` em vez de `assertSent`:
 
 ```php
 Mail::assertQueued(OrderShipped::class);
@@ -1392,13 +1392,13 @@ Mail::assertNothingQueued();
 Mail::assertQueuedCount(3);
 ```
 
-You can also assert the total number of mailables that have been sent or queued using the `assertOutgoingCount` method:
+Você também pode afirmar o número total de mailables que foram enviados ou colocados na fila usando o método `assertOutgoingCount`:
 
 ```php
 Mail::assertOutgoingCount(3);
 ```
 
-You may pass a closure to the `assertSent`, `assertNotSent`, `assertQueued`, or `assertNotQueued` methods in order to assert that a mailable was sent that passes a given "truth test". If at least one mailable was sent that passes the given truth test then the assertion will be successful:
+Você pode passar um closure para os métodos `assertSent`, `assertNotSent`, `assertQueued` ou `assertNotQueued` para afirmar que um mailable foi enviado e passa em um determinado "teste de veracidade". Se pelo menos um mailable foi enviado que passa no teste de veracidade fornecido, então a asserção será bem-sucedida:
 
 ```php
 Mail::assertSent(function (OrderShipped $mail) use ($order) {
@@ -1406,7 +1406,7 @@ Mail::assertSent(function (OrderShipped $mail) use ($order) {
 });
 ```
 
-When calling the `Mail` facade's assertion methods, the mailable instance accepted by the provided closure exposes helpful methods for examining the mailable:
+Ao chamar os métodos de asserção da facade `Mail`, a instância do mailable aceita pelo closure fornecido expõe métodos úteis para examinar o mailable:
 
 ```php
 Mail::assertSent(OrderShipped::class, function (OrderShipped $mail) use ($user) {
@@ -1421,7 +1421,7 @@ Mail::assertSent(OrderShipped::class, function (OrderShipped $mail) use ($user) 
 });
 ```
 
-The mailable instance also includes several helpful methods for examining the attachments on a mailable:
+A instância do mailable também inclui vários métodos úteis para examinar os anexos em um mailable:
 
 ```php
 use Illuminate\Mail\Mailables\Attachment;
@@ -1447,7 +1447,7 @@ Mail::assertSent(OrderShipped::class, function (OrderShipped $mail) use ($pdfDat
 });
 ```
 
-You may have noticed that there are two methods for asserting that mail was not sent: `assertNotSent` and `assertNotQueued`. Sometimes you may wish to assert that no mail was sent **or** queued. To accomplish this, you may use the `assertNothingOutgoing` and `assertNotOutgoing` methods:
+Você pode ter notado que existem dois métodos para afirmar que um e-mail não foi enviado: `assertNotSent` e `assertNotQueued`. Às vezes você pode querer afirmar que nenhum e-mail foi enviado **nem** colocado na fila. Para isso, você pode usar os métodos `assertNothingOutgoing` e `assertNotOutgoing`:
 
 ```php
 Mail::assertNothingOutgoing();
@@ -1458,26 +1458,26 @@ Mail::assertNotOutgoing(function (OrderShipped $mail) use ($order) {
 ```
 
 <a name="mail-and-local-development"></a>
-## Mail and Local Development
+## E-mail e Desenvolvimento Local
 
-When developing an application that sends email, you probably don't want to actually send emails to live email addresses. Laravel provides several ways to "disable" the actual sending of emails during local development.
+Ao desenvolver uma aplicação que envia e-mails, você provavelmente não quer realmente enviar e-mails para endereços de e-mail reais. O Laravel fornece várias maneiras de "desativar" o envio real de e-mails durante o desenvolvimento local.
 
 <a name="log-driver"></a>
-#### Log Driver
+#### Driver de Log
 
-Instead of sending your emails, the `log` mail driver will write all email messages to your log files for inspection. Typically, this driver would only be used during local development. For more information on configuring your application per environment, check out the [configuration documentation](/docs/{{version}}/configuration#environment-configuration).
+Em vez de enviar seus e-mails, o driver de e-mail `log` gravará todas as mensagens de e-mail nos seus arquivos de log para inspeção. Normalmente, esse driver seria usado apenas durante o desenvolvimento local. Para obter mais informações sobre como configurar sua aplicação por ambiente, consulte a [documentação de configuração](/docs/{{version}}/configuration#environment-configuration).
 
 <a name="mailtrap"></a>
 #### HELO / Mailtrap Email Sandbox / Mailpit
 
-Alternatively, you may use a service like [HELO](https://usehelo.com) or [Mailtrap Email Sandbox](https://mailtrap.io/email-sandbox/) and the `smtp` driver to send your email messages to a "dummy" mailbox where you may view them in a true email client. This approach has the benefit of allowing you to actually inspect the final emails in Mailtrap Email Sandbox's message viewer.
+Alternativamente, você pode usar um serviço como [HELO](https://usehelo.com) ou [Mailtrap Email Sandbox](https://mailtrap.io/email-sandbox/) e o driver `smtp` para enviar suas mensagens de e-mail para uma caixa de correio "simulada" onde você pode visualizá-las em um cliente de e-mail real. Essa abordagem tem o benefício de permitir que você realmente inspecione os e-mails finais no visualizador de mensagens do Mailtrap Email Sandbox.
 
-If you are using [Laravel Sail](/docs/{{version}}/sail), you may preview your messages using [Mailpit](https://github.com/axllent/mailpit). When Sail is running, you may access the Mailpit interface at: `http://localhost:8025`.
+Se você estiver usando o [Laravel Sail](/docs/{{version}}/sail), poderá visualizar suas mensagens usando o [Mailpit](https://github.com/axllent/mailpit). Quando o Sail estiver em execução, você pode acessar a interface do Mailpit em: `http://localhost:8025`.
 
 <a name="using-a-global-to-address"></a>
-#### Using a Global `to` Address
+#### Usando um Endereço `to` Global
 
-Finally, you may specify a global "to" address by invoking the `alwaysTo` method offered by the `Mail` facade. Typically, this method should be called from the `boot` method of one of your application's service providers:
+Por fim, você pode especificar um endereço "to" global invocando o método `alwaysTo` oferecido pela facade `Mail`. Normalmente, esse método deve ser chamado a partir do método `boot` de um dos service providers da sua aplicação:
 
 ```php
 use Illuminate\Support\Facades\Mail;
@@ -1493,12 +1493,12 @@ public function boot(): void
 }
 ```
 
-When using the `alwaysTo` method, any additional "cc" or "bcc" addresses on mail messages will be removed.
+Ao usar o método `alwaysTo`, quaisquer endereços adicionais "cc" ou "bcc" nas mensagens de e-mail serão removidos.
 
 <a name="events"></a>
-## Events
+## Eventos
 
-Laravel dispatches two events while sending mail messages. The `MessageSending` event is dispatched prior to a message being sent, while the `MessageSent` event is dispatched after a message has been sent. Remember, these events are dispatched when the mail is being *sent*, not when it is queued. You may create [event listeners](/docs/{{version}}/events) for these events within your application:
+O Laravel despacha dois eventos ao enviar mensagens de e-mail. O evento `MessageSending` é despachado antes de uma mensagem ser enviada, enquanto o evento `MessageSent` é despachado depois que uma mensagem foi enviada. Lembre-se, esses eventos são despachados quando o e-mail está sendo *enviado*, não quando é colocado na fila. Você pode criar [listeners de eventos](/docs/{{version}}/events) para esses eventos dentro da sua aplicação:
 
 ```php
 use Illuminate\Mail\Events\MessageSending;
@@ -1517,9 +1517,9 @@ class LogMessage
 ```
 
 <a name="custom-transports"></a>
-## Custom Transports
+## Transportes Personalizados
 
-Laravel includes a variety of mail transports; however, you may wish to write your own transports to deliver email via other services that Laravel does not support out of the box. To get started, define a class that extends the `Symfony\Component\Mailer\Transport\AbstractTransport` class. Then, implement the `doSend` and `__toString` methods on your transport:
+O Laravel inclui vários transportes de e-mail; no entanto, você pode querer escrever seus próprios transportes para entregar e-mails por meio de outros serviços que o Laravel não suporta por padrão. Para começar, defina uma classe que estenda a classe `Symfony\Component\Mailer\Transport\AbstractTransport`. Em seguida, implemente os métodos `doSend` e `__toString` no seu transporte:
 
 ```php
 <?php
@@ -1570,7 +1570,7 @@ class MailchimpTransport extends AbstractTransport
 }
 ```
 
-Once you've defined your custom transport, you may register it via the `extend` method provided by the `Mail` facade. Typically, this should be done within the `boot` method of your application's `AppServiceProvider`. A `$config` argument will be passed to the closure provided to the `extend` method. This argument will contain the configuration array defined for the mailer in the application's `config/mail.php` configuration file:
+Depois de definir seu transporte personalizado, você pode registrá-lo por meio do método `extend` fornecido pela facade `Mail`. Normalmente, isso deve ser feito dentro do método `boot` do `AppServiceProvider` da sua aplicação. Um argumento `$config` será passado para o closure fornecido ao método `extend`. Esse argumento conterá o array de configuração definido para o mailer no arquivo de configuração `config/mail.php` da sua aplicação:
 
 ```php
 use App\Mail\MailchimpTransport;
@@ -1592,7 +1592,7 @@ public function boot(): void
 }
 ```
 
-Once your custom transport has been defined and registered, you may create a mailer definition within your application's `config/mail.php` configuration file that utilizes the new transport:
+Depois que seu transporte personalizado for definido e registrado, você pode criar uma definição de mailer dentro do arquivo de configuração `config/mail.php` da sua aplicação que utilize o novo transporte:
 
 ```php
 'mailchimp' => [
@@ -1603,15 +1603,15 @@ Once your custom transport has been defined and registered, you may create a mai
 ```
 
 <a name="additional-symfony-transports"></a>
-### Additional Symfony Transports
+### Transportes Adicionais do Symfony
 
-Laravel includes support for some existing Symfony maintained mail transports like Mailgun and Postmark. However, you may wish to extend Laravel with support for additional Symfony maintained transports. You can do so by requiring the necessary Symfony mailer via Composer and registering the transport with Laravel. For example, you may install and register the "Brevo" (formerly "Sendinblue") Symfony mailer:
+O Laravel inclui suporte para alguns transportes de e-mail existentes mantidos pelo Symfony, como Mailgun e Postmark. No entanto, você pode querer estender o Laravel com suporte para transportes adicionais mantidos pelo Symfony. Você pode fazer isso exigindo o mailer do Symfony necessário via Composer e registrando o transporte no Laravel. Por exemplo, você pode instalar e registrar o mailer do Symfony "Brevo" (anteriormente "Sendinblue"):
 
 ```shell
 composer require symfony/brevo-mailer symfony/http-client
 ```
 
-Once the Brevo mailer package has been installed, you may add an entry for your Brevo API credentials to your application's `services` configuration file:
+Depois que o pacote mailer do Brevo for instalado, você pode adicionar uma entrada para suas credenciais da API do Brevo ao arquivo de configuração `services` da sua aplicação:
 
 ```php
 'brevo' => [
@@ -1619,7 +1619,7 @@ Once the Brevo mailer package has been installed, you may add an entry for your 
 ],
 ```
 
-Next, you may use the `Mail` facade's `extend` method to register the transport with Laravel. Typically, this should be done within the `boot` method of a service provider:
+Em seguida, você pode usar o método `extend` da facade `Mail` para registrar o transporte no Laravel. Normalmente, isso deve ser feito dentro do método `boot` de um service provider:
 
 ```php
 use Illuminate\Support\Facades\Mail;
@@ -1643,7 +1643,7 @@ public function boot(): void
 }
 ```
 
-Once your transport has been registered, you may create a mailer definition within your application's `config/mail.php` configuration file that utilizes the new transport:
+Depois que seu transporte for registrado, você pode criar uma definição de mailer dentro do arquivo de configuração `config/mail.php` da sua aplicação que utilize o novo transporte:
 
 ```php
 'brevo' => [

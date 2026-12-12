@@ -1,26 +1,26 @@
-# Localization
+# Localização
 
-- [Introduction](#introduction)
-    - [Publishing the Language Files](#publishing-the-language-files)
-    - [Configuring the Locale](#configuring-the-locale)
-    - [Pluralization Language](#pluralization-language)
-- [Defining Translation Strings](#defining-translation-strings)
-    - [Using Short Keys](#using-short-keys)
-    - [Using Translation Strings as Keys](#using-translation-strings-as-keys)
-- [Retrieving Translation Strings](#retrieving-translation-strings)
-    - [Replacing Parameters in Translation Strings](#replacing-parameters-in-translation-strings)
-    - [Pluralization](#pluralization)
-- [Overriding Package Language Files](#overriding-package-language-files)
+- [Introdução](#introduction)
+    - [Publicando os Arquivos de Idioma](#publishing-the-language-files)
+    - [Configurando o Locale](#configuring-the-locale)
+    - [Idioma da Pluralização](#pluralization-language)
+- [Definindo Strings de Tradução](#defining-translation-strings)
+    - [Usando Chaves Curtas](#using-short-keys)
+    - [Usando Strings de Tradução como Chaves](#using-translation-strings-as-keys)
+- [Recuperando Strings de Tradução](#retrieving-translation-strings)
+    - [Substituindo Parâmetros em Strings de Tradução](#replacing-parameters-in-translation-strings)
+    - [Pluralização](#pluralization)
+- [Substituindo Arquivos de Idioma de Pacotes](#overriding-package-language-files)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
 > [!NOTE]
-> By default, the Laravel application skeleton does not include the `lang` directory. If you would like to customize Laravel's language files, you may publish them via the `lang:publish` Artisan command.
+> Por padrão, o esqueleto da aplicação Laravel não inclui o diretório `lang`. Se você quiser personalizar os arquivos de idioma do Laravel, pode publicá-los por meio do comando Artisan `lang:publish`.
 
-Laravel's localization features provide a convenient way to retrieve strings in various languages, allowing you to easily support multiple languages within your application.
+Os recursos de localização do Laravel oferecem uma maneira conveniente de recuperar strings em vários idiomas, permitindo que você suporte facilmente vários idiomas em sua aplicação.
 
-Laravel provides two ways to manage translation strings. First, language strings may be stored in files within the application's `lang` directory. Within this directory, there may be subdirectories for each language supported by the application. This is the approach Laravel uses to manage translation strings for built-in Laravel features such as validation error messages:
+O Laravel oferece duas maneiras de gerenciar strings de tradução. Primeiro, as strings de idioma podem ser armazenadas em arquivos dentro do diretório `lang` da aplicação. Nesse diretório, pode haver subdiretórios para cada idioma suportado pela aplicação. Esta é a abordagem que o Laravel usa para gerenciar strings de tradução para recursos integrados do Laravel, como mensagens de erro de validação:
 
 ```text
 /lang
@@ -30,7 +30,7 @@ Laravel provides two ways to manage translation strings. First, language strings
         messages.php
 ```
 
-Or, translation strings may be defined within JSON files that are placed within the `lang` directory. When taking this approach, each language supported by your application would have a corresponding JSON file within this directory. This approach is recommended for applications that have a large number of translatable strings:
+Ou então, as strings de tradução podem ser definidas em arquivos JSON colocados dentro do diretório `lang`. Ao adotar essa abordagem, cada idioma suportado pela sua aplicação teria um arquivo JSON correspondente nesse diretório. Essa abordagem é recomendada para aplicações que têm um grande número de strings traduzíveis:
 
 ```text
 /lang
@@ -38,25 +38,25 @@ Or, translation strings may be defined within JSON files that are placed within 
     es.json
 ```
 
-We'll discuss each approach to managing translation strings within this documentation.
+Discutiremos cada abordagem para gerenciar strings de tradução nesta documentação.
 
 <a name="publishing-the-language-files"></a>
-### Publishing the Language Files
+### Publicando os Arquivos de Idioma
 
-By default, the Laravel application skeleton does not include the `lang` directory. If you would like to customize Laravel's language files or create your own, you should scaffold the `lang` directory via the `lang:publish` Artisan command. The `lang:publish` command will create the `lang` directory in your application and publish the default set of language files used by Laravel:
+Por padrão, o esqueleto da aplicação Laravel não inclui o diretório `lang`. Se você quiser personalizar os arquivos de idioma do Laravel ou criar os seus próprios, deve criar a estrutura do diretório `lang` por meio do comando Artisan `lang:publish`. O comando `lang:publish` criará o diretório `lang` em sua aplicação e publicará o conjunto padrão de arquivos de idioma usados pelo Laravel:
 
 ```shell
 php artisan lang:publish
 ```
 
 <a name="configuring-the-locale"></a>
-### Configuring the Locale
+### Configurando o Locale
 
-The default language for your application is stored in the `config/app.php` configuration file's `locale` configuration option, which is typically set using the `APP_LOCALE` environment variable. You are free to modify this value to suit the needs of your application.
+O idioma padrão da sua aplicação é armazenado na opção de configuração `locale` do arquivo de configuração `config/app.php`, que geralmente é definida usando a variável de ambiente `APP_LOCALE`. Você pode modificar esse valor livremente para atender às necessidades da sua aplicação.
 
-You may also configure a "fallback language", which will be used when the default language does not contain a given translation string. Like the default language, the fallback language is also configured in the `config/app.php` configuration file, and its value is typically set using the `APP_FALLBACK_LOCALE` environment variable.
+Você também pode configurar um "idioma de fallback", que será usado quando o idioma padrão não contiver uma determinada string de tradução. Como o idioma padrão, o idioma de fallback também é configurado no arquivo de configuração `config/app.php`, e seu valor geralmente é definido usando a variável de ambiente `APP_FALLBACK_LOCALE`.
 
-You may modify the default language for a single HTTP request at runtime using the `setLocale` method provided by the `App` facade:
+Você pode modificar o idioma padrão de uma única requisição HTTP em tempo de execução usando o método `setLocale` fornecido pela facade `App`:
 
 ```php
 use Illuminate\Support\Facades\App;
@@ -73,9 +73,9 @@ Route::get('/greeting/{locale}', function (string $locale) {
 ```
 
 <a name="determining-the-current-locale"></a>
-#### Determining the Current Locale
+#### Determinando o Locale Atual
 
-You may use the `currentLocale` and `isLocale` methods on the `App` facade to determine the current locale or check if the locale is a given value:
+Você pode usar os métodos `currentLocale` e `isLocale` na facade `App` para determinar o locale atual ou verificar se o locale é um determinado valor:
 
 ```php
 use Illuminate\Support\Facades\App;
@@ -88,7 +88,7 @@ if (App::isLocale('en')) {
 ```
 
 <a name="pluralization-language"></a>
-### Pluralization Language
+### Idioma da Pluralização
 
 <style>
 .code-list-no-flex-break code {
@@ -98,7 +98,7 @@ if (App::isLocale('en')) {
 
 <div class="code-list-no-flex-break">
 
-You may instruct Laravel's "pluralizer", which is used by Eloquent and other portions of the framework to convert singular strings to plural strings, to use a language other than English. This may be accomplished by invoking the `useLanguage` method within the `boot` method of one of your application's service providers. The pluralizer's currently supported languages are: `french`, `norwegian-bokmal`, `portuguese`, `spanish`, and `turkish`:
+Você pode instruir o "pluralizador" do Laravel, que é usado pelo Eloquent e outras partes do framework para converter strings no singular em strings no plural, a usar um idioma diferente do inglês. Isso pode ser feito invocando o método `useLanguage` dentro do método `boot` de um dos service providers da sua aplicação. Os idiomas atualmente suportados pelo pluralizador são: `french`, `norwegian-bokmal`, `portuguese`, `spanish` e `turkish`:
 
 </div>
 
@@ -117,15 +117,15 @@ public function boot(): void
 ```
 
 > [!WARNING]
-> If you customize the pluralizer's language, you should explicitly define your Eloquent model's [table names](/docs/{{version}}/eloquent#table-names).
+> Se você personalizar o idioma do pluralizador, deve definir explicitamente os [nomes de tabela](/docs/{{version}}/eloquent#table-names) do seu model Eloquent.
 
 <a name="defining-translation-strings"></a>
-## Defining Translation Strings
+## Definindo Strings de Tradução
 
 <a name="using-short-keys"></a>
-### Using Short Keys
+### Usando Chaves Curtas
 
-Typically, translation strings are stored in files within the `lang` directory. Within this directory, there should be a subdirectory for each language supported by your application. This is the approach Laravel uses to manage translation strings for built-in Laravel features such as validation error messages:
+Normalmente, as strings de tradução são armazenadas em arquivos dentro do diretório `lang`. Nesse diretório, deve haver um subdiretório para cada idioma suportado pela sua aplicação. Esta é a abordagem que o Laravel usa para gerenciar strings de tradução para recursos integrados do Laravel, como mensagens de erro de validação:
 
 ```text
 /lang
@@ -135,7 +135,7 @@ Typically, translation strings are stored in files within the `lang` directory. 
         messages.php
 ```
 
-All language files return an array of keyed strings. For example:
+Todos os arquivos de idioma retornam um array de strings com chaves. Por exemplo:
 
 ```php
 <?php
@@ -148,14 +148,14 @@ return [
 ```
 
 > [!WARNING]
-> For languages that differ by territory, you should name the language directories according to the ISO 15897. For example, "en_GB" should be used for British English rather than "en-gb".
+> Para idiomas que diferem por território, você deve nomear os diretórios de idioma de acordo com a ISO 15897. Por exemplo, "en_GB" deve ser usado para inglês britânico, em vez de "en-gb".
 
 <a name="using-translation-strings-as-keys"></a>
-### Using Translation Strings as Keys
+### Usando Strings de Tradução como Chaves
 
-For applications with a large number of translatable strings, defining every string with a "short key" can become confusing when referencing the keys in your views and it is cumbersome to continually invent keys for every translation string supported by your application.
+Para aplicações com um grande número de strings traduzíveis, definir cada string com uma "chave curta" pode se tornar confuso ao referenciar as chaves em suas views, e é trabalhoso inventar chaves continuamente para cada string de tradução suportada pela sua aplicação.
 
-For this reason, Laravel also provides support for defining translation strings using the "default" translation of the string as the key. Language files that use translation strings as keys are stored as JSON files in the `lang` directory. For example, if your application has a Spanish translation, you should create a `lang/es.json` file:
+Por esse motivo, o Laravel também oferece suporte para definir strings de tradução usando a tradução "padrão" da string como chave. Os arquivos de idioma que usam strings de tradução como chaves são armazenados como arquivos JSON no diretório `lang`. Por exemplo, se a sua aplicação tiver uma tradução para espanhol, você deve criar um arquivo `lang/es.json`:
 
 ```json
 {
@@ -163,51 +163,51 @@ For this reason, Laravel also provides support for defining translation strings 
 }
 ```
 
-#### Key / File Conflicts
+#### Conflitos entre Chaves e Arquivos
 
-You should not define translation string keys that conflict with other translation filenames. For example, translating `__('Action')` for the "NL" locale while a `nl/action.php` file exists but a `nl.json` file does not exist will result in the translator returning the entire contents of `nl/action.php`.
+Você não deve definir chaves de strings de tradução que conflitem com outros nomes de arquivos de tradução. Por exemplo, ao traduzir `__('Action')` para o locale "NL" enquanto existe um arquivo `nl/action.php`, mas não existe um arquivo `nl.json`, o tradutor retornará todo o conteúdo de `nl/action.php`.
 
 <a name="retrieving-translation-strings"></a>
-## Retrieving Translation Strings
+## Recuperando Strings de Tradução
 
-You may retrieve translation strings from your language files using the `__` helper function. If you are using "short keys" to define your translation strings, you should pass the file that contains the key and the key itself to the `__` function using "dot" syntax. For example, let's retrieve the `welcome` translation string from the `lang/en/messages.php` language file:
+Você pode recuperar strings de tradução dos seus arquivos de idioma usando a função auxiliar `__`. Se você estiver usando "chaves curtas" para definir suas strings de tradução, deve passar o arquivo que contém a chave e a própria chave para a função `__` usando a sintaxe "dot". Por exemplo, vamos recuperar a string de tradução `welcome` do arquivo de idioma `lang/en/messages.php`:
 
 ```php
 echo __('messages.welcome');
 ```
 
-If the specified translation string does not exist, the `__` function will return the translation string key. So, using the example above, the `__` function would return `messages.welcome` if the translation string does not exist.
+Se a string de tradução especificada não existir, a função `__` retornará a chave da string de tradução. Portanto, usando o exemplo acima, a função `__` retornaria `messages.welcome` se a string de tradução não existisse.
 
-If you are using your [default translation strings as your translation keys](#using-translation-strings-as-keys), you should pass the default translation of your string to the `__` function;
+Se você estiver usando suas [strings de tradução padrão como suas chaves de tradução](#using-translation-strings-as-keys), deve passar a tradução padrão da sua string para a função `__`;
 
 ```php
 echo __('I love programming.');
 ```
 
-Again, if the translation string does not exist, the `__` function will return the translation string key that it was given.
+Novamente, se a string de tradução não existir, a função `__` retornará a chave da string de tradução que recebeu.
 
-If you are using the [Blade templating engine](/docs/{{version}}/blade), you may use the `{{ }}` echo syntax to display the translation string:
+Se você estiver usando o [mecanismo de template Blade](/docs/{{version}}/blade), pode usar a sintaxe de echo `{{ }}` para exibir a string de tradução:
 
 ```blade
 {{ __('messages.welcome') }}
 ```
 
 <a name="replacing-parameters-in-translation-strings"></a>
-### Replacing Parameters in Translation Strings
+### Substituindo Parâmetros em Strings de Tradução
 
-If you wish, you may define placeholders in your translation strings. All placeholders are prefixed with a `:`. For example, you may define a welcome message with a placeholder name:
+Se desejar, você pode definir placeholders em suas strings de tradução. Todos os placeholders são prefixados com um `:`. Por exemplo, você pode definir uma mensagem de boas-vindas com um placeholder de nome:
 
 ```php
 'welcome' => 'Welcome, :name',
 ```
 
-To replace the placeholders when retrieving a translation string, you may pass an array of replacements as the second argument to the `__` function:
+Para substituir os placeholders ao recuperar uma string de tradução, você pode passar um array de substituições como segundo argumento para a função `__`:
 
 ```php
 echo __('messages.welcome', ['name' => 'dayle']);
 ```
 
-If your placeholder contains all capital letters, or only has its first letter capitalized, the translated value will be capitalized accordingly:
+Se o seu placeholder contiver apenas letras maiúsculas, ou tiver apenas a primeira letra em maiúscula, o valor traduzido será capitalizado da mesma forma:
 
 ```php
 'welcome' => 'Welcome, :NAME', // Welcome, DAYLE
@@ -215,11 +215,11 @@ If your placeholder contains all capital letters, or only has its first letter c
 ```
 
 <a name="object-replacement-formatting"></a>
-#### Object Replacement Formatting
+#### Formatação da Substituição de Objetos
 
-If you attempt to provide an object as a translation placeholder, the object's `__toString` method will be invoked. The [__toString](https://www.php.net/manual/en/language.oop5.magic.php#object.tostring) method is one of PHP's built-in "magic methods". However, sometimes you may not have control over the `__toString` method of a given class, such as when the class that you are interacting with belongs to a third-party library.
+Se você tentar fornecer um objeto como placeholder de tradução, o método `__toString` do objeto será invocado. O método [__toString](https://www.php.net/manual/en/language.oop5.magic.php#object.tostring) é um dos "métodos mágicos" integrados do PHP. No entanto, às vezes você pode não ter controle sobre o método `__toString` de uma determinada classe, como quando a classe com a qual você está interagindo pertence a uma biblioteca de terceiros.
 
-In these cases, Laravel allows you to register a custom formatting handler for that particular type of object. To accomplish this, you should invoke the translator's `stringable` method. The `stringable` method accepts a closure, which should type-hint the type of object that it is responsible for formatting. Typically, the `stringable` method should be invoked within the `boot` method of your application's `AppServiceProvider` class:
+Nesses casos, o Laravel permite registrar um manipulador de formatação personalizado para esse tipo específico de objeto. Para conseguir isso, você deve invocar o método `stringable` do tradutor. O método `stringable` aceita um closure, que deve type-hintar o tipo de objeto pelo qual é responsável pela formatação. Normalmente, o método `stringable` deve ser invocado dentro do método `boot` da classe `AppServiceProvider` da sua aplicação:
 
 ```php
 use Illuminate\Support\Facades\Lang;
@@ -237,15 +237,15 @@ public function boot(): void
 ```
 
 <a name="pluralization"></a>
-### Pluralization
+### Pluralização
 
-Pluralization is a complex problem, as different languages have a variety of complex rules for pluralization; however, Laravel can help you translate strings differently based on pluralization rules that you define. Using a `|` character, you may distinguish singular and plural forms of a string:
+A pluralização é um problema complexo, pois diferentes idiomas têm uma variedade de regras complexas de pluralização; no entanto, o Laravel pode ajudar você a traduzir strings de maneira diferente com base nas regras de pluralização que você definir. Usando um caractere `|`, você pode distinguir as formas no singular e no plural de uma string:
 
 ```php
 'apples' => 'There is one apple|There are many apples',
 ```
 
-Of course, pluralization is also supported when using [translation strings as keys](#using-translation-strings-as-keys):
+É claro que a pluralização também é suportada ao usar [strings de tradução como chaves](#using-translation-strings-as-keys):
 
 ```json
 {
@@ -253,19 +253,19 @@ Of course, pluralization is also supported when using [translation strings as ke
 }
 ```
 
-You may even create more complex pluralization rules which specify translation strings for multiple ranges of values:
+Você pode até criar regras de pluralização mais complexas que especificam strings de tradução para vários intervalos de valores:
 
 ```php
 'apples' => '{0} There are none|[1,19] There are some|[20,*] There are many',
 ```
 
-After defining a translation string that has pluralization options, you may use the `trans_choice` function to retrieve the line for a given "count". In this example, since the count is greater than one, the plural form of the translation string is returned:
+Depois de definir uma string de tradução com opções de pluralização, você pode usar a função `trans_choice` para recuperar a linha para um determinado "count". Neste exemplo, como a contagem é maior que um, a forma no plural da string de tradução é retornada:
 
 ```php
 echo trans_choice('messages.apples', 10);
 ```
 
-You may also define placeholder attributes in pluralization strings. These placeholders may be replaced by passing an array as the third argument to the `trans_choice` function:
+Você também pode definir atributos placeholder em strings de pluralização. Esses placeholders podem ser substituídos passando um array como terceiro argumento para a função `trans_choice`:
 
 ```php
 'minutes_ago' => '{1} :value minute ago|[2,*] :value minutes ago',
@@ -273,15 +273,15 @@ You may also define placeholder attributes in pluralization strings. These place
 echo trans_choice('time.minutes_ago', 5, ['value' => 5]);
 ```
 
-If you would like to display the integer value that was passed to the `trans_choice` function, you may use the built-in `:count` placeholder:
+Se você quiser exibir o valor inteiro passado para a função `trans_choice`, pode usar o placeholder integrado `:count`:
 
 ```php
 'apples' => '{0} There are none|{1} There is one|[2,*] There are :count',
 ```
 
 <a name="overriding-package-language-files"></a>
-## Overriding Package Language Files
+## Substituindo Arquivos de Idioma de Pacotes
 
-Some packages may ship with their own language files. Instead of changing the package's core files to tweak these lines, you may override them by placing files in the `lang/vendor/{package}/{locale}` directory.
+Alguns pacotes podem incluir seus próprios arquivos de idioma. Em vez de alterar os arquivos principais do pacote para ajustar essas linhas, você pode substituí-los colocando arquivos no diretório `lang/vendor/{package}/{locale}`.
 
-So, for example, if you need to override the English translation strings in `messages.php` for a package named `skyrim/hearthfire`, you should place a language file at: `lang/vendor/hearthfire/en/messages.php`. Within this file, you should only define the translation strings you wish to override. Any translation strings you don't override will still be loaded from the package's original language files.
+Portanto, por exemplo, se você precisar substituir as strings de tradução em inglês em `messages.php` para um pacote chamado `skyrim/hearthfire`, deve colocar um arquivo de idioma em: `lang/vendor/hearthfire/en/messages.php`. Nesse arquivo, você deve definir apenas as strings de tradução que deseja substituir. Quaisquer strings de tradução que você não substituir ainda serão carregadas dos arquivos de idioma originais do pacote.

@@ -6,9 +6,134 @@
 # バリエーション用語に、統一する用語が含まれている場合は指定に注意
 # 生成正規表現を吟味し、不適切であれば、スクリプトを調整する必要あり
 #
-# このファイルは翻訳開始時に用語集として整備する（現時点では未整備）。
-# 日本語版の「日本語用語統一.txt」に対応する。
+# このファイルの「統一用語」が訳語の正。バリエーション側は使用禁止の別表現として
+# scripts/check-synonyms.sh（pre-commit）で機械検査される。
+# 主に pt-PT（ポルトガル本国）向け表現を禁止し、pt-BR で統一する。
 #
-
-# 例:
-# controlador : controladora
+# 標準用語（訳語の正）:
+#   route=rota / routing=roteamento / request=requisição / response=resposta
+#   controller=controlador / session=sessão / validation=validação
+#   database=banco de dados / table=tabela / column=coluna / migration=migração
+#   queue=fila / cache=cache / authentication=autenticação / authorization=autorização
+#   middleware=【middleware のまま】 / job=【job のまま】 / view=【view のまま】
+#   guard=guard / provider=provider / service provider=service provider
+#   Blade template=template Blade / directory=diretório / file=arquivo
+#   user=usuário / password=senha / email=e-mail / screen=tela
+#
+# 禁止表現（pt-PT 側の語。訳文に出たら pre-commit で落ちる）:
+banco de dados : base de dados
+arquivo : ficheiro
+tela : ecrã
+usuário : utilizador
+e-mail : correio eletrónico, correio eletrônico
+controlador : controladora
+registrar : registar
+configuração : configuraçao
+# 翻訳中に確定した用語（2026-12-12 第1弾）:
+#   breaking changes = alterações incompatíveis / alterações que quebram a compatibilidade（文脈で）
+#   branch / pull request / issue = 英語のまま（git 文脈で定着）
+#   first-party = 英語のまま
+#   parked directory = 英語のまま（ドメイン用語）
+#   agentic development = desenvolvimento agêntico
+#   Debug Mode = Modo de Depuração / Maintenance Mode = Modo de Manutenção
+#   source control = controle de versão / queued jobs = jobs enfileirados
+#   starter kits = kits iniciais / scaffold (動詞) = criar a estrutura
+#   data hydration = hidratação de dados / feature tests = testes de recurso
+#   broadcasting = broadcasting de eventos / broadcast channel = canais de broadcast
+#   deployment = Implantação / health check = verificação de integridade
+#   bootstrapping = inicialização（bootstrap は inicializar） / router = roteador
+#   dispatching = despacho / kernel = 英語のまま / binding = 英語のまま
+#   service container = 英語のまま（タイトルは Container de Serviços）
+#   queued jobs は jobs enfileirados / jobs em fila 両方あり（要統一検討）
+#   deferred providers = Providers Diferidos / defer = adiar
+#   helper functions = funções auxiliares / testability = testabilidade
+#   rate limiting = limitação de taxa / rate limiter = limitador de taxa
+#   Form Method Spoofing = Falsificação do Método do Formulário
+#   route cache = cache de rotas / throttling = limitação de taxa / limitar a taxa
+#   Terminable Middleware = Middleware Terminável / role = papel / stack = pilha
+#   Likelihood Of Impact = Probabilidade de Impacto（High/Medium/Low/Very Low = Alta/Média/Baixa/Muito Baixa）
+#   cross-site request forgery = falsificação de requisição cross-site
+#   origin verification = verificação de origem / webhook handler = manipulador de webhook
+#   soft deleted models = modelos excluídos temporariamente (Soft Deleted)
+#   shallow nesting = Aninhamento Raso (Shallow Nesting) / scoping = escopo / escopar
+#   Input Trimming = Aparagem / Old Input = Entrada Antiga / Flashing Input = Enviando a Entrada para a Sessão
+#   streamed/streaming = em streaming / flash data = dados flash
+#   Event Streams = Fluxos de Eventos（本文は fluxo de eventos / stream 混在・要統一）
+#   template inheritance = herança de template / attribute bag・slot・stack は slot=英語維持, stack=pilha
+#   Asset Prefetching = pré-carregamento de assets / Asset Bundling = Empacotamento de Assets
+#   Stylesheets = Folhas de Estilo
+#   query string = 英語のまま（既訳に統一） / facade = 英語のまま
+#   error bag = 英語維持 / validator = validador / field under validation = campo em validação
+#   backed Enum = Enum respaldado / reporting = relatar（registar は pt-PT のため回避）
+#   rendering exceptions = manipulação de exceções / log・logging = 英語維持
+#   channel = canal / handler = manipulador / Formatter = formatador / Processor = processador
+#   deprecation = descontinuação / tail（動詞）= acompanhar / allow list = lista de "permissão" (allow)
+#   presence channel = canal de presença / client events = eventos do cliente
+#   cache store = store de cache / lock = 英語維持（見出しは Locks）/ deferred function = função diferida
+#   queued jobs は jobs enfileirados に統一確定（jobs em fila は不採用）
+#   collection = coleção（クラス名 Collection は不訳） / Lazy Collections = Coleções Preguiçosas
+#   Higher Order Messages = Mensagens de Ordem Superior / Context = Contexto
+#   dehydrating = desidratação / hydrated = hidratado / trace ID = ID de rastreamento
+#   Contracts（タイトル）= Contratos / Deferring Concurrent Tasks = Adiando Tarefas Concorrentes
+#   timeout = 英語維持
+#   dispatch = despachar / despacho（disparar は不採用で統一） / listener = 英語維持 / subscriber = assinante
+#   fake = simular（simulado） / debounced = com debounce / disk = disco / visibility = visibilidade
+#   Helpers（見出し）= Funções Auxiliares / Miscellaneous = Diversos / truth test = teste de veracidade
+#   Retries = Novas Tentativas / Request Pooling = Agrupamento de Requisições / Request Batching = Lote de Requisições
+#   header = cabeçalho
+#   locale = 英語維持 / pluralizer = pluralizador / mailable・mailer・transport・driver = 英語維持（transport の輸送義は transporte）
+#   attachment = anexo / previewing = visualizando / on-demand = sob demanda / notifiable entity = entidade notificável
+#   Package Discovery = Descoberta de Pacotes / skeleton = esqueleto / workbench = 英語維持
+#   assert = asserção / afirmar / batch = lote / pruning = limpeza（動詞 limpar）/ attempt = tentativa
+#   release（job）= liberar / decay rate = taxa de decaimento
+#   Full-Text Search = Busca de Texto Completo / Reranking = Reordenação
+#   string = 英語維持（texto は不採用） / case sensitive = sensível a maiúsculas e minúsculas
+#   Fluent Strings = Strings Fluentes / scheduler = agendador / invokable objects = objetos invocáveis
+#   Logging Out = Encerrando a Sessão / Login Throttling = Limitação de Taxa de Login
+#   session fixation = fixação de sessão / work factor = fator de trabalho
+#   gate / policy = 英語維持 / ability = habilidade / dashboard = painel de administração
+#   guest users = usuários convidados / notice = aviso / form request = requisição de formulário
+#   graceful rotation = Rotação Gradual / tampered with = adulterado / cipher = cifra
+#   rainbow tables = tabelas rainbow / hasher = 英語維持
+#   password broker = 英語維持 / deadlock = 英語維持 / pooled = com Pool（pooling/pooler は英語維持）
+#   statement = instrução / fluent query builder = construtor de consultas fluente
+#   query builder = construtor de consultas / chunking results = Processamento em Blocos de Resultados
+#   pessimistic locking = Bloqueio Pessimista / pagination = paginação / paginator = paginador
+#   cursor pagination = paginação por cursor
+#   schema builder = construtor de esquema / blueprint = 英語維持 / rollback = reverter
+#   squashing migrations = Compactando Migrações / nullable = anulável / seeding・seeder = 英語維持
+#   Muting Model Events = Silenciando Eventos de Modelos / Pipelining = 英語維持
+#   Pipelining・failover・sharding・clustering・backoff = 英語維持 / scheme = esquema
+#   Features（見出し）= Recursos
+#   pruning（モデル削除の文脈）= poda / podar（queues の limpeza とは別扱い） / dirty = sujo
+#   eager loading = carregamento antecipado / lazy loading = carregamento preguiçoso
+#   relationship = relacionamento / polymorphic = polimórfico / pivot = 英語維持
+#   casting = conversão（de atributos）/ accessor = acessor / mutator = mutador / value object = objeto de valor
+#   data wrapping = Encapsulamento de Dados / meta data = metadados / sparse fieldsets = Fieldsets Esparsos
+#   trashed = excluído temporariamente（soft delete）/ recycle = reciclar
+#   prompt（AI）= 英語維持（動詞は enviar um prompt）/ vector store = stores vetoriais
+#   structured output = saída estruturada / queueing = enfileiramento
+#   Tool = ferramenta / Resource = recurso（MCP の）/ Cache Hints = Dicas de Cache
+#   Guidelines = Diretrizes de IA / Project Rules = Regras do Projeto / test case = caso de teste
+#   streamed response = resposta em streaming
+#   screenshot = captura de tela / dropdown = lista suspensa / checkbox = caixa de seleção
+#   date picker = seletor de data / mock（動詞）= mockar / Facade Spies = Spies de Facades
+#   Resetting the Database = Redefinindo
+#   Stories = Histórias / headless・passkey = 英語維持 / Breadcrumbs = Migalhas de Navegação
+#   Runtime Metadata = Metadados em Tempo de Execução / Schemas = Esquemas
+#   Vagrant box・Profiling・worker = 英語維持 / folders = pastas（directory=diretório と区別）
+#   balancing strategies = Estratégias de Balanceamento / niceness = 英語維持
+#   legacy = legado / fluent API = API fluente / asset pipeline = pipeline de assets
+#   grant・scope・feature flag = 英語維持 / Purging Tokens = Expurgando Tokens / Polling = 英語維持
+#   purge（feature）= limpar / rollout = lançamento（gradual）/ preset = 英語維持
+#   linting = verificação de estilo / Live Validation = Validação ao Vivo
+#   Precognitive request = requisição precognitiva / upload = 英語維持
+#   Prompts・Callouts・Spin・Stream・fallback・spinner・closure = 英語維持
+#   Autocomplete = Preenchimento Automático / ghost text = texto fantasma
+#   card = cartão / recorder = 英語維持 / sampling = amostragem / threshold = limiar
+#   Scaling = Escalabilidade（本文 escalonamento horizontal）/ container = contêiner
+#   abilities = habilidades / engine = motor / searchable = pesquisável
+#   watcher = 英語維持 / tagging = Marcação / filtering = Filtragem / workspace = 英語維持
+#   invoice = fatura / charge = cobrança / billing = faturamento / trial = período de teste
+#   subscription = assinatura / proration = rateio proporcional / grace period = período de cortesia
+#   specialty: past due は em Atraso（billing）/ pagamento atrasado（Paddle）で状態名は不訳

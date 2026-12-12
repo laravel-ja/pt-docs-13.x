@@ -1,48 +1,48 @@
 # Laravel Head
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-- [Quickstart](#quickstart)
-- [Resolution Precedence](#resolution-precedence)
-- [Defining Metadata](#defining-metadata)
-    - [Defaults](#defaults)
-    - [Route Metadata](#route-metadata)
-    - [Runtime Metadata](#runtime-metadata)
-    - [Error Pages](#error-pages)
+- [Introdução](#introduction)
+- [Instalação](#installation)
+- [Início Rápido](#quickstart)
+- [Precedência de Resolução](#resolution-precedence)
+- [Definindo Metadados](#defining-metadata)
+    - [Padrões](#defaults)
+    - [Metadados de Rota](#route-metadata)
+    - [Metadados em Tempo de Execução](#runtime-metadata)
+    - [Páginas de Erro](#error-pages)
 - [Open Graph](#open-graph)
-    - [X / Twitter Cards](#twitter-cards)
-- [Theme Colors](#theme-colors)
-- [Application Metadata and Icons](#app-metadata-and-icons)
-- [Progressive Web Apps](#progressive-web-apps)
-- [Performance and Discovery](#performance-and-discovery)
-- [Custom Tags](#custom-tags)
-- [Schemas](#schemas)
-    - [Breadcrumbs](#breadcrumbs)
-    - [FAQs](#faqs)
-    - [Custom Schemas](#custom-schemas)
-- [Rendering](#rendering)
+    - [Cartões X / Twitter](#twitter-cards)
+- [Cores do Tema](#theme-colors)
+- [Metadados e Ícones do Aplicativo](#app-metadata-and-icons)
+- [Aplicativos Web Progressivos](#progressive-web-apps)
+- [Desempenho e Descoberta](#performance-and-discovery)
+- [Tags Personalizadas](#custom-tags)
+- [Esquemas](#schemas)
+    - [Migalhas de Navegação](#breadcrumbs)
+    - [Perguntas Frequentes](#faqs)
+    - [Esquemas Personalizados](#custom-schemas)
+- [Renderização](#rendering)
     - [Blade](#blade)
     - [Livewire](#livewire)
     - [Inertia](#inertia)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-[Laravel Head](https://github.com/laravel/head) provides a fluent API for managing your application's document `<head>` element, including title and meta tags, Open Graph metadata, canonical URLs, robots directives, performance hints, and structured data. It works with Blade, Livewire, and Inertia.
+O [Laravel Head](https://github.com/laravel/head) fornece uma API fluente para gerenciar o elemento `<head>` do documento da sua aplicação, incluindo título e tags meta, metadados Open Graph, URLs canônicas, diretivas de robots, dicas de desempenho e dados estruturados. Ele funciona com Blade, Livewire e Inertia.
 
 <a name="installation"></a>
-## Installation
+## Instalação
 
-You may install Laravel Head using the Composer package manager:
+Você pode instalar o Laravel Head usando o gerenciador de pacotes Composer:
 
 ```shell
 composer require laravel/head
 ```
 
 <a name="quickstart"></a>
-## Quickstart
+## Início Rápido
 
-Register site-wide defaults in a service provider:
+Registre os padrões para todo o site em um service provider:
 
 ```php
 use Laravel\Head\Facades\Head;
@@ -53,14 +53,14 @@ Head::defaults(fn (HeadBuilder $head) => $head
     ->description('Build something great.'));
 ```
 
-Set page-specific metadata at runtime:
+Defina metadados específicos da página em tempo de execução:
 
 ```php
 Head::title($post->title)
     ->description($post->description);
 ```
 
-Render the resolved tags in your layout:
+Renderize as tags resolvidas no seu layout:
 
 ```blade
 <head>
@@ -69,27 +69,27 @@ Render the resolved tags in your layout:
 ```
 
 <a name="resolution-precedence"></a>
-## Resolution Precedence
+## Precedência de Resolução
 
-Page metadata resolves from five layers, listed from lowest to highest priority:
+Os metadados da página são resolvidos a partir de cinco camadas, listadas da menor para a maior prioridade:
 
-1. Page defaults
-2. Route group metadata
-3. Route metadata
-4. Runtime metadata
-5. Error metadata
+1. Valores padrão da página
+2. Metadados do grupo de rotas
+3. Metadados de rota
+4. Metadados em tempo de execução
+5. Metadados de erro
 
-Higher layers replace lower layers field by field. For example, a runtime title replaces the route title without replacing the route description. The sections that follow describe how to set metadata at each layer. For information about rendering the resolved metadata in Blade, Livewire, and Inertia, see [Rendering](#rendering).
+Camadas superiores substituem camadas inferiores campo por campo. Por exemplo, um título em tempo de execução substitui o título da rota sem substituir a descrição da rota. As seções a seguir descrevem como definir metadados em cada camada. Para informações sobre como renderizar os metadados resolvidos no Blade, Livewire e Inertia, consulte [Renderização](#rendering).
 
 <a name="defining-metadata"></a>
-## Defining Metadata
+## Definindo Metadados
 
-Laravel Head allows you to define metadata using site-wide defaults, route metadata, runtime calls, and error page definitions.
+O Laravel Head permite que você defina metadados usando padrões para todo o site, metadados de rota, chamadas em tempo de execução e definições de páginas de erro.
 
 <a name="defaults"></a>
-### Defaults
+### Padrões
 
-Register page defaults in a service provider:
+Registre os padrões da página em um service provider:
 
 ```php
 use Laravel\Head\Enums\OgType;
@@ -107,21 +107,21 @@ Head::defaults(function (HeadBuilder $head) {
 });
 ```
 
-Defaults are the lowest-priority page metadata layer. If no route, runtime, or error metadata sets a title, `Laravel` renders as-is. When a higher layer sets a page title, the inherited suffix is applied, so `Head::title('About')` renders `About - Laravel`. Pass `exact: true` for titles that should ignore an inherited prefix or suffix.
+Os padrões são a camada de metadados da página de menor prioridade. Se nenhum metadado de rota, em tempo de execução ou de erro definir um título, `Laravel` será renderizado como está. Quando uma camada superior define um título de página, o sufixo herdado é aplicado, então `Head::title('About')` renderiza `About - Laravel`. Passe `exact: true` para títulos que devem ignorar um prefixo ou sufixo herdado.
 
-Calling `Head::canonical()` renders a canonical URL using the current request URL. To set an explicit URL, pass a string such as `Head::canonical('/about')`. Canonical URLs are normalized to `https` by default; pass `forceHttps: false` to preserve the request scheme.
+Chamar `Head::canonical()` renderiza uma URL canônica usando a URL da requisição atual. Para definir uma URL explícita, passe uma string como `Head::canonical('/about')`. As URLs canônicas são normalizadas para `https` por padrão; passe `forceHttps: false` para preservar o esquema da requisição.
 
-Robots directives may be passed as a raw string, as `RobotsRule` enum cases, or as a list mixing both forms. Lists are rendered as comma-separated directives, so `Head::robots([RobotsRule::NoIndex, RobotsRule::NoFollow])` renders `noindex, nofollow`.
+As diretivas de robots podem ser passadas como uma string bruta, como casos do enum `RobotsRule`, ou como uma lista que mistura as duas formas. As listas são renderizadas como diretivas separadas por vírgula, então `Head::robots([RobotsRule::NoIndex, RobotsRule::NoFollow])` renderiza `noindex, nofollow`.
 
-For convenience, the `searchableByRobots` method renders `all`, while the `hiddenFromRobots` method renders `none`.
+Por conveniência, o método `searchableByRobots` renderiza `all`, enquanto o método `hiddenFromRobots` renderiza `none`.
 
 <a name="route-metadata"></a>
-### Route Metadata
+### Metadados de Rota
 
-You may define metadata directly on routes, which is especially useful for semi-static pages whose metadata is known ahead of time.
+Você pode definir metadados diretamente nas rotas, o que é especialmente útil para páginas semiestáticas cujos metadados já são conhecidos de antemão.
 
 <a name="routes-and-groups"></a>
-#### Routes and Groups
+#### Rotas e Grupos
 
 ```php
 Route::view('/contact', 'contact')
@@ -132,7 +132,7 @@ Route::view('/contact', 'contact')
     );
 ```
 
-Shared route metadata may be applied to a group at any position in the chain:
+Os metadados de rota compartilhados podem ser aplicados a um grupo em qualquer posição da cadeia:
 
 ```php
 Route::withHead(robots: 'noindex, nofollow')
@@ -145,7 +145,7 @@ Route::withHead(robots: 'noindex, nofollow')
     });
 ```
 
-You may also define metadata for resource and singleton routes:
+Você também pode definir metadados para rotas de resource e singleton:
 
 ```php
 Route::resource('posts', PostController::class)->withHead(
@@ -157,9 +157,9 @@ Route::singleton('profile', ProfileController::class)->withHead(
 );
 ```
 
-The `withHead` method stores plain arrays through Laravel's native route metadata API. It is equivalent to calling the `metadata` method with the attributes nested under a `head` key, so the metadata remains compatible with cached routes.
+O método `withHead` armazena arrays simples por meio da API nativa de metadados de rota do Laravel. Ele equivale a chamar o método `metadata` com os atributos aninhados sob uma chave `head`, de modo que os metadados permaneçam compatíveis com rotas em cache.
 
-The named arguments are intentionally limited to Laravel Head's built-in route properties so editors and static analysis can catch misspelled names. Route attributes registered by custom tag builders may be passed through `extensions`:
+Os argumentos nomeados são intencionalmente limitados às propriedades de rota integradas do Laravel Head para que editores e análise estática possam detectar nomes com erros de ortografia. Os atributos de rota registrados por builders de tags personalizadas podem ser passados por meio de `extensions`:
 
 ```php
 Route::get('/article', ArticleController::class)->withHead(
@@ -169,28 +169,28 @@ Route::get('/article', ArticleController::class)->withHead(
 ```
 
 <a name="supported-properties"></a>
-#### Supported Properties
+#### Propriedades Suportadas
 
-The supported route properties map to the same names as the fluent builder methods:
+As propriedades de rota suportadas correspondem aos mesmos nomes dos métodos do builder fluente:
 
-| Category | Properties |
+| Categoria | Propriedades |
 | --- | --- |
-| Document | `title`, `description`, `canonical`, `robots` |
-| Application metadata | `themeColor`, `applicationName`, `colorScheme`, `referrer`, `viewport`, `appleWebAppTitle`, `webAppCapable`, `appleWebAppStatusBarStyle` |
+| Documento | `title`, `description`, `canonical`, `robots` |
+| Metadados do aplicativo | `themeColor`, `applicationName`, `colorScheme`, `referrer`, `viewport`, `appleWebAppTitle`, `webAppCapable`, `appleWebAppStatusBarStyle` |
 | Social | `og`, `ogImage`, `ogVideo`, `ogAudio`, `twitter`, `twitterImage` |
-| Performance | `preload`, `prefetch`, `preconnect`, `dnsPrefetch` |
-| Discovery | `alternates`, `feed`, `icon`, `favicon`, `appleTouchIcon`, `appleTouchStartupImage`, `maskIcon`, `manifest` |
-| Structured data | `schema` |
-| Custom tags | `meta`, `link` |
+| Desempenho | `preload`, `prefetch`, `preconnect`, `dnsPrefetch` |
+| Descoberta | `alternates`, `feed`, `icon`, `favicon`, `appleTouchIcon`, `appleTouchStartupImage`, `maskIcon`, `manifest` |
+| Dados estruturados | `schema` |
+| Tags personalizadas | `meta`, `link` |
 
-Nested option names use the same `camelCase` naming as the fluent API, such as `forceHttps`, `siteName`, and `secureUrl`.
+Os nomes de opções aninhadas usam a mesma nomenclatura `camelCase` da API fluente, como `forceHttps`, `siteName` e `secureUrl`.
 
-Repeatable properties, such as `ogImage`, `preload`, `feed`, `schema`, `icon`, and `appleTouchStartupImage`, accept either a single value or a list.
+Propriedades repetíveis, como `ogImage`, `preload`, `feed`, `schema`, `icon` e `appleTouchStartupImage`, aceitam um único valor ou uma lista.
 
 <a name="runtime-metadata"></a>
-### Runtime Metadata
+### Metadados em Tempo de Execução
 
-When a value isn't known until a request arrives, such as the title of a post being viewed, you may set it at runtime:
+Quando um valor só é conhecido quando uma requisição chega, como o título de um post sendo visualizado, você pode defini-lo em tempo de execução:
 
 ```php
 use Laravel\Head\Facades\Head;
@@ -203,7 +203,7 @@ public function __invoke(Post $post): Response
 }
 ```
 
-Runtime calls made via the `Head` facade override route metadata for request-dependent data. Controllers and actions are the most common places to make these calls:
+As chamadas em tempo de execução feitas por meio da facade `Head` substituem os metadados de rota para dados dependentes da requisição. Controladores e actions são os locais mais comuns para fazer essas chamadas:
 
 ```php
 use App\Models\Post;
@@ -218,7 +218,7 @@ public function show(Post $post)
 }
 ```
 
-Multiple runtime calls are merged in the order they run. For single-value fields such as title, description, canonical URL, and robots directives, the later call takes precedence. Repeatable fields retain multiple entries, but adding the same key again updates the earlier entry. For the `ogImage` method, the URL is the key:
+Múltiplas chamadas em tempo de execução são mescladas na ordem em que são executadas. Para campos de valor único, como título, descrição, URL canônica e diretivas de robots, a chamada posterior tem precedência. Campos repetíveis mantêm múltiplas entradas, mas adicionar a mesma chave novamente atualiza a entrada anterior. Para o método `ogImage`, a URL é a chave:
 
 ```php
 Head::ogImage('/images/cover.jpg', alt: 'Draft cover')
@@ -235,9 +235,9 @@ Head::ogImage('/images/cover.jpg', alt: 'Draft cover')
 <meta property="og:image:alt" content="Gallery image">
 ```
 
-Open Graph media inherited from your defaults acts as a fallback. When route, runtime, or error metadata defines its own media of the same type, the default media is replaced instead of merged, so a page's `og:image` takes precedence over a site-wide default image.
+A mídia Open Graph herdada dos seus padrões atua como fallback. Quando metadados de rota, em tempo de execução ou de erro definem sua própria mídia do mesmo tipo, a mídia padrão é substituída em vez de mesclada, então um `og:image` da página tem precedência sobre uma imagem padrão de todo o site.
 
-You may fluently define conditional metadata using the `when` and `unless` methods:
+Você pode definir metadados condicionais fluentemente usando os métodos `when` e `unless`:
 
 ```php
 Head::title($post->title)
@@ -245,9 +245,9 @@ Head::title($post->title)
 ```
 
 <a name="error-pages"></a>
-### Error Pages
+### Páginas de Erro
 
-Typically, you should register error metadata within the `boot` method of your application's `AppServiceProvider` class:
+Normalmente, você deve registrar os metadados de erro dentro do método `boot` da classe `AppServiceProvider` da sua aplicação:
 
 ```php
 use Laravel\Head\ErrorPages;
@@ -270,7 +270,7 @@ public function boot(): void
 }
 ```
 
-The `defaults` and `status` methods also accept the same fluent builder callback used by `Head::defaults()`:
+Os métodos `defaults` e `status` também aceitam o mesmo callback do builder fluente usado por `Head::defaults()`:
 
 ```php
 use Laravel\Head\ErrorPages;
@@ -284,14 +284,14 @@ Head::errors(function (ErrorPages $errors) {
 });
 ```
 
-When a response is rendered for a registered error status, that metadata takes precedence over every other layer.
+Quando uma resposta é renderizada para um status de erro registrado, esses metadados têm precedência sobre todas as outras camadas.
 
-Laravel automatically detects the response status when rendering an error view or executing a respond-phase hook such as Inertia's `handleExceptionsUsing()` method. If you render an error response inside an `$exceptions->render()` callback, call `Head::status(404)` before rendering so the error metadata is applied.
+O Laravel detecta automaticamente o status da resposta ao renderizar uma view de erro ou executar um hook da fase de resposta, como o método `handleExceptionsUsing()` do Inertia. Se você renderizar uma resposta de erro dentro de um callback `$exceptions->render()`, chame `Head::status(404)` antes da renderização para que os metadados de erro sejam aplicados.
 
 <a name="open-graph"></a>
 ## Open Graph
 
-You may set Open Graph properties using the `og` method. Repeatable media may be added using the top-level methods, which accept named arguments directly:
+Você pode definir propriedades Open Graph usando o método `og`. Mídia repetível pode ser adicionada usando os métodos de nível superior, que aceitam argumentos nomeados diretamente:
 
 ```php
 use Laravel\Head\Enums\ImageType;
@@ -308,11 +308,11 @@ Head::og(type: OgType::Article, title: $post->title)
     );
 ```
 
-The `ogImage`, `ogVideo`, and `ogAudio` methods accept a URL as their first argument, along with optional named arguments such as `alt`, `width`, `height`, `type`, and `secureUrl` where supported by the Open Graph specification.
+Os métodos `ogImage`, `ogVideo` e `ogAudio` aceitam uma URL como primeiro argumento, juntamente com argumentos nomeados opcionais como `alt`, `width`, `height`, `type` e `secureUrl`, onde houver suporte pela especificação Open Graph.
 
-You may pass image MIME types as `ImageType` enum cases anywhere the API accepts an image `type`, such as `ImageType::Svg`, `ImageType::Png`, `ImageType::Jpeg`, and `ImageType::Webp`.
+Você pode passar tipos MIME de imagem como casos do enum `ImageType` em qualquer lugar onde a API aceita um `type` de imagem, como `ImageType::Svg`, `ImageType::Png`, `ImageType::Jpeg` e `ImageType::Webp`.
 
-For a single Open Graph image with no other attributes, you may pass the `image` named argument to the `og` method:
+Para uma única imagem Open Graph sem outros atributos, você pode passar o argumento nomeado `image` para o método `og`:
 
 ```php
 Head::og(
@@ -323,12 +323,12 @@ Head::og(
 );
 ```
 
-The `og(image: ...)` and `ogImage(...)` calls write to the same underlying image list, so you may use whichever is more expressive at the call site. You may use the [`meta`](#custom-tags) method for custom Open Graph extensions such as product or article properties.
+As chamadas `og(image: ...)` e `ogImage(...)` escrevem na mesma lista de imagens subjacente, então você pode usar a que for mais expressiva no local da chamada. Você pode usar o método [`meta`](#custom-tags) para extensões personalizadas do Open Graph, como propriedades de produto ou artigo.
 
 > [!NOTE]
-> Document `title` and `description` automatically fill missing `og:title` and `og:description` values.
+> `title` e `description` do documento preenchem automaticamente os valores ausentes de `og:title` e `og:description`.
 
-When a page renders Open Graph tags without a `url`, Laravel Head uses the page's [canonical URL](#defaults) as the `og:url` value. Since the canonical URL is resolved for each request, you may register both in your defaults:
+Quando uma página renderiza tags Open Graph sem uma `url`, o Laravel Head usa a [URL canônica](#defaults) da página como valor de `og:url`. Como a URL canônica é resolvida para cada requisição, você pode registrar ambas nos seus padrões:
 
 ```php
 use Laravel\Head\Enums\OgType;
@@ -340,7 +340,7 @@ Head::defaults(fn (HeadBuilder $head) => $head
     ->og(siteName: 'Laravel', type: OgType::Website));
 ```
 
-For a request to `/pricing`, this renders:
+Para uma requisição a `/pricing`, isso renderiza:
 
 ```html
 <link rel="canonical" href="https://example.com/pricing">
@@ -349,12 +349,12 @@ For a request to `/pricing`, this renders:
 <meta property="og:url" content="https://example.com/pricing">
 ```
 
-If no canonical URL is set, `og:url` is omitted. An explicit `url` passed to the `og` method always takes precedence over the canonical URL.
+Se nenhuma URL canônica estiver definida, `og:url` é omitido. Uma `url` explícita passada para o método `og` sempre tem precedência sobre a URL canônica.
 
 <a name="twitter-cards"></a>
-### X / Twitter Cards
+### Cartões X / Twitter
 
-To render X / Twitter cards from the same title, description, and image used by Open Graph, register `twitter()` in your defaults:
+Para renderizar cartões X / Twitter a partir do mesmo título, descrição e imagem usados pelo Open Graph, registre `twitter()` nos seus padrões:
 
 ```php
 use Laravel\Head\Enums\TwitterCard;
@@ -366,7 +366,7 @@ Head::defaults(fn (HeadBuilder $head) => $head->twitter(
 ));
 ```
 
-Then set page-level metadata:
+Em seguida, defina os metadados no nível da página:
 
 ```php
 Head::title('Introducing Laravel Head')
@@ -374,7 +374,7 @@ Head::title('Introducing Laravel Head')
     ->ogImage('https://example.com/social.jpg', alt: 'Introducing Laravel Head');
 ```
 
-This renders matching Twitter tags:
+Isso renderiza as tags do Twitter correspondentes:
 
 ```html
 <meta name="twitter:card" content="summary_large_image">
@@ -384,25 +384,25 @@ This renders matching Twitter tags:
 <meta name="twitter:image:alt" content="Introducing Laravel Head">
 ```
 
-You may customize individual pages with explicit Twitter values:
+Você pode personalizar páginas individuais com valores explícitos do Twitter:
 
 ```php
 Head::twitter(title: $post->social_title)
     ->twitterImage($post->social_image_url, alt: $post->title);
 ```
 
-Route metadata accepts `twitter` and `twitterImage`.
+Os metadados de rota aceitam `twitter` e `twitterImage`.
 
 <a name="theme-colors"></a>
-## Theme Colors
+## Cores do Tema
 
-You may set theme colors globally, per route, or at runtime:
+Você pode definir cores do tema globalmente, por rota ou em tempo de execução:
 
 ```php
 Head::themeColor('#0f172a');
 ```
 
-This renders a `<meta name="theme-color">` tag. For media-specific theme colors, you may use the `Media` enum:
+Isso renderiza uma tag `<meta name="theme-color">`. Para cores do tema específicas por mídia, você pode usar o enum `Media`:
 
 ```php
 use Laravel\Head\Enums\Media;
@@ -411,9 +411,9 @@ Head::themeColor('#ffffff', media: Media::Light)
     ->themeColor('#111827', media: Media::Dark);
 ```
 
-The `Media` enum also includes `Portrait` and `Landscape`. The `media` argument also accepts a custom media query string.
+O enum `Media` também inclui `Portrait` e `Landscape`. O argumento `media` também aceita uma string de media query personalizada.
 
-Route metadata supports a single theme color through the same `camelCase` key:
+Os metadados de rota suportam uma única cor do tema por meio da mesma chave `camelCase`:
 
 ```php
 Route::view('/dashboard', 'dashboard')->withHead(
@@ -422,9 +422,9 @@ Route::view('/dashboard', 'dashboard')->withHead(
 ```
 
 <a name="app-metadata-and-icons"></a>
-## Application Metadata and Icons
+## Metadados e Ícones do Aplicativo
 
-Laravel Head includes methods for common browser and application metadata:
+O Laravel Head inclui métodos para metadados comuns de navegador e de aplicativo:
 
 ```php
 use Laravel\Head\Enums\ImageType;
@@ -445,9 +445,9 @@ Head::applicationName('Laravel')
     ->manifest('/site.webmanifest');
 ```
 
-The `favicon` method is an alias for the `icon` method and accepts the same `type`, `sizes`, and `media` arguments.
+O método `favicon` é um alias para o método `icon` e aceita os mesmos argumentos `type`, `sizes` e `media`.
 
-Route metadata uses the same names:
+Os metadados de rota usam os mesmos nomes:
 
 ```php
 use Laravel\Head\Enums\ImageType;
@@ -470,9 +470,9 @@ Route::view('/dashboard', 'dashboard')->withHead(
 ```
 
 <a name="progressive-web-apps"></a>
-## Progressive Web Apps
+## Aplicativos Web Progressivos
 
-The `pwa` method configures the common document `<head>` tags needed for an installable web app:
+O método `pwa` configura as tags `<head>` comuns do documento necessárias para um web app instalável:
 
 ```php
 Head::pwa(
@@ -484,14 +484,14 @@ Head::pwa(
 );
 ```
 
-This renders the application name, web application manifest link, and iOS standalone metadata. If provided, the theme color, Apple status bar style, and Apple touch icon are also rendered. Creating the web application manifest and registering a service worker remain your application's responsibility.
+Isso renderiza o nome do aplicativo, o link do manifest do web app e os metadados standalone do iOS. Se fornecidos, a cor do tema, o estilo da barra de status da Apple e o ícone touch da Apple também são renderizados. Criar o manifest do web app e registrar um service worker permanecem responsabilidade da sua aplicação.
 
-You may use the `pwa` method in defaults or runtime metadata. Route metadata supports the individual properties shown above.
+Você pode usar o método `pwa` em padrões ou em metadados em tempo de execução. Os metadados de rota suportam as propriedades individuais mostradas acima.
 
 <a name="performance-and-discovery"></a>
-## Performance and Discovery
+## Desempenho e Descoberta
 
-Laravel Head renders performance hints, pagination links, locale alternates, and feed discovery:
+O Laravel Head renderiza dicas de desempenho, links de paginação, alternates de locale e descoberta de feed:
 
 ```php
 Head::preload(asset('fonts/inter.woff2'), as: 'font', crossorigin: true)
@@ -508,7 +508,7 @@ Head::preload(asset('fonts/inter.woff2'), as: 'font', crossorigin: true)
     ->feed('/feed.atom', type: 'atom', title: 'Laravel Atom');
 ```
 
-For local assets, `preloadAsset()` and `prefetchAsset()` resolve the URL through the `asset()` helper and detect the `as` attribute from the file extension. Font preloads automatically include `crossorigin`, which the preload specification requires even for same-origin fonts:
+Para assets locais, `preloadAsset()` e `prefetchAsset()` resolvem a URL por meio do helper `asset()` e detectam o atributo `as` a partir da extensão do arquivo. Preloads de fontes incluem automaticamente `crossorigin`, que a especificação de preload exige mesmo para fontes de mesma origem:
 
 ```php
 Head::preloadAsset('fonts/inter.woff2')
@@ -520,12 +520,12 @@ Head::preloadAsset('fonts/inter.woff2')
 <link rel="prefetch" href="https://example.com/images/next.webp" as="image">
 ```
 
-You may pass `as` explicitly to override detection. The `preloadAsset` method will throw an exception when the `as` attribute cannot be detected from the extension because browsers ignore preloads without this attribute; the `prefetchAsset` method will simply omit it.
+Você pode passar `as` explicitamente para substituir a detecção. O método `preloadAsset` lançará uma exceção quando o atributo `as` não puder ser detectado a partir da extensão porque os navegadores ignoram preloads sem esse atributo; o método `prefetchAsset` simplesmente o omitirá.
 
 <a name="custom-tags"></a>
-## Custom Tags
+## Tags Personalizadas
 
-For tags without a dedicated method, use `meta()` and `link()`:
+Para tags sem um método dedicado, use `meta()` e `link()`:
 
 ```php
 Head::meta('format-detection', 'telephone=no')
@@ -537,7 +537,7 @@ Head::meta('format-detection', 'telephone=no')
     ->link('me', 'https://social.example.com/@laravel');
 ```
 
-You may include a media query on a meta tag when the browser should only apply the tag under matching conditions:
+Você pode incluir uma media query em uma tag meta quando o navegador deve aplicar a tag somente sob condições correspondentes:
 
 ```php
 use Laravel\Head\Enums\Media;
@@ -546,7 +546,7 @@ Head::meta('theme-color', '#ffffff', media: Media::Light)
     ->meta('theme-color', '#111827', media: Media::Dark);
 ```
 
-The `meta` method uses the `name` attribute for regular meta tags. For keys that typically use the `property` attribute, such as Open Graph (`og:`) or article metadata (`article:`), the method switches automatically:
+O método `meta` usa o atributo `name` para tags meta regulares. Para chaves que normalmente usam o atributo `property`, como Open Graph (`og:`) ou metadados de artigo (`article:`), o método muda automaticamente:
 
 ```php
 Head::meta('description', 'About Laravel')
@@ -558,12 +558,12 @@ Head::meta('description', 'About Laravel')
 <meta property="og:title" content="About Laravel">
 ```
 
-You may pass `property: true` or `property: false` to explicitly select either attribute.
+Você pode passar `property: true` ou `property: false` para selecionar explicitamente qualquer um dos atributos.
 
 <a name="schemas"></a>
-## Schemas
+## Esquemas
 
-Built-in schema builders cover the common JSON-LD types:
+Os builders de esquema integrados cobrem os tipos JSON-LD comuns:
 
 ```php
 use Laravel\Head\Enums\OfferAvailability;
@@ -581,14 +581,14 @@ Head::schema(
 );
 ```
 
-The built-in factory methods are `article`, `blogPosting`, `product`, `offer`, `brand`, `breadcrumbs`, `faq`, `organization`, `person`, `webPage`, and `webSite`. Unknown factory methods create a generic schema object, so you can still express custom schema.org types.
+Os métodos factory integrados são `article`, `blogPosting`, `product`, `offer`, `brand`, `breadcrumbs`, `faq`, `organization`, `person`, `webPage` e `webSite`. Métodos factory desconhecidos criam um objeto de esquema genérico, então você ainda pode expressar tipos personalizados do schema.org.
 
-When JSON-LD schema data is invalid, Laravel Head throws an exception in non-production environments and logs a warning in production.
+Quando os dados de esquema JSON-LD são inválidos, o Laravel Head lança uma exceção em ambientes que não são de produção e registra um aviso em produção.
 
 <a name="breadcrumbs"></a>
-### Breadcrumbs
+### Migalhas de Navegação
 
-Breadcrumb items may be added one at a time or in bulk. Positions are assigned automatically in the order the items are added:
+Os itens de breadcrumb podem ser adicionados um por um ou em massa. As posições são atribuídas automaticamente na ordem em que os itens são adicionados:
 
 ```php
 Head::schema(
@@ -600,7 +600,7 @@ Head::schema(
 );
 ```
 
-You may use the `item` method to append a single breadcrumb item:
+Você pode usar o método `item` para acrescentar um único item de breadcrumb:
 
 ```php
 Schema::breadcrumbs()
@@ -609,9 +609,9 @@ Schema::breadcrumbs()
 ```
 
 <a name="faqs"></a>
-### FAQs
+### Perguntas Frequentes
 
-FAQ entries follow the same pattern. You may add them one at a time using the `question` method or in bulk using the `questions` method:
+As entradas de FAQ seguem o mesmo padrão. Você pode adicioná-las uma por uma usando o método `question` ou em massa usando o método `questions`:
 
 ```php
 Head::schema(
@@ -623,9 +623,9 @@ Head::schema(
 ```
 
 <a name="custom-schemas"></a>
-### Custom Schemas
+### Esquemas Personalizados
 
-You may explicitly register custom schema types:
+Você pode registrar explicitamente tipos de esquema personalizados:
 
 ```php
 use DateTimeInterface;
@@ -657,16 +657,16 @@ Head::schema(
 ```
 
 <a name="rendering"></a>
-## Rendering
+## Renderização
 
-Laravel Head resolves page metadata into tags for the current response. How these tags are rendered depends on your application stack.
+O Laravel Head resolve os metadados da página em tags para a resposta atual. Como essas tags são renderizadas depende da stack da sua aplicação.
 
-The HTML renderer powers the `@head` directive and the rendered elements that Laravel Head shares with Inertia via the `head` prop. The array renderer powers `Head::toArray()` for applications that need the resolved metadata as structured data.
+O renderizador HTML alimenta a diretiva `@head` e os elementos renderizados que o Laravel Head compartilha com o Inertia por meio da prop `head`. O renderizador em array alimenta `Head::toArray()` para aplicações que precisam dos metadados resolvidos como dados estruturados.
 
 <a name="blade"></a>
 ### Blade
 
-Render the accumulated tags in your layout's `<head>` with the `@head` directive:
+Renderize as tags acumuladas no `<head>` do seu layout com a diretiva `@head`:
 
 ```blade
 <head>
@@ -675,12 +675,12 @@ Render the accumulated tags in your layout's `<head>` with the `@head` directive
 </head>
 ```
 
-The `@head` directive renders synchronously, so you should define page metadata before the layout is rendered.
+A diretiva `@head` renderiza de forma síncrona, então você deve definir os metadados da página antes que o layout seja renderizado.
 
 <a name="livewire"></a>
 ### Livewire
 
-Livewire applications use the same `@head` directive in their document layout:
+Aplicações Livewire usam a mesma diretiva `@head` no layout do documento:
 
 ```blade
 <head>
@@ -694,12 +694,12 @@ Livewire applications use the same `@head` directive in their document layout:
 </body>
 ```
 
-No Livewire-specific configuration is required. Laravel Head metadata is resolved per request, and the resolver is request-scoped. Therefore, each `wire:navigate` visit fetches a fresh document whose `@head` output reflects the destination route's metadata. Pages visited using `wire:navigate` receive the appropriate route, runtime, and error metadata without requiring component-level head code.
+Nenhuma configuração específica do Livewire é necessária. Os metadados do Laravel Head são resolvidos por requisição, e o resolver tem escopo de requisição. Portanto, cada visita com `wire:navigate` busca um documento novo cujo resultado do `@head` reflete os metadados da rota de destino. Páginas visitadas usando `wire:navigate` recebem os metadados de rota, em tempo de execução e de erro apropriados sem exigir código de head no nível do componente.
 
 <a name="inertia"></a>
 ### Inertia
 
-Use the same `@head` directive in your Inertia root template, alongside Inertia's own components:
+Use a mesma diretiva `@head` no template raiz do seu Inertia, juntamente com os próprios componentes do Inertia:
 
 ```blade
 <html>
@@ -717,7 +717,7 @@ Use the same `@head` directive in your Inertia root template, alongside Inertia'
 </html>
 ```
 
-When Inertia is installed, Laravel Head automatically shares the page-managed head as an array of rendered element strings under a `head` prop on every page object:
+Quando o Inertia está instalado, o Laravel Head compartilha automaticamente o head gerenciado pela página como um array de strings de elementos renderizados sob uma prop `head` em cada objeto de página:
 
 ```json
 {
@@ -730,7 +730,7 @@ When Inertia is installed, Laravel Head automatically shares the page-managed he
 }
 ```
 
-Enable Inertia's `serverHead` option wherever your application calls `createInertiaApp()`. The option is available in Inertia 3.5 and later:
+Ative a opção `serverHead` do Inertia onde quer que sua aplicação chame `createInertiaApp()`. A opção está disponível no Inertia 3.5 e posteriores:
 
 ```js
 createInertiaApp({
@@ -739,14 +739,14 @@ createInertiaApp({
 });
 ```
 
-Each page-managed element has a stable `data-inertia` key. The `@head` directive renders the initial document, after which Inertia adopts those elements and keeps them synchronized during standard visits, [instant visits](https://inertiajs.com/docs/v3/the-basics/instant-visits), and back and forward navigation. The elements are present in the initial HTML response, so crawlers and link-preview bots can read them without executing JavaScript. No client-side `<Head>` component is required.
+Cada elemento gerenciado pela página tem uma chave `data-inertia` estável. A diretiva `@head` renderiza o documento inicial, após o qual o Inertia adota esses elementos e os mantém sincronizados durante visitas padrão, [visitas instantâneas](https://inertiajs.com/docs/v3/the-basics/instant-visits) e navegação para frente e para trás. Os elementos estão presentes na resposta HTML inicial, então crawlers e bots de pré-visualização de links podem lê-los sem executar JavaScript. Nenhum componente `<Head>` do lado do cliente é necessário.
 
-This works with or without [server-side rendering (SSR)](https://inertiajs.com/docs/v3/advanced/server-side-rendering). If your application has a separate SSR entry point, enable `serverHead` there too. Laravel Head automatically deduplicates page-managed elements between `@head` and `<x-inertia::head />`, regardless of their order, while preserving other head elements produced by JavaScript SSR.
+Isso funciona com ou sem [renderização do lado do servidor (SSR)](https://inertiajs.com/docs/v3/advanced/server-side-rendering). Se sua aplicação tiver um ponto de entrada SSR separado, ative `serverHead` lá também. O Laravel Head remove automaticamente duplicatas de elementos gerenciados pela página entre `@head` e `<x-inertia::head />`, independentemente da ordem, preservando outros elementos do head produzidos pela SSR em JavaScript.
 
 > [!NOTE]
-> When adding Laravel Head to an existing Inertia application, remove any title callbacks from `resources/js/app.tsx` and `resources/js/ssr.tsx` so Laravel Head can manage the final document title, and move tags managed by Inertia's [`<Head>` component](https://inertiajs.com/docs/v3/the-basics/title-and-meta) into Laravel Head so the two never define the same element.
+> Ao adicionar o Laravel Head a uma aplicação Inertia existente, remova quaisquer callbacks de título de `resources/js/app.tsx` e `resources/js/ssr.tsx` para que o Laravel Head possa gerenciar o título final do documento, e mova as tags gerenciadas pelo componente [`<Head>`](https://inertiajs.com/docs/v3/the-basics/title-and-meta) do Inertia para o Laravel Head para que os dois nunca definam o mesmo elemento.
 
-The `head` prop is omitted from partial reload responses, so Inertia retains the last full page's head. Instant visits likewise retain the current head until the background response arrives. If your application already uses the `head` prop, change its name in a service provider:
+A prop `head` é omitida das respostas de recarregamento parcial, então o Inertia retém o head da última página completa. Visitas instantâneas igualmente retêm o head atual até que a resposta em segundo plano chegue. Se sua aplicação já usa a prop `head`, altere o nome dela em um service provider:
 
 ```php
 use Laravel\Head\Facades\Head;
@@ -757,14 +757,14 @@ public function boot(): void
 }
 ```
 
-Then point Inertia at the same prop with `serverHead: '_head'`.
+Em seguida, aponte o Inertia para a mesma prop com `serverHead: '_head'`.
 
 <a name="static-inertia-tags"></a>
-#### Static Inertia Tags
+#### Tags Estáticas do Inertia
 
-Most tags should live in defaults, route metadata, or runtime metadata so Laravel Head can resolve the right value for each page. Use Inertia globals only for document tags rendered in the first HTML response and left unchanged by Inertia for the rest of the session.
+A maioria das tags deve ficar nos padrões, nos metadados de rota ou nos metadados em tempo de execução para que o Laravel Head possa resolver o valor certo para cada página. Use globais do Inertia apenas para tags do documento renderizadas na primeira resposta HTML e mantidas inalteradas pelo Inertia pelo resto da sessão.
 
-Register them in a service provider with `Head::inertiaGlobals()`:
+Registre-as em um service provider com `Head::inertiaGlobals()`:
 
 ```php
 use Laravel\Head\Facades\Head;
@@ -780,6 +780,6 @@ Head::inertiaGlobals(function (HeadBuilder $head) {
 });
 ```
 
-Inertia globals are excluded from the `head` prop, rendered without `data-inertia` ownership attributes, and never updated after the first response. These globals are suitable for stable browser hints such as viewport, color scheme, favicons, touch icons, and manifests. If a tag is page-specific, SEO-relevant, or may be overridden later, put it in `defaults`, route metadata, or runtime metadata instead.
+Os globais do Inertia são excluídos da prop `head`, renderizados sem os atributos de propriedade `data-inertia` e nunca atualizados após a primeira resposta. Esses globais são adequados para dicas estáveis do navegador, como viewport, esquema de cores, favicons, ícones touch e manifests. Se uma tag for específica da página, relevante para SEO ou puder ser substituída posteriormente, coloque-a em `defaults`, em metadados de rota ou em metadados em tempo de execução.
 
-Applications that need the resolved metadata as structured data instead of rendered tags may call `Head::toArray()`. The returned data includes titles, Open Graph values, JSON-LD schemas, and other resolved metadata.
+Aplicações que precisam dos metadados resolvidos como dados estruturados em vez de tags renderizadas podem chamar `Head::toArray()`. Os dados retornados incluem títulos, valores Open Graph, esquemas JSON-LD e outros metadados resolvidos.

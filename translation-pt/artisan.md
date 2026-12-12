@@ -1,42 +1,42 @@
-# Artisan Console
+# Console do Artisan
 
-- [Introduction](#introduction)
+- [Introdução](#introduction)
     - [Tinker (REPL)](#tinker)
-- [Writing Commands](#writing-commands)
-    - [Generating Commands](#generating-commands)
-    - [Command Structure](#command-structure)
-    - [Closure Commands](#closure-commands)
-    - [Isolatable Commands](#isolatable-commands)
-- [Defining Input Expectations](#defining-input-expectations)
-    - [Arguments](#arguments)
-    - [Options](#options)
-    - [Input Arrays](#input-arrays)
-    - [Input Descriptions](#input-descriptions)
-    - [Prompting for Missing Input](#prompting-for-missing-input)
-- [Command I/O](#command-io)
-    - [Retrieving Input](#retrieving-input)
-    - [Prompting for Input](#prompting-for-input)
-    - [Writing Output](#writing-output)
-- [Registering Commands](#registering-commands)
-- [Programmatically Executing Commands](#programmatically-executing-commands)
-    - [Calling Commands From Other Commands](#calling-commands-from-other-commands)
-- [Signal Handling](#signal-handling)
-- [The Dev Command](#the-dev-command)
-    - [Customizing Dev Processes](#customizing-dev-processes)
-    - [Filtering Dev Processes](#filtering-dev-processes)
-- [Stub Customization](#stub-customization)
-- [Events](#events)
+- [Escrevendo Comandos](#writing-commands)
+    - [Gerando Comandos](#generating-commands)
+    - [Estrutura do Comando](#command-structure)
+    - [Comandos Closure](#closure-commands)
+    - [Comandos Isoláveis](#isolatable-commands)
+- [Definindo as Expectativas de Entrada](#defining-input-expectations)
+    - [Argumentos](#arguments)
+    - [Opções](#options)
+    - [Arrays de Entrada](#input-arrays)
+    - [Descrições da Entrada](#input-descriptions)
+    - [Solicitando Entrada Ausente](#prompting-for-missing-input)
+- [E/S do Comando](#command-io)
+    - [Obtendo a Entrada](#retrieving-input)
+    - [Solicitando Entrada](#prompting-for-input)
+    - [Escrevendo a Saída](#writing-output)
+- [Registrando Comandos](#registering-commands)
+- [Executando Comandos Programaticamente](#programmatically-executing-commands)
+    - [Chamando Comandos de Outros Comandos](#calling-commands-from-other-commands)
+- [Tratamento de Sinais](#signal-handling)
+- [O Comando Dev](#the-dev-command)
+    - [Personalizando os Processos Dev](#customizing-dev-processes)
+    - [Filtrando os Processos Dev](#filtering-dev-processes)
+- [Personalização de Stubs](#stub-customization)
+- [Eventos](#events)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-Artisan is the command line interface included with Laravel. Artisan exists at the root of your application as the `artisan` script and provides a number of helpful commands you can use while building your application. To view a list of all available Artisan commands, you may use the `list` command:
+O Artisan é a interface de linha de comando incluída no Laravel. O Artisan fica na raiz da sua aplicação como o script `artisan` e fornece vários comandos úteis que você pode usar enquanto desenvolve sua aplicação. Para ver uma lista de todos os comandos do Artisan disponíveis, você pode usar o comando `list`:
 
 ```shell
 php artisan list
 ```
 
-Every command also includes a "help" screen which displays and describes the command's available arguments and options. To view a help screen, precede the name of the command with `help`:
+Cada comando também inclui uma tela de "ajuda" que exibe e descreve os argumentos e opções disponíveis do comando. Para ver uma tela de ajuda, preponha o nome do comando com `help`:
 
 ```shell
 php artisan help migrate
@@ -45,7 +45,7 @@ php artisan help migrate
 <a name="laravel-sail"></a>
 #### Laravel Sail
 
-If you are using [Laravel Sail](/docs/{{version}}/sail) as your local development environment, remember to use the `sail` command line to invoke Artisan commands. Sail will execute your Artisan commands within your application's Docker containers:
+Se você estiver usando [Laravel Sail](/docs/{{version}}/sail) como seu ambiente de desenvolvimento local, lembre-se de usar a linha de comando `sail` para invocar os comandos do Artisan. O Sail executará seus comandos do Artisan dentro dos contêineres Docker da sua aplicação:
 
 ```shell
 ./vendor/bin/sail artisan list
@@ -54,42 +54,42 @@ If you are using [Laravel Sail](/docs/{{version}}/sail) as your local developmen
 <a name="tinker"></a>
 ### Tinker (REPL)
 
-[Laravel Tinker](https://github.com/laravel/tinker) is a powerful REPL for the Laravel framework, powered by the [PsySH](https://github.com/bobthecow/psysh) package.
+[Laravel Tinker](https://github.com/laravel/tinker) é um REPL poderoso para o framework Laravel, alimentado pelo pacote [PsySH](https://github.com/bobthecow/psysh).
 
 <a name="installation"></a>
-#### Installation
+#### Instalação
 
-All Laravel applications include Tinker by default. However, you may install Tinker using Composer if you have previously removed it from your application:
+Todas as aplicações Laravel incluem o Tinker por padrão. No entanto, você pode instalar o Tinker usando o Composer se tiver removido ele anteriormente da sua aplicação:
 
 ```shell
 composer require laravel/tinker
 ```
 
 > [!NOTE]
-> Looking for hot reloading, multiline code editing, and autocompletion when interacting with your Laravel application? Check out [Tinkerwell](https://tinkerwell.app)!
+> Procurando recarregamento a quente (hot reloading), edição de código com várias linhas e preenchimento automático ao interagir com sua aplicação Laravel? Confira o [Tinkerwell](https://tinkerwell.app)!
 
 <a name="usage"></a>
-#### Usage
+#### Uso
 
-Tinker allows you to interact with your entire Laravel application on the command line, including your Eloquent models, jobs, events, and more. To enter the Tinker environment, run the `tinker` Artisan command:
+O Tinker permite que você interaja com toda a sua aplicação Laravel na linha de comando, incluindo seus models Eloquent, jobs, eventos e muito mais. Para entrar no ambiente do Tinker, execute o comando Artisan `tinker`:
 
 ```shell
 php artisan tinker
 ```
 
-You can publish Tinker's configuration file using the `vendor:publish` command:
+Você pode publicar o arquivo de configuração do Tinker usando o comando `vendor:publish`:
 
 ```shell
 php artisan vendor:publish --provider="Laravel\Tinker\TinkerServiceProvider"
 ```
 
 > [!WARNING]
-> The `dispatch` helper function and `dispatch` method on the `Dispatchable` class depend on garbage collection to place the job on the queue. Therefore, when using Tinker, you should use `Bus::dispatch` or `Queue::push` to dispatch jobs.
+> A função auxiliar `dispatch` e o método `dispatch` da classe `Dispatchable` dependem da coleta de lixo (garbage collection) para colocar o job na fila. Portanto, ao usar o Tinker, você deve usar `Bus::dispatch` ou `Queue::push` para despachar jobs.
 
 <a name="command-allow-list"></a>
-#### Command Allow List
+#### Lista de Comandos Permitidos
 
-Tinker utilizes an "allow" list to determine which Artisan commands are allowed to be run within its shell. By default, you may run the `clear-compiled`, `down`, `env`, `inspire`, `migrate`, `migrate:install`, `up`, and `optimize` commands. If you would like to allow more commands you may add them to the `commands` array in your `tinker.php` configuration file:
+O Tinker utiliza uma lista de "permissão" (allow) para determinar quais comandos do Artisan podem ser executados dentro do seu shell. Por padrão, você pode executar os comandos `clear-compiled`, `down`, `env`, `inspire`, `migrate`, `migrate:install`, `up` e `optimize`. Se você quiser permitir mais comandos, pode adicioná-los ao array `commands` no seu arquivo de configuração `tinker.php`:
 
 ```php
 'commands' => [
@@ -98,9 +98,9 @@ Tinker utilizes an "allow" list to determine which Artisan commands are allowed 
 ```
 
 <a name="classes-that-should-not-be-aliased"></a>
-#### Classes That Should Not Be Aliased
+#### Classes que Não Devem Receber Alias
 
-Typically, Tinker automatically aliases classes as you interact with them in Tinker. However, you may wish to never alias some classes. You may accomplish this by listing the classes in the `dont_alias` array of your `tinker.php` configuration file:
+Normalmente, o Tinker cria alias automaticamente para as classes conforme você interage com elas no Tinker. No entanto, você pode não querer criar alias para algumas classes. Isso pode ser feito listando as classes no array `dont_alias` do seu arquivo de configuração `tinker.php`:
 
 ```php
 'dont_alias' => [
@@ -109,25 +109,25 @@ Typically, Tinker automatically aliases classes as you interact with them in Tin
 ```
 
 <a name="writing-commands"></a>
-## Writing Commands
+## Escrevendo Comandos
 
-In addition to the commands provided with Artisan, you may build your own custom commands. Commands are typically stored in the `app/Console/Commands` directory; however, you are free to choose your own storage location as long as you instruct Laravel to [scan other directories for Artisan commands](#registering-commands).
+Além dos comandos fornecidos pelo Artisan, você pode criar seus próprios comandos personalizados. Os comandos normalmente ficam no diretório `app/Console/Commands`; no entanto, você pode escolher seu próprio local de armazenamento, desde que instrua o Laravel a [procurar comandos do Artisan em outros diretórios](#registering-commands).
 
 <a name="generating-commands"></a>
-### Generating Commands
+### Gerando Comandos
 
-To create a new command, you may use the `make:command` Artisan command. This command will create a new command class in the `app/Console/Commands` directory. Don't worry if this directory does not exist in your application - it will be created the first time you run the `make:command` Artisan command:
+Para criar um novo comando, você pode usar o comando Artisan `make:command`. Esse comando criará uma nova classe de comando no diretório `app/Console/Commands`. Não se preocupe se esse diretório não existir na sua aplicação — ele será criado na primeira vez que você executar o comando Artisan `make:command`:
 
 ```shell
 php artisan make:command SendEmails
 ```
 
 <a name="command-structure"></a>
-### Command Structure
+### Estrutura do Comando
 
-After generating your command, you should define the command's signature and description using the `Signature` and `Description` attributes. The `Signature` attribute also allows you to define [your command's input expectations](#defining-input-expectations). The `handle` method will be called when your command is executed. You may place your command logic in this method.
+Depois de gerar seu comando, você deve definir a assinatura e a descrição do comando usando os atributos `Signature` e `Description`. O atributo `Signature` também permite definir [as expectativas de entrada do seu comando](#defining-input-expectations). O método `handle` será chamado quando seu comando for executado. Você pode colocar a lógica do seu comando nesse método.
 
-Let's take a look at an example command. Note that we are able to request any dependencies we need via the command's `handle` method. The Laravel [service container](/docs/{{version}}/container) will automatically inject all dependencies that are type-hinted in this method's signature:
+Vejamos um exemplo de comando. Note que podemos solicitar qualquer dependência de que precisemos por meio do método `handle` do comando. O [service container](/docs/{{version}}/container) do Laravel injetará automaticamente todas as dependências declaradas com type-hint na assinatura desse método:
 
 ```php
 <?php
@@ -155,12 +155,12 @@ class SendEmails extends Command
 ```
 
 > [!NOTE]
-> For greater code reuse, it is good practice to keep your console commands light and let them defer to application services to accomplish their tasks. In the example above, note that we inject a service class to do the "heavy lifting" of sending the emails.
+> Para maior reutilização de código, é uma boa prática manter seus comandos de console leves e deixar que eles deleguem para os serviços da aplicação a realização de suas tarefas. No exemplo acima, note que injetamos uma classe de serviço para fazer o "trabalho pesado" de enviar os e-mails.
 
 <a name="exit-codes"></a>
-#### Exit Codes
+#### Códigos de Saída
 
-If nothing is returned from the `handle` method and the command executes successfully, the command will exit with a `0` exit code, indicating success. However, the `handle` method may optionally return an integer to manually specify the command's exit code:
+Se nada for retornado do método `handle` e o comando for executado com sucesso, o comando terminará com o código de saída `0`, indicando sucesso. No entanto, o método `handle` também pode retornar opcionalmente um inteiro para especificar manualmente o código de saída do comando:
 
 ```php
 $this->error('Something went wrong.');
@@ -168,18 +168,18 @@ $this->error('Something went wrong.');
 return 1;
 ```
 
-If you would like to "fail" the command from any method within the command, you may utilize the `fail` method. The `fail` method will immediately terminate execution of the command and return an exit code of `1`:
+Se você quiser "falhar" o comando a partir de qualquer método dentro dele, você pode utilizar o método `fail`. O método `fail` encerrará imediatamente a execução do comando e retornará um código de saída de `1`:
 
 ```php
 $this->fail('Something went wrong.');
 ```
 
 <a name="closure-commands"></a>
-### Closure Commands
+### Comandos Closure
 
-Closure-based commands provide an alternative to defining console commands as classes. In the same way that route closures are an alternative to controllers, think of command closures as an alternative to command classes.
+Comandos baseados em closure fornecem uma alternativa à definição de comandos de console como classes. Da mesma forma que closures de rota são uma alternativa aos controladores, pense nas closures de comando como uma alternativa às classes de comando.
 
-Even though the `routes/console.php` file does not define HTTP routes, it defines console-based entry points (routes) into your application. Within this file, you may define all of your closure-based console commands using the `Artisan::command` method. The `command` method accepts two arguments: the [command signature](#defining-input-expectations) and a closure which receives the command's arguments and options:
+Mesmo que o arquivo `routes/console.php` não defina rotas HTTP, ele define pontos de entrada (rotas) baseados em console na sua aplicação. Dentro desse arquivo, você pode definir todos os seus comandos de console baseados em closure usando o método `Artisan::command`. O método `command` aceita dois argumentos: a [assinatura do comando](#defining-input-expectations) e uma closure que recebe os argumentos e opções do comando:
 
 ```php
 Artisan::command('mail:send {user}', function (string $user) {
@@ -187,12 +187,12 @@ Artisan::command('mail:send {user}', function (string $user) {
 });
 ```
 
-The closure is bound to the underlying command instance, so you have full access to all of the helper methods you would typically be able to access on a full command class.
+A closure é vinculada à instância subjacente do comando, então você tem acesso total a todos os métodos auxiliares que normalmente teria acesso em uma classe de comando completa.
 
 <a name="type-hinting-dependencies"></a>
-#### Type-Hinting Dependencies
+#### Type-Hinting de Dependências
 
-In addition to receiving your command's arguments and options, command closures may also type-hint additional dependencies that you would like resolved out of the [service container](/docs/{{version}}/container):
+Além de receber os argumentos e opções do seu comando, as closures de comando também podem usar type-hint para dependências adicionais que você queira resolver a partir do [service container](/docs/{{version}}/container):
 
 ```php
 use App\Models\User;
@@ -205,9 +205,9 @@ Artisan::command('mail:send {user}', function (DripEmailer $drip, string $user) 
 ```
 
 <a name="closure-command-descriptions"></a>
-#### Closure Command Descriptions
+#### Descrições de Comandos Closure
 
-When defining a closure-based command, you may use the `purpose` method to add a description to the command. This description will be displayed when you run the `php artisan list` or `php artisan help` commands:
+Ao definir um comando baseado em closure, você pode usar o método `purpose` para adicionar uma descrição ao comando. Essa descrição será exibida quando você executar os comandos `php artisan list` ou `php artisan help`:
 
 ```php
 Artisan::command('mail:send {user}', function (string $user) {
@@ -216,12 +216,12 @@ Artisan::command('mail:send {user}', function (string $user) {
 ```
 
 <a name="isolatable-commands"></a>
-### Isolatable Commands
+### Comandos Isoláveis
 
 > [!WARNING]
-> To utilize this feature, your application must be using the `memcached`, `redis`, `dynamodb`, `database`, `file`, or `array` cache driver as your application's default cache driver. In addition, all servers must be communicating with the same central cache server.
+> Para utilizar esse recurso, sua aplicação deve estar usando o driver de cache `memcached`, `redis`, `dynamodb`, `database`, `file` ou `array` como driver de cache padrão da aplicação. Além disso, todos os servidores devem estar se comunicando com o mesmo servidor de cache central.
 
-Sometimes you may wish to ensure that only one instance of a command can run at a time. To accomplish this, you may implement the `Illuminate\Contracts\Console\Isolatable` interface on your command class:
+Às vezes, você pode querer garantir que apenas uma instância de um comando seja executada por vez. Para isso, você pode implementar a interface `Illuminate\Contracts\Console\Isolatable` na sua classe de comando:
 
 ```php
 <?php
@@ -237,22 +237,22 @@ class SendEmails extends Command implements Isolatable
 }
 ```
 
-When you mark a command as `Isolatable`, Laravel automatically makes the `--isolated` option available for the command without needing to explicitly define it in the command's options. When the command is invoked with that option, Laravel will ensure that no other instances of that command are already running. Laravel accomplishes this by attempting to acquire an atomic lock using your application's default cache driver. If other instances of the command are running, the command will not execute; however, the command will still exit with a successful exit status code:
+Quando você marca um comando como `Isolatable`, o Laravel disponibiliza automaticamente a opção `--isolated` para o comando, sem que você precise defini-la explicitamente nas opções do comando. Quando o comando é invocado com essa opção, o Laravel garantirá que nenhuma outra instância dele já esteja em execução. O Laravel faz isso tentando adquirir um bloqueio atômico usando o driver de cache padrão da sua aplicação. Se outras instâncias do comando estiverem em execução, o comando não será executado; no entanto, o comando ainda sairá com um código de status de saída bem-sucedido:
 
 ```shell
 php artisan mail:send 1 --isolated
 ```
 
-If you would like to specify the exit status code that the command should return if it is not able to execute, you may provide the desired status code via the `isolated` option:
+Se você quiser especificar o código de status de saída que o comando deve retornar caso não consiga ser executado, você pode fornecer o código de status desejado por meio da opção `isolated`:
 
 ```shell
 php artisan mail:send 1 --isolated=12
 ```
 
 <a name="lock-id"></a>
-#### Lock ID
+#### ID do Bloqueio
 
-By default, Laravel will use the command's name to generate the string key that is used to acquire the atomic lock in your application's cache. However, you may customize this key by defining an `isolatableId` method on your Artisan command class, allowing you to integrate the command's arguments or options into the key:
+Por padrão, o Laravel usará o nome do comando para gerar a chave de string usada para adquirir o bloqueio atômico no cache da sua aplicação. No entanto, você pode personalizar essa chave definindo um método `isolatableId` na sua classe de comando do Artisan, permitindo integrar os argumentos ou opções do comando à chave:
 
 ```php
 /**
@@ -265,9 +265,9 @@ public function isolatableId(): string
 ```
 
 <a name="lock-expiration-time"></a>
-#### Lock Expiration Time
+#### Tempo de Expiração do Bloqueio
 
-By default, isolation locks expire after the command is finished. Or, if the command is interrupted and unable to finish, the lock will expire after one hour. However, you may adjust the lock expiration time by defining an `isolationLockExpiresAt` method on your command:
+Por padrão, os bloqueios de isolamento expiram após o término do comando. Ou, se o comando for interrompido e não conseguir terminar, o bloqueio expirará após uma hora. No entanto, você pode ajustar o tempo de expiração do bloqueio definindo um método `isolationLockExpiresAt` no seu comando:
 
 ```php
 use DateTimeInterface;
@@ -283,14 +283,14 @@ public function isolationLockExpiresAt(): DateTimeInterface|DateInterval
 ```
 
 <a name="defining-input-expectations"></a>
-## Defining Input Expectations
+## Definindo as Expectativas de Entrada
 
-When writing console commands, it is common to gather input from the user through arguments or options. Laravel makes it very convenient to define the input you expect from the user using the `signature` property on your commands. The `signature` property allows you to define the name, arguments, and options for the command in a single, expressive, route-like syntax.
+Ao escrever comandos de console, é comum coletar a entrada do usuário por meio de argumentos ou opções. O Laravel torna muito conveniente definir a entrada que você espera do usuário usando a propriedade `signature` nos seus comandos. A propriedade `signature` permite definir o nome, os argumentos e as opções do comando em uma única sintaxe expressiva, semelhante à de rotas.
 
 <a name="arguments"></a>
-### Arguments
+### Argumentos
 
-All user supplied arguments and options are wrapped in curly braces. In the following example, the command defines one required argument: `user`:
+Todos os argumentos e opções fornecidos pelo usuário são envolvidos por chaves. No exemplo a seguir, o comando define um argumento obrigatório: `user`:
 
 ```php
 /**
@@ -301,7 +301,7 @@ All user supplied arguments and options are wrapped in curly braces. In the foll
 protected $signature = 'mail:send {user}';
 ```
 
-You may also make arguments optional or define default values for arguments:
+Você também pode tornar os argumentos opcionais ou definir valores padrão para os argumentos:
 
 ```php
 // Optional argument...
@@ -312,9 +312,9 @@ You may also make arguments optional or define default values for arguments:
 ```
 
 <a name="options"></a>
-### Options
+### Opções
 
-Options, like arguments, are another form of user input. Options are prefixed by two hyphens (`--`) when they are provided via the command line. There are two types of options: those that receive a value and those that don't. Options that don't receive a value serve as a boolean "switch". Let's take a look at an example of this type of option:
+As opções, assim como os argumentos, são outra forma de entrada do usuário. As opções são prefixadas por dois hífens (`--`) quando fornecidas pela linha de comando. Existem dois tipos de opções: as que recebem um valor e as que não recebem. As opções que não recebem um valor servem como uma "chave" booleana. Vejamos um exemplo desse tipo de opção:
 
 ```php
 /**
@@ -325,16 +325,16 @@ Options, like arguments, are another form of user input. Options are prefixed by
 protected $signature = 'mail:send {user} {--queue}';
 ```
 
-In this example, the `--queue` switch may be specified when calling the Artisan command. If the `--queue` switch is passed, the value of the option will be `true`. Otherwise, the value will be `false`:
+Neste exemplo, a chave `--queue` pode ser especificada ao chamar o comando do Artisan. Se a chave `--queue` for passada, o valor da opção será `true`. Caso contrário, o valor será `false`:
 
 ```shell
 php artisan mail:send 1 --queue
 ```
 
 <a name="options-with-values"></a>
-#### Options With Values
+#### Opções com Valores
 
-Next, let's take a look at an option that expects a value. If the user must specify a value for an option, you should suffix the option name with a `=` sign:
+Em seguida, vejamos uma opção que espera um valor. Se o usuário precisar especificar um valor para uma opção, você deve sufixar o nome da opção com um sinal de `=`:
 
 ```php
 /**
@@ -345,73 +345,73 @@ Next, let's take a look at an option that expects a value. If the user must spec
 protected $signature = 'mail:send {user} {--queue=}';
 ```
 
-In this example, the user may pass a value for the option like so. If the option is not specified when invoking the command, its value will be `null`:
+Neste exemplo, o usuário pode passar um valor para a opção assim. Se a opção não for especificada ao invocar o comando, seu valor será `null`:
 
 ```shell
 php artisan mail:send 1 --queue=default
 ```
 
-You may assign default values to options by specifying the default value after the option name. If no option value is passed by the user, the default value will be used:
+Você pode atribuir valores padrão às opções especificando o valor padrão após o nome da opção. Se nenhum valor de opção for passado pelo usuário, o valor padrão será usado:
 
 ```php
 'mail:send {user} {--queue=default}'
 ```
 
 <a name="option-shortcuts"></a>
-#### Option Shortcuts
+#### Atalhos de Opção
 
-To assign a shortcut when defining an option, you may specify it before the option name and use the `|` character as a delimiter to separate the shortcut from the full option name:
+Para atribuir um atalho ao definir uma opção, você pode especificá-lo antes do nome da opção e usar o caractere `|` como delimitador para separar o atalho do nome completo da opção:
 
 ```php
 'mail:send {user} {--Q|queue=}'
 ```
 
-When invoking the command on your terminal, option shortcuts should be prefixed with a single hyphen and no `=` character should be included when specifying a value for the option:
+Ao invocar o comando no seu terminal, os atalhos de opção devem ser prefixados por um único hífen e nenhum caractere `=` deve ser incluído ao especificar um valor para a opção:
 
 ```shell
 php artisan mail:send 1 -Qdefault
 ```
 
 <a name="input-arrays"></a>
-### Input Arrays
+### Arrays de Entrada
 
-If you would like to define arguments or options to expect multiple input values, you may use the `*` character. First, let's take a look at an example that specifies such an argument:
+Se você quiser definir argumentos ou opções que esperam vários valores de entrada, você pode usar o caractere `*`. Primeiro, vejamos um exemplo que especifica esse tipo de argumento:
 
 ```php
 'mail:send {user*}'
 ```
 
-When running this command, the `user` arguments may be passed in order to the command line. For example, the following command will set the value of `user` to an array with `1` and `2` as its values:
+Ao executar esse comando, os argumentos `user` podem ser passados em ordem para a linha de comando. Por exemplo, o comando a seguir definirá o valor de `user` como um array com `1` e `2` como seus valores:
 
 ```shell
 php artisan mail:send 1 2
 ```
 
-This `*` character can be combined with an optional argument definition to allow zero or more instances of an argument:
+Esse caractere `*` pode ser combinado com uma definição de argumento opcional para permitir zero ou mais instâncias de um argumento:
 
 ```php
 'mail:send {user?*}'
 ```
 
 <a name="option-arrays"></a>
-#### Option Arrays
+#### Arrays de Opção
 
-When defining an option that expects multiple input values, each option value passed to the command should be prefixed with the option name:
+Ao definir uma opção que espera vários valores de entrada, cada valor de opção passado para o comando deve ser prefixado com o nome da opção:
 
 ```php
 'mail:send {--id=*}'
 ```
 
-Such a command may be invoked by passing multiple `--id` arguments:
+Esse comando pode ser invocado passando vários argumentos `--id`:
 
 ```shell
 php artisan mail:send --id=1 --id=2
 ```
 
 <a name="input-descriptions"></a>
-### Input Descriptions
+### Descrições da Entrada
 
-You may assign descriptions to input arguments and options by separating the argument name from the description using a colon. If you need a little extra room to define your command, feel free to spread the definition across multiple lines:
+Você pode atribuir descrições a argumentos e opções de entrada separando o nome do argumento da descrição usando dois-pontos. Se você precisar de um pouco mais de espaço para definir seu comando, fique à vontade para distribuir a definição por várias linhas:
 
 ```php
 /**
@@ -425,9 +425,9 @@ protected $signature = 'mail:send
 ```
 
 <a name="prompting-for-missing-input"></a>
-### Prompting for Missing Input
+### Solicitando Entrada Ausente
 
-If your command contains required arguments, the user will receive an error message when they are not provided. Alternatively, you may configure your command to automatically prompt the user when required arguments are missing by implementing the `PromptsForMissingInput` interface:
+Se o seu comando contiver argumentos obrigatórios, o usuário receberá uma mensagem de erro quando eles não forem fornecidos. Como alternativa, você pode configurar seu comando para solicitar automaticamente o usuário quando argumentos obrigatórios estiverem ausentes, implementando a interface `PromptsForMissingInput`:
 
 ```php
 <?php
@@ -450,7 +450,7 @@ class SendEmails extends Command implements PromptsForMissingInput
 }
 ```
 
-If Laravel needs to gather a required argument from the user, it will automatically ask the user for the argument by intelligently phrasing the question using either the argument name or description. If you wish to customize the question used to gather the required argument, you may implement the `promptForMissingArgumentsUsing` method, returning an array of questions keyed by the argument names:
+Se o Laravel precisar coletar um argumento obrigatório do usuário, ele perguntará automaticamente o argumento ao usuário, formulando a pergunta de forma inteligente usando o nome ou a descrição do argumento. Se você quiser personalizar a pergunta usada para coletar o argumento obrigatório, você pode implementar o método `promptForMissingArgumentsUsing`, retornando um array de perguntas indexadas pelos nomes dos argumentos:
 
 ```php
 /**
@@ -466,7 +466,7 @@ protected function promptForMissingArgumentsUsing(): array
 }
 ```
 
-You may also provide placeholder text by using a tuple containing the question and placeholder:
+Você também pode fornecer texto de placeholder usando uma tupla contendo a pergunta e o placeholder:
 
 ```php
 return [
@@ -474,7 +474,7 @@ return [
 ];
 ```
 
-If you would like complete control over the prompt, you may provide a closure that should prompt the user and return their answer:
+Se você quiser controle completo sobre o prompt, você pode fornecer uma closure que deve solicitar o usuário e retornar sua resposta:
 
 ```php
 use App\Models\User;
@@ -494,9 +494,9 @@ return [
 ```
 
 > [!NOTE]
-The comprehensive [Laravel Prompts](/docs/{{version}}/prompts) documentation includes additional information on the available prompts and their usage.
+A documentação abrangente do [Laravel Prompts](/docs/{{version}}/prompts) inclui informações adicionais sobre os prompts disponíveis e seu uso.
 
-If you wish to prompt the user to select or enter [options](#options), you may include prompts in your command's `handle` method. However, if you only wish to prompt the user when they have also been automatically prompted for missing arguments, then you may implement the `afterPromptingForMissingArguments` method:
+Se você quiser solicitar que o usuário selecione ou insira [opções](#options), você pode incluir prompts no método `handle` do seu comando. No entanto, se você quiser solicitar o usuário apenas quando ele também tiver sido solicitado automaticamente por argumentos ausentes, você pode implementar o método `afterPromptingForMissingArguments`:
 
 ```php
 use Symfony\Component\Console\Input\InputInterface;
@@ -518,12 +518,12 @@ protected function afterPromptingForMissingArguments(InputInterface $input, Outp
 ```
 
 <a name="command-io"></a>
-## Command I/O
+## E/S do Comando
 
 <a name="retrieving-input"></a>
-### Retrieving Input
+### Obtendo a Entrada
 
-While your command is executing, you will likely need to access the values for the arguments and options accepted by your command. To do so, you may use the `argument` and `option` methods. If an argument or option does not exist, `null` will be returned:
+Enquanto seu comando estiver em execução, você provavelmente precisará acessar os valores dos argumentos e opções aceitos pelo seu comando. Para isso, você pode usar os métodos `argument` e `option`. Se um argumento ou opção não existir, `null` será retornado:
 
 ```php
 /**
@@ -535,13 +535,13 @@ public function handle(): void
 }
 ```
 
-If you need to retrieve all of the arguments as an `array`, call the `arguments` method:
+Se você precisar recuperar todos os argumentos como um `array`, chame o método `arguments`:
 
 ```php
 $arguments = $this->arguments();
 ```
 
-Options may be retrieved just as easily as arguments using the `option` method. To retrieve all of the options as an array, call the `options` method:
+As opções podem ser recuperadas tão facilmente quanto os argumentos usando o método `option`. Para recuperar todas as opções como um array, chame o método `options`:
 
 ```php
 // Retrieve a specific option...
@@ -551,7 +551,7 @@ $queueName = $this->option('queue');
 $options = $this->options();
 ```
 
-You may use the `input` method to retrieve a command's arguments and options as an `Illuminate\Console\CommandInput` instance, which provides the same typed accessors that are available on HTTP requests and other data containers:
+Você pode usar o método `input` para recuperar os argumentos e opções de um comando como uma instância de `Illuminate\Console\CommandInput`, que fornece os mesmos acessores tipados disponíveis em requisições HTTP e outros contêineres de dados:
 
 ```php
 use App\Enums\ReportType;
@@ -567,19 +567,19 @@ public function handle(): void
 }
 ```
 
-The `input` method may also be used to retrieve a single input value from either the arguments or options:
+O método `input` também pode ser usado para recuperar um único valor de entrada, seja dos argumentos ou das opções:
 
 ```php
 $queue = $this->input('queue', 'default');
 ```
 
 <a name="prompting-for-input"></a>
-### Prompting for Input
+### Solicitando Entrada
 
 > [!NOTE]
-> [Laravel Prompts](/docs/{{version}}/prompts) is a PHP package for adding beautiful and user-friendly forms to your command-line applications, with browser-like features including placeholder text and validation.
+> [Laravel Prompts](/docs/{{version}}/prompts) é um pacote PHP para adicionar formulários bonitos e fáceis de usar às suas aplicações de linha de comando, com recursos semelhantes aos de um navegador, incluindo texto de placeholder e validação.
 
-In addition to displaying output, you may also ask the user to provide input during the execution of your command. The `ask` method will prompt the user with the given question, accept their input, and then return the user's input back to your command:
+Além de exibir a saída, você também pode pedir ao usuário para fornecer entrada durante a execução do seu comando. O método `ask` solicitará ao usuário com a pergunta dada, aceitará sua entrada e então retornará a entrada do usuário de volta ao seu comando:
 
 ```php
 /**
@@ -593,22 +593,22 @@ public function handle(): void
 }
 ```
 
-The `ask` method also accepts an optional second argument which specifies the default value that should be returned if no user input is provided:
+O método `ask` também aceita um segundo argumento opcional que especifica o valor padrão que deve ser retornado se nenhuma entrada do usuário for fornecida:
 
 ```php
 $name = $this->ask('What is your name?', 'Taylor');
 ```
 
-The `secret` method is similar to `ask`, but the user's input will not be visible to them as they type in the console. This method is useful when asking for sensitive information such as passwords:
+O método `secret` é semelhante ao `ask`, mas a entrada do usuário não ficará visível para ele enquanto digita no console. Esse método é útil ao pedir informações confidenciais, como senhas:
 
 ```php
 $password = $this->secret('What is the password?');
 ```
 
 <a name="asking-for-confirmation"></a>
-#### Asking for Confirmation
+#### Pedindo Confirmação
 
-If you need to ask the user for a simple "yes or no" confirmation, you may use the `confirm` method. By default, this method will return `false`. However, if the user enters `y` or `yes` in response to the prompt, the method will return `true`.
+Se você precisar pedir ao usuário uma confirmação simples de "sim ou não", você pode usar o método `confirm`. Por padrão, esse método retornará `false`. No entanto, se o usuário inserir `y` ou `yes` em resposta ao prompt, o método retornará `true`.
 
 ```php
 if ($this->confirm('Do you wish to continue?')) {
@@ -616,7 +616,7 @@ if ($this->confirm('Do you wish to continue?')) {
 }
 ```
 
-If necessary, you may specify that the confirmation prompt should return `true` by default by passing `true` as the second argument to the `confirm` method:
+Se necessário, você pode especificar que o prompt de confirmação deve retornar `true` por padrão, passando `true` como o segundo argumento do método `confirm`:
 
 ```php
 if ($this->confirm('Do you wish to continue?', true)) {
@@ -625,15 +625,15 @@ if ($this->confirm('Do you wish to continue?', true)) {
 ```
 
 <a name="auto-completion"></a>
-#### Auto-Completion
+#### Preenchimento Automático
 
-The `anticipate` method can be used to provide auto-completion for possible choices. The user can still provide any answer, regardless of the auto-completion hints:
+O método `anticipate` pode ser usado para fornecer preenchimento automático para escolhas possíveis. O usuário ainda pode fornecer qualquer resposta, independentemente das dicas de preenchimento automático:
 
 ```php
 $name = $this->anticipate('What is your name?', ['Taylor', 'Dayle']);
 ```
 
-Alternatively, you may pass a closure as the second argument to the `anticipate` method. The closure will be called each time the user types an input character. The closure should accept a string parameter containing the user's input so far, and return an array of options for auto-completion:
+Como alternativa, você pode passar uma closure como o segundo argumento do método `anticipate`. A closure será chamada toda vez que o usuário digitar um caractere de entrada. A closure deve aceitar um parâmetro de string contendo a entrada do usuário até o momento e retornar um array de opções para o preenchimento automático:
 
 ```php
 use App\Models\Address;
@@ -647,9 +647,9 @@ $name = $this->anticipate('What is your address?', function (string $input) {
 ```
 
 <a name="multiple-choice-questions"></a>
-#### Multiple Choice Questions
+#### Perguntas de Múltipla Escolha
 
-If you need to give the user a predefined set of choices when asking a question, you may use the `choice` method. You may set the array index of the default value to be returned if no option is chosen by passing the index as the third argument to the method:
+Se você precisar fornecer ao usuário um conjunto predefinido de escolhas ao fazer uma pergunta, você pode usar o método `choice`. Você pode definir o índice do array do valor padrão a ser retornado caso nenhuma opção seja escolhida, passando o índice como o terceiro argumento do método:
 
 ```php
 $name = $this->choice(
@@ -659,7 +659,7 @@ $name = $this->choice(
 );
 ```
 
-In addition, the `choice` method accepts optional fourth and fifth arguments for determining the maximum number of attempts to select a valid response and whether multiple selections are permitted:
+Além disso, o método `choice` aceita um quarto e um quinto argumento opcionais para determinar o número máximo de tentativas para selecionar uma resposta válida e se múltiplas seleções são permitidas:
 
 ```php
 $name = $this->choice(
@@ -672,9 +672,9 @@ $name = $this->choice(
 ```
 
 <a name="writing-output"></a>
-### Writing Output
+### Escrevendo a Saída
 
-To send output to the console, you may use the `line`, `newLine`, `info`, `comment`, `question`, `warn`, `alert`, and `error` methods. Each of these methods will use appropriate ANSI colors for their purpose. For example, let's display some general information to the user. Typically, the `info` method will display in the console as green colored text:
+Para enviar saída para o console, você pode usar os métodos `line`, `newLine`, `info`, `comment`, `question`, `warn`, `alert` e `error`. Cada um desses métodos usará cores ANSI apropriadas para sua finalidade. Por exemplo, vamos exibir algumas informações gerais ao usuário. Normalmente, o método `info` exibirá no console texto de cor verde:
 
 ```php
 /**
@@ -688,19 +688,19 @@ public function handle(): void
 }
 ```
 
-To display an error message, use the `error` method. Error message text is typically displayed in red:
+Para exibir uma mensagem de erro, use o método `error`. O texto da mensagem de erro normalmente é exibido em vermelho:
 
 ```php
 $this->error('Something went wrong!');
 ```
 
-You may use the `line` method to display plain, uncolored text:
+Você pode usar o método `line` para exibir texto simples, sem cor:
 
 ```php
 $this->line('Display this on the screen');
 ```
 
-You may use the `newLine` method to display a blank line:
+Você pode usar o método `newLine` para exibir uma linha em branco:
 
 ```php
 // Write a single blank line...
@@ -711,9 +711,9 @@ $this->newLine(3);
 ```
 
 <a name="tables"></a>
-#### Tables
+#### Tabelas
 
-The `table` method makes it easy to correctly format multiple rows / columns of data. All you need to do is provide the column names and the data for the table and Laravel will automatically calculate the appropriate width and height of the table for you:
+O método `table` facilita a formatação correta de várias linhas / colunas de dados. Tudo o que você precisa fazer é fornecer os nomes das colunas e os dados da tabela, e o Laravel calculará automaticamente a largura e a altura apropriadas da tabela para você:
 
 ```php
 use App\Models\User;
@@ -725,9 +725,9 @@ $this->table(
 ```
 
 <a name="progress-bars"></a>
-#### Progress Bars
+#### Barras de Progresso
 
-For long running tasks, it can be helpful to show a progress bar that informs users how complete the task is. Using the `withProgressBar` method, Laravel will display a progress bar and advance its progress for each iteration over a given iterable value:
+Para tarefas de longa duração, pode ser útil mostrar uma barra de progresso que informe aos usuários o quanto a tarefa foi concluída. Usando o método `withProgressBar`, o Laravel exibirá uma barra de progresso e avançará seu progresso a cada iteração sobre um valor iterável dado:
 
 ```php
 use App\Models\User;
@@ -737,7 +737,7 @@ $users = $this->withProgressBar(User::all(), function (User $user) {
 });
 ```
 
-Sometimes, you may need more manual control over how a progress bar is advanced. First, define the total number of steps the process will iterate through. Then, advance the progress bar after processing each item:
+Às vezes, você pode precisar de mais controle manual sobre como uma barra de progresso avança. Primeiro, defina o número total de etapas pelas quais o processo vai iterar. Depois, avance a barra de progresso após processar cada item:
 
 ```php
 $users = App\Models\User::all();
@@ -756,12 +756,12 @@ $bar->finish();
 ```
 
 > [!NOTE]
-> For more advanced options, check out the [Symfony Progress Bar component documentation](https://symfony.com/doc/current/components/console/helpers/progressbar.html).
+> Para opções mais avançadas, confira a [documentação do componente Symfony Progress Bar](https://symfony.com/doc/current/components/console/helpers/progressbar.html).
 
 <a name="registering-commands"></a>
-## Registering Commands
+## Registrando Comandos
 
-By default, Laravel automatically registers all commands within the `app/Console/Commands` directory. However, you can instruct Laravel to scan other directories for Artisan commands using the `withCommands` method in your application's `bootstrap/app.php` file:
+Por padrão, o Laravel registra automaticamente todos os comandos dentro do diretório `app/Console/Commands`. No entanto, você pode instruir o Laravel a procurar comandos do Artisan em outros diretórios usando o método `withCommands` no arquivo `bootstrap/app.php` da sua aplicação:
 
 ```php
 ->withCommands([
@@ -769,7 +769,7 @@ By default, Laravel automatically registers all commands within the `app/Console
 ])
 ```
 
-If necessary, you may also manually register commands by providing the command's class name to the `withCommands` method:
+Se necessário, você também pode registrar comandos manualmente fornecendo o nome da classe do comando ao método `withCommands`:
 
 ```php
 use App\Domain\Orders\Commands\SendEmails;
@@ -779,12 +779,12 @@ use App\Domain\Orders\Commands\SendEmails;
 ])
 ```
 
-When Artisan boots, all the commands in your application will be resolved by the [service container](/docs/{{version}}/container) and registered with Artisan.
+Quando o Artisan é inicializado, todos os comandos da sua aplicação serão resolvidos pelo [service container](/docs/{{version}}/container) e registrados no Artisan.
 
 <a name="programmatically-executing-commands"></a>
-## Programmatically Executing Commands
+## Executando Comandos Programaticamente
 
-Sometimes you may wish to execute an Artisan command outside of the CLI. For example, you may wish to execute an Artisan command from a route or controller. You may use the `call` method on the `Artisan` facade to accomplish this. The `call` method accepts either the command's signature name or class name as its first argument, and an array of command parameters as the second argument. The exit code will be returned:
+Às vezes, você pode querer executar um comando do Artisan fora da CLI. Por exemplo, você pode querer executar um comando do Artisan a partir de uma rota ou controlador. Você pode usar o método `call` da facade `Artisan` para isso. O método `call` aceita o nome da assinatura ou o nome da classe do comando como primeiro argumento, e um array de parâmetros do comando como o segundo argumento. O código de saída será retornado:
 
 ```php
 use Illuminate\Support\Facades\Artisan;
@@ -799,16 +799,16 @@ Route::post('/user/{user}/mail', function (string $user) {
 });
 ```
 
-Alternatively, you may pass the entire Artisan command to the `call` method as a string:
+Como alternativa, você pode passar todo o comando do Artisan para o método `call` como uma string:
 
 ```php
 Artisan::call('mail:send 1 --queue=default');
 ```
 
 <a name="passing-array-values"></a>
-#### Passing Array Values
+#### Passando Valores de Array
 
-If your command defines an option that accepts an array, you may pass an array of values to that option:
+Se o seu comando definir uma opção que aceita um array, você pode passar um array de valores para essa opção:
 
 ```php
 use Illuminate\Support\Facades\Artisan;
@@ -822,9 +822,9 @@ Route::post('/mail', function () {
 ```
 
 <a name="passing-boolean-values"></a>
-#### Passing Boolean Values
+#### Passando Valores Booleanos
 
-If you need to specify the value of an option that does not accept string values, such as the `--force` flag on the `migrate:refresh` command, you should pass `true` or `false` as the value of the option:
+Se você precisar especificar o valor de uma opção que não aceita valores de string, como a flag `--force` no comando `migrate:refresh`, você deve passar `true` ou `false` como o valor da opção:
 
 ```php
 $exitCode = Artisan::call('migrate:refresh', [
@@ -833,9 +833,9 @@ $exitCode = Artisan::call('migrate:refresh', [
 ```
 
 <a name="queueing-artisan-commands"></a>
-#### Queueing Artisan Commands
+#### Enfileirando Comandos do Artisan
 
-Using the `queue` method on the `Artisan` facade, you may even queue Artisan commands so they are processed in the background by your [queue workers](/docs/{{version}}/queues). Before using this method, make sure you have configured your queue and are running a queue listener:
+Usando o método `queue` da facade `Artisan`, você pode até enfileirar comandos do Artisan para que sejam processados em segundo plano pelos seus [queue workers](/docs/{{version}}/queues). Antes de usar esse método, certifique-se de ter configurado sua fila e estar executando um listener de fila:
 
 ```php
 use Illuminate\Support\Facades\Artisan;
@@ -850,7 +850,7 @@ Route::post('/user/{user}/mail', function (string $user) {
 });
 ```
 
-Using the `onConnection` and `onQueue` methods, you may specify the connection or queue the Artisan command should be dispatched to:
+Usando os métodos `onConnection` e `onQueue`, você pode especificar a conexão ou a fila para a qual o comando do Artisan deve ser despachado:
 
 ```php
 Artisan::queue('mail:send', [
@@ -859,9 +859,9 @@ Artisan::queue('mail:send', [
 ```
 
 <a name="calling-commands-from-other-commands"></a>
-### Calling Commands From Other Commands
+### Chamando Comandos de Outros Comandos
 
-Sometimes you may wish to call other commands from an existing Artisan command. You may do so using the `call` method. This `call` method accepts the command name and an array of command arguments / options:
+Às vezes, você pode querer chamar outros comandos a partir de um comando do Artisan existente. Você pode fazer isso usando o método `call`. Esse método `call` aceita o nome do comando e um array de argumentos / opções do comando:
 
 ```php
 /**
@@ -877,7 +877,7 @@ public function handle(): void
 }
 ```
 
-If you would like to call another console command and suppress all of its output, you may use the `callSilently` method. The `callSilently` method has the same signature as the `call` method:
+Se você quiser chamar outro comando de console e suprimir toda a sua saída, você pode usar o método `callSilently`. O método `callSilently` tem a mesma assinatura do método `call`:
 
 ```php
 $this->callSilently('mail:send', [
@@ -886,9 +886,9 @@ $this->callSilently('mail:send', [
 ```
 
 <a name="signal-handling"></a>
-## Signal Handling
+## Tratamento de Sinais
 
-As you may know, operating systems allow signals to be sent to running processes. For example, the `SIGTERM` signal is how operating systems ask a program to terminate gracefully. If you wish to listen for signals in your Artisan console commands and execute code when they occur, you may use the `trap` method:
+Como você já deve saber, os sistemas operacionais permitem que sinais sejam enviados para processos em execução. Por exemplo, o sinal `SIGTERM` é como os sistemas operacionais pedem a um programa para terminar de forma graciosa. Se você quiser ouvir sinais nos seus comandos de console do Artisan e executar código quando eles ocorrerem, você pode usar o método `trap`:
 
 ```php
 /**
@@ -904,7 +904,7 @@ public function handle(): void
 }
 ```
 
-To listen for multiple signals at once, you may provide an array of signals to the `trap` method:
+Para ouvir vários sinais ao mesmo tempo, você pode fornecer um array de sinais ao método `trap`:
 
 ```php
 $this->trap([SIGTERM, SIGQUIT], function (int $signal) {
@@ -915,22 +915,22 @@ $this->trap([SIGTERM, SIGQUIT], function (int $signal) {
 ```
 
 <a name="the-dev-command"></a>
-## The Dev Command
+## O Comando Dev
 
-The `dev` Artisan command starts all of the processes needed for local development in a single terminal window. By default, it concurrently runs the PHP development server, a queue worker, log tailing via [Pail](/docs/{{version}}/logging#tailing-log-messages-using-pail), and Vite asset compilation:
+O comando Artisan `dev` inicia todos os processos necessários para o desenvolvimento local em uma única janela de terminal. Por padrão, ele executa simultaneamente o servidor de desenvolvimento PHP, um queue worker, o tailing de logs via [Pail](/docs/{{version}}/logging#tailing-log-messages-using-pail) e a compilação de assets do Vite:
 
 ```shell
 php artisan dev
 ```
 
-Under the hood, the `dev` command uses the `@laravel/multiplex` npm package to manage the processes, giving each process its own tab with searchable, scrollable output. Each process is labeled and color-coded so you can easily distinguish between them. If a process crashes, it will be restarted automatically, and when you quit, all of the output is written back to your terminal so nothing is lost.
+Por baixo dos panos, o comando `dev` usa o pacote npm `@laravel/multiplex` para gerenciar os processos, dando a cada processo sua própria aba com saída pesquisável e rolável. Cada processo é rotulado e codificado por cores para que você possa distingui-los facilmente. Se um processo falhar, ele será reiniciado automaticamente e, quando você sair, toda a saída será escrita de volta no seu terminal para que nada se perca.
 
 > [!NOTE]
-> The `dev` command requires Node 22.13 or later. On Windows, it falls back to the `concurrently` npm package and the tabbed interface is not available.
+> O comando `dev` requer o Node 22.13 ou posterior. No Windows, ele usa como fallback o pacote npm `concurrently` e a interface com abas não está disponível.
 
-The default processes are:
+Os processos padrão são:
 
-| Name | Command |
+| Nome | Comando |
 | --- | --- |
 | `server` | `php artisan serve` |
 | `queue` | `php artisan queue:listen --tries=1 --timeout=0` |
@@ -938,12 +938,12 @@ The default processes are:
 | `vite` | `npm run dev` |
 
 > [!NOTE]
-> The `vite` process automatically detects your Node package manager (npm, pnpm, Yarn, or Bun) and uses the appropriate run command.
+> O processo `vite` detecta automaticamente o seu gerenciador de pacotes Node (npm, pnpm, Yarn ou Bun) e usa o comando de execução apropriado.
 
 <a name="customizing-dev-processes"></a>
-### Customizing Dev Processes
+### Personalizando os Processos Dev
 
-You may customize the processes that the `dev` command runs by using the `DevCommands` class, typically within the `boot` method of your application's `AppServiceProvider`. The `register` method accepts a command string and an optional name:
+Você pode personalizar os processos executados pelo comando `dev` usando a classe `DevCommands`, normalmente dentro do método `boot` do `AppServiceProvider` da sua aplicação. O método `register` aceita uma string de comando e um nome opcional:
 
 ```php
 use Illuminate\Foundation\DevCommands;
@@ -957,13 +957,13 @@ public function boot(): void
 }
 ```
 
-When registering an Artisan command, you may use the `artisan` method which automatically prefixes the command with `php artisan`:
+Ao registrar um comando do Artisan, você pode usar o método `artisan`, que prefixa automaticamente o comando com `php artisan`:
 
 ```php
 DevCommands::artisan('horizon', 'horizon');
 ```
 
-Likewise, the `node` method prefixes the command with your detected package manager's run command (e.g. `npm run`), and the `nodeExec` method prefixes the command with the package manager's exec command (e.g. `npx`):
+Da mesma forma, o método `node` prefixa o comando com o comando de execução do seu gerenciador de pacotes detectado (por exemplo, `npm run`), e o método `nodeExec` prefixa o comando com o comando exec do gerenciador de pacotes (por exemplo, `npx`):
 
 ```php
 DevCommands::node('storybook', 'storybook');
@@ -971,13 +971,13 @@ DevCommands::node('storybook', 'storybook');
 DevCommands::nodeExec('tailwindcss -i resources/css/app.css -o public/css/app.css --watch', 'tailwind');
 ```
 
-If you register a process with the same name as a default process, your process will replace the default. For example, you may customize the server process to use a different port:
+Se você registrar um processo com o mesmo nome de um processo padrão, seu processo substituirá o padrão. Por exemplo, você pode personalizar o processo do servidor para usar uma porta diferente:
 
 ```php
 DevCommands::artisan('serve --host=localhost --port=9000', 'server');
 ```
 
-You may also customize the color of a process label in your terminal. The available color methods are `blue`, `purple`, `pink`, `orange`, `green`, and `yellow`. You may also pass a custom hex color to the `color` method:
+Você também pode personalizar a cor do rótulo de um processo no seu terminal. Os métodos de cor disponíveis são `blue`, `purple`, `pink`, `orange`, `green` e `yellow`. Você também pode passar uma cor hexadecimal personalizada para o método `color`:
 
 ```php
 DevCommands::register('my-command', 'my-process')->green();
@@ -985,33 +985,33 @@ DevCommands::register('my-command', 'my-process')->green();
 DevCommands::register('my-command', 'my-process')->color('#ff6347');
 ```
 
-To see all registered dev processes without starting them, use the `dev:list` command:
+Para ver todos os processos dev registrados sem iniciá-los, use o comando `dev:list`:
 
 ```shell
 php artisan dev:list
 ```
 
 <a name="restarting-failed-processes"></a>
-#### Restarting Failed Processes
+#### Reiniciando Processos com Falha
 
-If a process crashes, Laravel will restart it after a short delay, up to five times, before marking it as failed. A process that dies within a second of starting is not restarted, since it likely never started successfully in the first place. Restarting a process manually with `r` resets the counter.
+Se um processo falhar, o Laravel o reiniciará após um curto atraso, até cinco vezes, antes de marcá-lo como com falha. Um processo que morre dentro de um segundo após a inicialização não é reiniciado, pois provavelmente nunca foi iniciado com sucesso. Reiniciar um processo manualmente com `r` redefine o contador.
 
-You may disable this behavior for a single run using the `--no-restart` option:
+Você pode desativar esse comportamento para uma única execução usando a opção `--no-restart`:
 
 ```shell
 php artisan dev --no-restart
 ```
 
-Or, you may disable it for your entire application using the `disableAutoRestart` method:
+Ou você pode desativá-lo para toda a sua aplicação usando o método `disableAutoRestart`:
 
 ```php
 DevCommands::disableAutoRestart();
 ```
 
 <a name="filtering-dev-processes"></a>
-### Filtering Dev Processes
+### Filtrando os Processos Dev
 
-You may instruct the `dev` command to only run specific processes when it is invoked using the `only` method. Similarly, you may exclude specific processes using the `except` method:
+Você pode instruir o comando `dev` a executar apenas processos específicos quando ele é invocado usando o método `only`. Da mesma forma, você pode excluir processos específicos usando o método `except`:
 
 ```php
 // Only run the server and vite processes...
@@ -1021,7 +1021,7 @@ DevCommands::only('server', 'vite');
 DevCommands::except('queue');
 ```
 
-You may exclude commands registered by packages or Laravel's default commands using the `withoutVendorCommands` and `withoutDefaultCommands` methods:
+Você pode excluir comandos registrados por pacotes ou comandos padrão do Laravel usando os métodos `withoutVendorCommands` e `withoutDefaultCommands`:
 
 ```php
 DevCommands::withoutVendorCommands();
@@ -1030,17 +1030,17 @@ DevCommands::withoutDefaultCommands();
 ```
 
 <a name="stub-customization"></a>
-## Stub Customization
+## Personalização de Stubs
 
-The Artisan console's `make` commands are used to create a variety of classes, such as controllers, jobs, migrations, and tests. These classes are generated using "stub" files that are populated with values based on your input. However, you may want to make small changes to files generated by Artisan. To accomplish this, you may use the `stub:publish` command to publish the most common stubs to your application so that you can customize them:
+Os comandos `make` do console do Artisan são usados para criar uma variedade de classes, como controladores, jobs, migrações e testes. Essas classes são geradas usando arquivos "stub" preenchidos com valores com base na sua entrada. No entanto, você pode querer fazer pequenas alterações nos arquivos gerados pelo Artisan. Para isso, você pode usar o comando `stub:publish` para publicar os stubs mais comuns na sua aplicação para poder personalizá-los:
 
 ```shell
 php artisan stub:publish
 ```
 
-The published stubs will be located within a `stubs` directory in the root of your application. Any changes you make to these stubs will be reflected when you generate their corresponding classes using Artisan's `make` commands.
+Os stubs publicados ficarão localizados em um diretório `stubs` na raiz da sua aplicação. Quaisquer alterações que você fizer nesses stubs serão refletidas quando você gerar suas classes correspondentes usando os comandos `make` do Artisan.
 
 <a name="events"></a>
-## Events
+## Eventos
 
-Artisan dispatches three events when running commands: `Illuminate\Console\Events\ArtisanStarting`, `Illuminate\Console\Events\CommandStarting`, and `Illuminate\Console\Events\CommandFinished`. The `ArtisanStarting` event is dispatched immediately when Artisan starts running. Next, the `CommandStarting` event is dispatched immediately before a command runs. Finally, the `CommandFinished` event is dispatched once a command finishes executing.
+O Artisan despacha três eventos ao executar comandos: `Illuminate\Console\Events\ArtisanStarting`, `Illuminate\Console\Events\CommandStarting` e `Illuminate\Console\Events\CommandFinished`. O evento `ArtisanStarting` é despachado imediatamente quando o Artisan começa a ser executado. Em seguida, o evento `CommandStarting` é despachado imediatamente antes da execução de um comando. Por fim, o evento `CommandFinished` é despachado assim que um comando termina de ser executado.

@@ -1,32 +1,32 @@
 # Redis
 
-- [Introduction](#introduction)
-- [Configuration](#configuration)
+- [Introdução](#introduction)
+- [Configuração](#configuration)
     - [Clusters](#clusters)
     - [Predis](#predis)
     - [PhpRedis](#phpredis)
-- [Interacting With Redis](#interacting-with-redis)
-    - [Transactions](#transactions)
-    - [Pipelining Commands](#pipelining-commands)
+- [Interagindo com o Redis](#interacting-with-redis)
+    - [Transações](#transactions)
+    - [Pipelining de Comandos](#pipelining-commands)
 - [Pub / Sub](#pubsub)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-[Redis](https://redis.io) is an open source, advanced key-value store. It is often referred to as a data structure server since keys can contain [strings](https://redis.io/docs/latest/develop/data-types/strings/), [hashes](https://redis.io/docs/latest/develop/data-types/hashes/), [lists](https://redis.io/docs/latest/develop/data-types/lists/), [sets](https://redis.io/docs/latest/develop/data-types/sets/), and [sorted sets](https://redis.io/docs/latest/develop/data-types/sorted-sets/).
+[Redis](https://redis.io) é um repositório chave-valor avançado de código aberto. Ele é frequentemente chamado de servidor de estruturas de dados, pois as chaves podem conter [strings](https://redis.io/docs/latest/develop/data-types/strings/), [hashes](https://redis.io/docs/latest/develop/data-types/hashes/), [listas](https://redis.io/docs/latest/develop/data-types/lists/), [conjuntos](https://redis.io/docs/latest/develop/data-types/sets/) e [conjuntos ordenados](https://redis.io/docs/latest/develop/data-types/sorted-sets/).
 
-Before using Redis with Laravel, we encourage you to install and use the [PhpRedis](https://github.com/phpredis/phpredis) PHP extension via PECL. The extension is more complex to install compared to "user-land" PHP packages but may yield better performance for applications that make heavy use of Redis. If you are using [Laravel Sail](/docs/{{version}}/sail), this extension is already installed in your application's Docker container.
+Antes de usar o Redis com o Laravel, recomendamos instalar e usar a extensão PHP [PhpRedis](https://github.com/phpredis/phpredis) via PECL. A extensão é mais complexa de instalar em comparação com pacotes PHP de \"user-land\", mas pode oferecer melhor desempenho para aplicações que utilizam muito o Redis. Se você estiver usando [Laravel Sail](/docs/{{version}}/sail), esta extensão já está instalada no container Docker da sua aplicação.
 
-If you are unable to install the PhpRedis extension, you may install the `predis/predis` package via Composer. Predis is a Redis client written entirely in PHP and does not require any additional extensions:
+Se não conseguir instalar a extensão PhpRedis, você pode instalar o pacote `predis/predis` via Composer. O Predis é um cliente Redis escrito inteiramente em PHP e não requer nenhuma extensão adicional:
 
 ```shell
 composer require predis/predis
 ```
 
 <a name="configuration"></a>
-## Configuration
+## Configuração
 
-You may configure your application's Redis settings via the `config/database.php` configuration file. Within this file, you will see a `redis` array containing the Redis servers utilized by your application:
+Você pode configurar as definições do Redis da sua aplicação por meio do arquivo de configuração `config/database.php`. Nesse arquivo, você verá um array `redis` contendo os servidores Redis utilizados pela sua aplicação:
 
 ```php
 'redis' => [
@@ -59,7 +59,7 @@ You may configure your application's Redis settings via the `config/database.php
 ],
 ```
 
-Each Redis server defined in your configuration file is required to have a name, host, and a port unless you define a single URL to represent the Redis connection:
+Cada servidor Redis definido no seu arquivo de configuração precisa ter um nome, um host e uma porta, a menos que você defina uma única URL para representar a conexão Redis:
 
 ```php
 'redis' => [
@@ -83,25 +83,25 @@ Each Redis server defined in your configuration file is required to have a name,
 ```
 
 <a name="key-prefixes"></a>
-#### Key Prefixes
+#### Prefixos de Chave
 
-Laravel prefixes every key it stores in Redis using the `prefix` option of your Redis configuration. By default, this prefix is derived from your application's name. If several instances of the same application share a Redis server, such as a production and a staging environment hosted on the same machine, they will use the same prefix and read each other's data. For example, the queue worker of one instance may process jobs that were dispatched by another instance.
+O Laravel aplica um prefixo a todas as chaves que armazena no Redis, usando a opção `prefix` da configuração do Redis. Por padrão, esse prefixo é derivado do nome da sua aplicação. Se várias instâncias da mesma aplicação compartilharem um servidor Redis, como um ambiente de produção e um ambiente de staging hospedados na mesma máquina, elas usarão o mesmo prefixo e lerão os dados umas das outras. Por exemplo, o worker de fila de uma instância pode processar jobs que foram despachados por outra instância.
 
-To avoid this, give each instance a unique prefix using the `REDIS_PREFIX` environment variable, or point each instance to its own Redis databases using the `REDIS_DB` and `REDIS_CACHE_DB` environment variables:
+Para evitar isso, atribua um prefixo único a cada instância usando a variável de ambiente `REDIS_PREFIX`, ou aponte cada instância para seus próprios bancos de dados Redis usando as variáveis de ambiente `REDIS_DB` e `REDIS_CACHE_DB`:
 
 ```ini
 REDIS_PREFIX=laravel-staging-database-
 ```
 
-If your application uses [Horizon](/docs/{{version}}/horizon), Horizon stores its own data under a separate prefix, which may be configured using the `HORIZON_PREFIX` environment variable.
+Se a sua aplicação usar [Horizon](/docs/{{version}}/horizon), o Horizon armazena seus próprios dados sob um prefixo separado, que pode ser configurado usando a variável de ambiente `HORIZON_PREFIX`.
 
 > [!WARNING]
-> Changing the prefix of an existing application will cause any queued jobs and cached values stored under the previous prefix to be ignored.
+> Alterar o prefixo de uma aplicação existente fará com que quaisquer jobs enfileirados e valores em cache armazenados sob o prefixo anterior sejam ignorados.
 
 <a name="configuring-the-connection-scheme"></a>
-#### Configuring the Connection Scheme
+#### Configurando o Esquema de Conexão
 
-By default, Redis clients will use the `tcp` scheme when connecting to your Redis servers; however, you may use TLS / SSL encryption by specifying a `scheme` configuration option in your Redis server's configuration array:
+Por padrão, os clientes Redis usarão o esquema `tcp` ao se conectar aos seus servidores Redis; no entanto, você pode usar criptografia TLS / SSL especificando uma opção de configuração `scheme` no array de configuração do servidor Redis:
 
 ```php
 'default' => [
@@ -118,7 +118,7 @@ By default, Redis clients will use the `tcp` scheme when connecting to your Redi
 <a name="clusters"></a>
 ### Clusters
 
-If your application is utilizing a cluster of Redis servers, you should define these clusters within a `clusters` key of your Redis configuration. This configuration key does not exist by default so you will need to create it within your application's `config/database.php` configuration file:
+Se a sua aplicação estiver utilizando um cluster de servidores Redis, você deve definir esses clusters dentro de uma chave `clusters` da sua configuração do Redis. Essa chave de configuração não existe por padrão, então você precisará criá-la dentro do arquivo de configuração `config/database.php` da sua aplicação:
 
 ```php
 'redis' => [
@@ -147,11 +147,11 @@ If your application is utilizing a cluster of Redis servers, you should define t
 ],
 ```
 
-By default, Laravel will use native Redis clustering since the `options.cluster` configuration value is set to `redis`. Redis clustering is a great default option, as it gracefully handles failover.
+Por padrão, o Laravel usará o clustering nativo do Redis, pois o valor de configuração `options.cluster` está definido como `redis`. O clustering do Redis é uma ótima opção padrão, pois lida com failover de forma graciosa.
 
-Laravel also supports client-side sharding when using Predis. However, client-side sharding does not handle failover; therefore, it is primarily suited for transient cached data that is available from another primary data store.
+O Laravel também suporta sharding no lado do cliente ao usar o Predis. No entanto, o sharding no lado do cliente não lida com failover; portanto, ele é adequado principalmente para dados de cache transitórios que estão disponíveis em outra store de dados primária.
 
-If you would like to use client-side sharding instead of native Redis clustering, you may remove the `options.cluster` configuration value within your application's `config/database.php` configuration file:
+Se você quiser usar sharding no lado do cliente em vez do clustering nativo do Redis, você pode remover o valor de configuração `options.cluster` dentro do arquivo de configuração `config/database.php` da sua aplicação:
 
 ```php
 'redis' => [
@@ -169,7 +169,7 @@ If you would like to use client-side sharding instead of native Redis clustering
 <a name="predis"></a>
 ### Predis
 
-If you would like your application to interact with Redis via the Predis package, you should ensure the `REDIS_CLIENT` environment variable's value is `predis`:
+Se você quiser que a sua aplicação interaja com o Redis por meio do pacote Predis, você deve garantir que o valor da variável de ambiente `REDIS_CLIENT` seja `predis`:
 
 ```php
 'redis' => [
@@ -180,7 +180,7 @@ If you would like your application to interact with Redis via the Predis package
 ],
 ```
 
-In addition to the default configuration options, Predis supports additional [connection parameters](https://github.com/nrk/predis/wiki/Connection-Parameters) that may be defined for each of your Redis servers. To utilize these additional configuration options, add them to your Redis server configuration in your application's `config/database.php` configuration file:
+Além das opções de configuração padrão, o Predis suporta [parâmetros de conexão](https://github.com/nrk/predis/wiki/Connection-Parameters) adicionais que podem ser definidos para cada um dos seus servidores Redis. Para utilizar essas opções de configuração adicionais, adicione-as à configuração do servidor Redis no arquivo de configuração `config/database.php` da sua aplicação:
 
 ```php
 'default' => [
@@ -197,7 +197,7 @@ In addition to the default configuration options, Predis supports additional [co
 <a name="phpredis"></a>
 ### PhpRedis
 
-By default, Laravel will use the PhpRedis extension to communicate with Redis. The client that Laravel will use to communicate with Redis is dictated by the value of the `redis.client` configuration option, which typically reflects the value of the `REDIS_CLIENT` environment variable:
+Por padrão, o Laravel usará a extensão PhpRedis para se comunicar com o Redis. O cliente que o Laravel usará para se comunicar com o Redis é ditado pelo valor da opção de configuração `redis.client`, que normalmente reflete o valor da variável de ambiente `REDIS_CLIENT`:
 
 ```php
 'redis' => [
@@ -208,7 +208,7 @@ By default, Laravel will use the PhpRedis extension to communicate with Redis. T
 ],
 ```
 
-In addition to the default configuration options, PhpRedis supports the following additional connection parameters: `name`, `persistent`, `persistent_id`, `prefix`, `read_timeout`, `retry_interval`, `max_retries`, `backoff_algorithm`, `backoff_base`, `backoff_cap`, `timeout`, and `context`. You may add any of these options to your Redis server configuration in the `config/database.php` configuration file:
+Além das opções de configuração padrão, o PhpRedis suporta os seguintes parâmetros de conexão adicionais: `name`, `persistent`, `persistent_id`, `prefix`, `read_timeout`, `retry_interval`, `max_retries`, `backoff_algorithm`, `backoff_base`, `backoff_cap`, `timeout` e `context`. Você pode adicionar qualquer uma dessas opções à configuração do seu servidor Redis no arquivo de configuração `config/database.php`:
 
 ```php
 'default' => [
@@ -227,9 +227,9 @@ In addition to the default configuration options, PhpRedis supports the followin
 ```
 
 <a name="retry-and-backoff-configuration"></a>
-#### Retry and Backoff Configuration
+#### Configuração de Novas Tentativas e Backoff
 
-The `retry_interval`, `max_retries`, `backoff_algorithm`, `backoff_base`, and `backoff_cap` options may be used to configure how the PhpRedis client should attempt to reconnect to a Redis server. The following backoff algorithms are supported: `default`, `decorrelated_jitter`, `equal_jitter`, `exponential`, `uniform`, and `constant`:
+As opções `retry_interval`, `max_retries`, `backoff_algorithm`, `backoff_base` e `backoff_cap` podem ser usadas para configurar como o cliente PhpRedis deve tentar se reconectar a um servidor Redis. Os seguintes algoritmos de backoff são suportados: `default`, `decorrelated_jitter`, `equal_jitter`, `exponential`, `uniform` e `constant`:
 
 ```php
 'default' => [
@@ -246,7 +246,7 @@ The `retry_interval`, `max_retries`, `backoff_algorithm`, `backoff_base`, and `b
 ],
 ```
 
-Laravel automatically retries safe read commands once after a transient connection failure. You may use the `command_retries` option to configure the number of retries for all Redis commands:
+O Laravel tenta automaticamente novamente comandos de leitura seguros uma vez após uma falha transitória de conexão. Você pode usar a opção `command_retries` para configurar o número de novas tentativas para todos os comandos Redis:
 
 ```php
 'default' => [
@@ -255,7 +255,7 @@ Laravel automatically retries safe read commands once after a transient connecti
 ],
 ```
 
-Predis 3.4.0 and later supports built-in retry and backoff configuration via the `Retry` class. You may configure retries using the `max_retries` option and configure the backoff strategy using the `retry` option. The `retry` option should be an array keyed by one of the following strategy classes: `NoBackoff`, `EqualBackoff`, or `ExponentialBackoff`:
+O Predis 3.4.0 e versões posteriores suporta configuração integrada de novas tentativas e backoff por meio da classe `Retry`. Você pode configurar as novas tentativas usando a opção `max_retries` e configurar a estratégia de backoff usando a opção `retry`. A opção `retry` deve ser um array indexado por uma das seguintes classes de estratégia: `NoBackoff`, `EqualBackoff` ou `ExponentialBackoff`:
 
 ```php
 use Predis\Retry\Strategy\ExponentialBackoff;
@@ -274,7 +274,7 @@ use Predis\Retry\Strategy\ExponentialBackoff;
 ],
 ```
 
-When using Predis with a Redis cluster, you may define retry configuration in the `parameters` option of your cluster configuration:
+Ao usar o Predis com um cluster Redis, você pode definir a configuração de novas tentativas na opção `parameters` da configuração do seu cluster:
 
 ```php
 use Predis\Retry\Strategy\NoBackoff;
@@ -297,9 +297,9 @@ use Predis\Retry\Strategy\NoBackoff;
 ```
 
 <a name="unix-socket-connections"></a>
-#### Unix Socket Connections
+#### Conexões via Socket Unix
 
-Redis connections can also be configured to use Unix sockets instead of TCP. This can offer improved performance by eliminating TCP overhead for connections to Redis instances on the same server as your application. To configure Redis to use a Unix socket, set your `REDIS_HOST` environment variable to the path of the Redis socket and the `REDIS_PORT` environment variable to `0`:
+As conexões Redis também podem ser configuradas para usar sockets Unix em vez de TCP. Isso pode oferecer melhor desempenho ao eliminar a sobrecarga do TCP para conexões a instâncias Redis no mesmo servidor que a sua aplicação. Para configurar o Redis para usar um socket Unix, defina a sua variável de ambiente `REDIS_HOST` como o caminho do socket do Redis e a variável de ambiente `REDIS_PORT` como `0`:
 
 ```env
 REDIS_HOST=/run/redis/redis.sock
@@ -307,9 +307,9 @@ REDIS_PORT=0
 ```
 
 <a name="phpredis-serialization"></a>
-#### PhpRedis Serialization and Compression
+#### Serialização e Compressão do PhpRedis
 
-The PhpRedis extension may also be configured to use a variety of serializers and compression algorithms. These algorithms can be configured via the `options` array of your Redis configuration:
+A extensão PhpRedis também pode ser configurada para usar uma variedade de serializadores e algoritmos de compressão. Esses algoritmos podem ser configurados por meio do array `options` da sua configuração do Redis:
 
 ```php
 'redis' => [
@@ -327,14 +327,14 @@ The PhpRedis extension may also be configured to use a variety of serializers an
 ],
 ```
 
-Currently supported serializers include: `Redis::SERIALIZER_NONE` (default), `Redis::SERIALIZER_PHP`, `Redis::SERIALIZER_JSON`, `Redis::SERIALIZER_IGBINARY`, and `Redis::SERIALIZER_MSGPACK`.
+Os serializadores atualmente suportados incluem: `Redis::SERIALIZER_NONE` (padrão), `Redis::SERIALIZER_PHP`, `Redis::SERIALIZER_JSON`, `Redis::SERIALIZER_IGBINARY` e `Redis::SERIALIZER_MSGPACK`.
 
-Supported compression algorithms include: `Redis::COMPRESSION_NONE` (default), `Redis::COMPRESSION_LZF`, `Redis::COMPRESSION_ZSTD`, and `Redis::COMPRESSION_LZ4`.
+Os algoritmos de compressão suportados incluem: `Redis::COMPRESSION_NONE` (padrão), `Redis::COMPRESSION_LZF`, `Redis::COMPRESSION_ZSTD` e `Redis::COMPRESSION_LZ4`.
 
 <a name="interacting-with-redis"></a>
-## Interacting With Redis
+## Interagindo com o Redis
 
-You may interact with Redis by calling various methods on the `Redis` [facade](/docs/{{version}}/facades). The `Redis` facade supports dynamic methods, meaning you may call any [Redis command](https://redis.io/commands) on the facade and the command will be passed directly to Redis. In this example, we will call the Redis `GET` command by calling the `get` method on the `Redis` facade:
+Você pode interagir com o Redis chamando vários métodos na [facade](/docs/{{version}}/facades) `Redis`. A facade `Redis` suporta métodos dinâmicos, ou seja, você pode chamar qualquer [comando Redis](https://redis.io/commands) na facade e o comando será passado diretamente ao Redis. Neste exemplo, chamaremos o comando Redis `GET` chamando o método `get` na facade `Redis`:
 
 ```php
 <?php
@@ -358,7 +358,7 @@ class UserController extends Controller
 }
 ```
 
-As mentioned above, you may call any of Redis' commands on the `Redis` facade. Laravel uses magic methods to pass the commands to the Redis server. If a Redis command expects arguments, you should pass those to the facade's corresponding method:
+Como mencionado acima, você pode chamar qualquer comando do Redis na facade `Redis`. O Laravel usa métodos mágicos para passar os comandos ao servidor Redis. Se um comando Redis espera argumentos, você deve passá-los ao método correspondente da facade:
 
 ```php
 use Illuminate\Support\Facades\Redis;
@@ -368,31 +368,31 @@ Redis::set('name', 'Taylor');
 $values = Redis::lrange('names', 5, 10);
 ```
 
-Alternatively, you may pass commands to the server using the `Redis` facade's `command` method, which accepts the name of the command as its first argument and an array of values as its second argument:
+Como alternativa, você pode passar comandos ao servidor usando o método `command` da facade `Redis`, que aceita o nome do comando como seu primeiro argumento e um array de valores como seu segundo argumento:
 
 ```php
 $values = Redis::command('lrange', ['name', 5, 10]);
 ```
 
 <a name="using-multiple-redis-connections"></a>
-#### Using Multiple Redis Connections
+#### Usando Múltiplas Conexões Redis
 
-Your application's `config/database.php` configuration file allows you to define multiple Redis connections / servers. You may obtain a connection to a specific Redis connection using the `Redis` facade's `connection` method:
+O arquivo de configuração `config/database.php` da sua aplicação permite definir várias conexões / servidores Redis. Você pode obter uma conexão a uma conexão Redis específica usando o método `connection` da facade `Redis`:
 
 ```php
 $redis = Redis::connection('connection-name');
 ```
 
-To obtain an instance of the default Redis connection, you may call the `connection` method without any additional arguments:
+Para obter uma instância da conexão Redis padrão, você pode chamar o método `connection` sem nenhum argumento adicional:
 
 ```php
 $redis = Redis::connection();
 ```
 
 <a name="transactions"></a>
-### Transactions
+### Transações
 
-The `Redis` facade's `transaction` method provides a convenient wrapper around Redis' native `MULTI` and `EXEC` commands. The `transaction` method accepts a closure as its only argument. This closure will receive a Redis connection instance and may issue any commands it would like to this instance. All of the Redis commands issued within the closure will be executed in a single, atomic transaction:
+O método `transaction` da facade `Redis` fornece um wrapper conveniente em torno dos comandos nativos `MULTI` e `EXEC` do Redis. O método `transaction` aceita uma closure como seu único argumento. Essa closure receberá uma instância de conexão Redis e pode emitir qualquer comando que desejar para essa instância. Todos os comandos Redis emitidos dentro da closure serão executados em uma única transação atômica:
 
 ```php
 use Redis;
@@ -405,15 +405,15 @@ Facades\Redis::transaction(function (Redis $redis) {
 ```
 
 > [!WARNING]
-> When defining a Redis transaction, you may not retrieve any values from the Redis connection. Remember, your transaction is executed as a single, atomic operation and that operation is not executed until your entire closure has finished executing its commands.
+> Ao definir uma transação Redis, você não pode recuperar nenhum valor da conexão Redis. Lembre-se: a sua transação é executada como uma única operação atômica e essa operação não é executada até que toda a sua closure termine de executar seus comandos.
 
-#### Lua Scripts
+#### Scripts Lua
 
-The `eval` method provides another method of executing multiple Redis commands in a single, atomic operation. However, the `eval` method has the benefit of being able to interact with and inspect Redis key values during that operation. Redis scripts are written in the [Lua programming language](https://www.lua.org).
+O método `eval` fornece outra forma de executar vários comandos Redis em uma única operação atômica. No entanto, o método `eval` tem o benefício de poder interagir com os valores de chaves do Redis e inspecioná-los durante essa operação. Os scripts Redis são escritos na [linguagem de programação Lua](https://www.lua.org).
 
-The `eval` method can be a bit scary at first, but we'll explore a basic example to break the ice. The `eval` method expects several arguments. First, you should pass the Lua script (as a string) to the method. Secondly, you should pass the number of keys (as an integer) that the script interacts with. Thirdly, you should pass the names of those keys. Finally, you may pass any other additional arguments that you need to access within your script.
+O método `eval` pode ser um pouco assustador no início, mas exploraremos um exemplo básico para quebrar o gelo. O método `eval` espera vários argumentos. Primeiro, você deve passar o script Lua (como uma string) ao método. Em segundo lugar, você deve passar o número de chaves (como um inteiro) com as quais o script interage. Em terceiro lugar, você deve passar os nomes dessas chaves. Por fim, você pode passar quaisquer outros argumentos adicionais que precise acessar dentro do seu script.
 
-In this example, we will increment a counter, inspect its new value, and increment a second counter if the first counter's value is greater than five. Finally, we will return the value of the first counter:
+Neste exemplo, incrementaremos um contador, inspecionaremos seu novo valor e incrementaremos um segundo contador se o valor do primeiro contador for maior que cinco. Por fim, retornaremos o valor do primeiro contador:
 
 ```php
 $value = Redis::eval(<<<'LUA'
@@ -428,12 +428,12 @@ LUA, 2, 'first-counter', 'second-counter');
 ```
 
 > [!NOTE]
-> Please consult the [Redis documentation](https://redis.io/commands/eval) for more information on Redis scripting.
+> Consulte a [documentação do Redis](https://redis.io/commands/eval) para obter mais informações sobre scripts Redis.
 
 <a name="pipelining-commands"></a>
-### Pipelining Commands
+### Pipelining de Comandos
 
-Sometimes you may need to execute dozens of Redis commands. Instead of making a network trip to your Redis server for each command, you may use the `pipeline` method. The `pipeline` method accepts one argument: a closure that receives a Redis instance. You may issue all of your commands to this Redis instance and they will all be sent to the Redis server at the same time to reduce network trips to the server. The commands will still be executed in the order they were issued:
+Às vezes, você pode precisar executar dezenas de comandos Redis. Em vez de fazer uma viagem de rede ao seu servidor Redis para cada comando, você pode usar o método `pipeline`. O método `pipeline` aceita um argumento: uma closure que recebe uma instância Redis. Você pode emitir todos os seus comandos para essa instância Redis e eles serão todos enviados ao servidor Redis ao mesmo tempo para reduzir as viagens de rede ao servidor. Os comandos ainda serão executados na ordem em que foram emitidos:
 
 ```php
 use Redis;
@@ -449,9 +449,9 @@ Facades\Redis::pipeline(function (Redis $pipe) {
 <a name="pubsub"></a>
 ## Pub / Sub
 
-Laravel provides a convenient interface to the Redis `publish` and `subscribe` commands. These Redis commands allow you to listen for messages on a given "channel". You may publish messages to the channel from another application, or even using another programming language, allowing easy communication between applications and processes.
+O Laravel fornece uma interface conveniente para os comandos `publish` e `subscribe` do Redis. Esses comandos Redis permitem que você escute mensagens em um determinado \"canal\". Você pode publicar mensagens no canal a partir de outra aplicação, ou mesmo usando outra linguagem de programação, permitindo uma comunicação fácil entre aplicações e processos.
 
-First, let's set up a channel listener using the `subscribe` method. We'll place this method call within an [Artisan command](/docs/{{version}}/artisan) since calling the `subscribe` method begins a long-running process:
+Primeiro, vamos configurar um listener de canal usando o método `subscribe`. Colocaremos a chamada a esse método dentro de um [comando Artisan](/docs/{{version}}/artisan), pois chamar o método `subscribe` inicia um processo de longa duração:
 
 ```php
 <?php
@@ -489,7 +489,7 @@ class RedisSubscribe extends Command
 }
 ```
 
-Now we may publish messages to the channel using the `publish` method:
+Agora podemos publicar mensagens no canal usando o método `publish`:
 
 ```php
 use Illuminate\Support\Facades\Redis;
@@ -504,9 +504,9 @@ Route::get('/publish', function () {
 ```
 
 <a name="wildcard-subscriptions"></a>
-#### Wildcard Subscriptions
+#### Assinaturas com Curinga
 
-Using the `psubscribe` method, you may subscribe to a wildcard channel, which may be useful for catching all messages on all channels. The channel name will be passed as the second argument to the provided closure:
+Usando o método `psubscribe`, você pode assinar um canal curinga, o que pode ser útil para capturar todas as mensagens em todos os canais. O nome do canal será passado como o segundo argumento à closure fornecida:
 
 ```php
 Redis::psubscribe(['*'], function (string $message, string $channel) {

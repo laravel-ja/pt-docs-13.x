@@ -1,70 +1,70 @@
-# Eloquent: Getting Started
+# Eloquent: Primeiros Passos
 
-- [Introduction](#introduction)
-- [Generating Model Classes](#generating-model-classes)
-- [Eloquent Model Conventions](#eloquent-model-conventions)
-    - [Table Names](#table-names)
-    - [Primary Keys](#primary-keys)
-    - [UUID and ULID Keys](#uuid-and-ulid-keys)
+- [Introdução](#introduction)
+- [Gerando Classes de Model](#generating-model-classes)
+- [Convenções de Models do Eloquent](#eloquent-model-conventions)
+    - [Nomes de Tabelas](#table-names)
+    - [Chaves Primárias](#primary-keys)
+    - [Chaves UUID e ULID](#uuid-and-ulid-keys)
     - [Timestamps](#timestamps)
-    - [Database Connections](#database-connections)
-    - [Default Attribute Values](#default-attribute-values)
-    - [Refreshing Attributes After Writes](#refreshing-attributes-after-writes)
-    - [Configuring Eloquent Strictness](#configuring-eloquent-strictness)
-- [Retrieving Models](#retrieving-models)
-    - [Collections](#collections)
-    - [Chunking Results](#chunking-results)
-    - [Chunking Using Lazy Collections](#chunking-using-lazy-collections)
-    - [Cursors](#cursors)
-    - [Advanced Subqueries](#advanced-subqueries)
-- [Retrieving Single Models / Aggregates](#retrieving-single-models)
-    - [Retrieving or Creating Models](#retrieving-or-creating-models)
-    - [Retrieving Aggregates](#retrieving-aggregates)
-- [Inserting and Updating Models](#inserting-and-updating-models)
-    - [Inserts](#inserts)
-    - [Updates](#updates)
+    - [Conexões com o Banco de Dados](#database-connections)
+    - [Valores Padrão de Atributos](#default-attribute-values)
+    - [Atualizando Atributos Após Escritas](#refreshing-attributes-after-writes)
+    - [Configurando a Rigorosidade do Eloquent](#configuring-eloquent-strictness)
+- [Recuperando Models](#retrieving-models)
+    - [Coleções](#collections)
+    - [Processamento em Blocos de Resultados](#chunking-results)
+    - [Chunking Usando Coleções Preguiçosas](#chunking-using-lazy-collections)
+    - [Cursores](#cursors)
+    - [Subconsultas Avançadas](#advanced-subqueries)
+- [Recuperando Models Únicos / Agregados](#retrieving-single-models)
+    - [Recuperando ou Criando Models](#retrieving-or-creating-models)
+    - [Recuperando Agregados](#retrieving-aggregates)
+- [Inserindo e Atualizando Models](#inserting-and-updating-models)
+    - [Inserções](#inserts)
+    - [Atualizações](#updates)
     - [Mass Assignment](#mass-assignment)
     - [Upserts](#upserts)
-- [Deleting Models](#deleting-models)
-    - [Soft Deleting](#soft-deleting)
-    - [Querying Soft Deleted Models](#querying-soft-deleted-models)
-- [Pruning Models](#pruning-models)
-- [Replicating Models](#replicating-models)
-- [Query Scopes](#query-scopes)
-    - [Global Scopes](#global-scopes)
-    - [Local Scopes](#local-scopes)
-    - [Pending Attributes](#pending-attributes)
-    - [After Query Callbacks](#after-query-callbacks)
-- [Comparing Models](#comparing-models)
-- [Events](#events)
-    - [Using Closures](#events-using-closures)
+- [Excluindo Models](#deleting-models)
+    - [Soft Delete](#soft-deleting)
+    - [Consultando Models Excluídos Temporariamente](#querying-soft-deleted-models)
+- [Poda de Models](#pruning-models)
+- [Replicando Models](#replicating-models)
+- [Escopos de Consulta](#query-scopes)
+    - [Escopos Globais](#global-scopes)
+    - [Escopos Locais](#local-scopes)
+    - [Atributos Pendentes](#pending-attributes)
+    - [Callbacks Pós-Consulta](#after-query-callbacks)
+- [Comparando Models](#comparing-models)
+- [Eventos](#events)
+    - [Usando Closures](#events-using-closures)
     - [Observers](#observers)
-    - [Muting Events](#muting-events)
+    - [Silenciando Eventos](#muting-events)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-Laravel includes Eloquent, an object-relational mapper (ORM) that makes it enjoyable to interact with your database. When using Eloquent, each database table has a corresponding "Model" that is used to interact with that table. In addition to retrieving records from the database table, Eloquent models allow you to insert, update, and delete records from the table as well.
+O Laravel inclui o Eloquent, um mapeador objeto-relacional (ORM) que torna agradável interagir com o seu banco de dados. Ao usar o Eloquent, cada tabela do banco de dados tem um "Model" correspondente que é usado para interagir com essa tabela. Além de recuperar registros da tabela do banco de dados, os models do Eloquent também permitem inserir, atualizar e excluir registros da tabela.
 
 > [!NOTE]
-> Before getting started, be sure to configure a database connection in your application's `config/database.php` configuration file. For more information on configuring your database, check out [the database configuration documentation](/docs/{{version}}/database#configuration).
+> Antes de começar, certifique-se de configurar uma conexão com o banco de dados no arquivo de configuração `config/database.php` da sua aplicação. Para saber mais sobre como configurar o seu banco de dados, consulte [a documentação de configuração do banco de dados](/docs/{{version}}/database#configuration).
 
 <a name="generating-model-classes"></a>
-## Generating Model Classes
+## Gerando Classes de Model
 
-To get started, let's create an Eloquent model. Models typically live in the `app\Models` directory and extend the `Illuminate\Database\Eloquent\Model` class. You may use the `make:model` [Artisan command](/docs/{{version}}/artisan) to generate a new model:
+Para começar, vamos criar um model do Eloquent. Os models geralmente ficam no diretório `app\Models` e estendem a classe `Illuminate\Database\Eloquent\Model`. Você pode usar o [comando Artisan](/docs/{{version}}/artisan) `make:model` para gerar um novo model:
 
 ```shell
 php artisan make:model Flight
 ```
 
-If you would like to generate a [database migration](/docs/{{version}}/migrations) when you generate the model, you may use the `--migration` or `-m` option:
+Se você quiser gerar uma [migração de banco de dados](/docs/{{version}}/migrations) ao gerar o model, pode usar a opção `--migration` ou `-m`:
 
 ```shell
 php artisan make:model Flight --migration
 ```
 
-You may generate various other types of classes when generating a model, such as factories, seeders, policies, controllers, and form requests. In addition, these options may be combined to create multiple classes at once:
+Você pode gerar vários outros tipos de classes ao gerar um model, como factories, seeders, policies, controladores (controllers) e requisições de formulário (form requests). Além disso, essas opções podem ser combinadas para criar várias classes de uma só vez:
 
 ```shell
 # Generate a model and a FlightFactory class...
@@ -99,18 +99,18 @@ php artisan make:model Member -p
 ```
 
 <a name="inspecting-models"></a>
-#### Inspecting Models
+#### Inspecionando Models
 
-Sometimes it can be difficult to determine all of a model's available attributes and relationships just by skimming its code. Instead, try the `model:show` Artisan command, which provides a convenient overview of all the model's attributes and relations:
+Às vezes, pode ser difícil determinar todos os atributos e relacionamentos disponíveis de um model apenas examinando rapidamente o seu código. Em vez disso, tente o comando Artisan `model:show`, que oferece uma visão geral prática de todos os atributos e relações do model:
 
 ```shell
 php artisan model:show Flight
 ```
 
 <a name="eloquent-model-conventions"></a>
-## Eloquent Model Conventions
+## Convenções de Models do Eloquent
 
-Models generated by the `make:model` command will be placed in the `app/Models` directory. Let's examine a basic model class and discuss some of Eloquent's key conventions:
+Os models gerados pelo comando `make:model` serão colocados no diretório `app/Models`. Vamos examinar uma classe de model básica e discutir algumas das convenções principais do Eloquent:
 
 ```php
 <?php
@@ -126,11 +126,11 @@ class Flight extends Model
 ```
 
 <a name="table-names"></a>
-### Table Names
+### Nomes de Tabelas
 
-After glancing at the example above, you may have noticed that we did not tell Eloquent which database table corresponds to our `Flight` model. By convention, the "snake case", plural name of the class will be used as the table name unless another name is explicitly specified. So, in this case, Eloquent will assume the `Flight` model stores records in the `flights` table, while an `AirTrafficController` model would store records in an `air_traffic_controllers` table.
+Depois de olhar rapidamente o exemplo acima, você pode ter notado que não dissemos ao Eloquent qual tabela do banco de dados corresponde ao nosso model `Flight`. Por convenção, o nome da classe em "snake case", no plural, será usado como nome da tabela, a menos que outro nome seja especificado explicitamente. Assim, neste caso, o Eloquent presumirá que o model `Flight` armazena registros na tabela `flights`, enquanto um model `AirTrafficController` armazenaria registros em uma tabela `air_traffic_controllers`.
 
-If your model's corresponding database table does not fit this convention, you may manually specify the model's table name using the `Table` attribute:
+Se a tabela do banco de dados correspondente ao seu model não seguir essa convenção, você pode especificar manualmente o nome da tabela do model usando o atributo `Table`:
 
 ```php
 <?php
@@ -149,9 +149,9 @@ class Flight extends Model
 
 
 <a name="primary-keys"></a>
-### Primary Keys
+### Chaves Primárias
 
-Eloquent will also assume that each model's corresponding database table has a primary key column named `id`. If necessary, you may specify a different column that serves as your model's primary key using the `key` argument on the `Table` attribute:
+O Eloquent também presumirá que cada tabela do banco de dados correspondente ao model tem uma coluna de chave primária chamada `id`. Se necessário, você pode especificar uma coluna diferente para servir como chave primária do seu model usando o argumento `key` no atributo `Table`:
 
 ```php
 <?php
@@ -168,7 +168,7 @@ class Flight extends Model
 }
 ```
 
-In addition, Eloquent assumes that the primary key is an incrementing integer value, which means that Eloquent will automatically cast the primary key to an integer. If you wish to use a non-incrementing or a non-numeric primary key, you should specify the `keyType` and `incrementing` arguments on the `Table` attribute:
+Além disso, o Eloquent presume que a chave primária é um valor inteiro com auto-incremento, o que significa que o Eloquent converterá automaticamente a chave primária para um inteiro. Se você deseja usar uma chave primária não incrementável ou não numérica, deve especificar os argumentos `keyType` e `incrementing` no atributo `Table`:
 
 ```php
 <?php
@@ -185,7 +185,7 @@ class Flight extends Model
 }
 ```
 
-If you only need to disable auto-incrementing IDs, you may use the `WithoutIncrementing` attribute:
+Se você só precisasse desativar os IDs com auto-incremento, poderia usar o atributo `WithoutIncrementing`:
 
 ```php
 <?php
@@ -203,16 +203,16 @@ class Flight extends Model
 ```
 
 <a name="composite-primary-keys"></a>
-#### "Composite" Primary Keys
+#### Chaves Primárias "Compostas"
 
-Eloquent requires each model to have at least one uniquely identifying "ID" that can serve as its primary key. "Composite" primary keys are not supported by Eloquent models. However, you are free to add additional multi-column, unique indexes to your database tables in addition to the table's uniquely identifying primary key.
+O Eloquent exige que cada model tenha pelo menos um "ID" que o identifique de forma única e possa servir como sua chave primária. Chaves primárias "compostas" não são suportadas pelos models do Eloquent. No entanto, você pode adicionar índices únicos adicionais de várias colunas às suas tabelas do banco de dados, além da chave primária que identifica a tabela de forma única.
 
 <a name="uuid-and-ulid-keys"></a>
-### UUID and ULID Keys
+### Chaves UUID e ULID
 
-Instead of using auto-incrementing integers as your Eloquent model's primary keys, you may choose to use UUIDs instead. UUIDs are universally unique alpha-numeric identifiers that are 36 characters long.
+Em vez de usar inteiros com auto-incremento como chaves primárias do seu model do Eloquent, você pode usar UUIDs. UUIDs são identificadores alfanuméricos universalmente únicos com 36 caracteres.
 
-If you would like a model to use a UUID key instead of an auto-incrementing integer key, you may use the `Illuminate\Database\Eloquent\Concerns\HasUuids` trait on the model. Of course, you should ensure that the model has a [UUID equivalent primary key column](/docs/{{version}}/migrations#column-method-uuid):
+Se você quiser que um model use uma chave UUID em vez de uma chave inteira com auto-incremento, pode usar a trait `Illuminate\Database\Eloquent\Concerns\HasUuids` no model. É claro que você deve garantir que o model tenha uma [coluna de chave primária equivalente em UUID](/docs/{{version}}/migrations#column-method-uuid):
 
 ```php
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -230,9 +230,9 @@ $article = Article::create(['title' => 'Traveling to Europe']);
 $article->id; // "018f2b5c-6a7f-7b12-9d6f-2f8a4e0c9c11"
 ```
 
-By default, the `HasUuids` trait will generate [UUIDv7](/docs/{{version}}/strings#method-str-uuid7) identifiers for your models. These UUIDs are more efficient for indexed database storage because they can be sorted lexicographically.
+Por padrão, a trait `HasUuids` gerará identificadores [UUIDv7](/docs/{{version}}/strings#method-str-uuid7) para os seus models. Esses UUIDs são mais eficientes para armazenamento indexado no banco de dados porque podem ser ordenados lexicograficamente.
 
-You can override the UUID generation process for a given model by defining a `newUniqueId` method on the model. In addition, you may specify which columns should receive UUIDs by defining a `uniqueIds` method on the model:
+Você pode substituir o processo de geração de UUIDs para um determinado model definindo um método `newUniqueId` no model. Além disso, você pode especificar quais colunas devem receber UUIDs definindo um método `uniqueIds` no model:
 
 ```php
 use Ramsey\Uuid\Uuid;
@@ -256,7 +256,7 @@ public function uniqueIds(): array
 }
 ```
 
-If you wish, you may choose to utilize "ULIDs" instead of UUIDs. ULIDs are similar to UUIDs; however, they are only 26 characters in length. Like ordered UUIDs, ULIDs are lexicographically sortable for efficient database indexing. To utilize ULIDs, you should use the `Illuminate\Database\Eloquent\Concerns\HasUlids` trait on your model. You should also ensure that the model has a [ULID equivalent primary key column](/docs/{{version}}/migrations#column-method-ulid):
+Se quiser, você pode usar "ULIDs" em vez de UUIDs. ULIDs são semelhantes aos UUIDs; no entanto, têm apenas 26 caracteres. Como os UUIDs ordenados, os ULIDs podem ser ordenados lexicograficamente para uma indexação eficiente no banco de dados. Para usar ULIDs, você deve usar a trait `Illuminate\Database\Eloquent\Concerns\HasUlids` no seu model. Você também deve garantir que o model tenha uma [coluna de chave primária equivalente em ULID](/docs/{{version}}/migrations#column-method-ulid):
 
 ```php
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
@@ -277,7 +277,7 @@ $article->id; // "01gd4d3tgrrfqeda94gdbtdk5c"
 <a name="timestamps"></a>
 ### Timestamps
 
-By default, Eloquent expects `created_at` and `updated_at` columns to exist on your model's corresponding database table. Eloquent will automatically set these column's values when models are created or updated. If you do not want these columns to be automatically managed by Eloquent, you may set `timestamps` to `false` on your model's `Table` attribute:
+Por padrão, o Eloquent espera que existam colunas `created_at` e `updated_at` na tabela do banco de dados correspondente ao seu model. O Eloquent define automaticamente os valores dessas colunas quando os models são criados ou atualizados. Se você não quiser que essas colunas sejam gerenciadas automaticamente pelo Eloquent, pode definir `timestamps` como `false` no atributo `Table` do seu model:
 
 ```php
 <?php
@@ -294,7 +294,7 @@ class Flight extends Model
 }
 ```
 
-If you only need to disable timestamps, you may use the `WithoutTimestamps` attribute:
+Se você só precisar desativar os timestamps, pode usar o atributo `WithoutTimestamps`:
 
 ```php
 <?php
@@ -311,7 +311,7 @@ class Flight extends Model
 }
 ```
 
-If you need to customize the format of your model's timestamps, you may use the `dateFormat` argument on the `Table` attribute. This determines how date attributes are stored in the database:
+Se você precisar personalizar o formato dos timestamps do seu model, pode usar o argumento `dateFormat` no atributo `Table`. Isso determina como os atributos de data são armazenados no banco de dados:
 
 ```php
 <?php
@@ -328,7 +328,7 @@ class Flight extends Model
 }
 ```
 
-If you only need to define a date format, you may use the `DateFormat` attribute:
+Se você só precisar definir um formato de data, pode usar o atributo `DateFormat`:
 
 ```php
 <?php
@@ -345,7 +345,7 @@ class Flight extends Model
 }
 ```
 
-If you need to customize the names of the columns used to store the timestamps, you may define `CREATED_AT` and `UPDATED_AT` constants on your model:
+Se você precisar personalizar os nomes das colunas usadas para armazenar os timestamps, pode definir as constantes `CREATED_AT` e `UPDATED_AT` no seu model:
 
 ```php
 <?php
@@ -368,16 +368,16 @@ class Flight extends Model
 }
 ```
 
-If you would like to perform model operations without the model having its `updated_at` timestamp modified, you may operate on the model within a closure given to the `withoutTimestamps` method:
+Se você quiser realizar operações no model sem que o timestamp `updated_at` do model seja modificado, pode operar no model dentro de uma closure passada ao método `withoutTimestamps`:
 
 ```php
 Model::withoutTimestamps(fn () => $post->increment('reads'));
 ```
 
 <a name="database-connections"></a>
-### Database Connections
+### Conexões com o Banco de Dados
 
-By default, all Eloquent models will use the default database connection that is configured for your application. If you would like to specify a different connection that should be used when interacting with a particular model, you may use the `Connection` attribute:
+Por padrão, todos os models do Eloquent usarão a conexão padrão do banco de dados configurada para a sua aplicação. Se você quiser especificar uma conexão diferente que deve ser usada ao interagir com um determinado model, pode usar o atributo `Connection`:
 
 ```php
 <?php
@@ -395,9 +395,9 @@ class Flight extends Model
 ```
 
 <a name="default-attribute-values"></a>
-### Default Attribute Values
+### Valores Padrão de Atributos
 
-By default, a newly instantiated model instance will not contain any attribute values. If you would like to define the default values for some of your model's attributes, you may define an `$attributes` property on your model. Attribute values placed in the `$attributes` array should be in their raw, "storable" format as if they were just read from the database:
+Por padrão, uma instância de model recém-instanciada não conterá nenhum valor de atributo. Se você quiser definir os valores padrão para alguns atributos do seu model, pode definir uma propriedade `$attributes` no seu model. Os valores de atributos colocados no array `$attributes` devem estar no seu formato bruto e "armazenável", como se acabassem de ser lidos do banco de dados:
 
 ```php
 <?php
@@ -421,9 +421,9 @@ class Flight extends Model
 ```
 
 <a name="refreshing-attributes-after-writes"></a>
-### Refreshing Attributes After Writes
+### Atualizando Atributos Após Escritas
 
-If your database contains generated columns, you may configure Eloquent to refresh specific attributes after a model is inserted or updated. To do so, define the `Refreshes` attribute on your model:
+Se o seu banco de dados contiver colunas geradas, você pode configurar o Eloquent para atualizar atributos específicos após um model ser inserido ou atualizado. Para isso, defina o atributo `Refreshes` no seu model:
 
 ```php
 use Illuminate\Database\Eloquent\Attributes\Refreshes;
@@ -435,20 +435,20 @@ class User extends Model
 }
 ```
 
-You may specify multiple attributes as an array:
+Você pode especificar vários atributos como um array:
 
 ```php
 #[Refreshes(['name', 'slug'])]
 ```
 
-After the model is written, the configured attributes will be refreshed from the database.
+Depois que o model for gravado, os atributos configurados serão atualizados a partir do banco de dados.
 
 <a name="configuring-eloquent-strictness"></a>
-### Configuring Eloquent Strictness
+### Configurando a Rigorosidade do Eloquent
 
-Laravel offers several methods that allow you to configure Eloquent's behavior and "strictness" in a variety of situations.
+O Laravel oferece vários métodos que permitem configurar o comportamento e a "rigorosidade" do Eloquent em diversas situações.
 
-First, the `preventLazyLoading` method accepts an optional boolean argument that indicates if lazy loading should be prevented. For example, you may wish to only disable lazy loading in non-production environments so that your production environment will continue to function normally even if a lazy loaded relationship is accidentally present in production code. Typically, this method should be invoked in the `boot` method of your application's `AppServiceProvider`:
+Primeiro, o método `preventLazyLoading` aceita um argumento booleano opcional que indica se o carregamento preguiçoso (lazy loading) deve ser impedido. Por exemplo, talvez você queira desativar o lazy loading apenas em ambientes que não são de produção, para que o seu ambiente de produção continue funcionando normalmente mesmo se um relacionamento com carregamento preguiçoso estiver presente acidentalmente no código de produção. Normalmente, esse método deve ser invocado no método `boot` do `AppServiceProvider` da sua aplicação:
 
 ```php
 use Illuminate\Database\Eloquent\Model;
@@ -462,16 +462,16 @@ public function boot(): void
 }
 ```
 
-Also, you may instruct Laravel to throw an exception when attempting to fill an unfillable attribute by invoking the `preventSilentlyDiscardingAttributes` method. This can help prevent unexpected errors during local development when attempting to set an attribute that has not been added to the model's `fillable` array:
+Também, você pode instruir o Laravel a lançar uma exceção ao tentar preencher um atributo não preenchível invocando o método `preventSilentlyDiscardingAttributes`. Isso pode ajudar a evitar erros inesperados durante o desenvolvimento local ao tentar definir um atributo que não foi adicionado ao array `fillable` do model:
 
 ```php
 Model::preventSilentlyDiscardingAttributes(! $this->app->isProduction());
 ```
 
 <a name="retrieving-models"></a>
-## Retrieving Models
+## Recuperando Models
 
-Once you have created a model and [its associated database table](/docs/{{version}}/migrations#generating-migrations), you are ready to start retrieving data from your database. You can think of each Eloquent model as a powerful [query builder](/docs/{{version}}/queries) allowing you to fluently query the database table associated with the model. The model's `all` method will retrieve all of the records from the model's associated database table:
+Depois de criar um model e [sua tabela do banco de dados associada](/docs/{{version}}/migrations#generating-migrations), você está pronto para começar a recuperar dados do seu banco de dados. Você pode pensar em cada model do Eloquent como um poderoso [construtor de consultas](/docs/{{version}}/queries) que permite consultar fluentemente a tabela do banco de dados associada ao model. O método `all` do model recuperará todos os registros da tabela do banco de dados associada ao model:
 
 ```php
 use App\Models\Flight;
@@ -482,9 +482,9 @@ foreach (Flight::all() as $flight) {
 ```
 
 <a name="building-queries"></a>
-#### Building Queries
+#### Construindo Consultas
 
-The Eloquent `all` method will return all of the results in the model's table. However, since each Eloquent model serves as a [query builder](/docs/{{version}}/queries), you may add additional constraints to queries and then invoke the `get` method to retrieve the results:
+O método `all` do Eloquent retornará todos os resultados da tabela do model. No entanto, como cada model do Eloquent funciona como um [construtor de consultas](/docs/{{version}}/queries), você pode adicionar restrições adicionais às consultas e então invocar o método `get` para recuperar os resultados:
 
 ```php
 $flights = Flight::where('active', 1)
@@ -494,12 +494,12 @@ $flights = Flight::where('active', 1)
 ```
 
 > [!NOTE]
-> Since Eloquent models are query builders, you should review all of the methods provided by Laravel's [query builder](/docs/{{version}}/queries). You may use any of these methods when writing your Eloquent queries.
+> Como os models do Eloquent são construtores de consultas (query builders), você deve revisar todos os métodos fornecidos pelo [construtor de consultas](/docs/{{version}}/queries) do Laravel. Você pode usar qualquer um desses métodos ao escrever suas consultas do Eloquent.
 
 <a name="refreshing-models"></a>
-#### Refreshing Models
+#### Atualizando Models
 
-If you already have an instance of an Eloquent model that was retrieved from the database, you can "refresh" the model using the `fresh` and `refresh` methods. The `fresh` method will re-retrieve the model from the database. The existing model instance will not be affected:
+Se você já tiver uma instância de um model do Eloquent que foi recuperada do banco de dados, pode "atualizar" o model usando os métodos `fresh` e `refresh`. O método `fresh` recuperará novamente o model do banco de dados. A instância existente do model não será afetada:
 
 ```php
 $flight = Flight::where('number', 'FR 900')->first();
@@ -507,7 +507,7 @@ $flight = Flight::where('number', 'FR 900')->first();
 $freshFlight = $flight->fresh();
 ```
 
-The `refresh` method will re-hydrate the existing model using fresh data from the database. In addition, all of its loaded relationships will be refreshed as well:
+O método `refresh` reidratará o model existente usando dados atualizados do banco de dados. Além disso, todos os seus relacionamentos carregados também serão atualizados:
 
 ```php
 $flight = Flight::where('number', 'FR 900')->first();
@@ -519,7 +519,7 @@ $flight->refresh();
 $flight->number; // "FR 900"
 ```
 
-If you need to refresh a model and acquire a pessimistic lock within a transaction, you may use the `refreshForUpdate` method. This method reloads the model using a `FOR UPDATE` lock:
+Se você precisar atualizar um model e adquirir um bloqueio pessimista dentro de uma transação, pode usar o método `refreshForUpdate`. Esse método recarrega o model usando um bloqueio `FOR UPDATE`:
 
 ```php
 DB::transaction(function () use ($flight) {
@@ -530,11 +530,11 @@ DB::transaction(function () use ($flight) {
 ```
 
 <a name="collections"></a>
-### Collections
+### Coleções
 
-As we have seen, Eloquent methods like `all` and `get` retrieve multiple records from the database. However, these methods don't return a plain PHP array. Instead, an instance of `Illuminate\Database\Eloquent\Collection` is returned.
+Como vimos, métodos do Eloquent como `all` e `get` recuperam vários registros do banco de dados. No entanto, esses métodos não retornam um array PHP simples. Em vez disso, uma instância de `Illuminate\Database\Eloquent\Collection` é retornada.
 
-The Eloquent `Collection` class extends Laravel's base `Illuminate\Support\Collection` class, which provides a [variety of helpful methods](/docs/{{version}}/collections#available-methods) for interacting with data collections. For example, the `reject` method may be used to remove models from a collection based on the results of an invoked closure:
+A classe `Collection` do Eloquent estende a classe base `Illuminate\Support\Collection` do Laravel, que fornece [uma variedade de métodos úteis](/docs/{{version}}/collections#available-methods) para interagir com coleções de dados. Por exemplo, o método `reject` pode ser usado para remover models de uma coleção com base nos resultados de uma closure invocada:
 
 ```php
 $flights = Flight::where('destination', 'Paris')->get();
@@ -544,9 +544,9 @@ $flights = $flights->reject(function (Flight $flight) {
 });
 ```
 
-In addition to the methods provided by Laravel's base collection class, the Eloquent collection class provides [a few extra methods](/docs/{{version}}/eloquent-collections#available-methods) that are specifically intended for interacting with collections of Eloquent models.
+Além dos métodos fornecidos pela classe base de coleção do Laravel, a classe de coleção do Eloquent fornece [alguns métodos extras](/docs/{{version}}/eloquent-collections#available-methods) que são destinados especificamente a interagir com coleções de models do Eloquent.
 
-Since all of Laravel's collections implement PHP's iterable interfaces, you may loop over collections as if they were an array:
+Como todas as coleções do Laravel implementam as interfaces iteráveis do PHP, você pode percorrer coleções como se fossem um array:
 
 ```php
 foreach ($flights as $flight) {
@@ -555,11 +555,11 @@ foreach ($flights as $flight) {
 ```
 
 <a name="chunking-results"></a>
-### Chunking Results
+### Processamento em Blocos de Resultados
 
-Your application may run out of memory if you attempt to load tens of thousands of Eloquent records via the `all` or `get` methods. Instead of using these methods, the `chunk` method may be used to process large numbers of models more efficiently.
+Sua aplicação pode ficar sem memória se você tentar carregar dezenas de milhares de registros do Eloquent por meio dos métodos `all` ou `get`. Em vez de usar esses métodos, o método `chunk` pode ser usado para processar um grande número de models com mais eficiência.
 
-The `chunk` method will retrieve a subset of Eloquent models, passing them to a closure for processing. Since only the current chunk of Eloquent models is retrieved at a time, the `chunk` method will provide significantly reduced memory usage when working with a large number of models:
+O método `chunk` recuperará um subconjunto de models do Eloquent, passando-os para uma closure para processamento. Como apenas o bloco atual de models do Eloquent é recuperado por vez, o método `chunk` proporcionará um uso de memória significativamente menor ao trabalhar com um grande número de models:
 
 ```php
 use App\Models\Flight;
@@ -572,9 +572,9 @@ Flight::chunk(200, function (Collection $flights) {
 });
 ```
 
-The first argument passed to the `chunk` method is the number of records you wish to receive per "chunk". The closure passed as the second argument will be invoked for each chunk that is retrieved from the database. A database query will be executed to retrieve each chunk of records passed to the closure.
+O primeiro argumento passado ao método `chunk` é o número de registros que você deseja receber por "bloco" (chunk). A closure passada como segundo argumento será invocada para cada bloco recuperado do banco de dados. Uma consulta ao banco de dados será executada para recuperar cada bloco de registros passado para a closure.
 
-If you are filtering the results of the `chunk` method based on a column that you will also be updating while iterating over the results, you should use the `chunkById` method. Using the `chunk` method in these scenarios could lead to unexpected and inconsistent results. Internally, the `chunkById` method will always retrieve models with an `id` column greater than the last model in the previous chunk:
+Se você estiver filtrando os resultados do método `chunk` com base em uma coluna que também atualizará enquanto percorre os resultados, deve usar o método `chunkById`. Usar o método `chunk` nesses cenários pode levar a resultados inesperados e inconsistentes. Internamente, o método `chunkById` sempre recuperará models com uma coluna `id` maior que a do último model do bloco anterior:
 
 ```php
 Flight::where('departed', true)
@@ -583,7 +583,7 @@ Flight::where('departed', true)
     }, column: 'id');
 ```
 
-Since the `chunkById` and `lazyById` methods add their own "where" conditions to the query being executed, you should typically [logically group](/docs/{{version}}/queries#logical-grouping) your own conditions within a closure:
+Como os métodos `chunkById` e `lazyById` adicionam suas próprias condições "where" à consulta que está sendo executada, você normalmente deve [agrupar logicamente](/docs/{{version}}/queries#logical-grouping) suas próprias condições dentro de uma closure:
 
 ```php
 Flight::where(function ($query) {
@@ -597,9 +597,9 @@ Flight::where(function ($query) {
 ```
 
 <a name="chunking-using-lazy-collections"></a>
-### Chunking Using Lazy Collections
+### Processamento em Blocos Usando Coleções Preguiçosas
 
-The `lazy` method works similarly to [the `chunk` method](#chunking-results) in the sense that, behind the scenes, it executes the query in chunks. However, instead of passing each chunk directly into a callback as is, the `lazy` method returns a flattened [LazyCollection](/docs/{{version}}/collections#lazy-collections) of Eloquent models, which lets you interact with the results as a single stream:
+O método `lazy` funciona de forma semelhante ao [método `chunk`](#chunking-results) no sentido de que, por trás dos panos, ele executa a consulta em blocos. No entanto, em vez de passar cada bloco diretamente para um callback como está, o método `lazy` retorna uma [LazyCollection](/docs/{{version}}/collections#lazy-collections) achatada de models do Eloquent, o que permite interagir com os resultados como um único fluxo (stream):
 
 ```php
 use App\Models\Flight;
@@ -609,7 +609,7 @@ foreach (Flight::lazy() as $flight) {
 }
 ```
 
-If you are filtering the results of the `lazy` method based on a column that you will also be updating while iterating over the results, you should use the `lazyById` method. Internally, the `lazyById` method will always retrieve models with an `id` column greater than the last model in the previous chunk:
+Se você estiver filtrando os resultados do método `lazy` com base em uma coluna que também atualizará enquanto percorre os resultados, deve usar o método `lazyById`. Internamente, o método `lazyById` sempre recuperará models com uma coluna `id` maior que a do último model do bloco anterior:
 
 ```php
 Flight::where('departed', true)
@@ -617,19 +617,19 @@ Flight::where('departed', true)
     ->each->update(['departed' => false]);
 ```
 
-You may filter the results based on the descending order of the `id` using the `lazyByIdDesc` method.
+Você pode filtrar os resultados com base na ordem decrescente do `id` usando o método `lazyByIdDesc`.
 
 <a name="cursors"></a>
-### Cursors
+### Cursores
 
-Similar to the `lazy` method, the `cursor` method may be used to significantly reduce your application's memory consumption when iterating through tens of thousands of Eloquent model records.
+De forma semelhante ao método `lazy`, o método `cursor` pode ser usado para reduzir significativamente o consumo de memória da sua aplicação ao percorrer dezenas de milhares de registros de models do Eloquent.
 
-The `cursor` method will only execute a single database query; however, the individual Eloquent models will not be hydrated until they are actually iterated over. Therefore, only one Eloquent model is kept in memory at any given time while iterating over the cursor.
+O método `cursor` executará apenas uma única consulta ao banco de dados; no entanto, os models individuais do Eloquent não serão hidratados até que sejam realmente percorridos. Portanto, apenas um model do Eloquent é mantido em memória por vez enquanto você percorre o cursor.
 
 > [!WARNING]
-> Since the `cursor` method only ever holds a single Eloquent model in memory at a time, it cannot eager load relationships. If you need to eager load relationships, consider using [the `lazy` method](#chunking-using-lazy-collections) instead.
+> Como o método `cursor` mantém apenas um único model do Eloquent em memória por vez, ele não pode carregar relacionamentos de forma ansiosa (eager load). Se você precisar carregar relacionamentos de forma ansiosa, considere usar [o método `lazy`](#chunking-using-lazy-collections) em vez disso.
 
-Internally, the `cursor` method uses PHP [generators](https://www.php.net/manual/en/language.generators.overview.php) to implement this functionality:
+Internamente, o método `cursor` usa [generators](https://www.php.net/manual/en/language.generators.overview.php) do PHP para implementar essa funcionalidade:
 
 ```php
 use App\Models\Flight;
@@ -639,7 +639,7 @@ foreach (Flight::where('destination', 'Zurich')->cursor() as $flight) {
 }
 ```
 
-The `cursor` returns an `Illuminate\Support\LazyCollection` instance. [Lazy collections](/docs/{{version}}/collections#lazy-collections) allow you to use many of the collection methods available on typical Laravel collections while only loading a single model into memory at a time:
+O método `cursor` retorna uma instância de `Illuminate\Support\LazyCollection`. [Coleções preguiçosas](/docs/{{version}}/collections#lazy-collections) permitem que você use muitos dos métodos de coleção disponíveis nas coleções típicas do Laravel enquanto carrega apenas um model por vez na memória:
 
 ```php
 use App\Models\User;
@@ -653,17 +653,17 @@ foreach ($users as $user) {
 }
 ```
 
-Although the `cursor` method uses far less memory than a regular query (by only holding a single Eloquent model in memory at a time), it will still eventually run out of memory. This is [due to PHP's PDO driver internally caching all raw query results in its buffer](https://www.php.net/manual/en/mysqlinfo.concepts.buffering.php). If you're dealing with a very large number of Eloquent records, consider using [the `lazy` method](#chunking-using-lazy-collections) instead.
+Embora o método `cursor` use muito menos memória do que uma consulta normal (mantendo apenas um único model do Eloquent em memória por vez), ele ainda acabará ficando sem memória. Isso se deve ao fato de que [o driver PDO do PHP armazena internamente em cache todos os resultados brutos de consultas no seu buffer](https://www.php.net/manual/en/mysqlinfo.concepts.buffering.php). Se você estiver lidando com um número muito grande de registros do Eloquent, considere usar [o método `lazy`](#chunking-using-lazy-collections) em vez disso.
 
 <a name="advanced-subqueries"></a>
-### Advanced Subqueries
+### Subconsultas Avançadas
 
 <a name="subquery-selects"></a>
-#### Subquery Selects
+#### Seleções em Subconsultas
 
-Eloquent also offers advanced subquery support, which allows you to pull information from related tables in a single query. For example, let's imagine that we have a table of flight `destinations` and a table of `flights` to destinations. The `flights` table contains an `arrived_at` column which indicates when the flight arrived at the destination.
+O Eloquent também oferece suporte avançado a subconsultas, que permite recuperar informações de tabelas relacionadas em uma única consulta. Por exemplo, vamos imaginar que temos uma tabela de `destinations` de voos e uma tabela de `flights` para destinos. A tabela `flights` contém uma coluna `arrived_at` que indica quando o voo chegou ao destino.
 
-Using the subquery functionality available to the query builder's `select` and `addSelect` methods, we can select all of the `destinations` and the name of the flight that most recently arrived at that destination using a single query:
+Usando a funcionalidade de subconsultas disponível nos métodos `select` e `addSelect` do construtor de consultas, podemos selecionar todos os `destinations` e o nome do voo que chegou mais recentemente àquele destino usando uma única consulta:
 
 ```php
 use App\Models\Destination;
@@ -677,9 +677,9 @@ return Destination::addSelect(['last_flight' => Flight::select('name')
 ```
 
 <a name="subquery-ordering"></a>
-#### Subquery Ordering
+#### Ordenação em Subconsultas
 
-In addition, the query builder's `orderBy` function supports subqueries. Continuing to use our flight example, we may use this functionality to sort all destinations based on when the last flight arrived at that destination. Again, this may be done while executing a single database query:
+Além disso, a função `orderBy` do construtor de consultas suporta subconsultas. Continuando com o nosso exemplo de voos, podemos usar essa funcionalidade para ordenar todos os destinos com base em quando o último voo chegou àquele destino. Novamente, isso pode ser feito enquanto executa uma única consulta ao banco de dados:
 
 ```php
 return Destination::orderByDesc(
@@ -691,9 +691,9 @@ return Destination::orderByDesc(
 ```
 
 <a name="retrieving-single-models"></a>
-## Retrieving Single Models / Aggregates
+## Recuperando Models Únicos / Agregados
 
-In addition to retrieving all of the records matching a given query, you may also retrieve single records using the `find`, `first`, or `firstWhere` methods. Instead of returning a collection of models, these methods return a single model instance:
+Além de recuperar todos os registros que correspondem a uma determinada consulta, você também pode recuperar registros únicos usando os métodos `find`, `first` ou `firstWhere`. Em vez de retornar uma coleção de models, esses métodos retornam uma única instância de model:
 
 ```php
 use App\Models\Flight;
@@ -708,7 +708,7 @@ $flight = Flight::where('active', 1)->first();
 $flight = Flight::firstWhere('active', 1);
 ```
 
-Sometimes you may wish to perform some other action if no results are found. The `findOr` and `firstOr` methods will return a single model instance or, if no results are found, execute the given closure. The value returned by the closure will be considered the result of the method:
+Às vezes, você pode querer realizar outra ação se nenhum resultado for encontrado. Os métodos `findOr` e `firstOr` retornarão uma única instância de model ou, se nenhum resultado for encontrado, executarão a closure fornecida. O valor retornado pela closure será considerado o resultado do método:
 
 ```php
 $flight = Flight::findOr(1, function () {
@@ -721,30 +721,30 @@ $flight = Flight::where('legs', '>', 3)->firstOr(function () {
 ```
 
 <a name="retrieving-single-column-values"></a>
-#### Retrieving Single Column Values
+#### Recuperando Valores de uma Única Coluna
 
-If you don't need an entire model, you may retrieve the value of a single column from the first model matching the query using the `value` method. If no matching model is found, `null` is returned:
+Se você não precisar de um model inteiro, pode recuperar o valor de uma única coluna do primeiro model que corresponde à consulta usando o método `value`. Se nenhum model correspondente for encontrado, `null` será retornado:
 
 ```php
 $name = Flight::where('active', 1)->value('name');
 ```
 
-The `valueOrFail` method behaves like `value`; however, if no result is found, an `Illuminate\Database\Eloquent\ModelNotFoundException` will be thrown:
+O método `valueOrFail` se comporta como `value`; no entanto, se nenhum resultado for encontrado, um `Illuminate\Database\Eloquent\ModelNotFoundException` será lançado:
 
 ```php
 $name = Flight::where('active', 1)->valueOrFail('name');
 ```
 
-The `soleValue` method retrieves the column's value only if exactly one model matches the query. If no result is found, an `Illuminate\Database\Eloquent\ModelNotFoundException` will be thrown. If more than one model matches, an `Illuminate\Database\MultipleRecordsFoundException` will be thrown:
+O método `soleValue` recupera o valor da coluna somente se exatamente um model corresponder à consulta. Se nenhum resultado for encontrado, um `Illuminate\Database\Eloquent\ModelNotFoundException` será lançado. Se mais de um model corresponder, um `Illuminate\Database\MultipleRecordsFoundException` será lançado:
 
 ```php
 $name = Flight::where('number', 'FR 900')->soleValue('name');
 ```
 
 <a name="not-found-exceptions"></a>
-#### Not Found Exceptions
+#### Exceções de Não Encontrado
 
-Sometimes you may wish to throw an exception if a model is not found. This is particularly useful in routes or controllers. The `findOrFail` and `firstOrFail` methods will retrieve the first result of the query; however, if no result is found, an `Illuminate\Database\Eloquent\ModelNotFoundException` will be thrown:
+Às vezes, você pode querer lançar uma exceção se um model não for encontrado. Isso é particularmente útil em rotas ou controladores (controllers). Os métodos `findOrFail` e `firstOrFail` recuperarão o primeiro resultado da consulta; no entanto, se nenhum resultado for encontrado, um `Illuminate\Database\Eloquent\ModelNotFoundException` será lançado:
 
 ```php
 $flight = Flight::findOrFail(1);
@@ -752,7 +752,7 @@ $flight = Flight::findOrFail(1);
 $flight = Flight::where('legs', '>', 3)->firstOrFail();
 ```
 
-If the `ModelNotFoundException` is not caught, a 404 HTTP response is automatically sent back to the client:
+Se o `ModelNotFoundException` não for capturado, uma resposta HTTP 404 será automaticamente enviada de volta ao cliente:
 
 ```php
 use App\Models\Flight;
@@ -763,11 +763,11 @@ Route::get('/api/flights/{id}', function (string $id) {
 ```
 
 <a name="retrieving-or-creating-models"></a>
-### Retrieving or Creating Models
+### Recuperando ou Criando Models
 
-The `firstOrCreate` method will attempt to locate a database record using the given column / value pairs. If the model cannot be found in the database, a record will be inserted with the attributes resulting from merging the first array argument with the optional second array argument.
+O método `firstOrCreate` tentará localizar um registro do banco de dados usando os pares coluna/valor fornecidos. Se o model não puder ser encontrado no banco de dados, um registro será inserido com os atributos resultantes da mesclagem do primeiro argumento em array com o segundo argumento em array opcional.
 
-The `firstOrNew` method, like `firstOrCreate`, will attempt to locate a record in the database matching the given attributes. However, if a model is not found, a new model instance will be returned. Note that the model returned by `firstOrNew` has not yet been persisted to the database. You will need to manually call the `save` method to persist it:
+O método `firstOrNew`, como `firstOrCreate`, tentará localizar um registro no banco de dados que corresponda aos atributos fornecidos. No entanto, se um model não for encontrado, uma nova instância de model será retornada. Note que o model retornado por `firstOrNew` ainda não foi persistido no banco de dados. Você precisará chamar manualmente o método `save` para persistí-lo:
 
 ```php
 use App\Models\Flight;
@@ -796,9 +796,9 @@ $flight = Flight::firstOrNew(
 ```
 
 <a name="retrieving-aggregates"></a>
-### Retrieving Aggregates
+### Recuperando Agregados
 
-When interacting with Eloquent models, you may also use the `count`, `sum`, `max`, and other [aggregate methods](/docs/{{version}}/queries#aggregates) provided by the Laravel [query builder](/docs/{{version}}/queries). As you might expect, these methods return a scalar value instead of an Eloquent model instance:
+Ao interagir com models do Eloquent, você também pode usar os métodos de agregação `count`, `sum`, `max` e outros [métodos agregados](/docs/{{version}}/queries#aggregates) fornecidos pelo [construtor de consultas](/docs/{{version}}/queries) do Laravel. Como você pode imaginar, esses métodos retornam um valor escalar em vez de uma instância de model do Eloquent:
 
 ```php
 $count = Flight::where('active', 1)->count();
@@ -807,12 +807,12 @@ $max = Flight::where('active', 1)->max('price');
 ```
 
 <a name="inserting-and-updating-models"></a>
-## Inserting and Updating Models
+## Inserindo e Atualizando Models
 
 <a name="inserts"></a>
-### Inserts
+### Inserções
 
-Of course, when using Eloquent, we don't only need to retrieve models from the database. We also need to insert new records. Thankfully, Eloquent makes it simple. To insert a new record into the database, you should instantiate a new model instance and set attributes on the model. Then, call the `save` method on the model instance:
+É claro que, ao usar o Eloquent, não precisamos apenas recuperar models do banco de dados. Também precisamos inserir novos registros. Felizmente, o Eloquent torna isso simples. Para inserir um novo registro no banco de dados, você deve instanciar uma nova instância de model e definir atributos no model. Em seguida, chame o método `save` na instância do model:
 
 ```php
 <?php
@@ -843,15 +843,15 @@ class FlightController extends Controller
 }
 ```
 
-In this example, we assign the `name` field from the incoming HTTP request to the `name` attribute of the `App\Models\Flight` model instance. When we call the `save` method, a record will be inserted into the database. The model's `created_at` and `updated_at` timestamps will automatically be set when the `save` method is called, so there is no need to set them manually.
+Neste exemplo, atribuímos o campo `name` da requisição HTTP de entrada ao atributo `name` da instância do model `App\Models\Flight`. Quando chamamos o método `save`, um registro será inserido no banco de dados. Os timestamps `created_at` e `updated_at` do model serão definidos automaticamente quando o método `save` for chamado, portanto não é necessário defini-los manualmente.
 
-If you would like to save the model within a database transaction, you may use the `saveOrFail` method. If an exception is thrown during the save, the transaction will automatically be rolled back:
+Se você quiser salvar o model dentro de uma transação do banco de dados, pode usar o método `saveOrFail`. Se uma exceção for lançada durante o salvamento, a transação será revertida automaticamente:
 
 ```php
 $flight->saveOrFail();
 ```
 
-Alternatively, you may use the `create` method to "save" a new model using a single PHP statement. The inserted model instance will be returned to you by the `create` method:
+Como alternativa, você pode usar o método `create` para "salvar" um novo model usando uma única instrução PHP. A instância do model inserido será retornada a você pelo método `create`:
 
 ```php
 use App\Models\Flight;
@@ -861,12 +861,12 @@ $flight = Flight::create([
 ]);
 ```
 
-However, before using the `create` method, you will need to specify either a `Fillable` or `Guarded` attribute on your model class. These attributes are required because all Eloquent models are protected against mass assignment vulnerabilities by default. To learn more about mass assignment, please consult the [mass assignment documentation](#mass-assignment).
+No entanto, antes de usar o método `create`, você precisará especificar um atributo `Fillable` ou `Guarded` na sua classe de model. Esses atributos são necessários porque todos os models do Eloquent são protegidos contra vulnerabilidades de atribuição em massa (mass assignment) por padrão. Para saber mais sobre atribuição em massa (mass assignment), consulte a [documentação de atribuição em massa](#mass-assignment).
 
 <a name="updates"></a>
-### Updates
+### Atualizações
 
-The `save` method may also be used to update models that already exist in the database. To update a model, you should retrieve it and set any attributes you wish to update. Then, you should call the model's `save` method. Again, the `updated_at` timestamp will automatically be updated, so there is no need to manually set its value:
+O método `save` também pode ser usado para atualizar models que já existem no banco de dados. Para atualizar um model, você deve recuperá-lo e definir quaisquer atributos que deseja atualizar. Em seguida, deve chamar o método `save` do model. Novamente, o timestamp `updated_at` será atualizado automaticamente, portanto não há necessidade de definir o seu valor manualmente:
 
 ```php
 use App\Models\Flight;
@@ -878,15 +878,15 @@ $flight->name = 'Paris to London';
 $flight->save();
 ```
 
-If you would like to update the model within a database transaction, you may use the `updateOrFail` method. If an exception is thrown during the update, the transaction will automatically be rolled back:
+Se você quiser atualizar o model dentro de uma transação do banco de dados, pode usar o método `updateOrFail`. Se uma exceção for lançada durante a atualização, a transação será revertida automaticamente:
 
 ```php
 $flight->updateOrFail(['name' => 'Paris to London']);
 ```
 
-Occasionally, you may need to update an existing model or create a new model if no matching model exists. Like the `firstOrCreate` method, the `updateOrCreate` method persists the model, so there's no need to manually call the `save` method.
+Ocasionalmente, você pode precisar atualizar um model existente ou criar um novo model se não existir nenhum model correspondente. Como o método `firstOrCreate`, o método `updateOrCreate` persiste o model, portanto não há necessidade de chamar manualmente o método `save`.
 
-In the example below, if a flight exists with a `departure` location of `Oakland` and a `destination` location of `San Diego`, its `price` and `discounted` columns will be updated. If no such flight exists, a new flight will be created which has the attributes resulting from merging the first argument array with the second argument array:
+No exemplo abaixo, se existir um voo com um local de `departure` de `Oakland` e um local de `destination` de `San Diego`, suas colunas `price` e `discounted` serão atualizadas. Se tal voo não existir, um novo voo será criado com os atributos resultantes da mesclagem do array do primeiro argumento com o array do segundo argumento:
 
 ```php
 $flight = Flight::updateOrCreate(
@@ -895,7 +895,7 @@ $flight = Flight::updateOrCreate(
 );
 ```
 
-When using methods such as `firstOrCreate` or `updateOrCreate`, you may not know whether a new model has been created or an existing one has been updated. The `wasRecentlyCreated` property indicates if the model was created during its current lifecycle:
+Ao usar métodos como `firstOrCreate` ou `updateOrCreate`, você pode não saber se um novo model foi criado ou se um model existente foi atualizado. A propriedade `wasRecentlyCreated` indica se o model foi criado durante o seu ciclo de vida atual:
 
 ```php
 $flight = Flight::updateOrCreate(
@@ -908,9 +908,9 @@ if ($flight->wasRecentlyCreated) {
 ```
 
 <a name="mass-updates"></a>
-#### Mass Updates
+#### Atualizações em Massa
 
-Updates can also be performed against models that match a given query. In this example, all flights that are `active` and have a `destination` of `San Diego` will be marked as delayed:
+As atualizações também podem ser realizadas em models que correspondem a uma determinada consulta. Neste exemplo, todos os voos que são `active` e têm um `destination` de `San Diego` serão marcados como atrasados:
 
 ```php
 Flight::where('active', 1)
@@ -918,17 +918,17 @@ Flight::where('active', 1)
     ->update(['delayed' => 1]);
 ```
 
-The `update` method expects an array of column and value pairs representing the columns that should be updated. The `update` method returns the number of affected rows.
+O método `update` espera um array de pares coluna/valor que representam as colunas que devem ser atualizadas. O método `update` retorna o número de linhas afetadas.
 
 > [!WARNING]
-> When issuing a mass update via Eloquent, the `saving`, `saved`, `updating`, and `updated` model events will not be fired for the updated models. This is because the models are never actually retrieved when issuing a mass update.
+> Ao emitir uma atualização em massa via Eloquent, os eventos de model `saving`, `saved`, `updating` e `updated` não serão disparados para os models atualizados. Isso ocorre porque os models nunca são realmente recuperados ao emitir uma atualização em massa.
 
 <a name="examining-attribute-changes"></a>
-#### Examining Attribute Changes
+#### Examinando Alterações de Atributos
 
-Eloquent provides the `isDirty`, `isClean`, and `wasChanged` methods to examine the internal state of your model and determine how its attributes have changed from when the model was originally retrieved.
+O Eloquent fornece os métodos `isDirty`, `isClean` e `wasChanged` para examinar o estado interno do seu model e determinar como seus atributos mudaram desde que o model foi recuperado originalmente.
 
-The `isDirty` method determines if any of the model's attributes have been changed since the model was retrieved. You may pass a specific attribute name or an array of attributes to the `isDirty` method to determine if any of the attributes are "dirty". The `isClean` method will determine if an attribute has remained unchanged since the model was retrieved. This method also accepts an optional attribute argument:
+O método `isDirty` determina se algum dos atributos do model foi alterado desde que o model foi recuperado. Você pode passar um nome de atributo específico ou um array de atributos para o método `isDirty` para determinar se algum dos atributos está "sujo" (dirty). O método `isClean` determinará se um atributo permaneceu inalterado desde que o model foi recuperado. Esse método também aceita um argumento de atributo opcional:
 
 ```php
 use App\Models\User;
@@ -957,7 +957,7 @@ $user->isDirty(); // false
 $user->isClean(); // true
 ```
 
-The `wasChanged` method determines if any attributes were changed when the model was last saved within the current request cycle. If needed, you may pass an attribute name to see if a particular attribute was changed:
+O método `wasChanged` determina se algum atributo foi alterado quando o model foi salvo pela última vez dentro do ciclo da requisição atual. Se necessário, você pode passar um nome de atributo para ver se um atributo específico foi alterado:
 
 ```php
 $user = User::create([
@@ -977,7 +977,7 @@ $user->wasChanged('first_name'); // false
 $user->wasChanged(['first_name', 'title']); // true
 ```
 
-The `getOriginal` method returns an array containing the original attributes of the model regardless of any changes to the model since it was retrieved. If needed, you may pass a specific attribute name to get the original value of a particular attribute:
+O método `getOriginal` retorna um array contendo os atributos originais do model, independentemente de quaisquer alterações feitas no model desde que ele foi recuperado. Se necessário, você pode passar um nome de atributo específico para obter o valor original de um atributo específico:
 
 ```php
 $user = User::find(1);
@@ -992,7 +992,7 @@ $user->getOriginal('name'); // John
 $user->getOriginal(); // Array of original attributes...
 ```
 
-The `getChanges` method returns an array containing the attributes that changed when the model was last saved, while the `getPrevious` method returns an array containing the original attribute values before the model was last saved:
+O método `getChanges` retorna um array contendo os atributos que mudaram quando o model foi salvo pela última vez, enquanto o método `getPrevious` retorna um array contendo os valores originais dos atributos antes de o model ser salvo pela última vez:
 
 ```php
 $user = User::find(1);
@@ -1027,7 +1027,7 @@ $user->getPrevious();
 <a name="mass-assignment"></a>
 ### Mass Assignment
 
-You may use the `create` method to "save" a new model using a single PHP statement. The inserted model instance will be returned to you by the method:
+Você pode usar o método `create` para "salvar" um novo model usando uma única instrução PHP. A instância do model inserido será retornada a você pelo método:
 
 ```php
 use App\Models\Flight;
@@ -1037,11 +1037,11 @@ $flight = Flight::create([
 ]);
 ```
 
-However, before using the `create` method, you will need to specify either a `Fillable` or `Guarded` attribute on your model class. These attributes are required because all Eloquent models are protected against mass assignment vulnerabilities by default.
+No entanto, antes de usar o método `create`, você precisará especificar um atributo `Fillable` ou `Guarded` na sua classe de model. Esses atributos são necessários porque todos os models do Eloquent são protegidos contra vulnerabilidades de mass assignment por padrão.
 
-A mass assignment vulnerability occurs when a user passes an unexpected HTTP request field and that field changes a column in your database that you did not expect. For example, a malicious user might send an `is_admin` parameter through an HTTP request, which is then passed to your model's `create` method, allowing the user to escalate themselves to an administrator.
+Uma vulnerabilidade de mass assignment ocorre quando um usuário passa um campo inesperado de uma requisição HTTP e esse campo altera uma coluna no seu banco de dados que você não esperava. Por exemplo, um usuário malicioso pode enviar um parâmetro `is_admin` por meio de uma requisição HTTP, que então é passado para o método `create` do seu model, permitindo que o usuário se eleve a administrador.
 
-So, to get started, you should define which model attributes you want to make mass assignable. You may do this using the `Fillable` attribute on the model. For example, let's make the `name` attribute of our `Flight` model mass assignable:
+Assim, para começar, você deve definir quais atributos do model deseja tornar atribuíveis em massa. Você pode fazer isso usando o atributo `Fillable` no model. Por exemplo, vamos tornar o atributo `name` do nosso model `Flight` atribuível em massa:
 
 ```php
 <?php
@@ -1058,22 +1058,22 @@ class Flight extends Model
 }
 ```
 
-Once you have specified which attributes are mass assignable, you may use the `create` method to insert a new record in the database. The `create` method returns the newly created model instance:
+Depois de especificar quais atributos são atribuíveis em massa, você pode usar o método `create` para inserir um novo registro no banco de dados. O método `create` retorna a instância do model recém-criado:
 
 ```php
 $flight = Flight::create(['name' => 'London to Paris']);
 ```
 
-If you already have a model instance, you may use the `fill` method to populate it with an array of attributes:
+Se você já tiver uma instância de model, pode usar o método `fill` para preenchê-la com um array de atributos:
 
 ```php
 $flight->fill(['name' => 'Amsterdam to Frankfurt']);
 ```
 
 <a name="mass-assignment-json-columns"></a>
-#### Mass Assignment and JSON Columns
+#### Mass Assignment e Colunas JSON
 
-When assigning JSON columns, each column's mass assignable key must be specified in your model's `Fillable` attribute. For security, Laravel does not support updating nested JSON attributes when using the `Guarded` attribute:
+Ao atribuir colunas JSON, cada chave atribuível em massa de cada coluna deve ser especificada no atributo `Fillable` do seu model. Por segurança, o Laravel não suporta atualizar atributos JSON aninhados ao usar o atributo `Guarded`:
 
 ```php
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -1086,9 +1086,9 @@ class Flight extends Model
 ```
 
 <a name="allowing-mass-assignment"></a>
-#### Allowing Mass Assignment
+#### Permitindo Mass Assignment
 
-If you would like to make all of your attributes mass assignable, you may use the `Unguarded` attribute on your model. If you choose to unguard your model, you should take special care to always hand-craft the arrays passed to Eloquent's `fill`, `create`, and `update` methods:
+Se você quiser tornar todos os seus atributos atribuíveis em massa, pode usar o atributo `Unguarded` no seu model. Se optar por desativar a proteção do seu model, deve tomar cuidado especial para sempre construir manualmente os arrays passados para os métodos `fill`, `create` e `update` do Eloquent:
 
 ```php
 <?php
@@ -1106,11 +1106,11 @@ class Flight extends Model
 ```
 
 <a name="mass-assignment-exceptions"></a>
-#### Mass Assignment Exceptions
+#### Exceções de Mass Assignment
 
-By default, attributes that are not included in the `Fillable` attribute are silently discarded when performing mass-assignment operations. In production, this is expected behavior; however, during local development it can lead to confusion as to why model changes are not taking effect.
+Por padrão, atributos que não estão incluídos no atributo `Fillable` são descartados silenciosamente ao realizar operações de mass assignment. Em produção, esse é o comportamento esperado; no entanto, durante o desenvolvimento local, isso pode gerar confusão sobre por que as alterações no model não estão surtindo efeito.
 
-If you wish, you may instruct Laravel to throw an exception when attempting to fill an unfillable attribute by invoking the `preventSilentlyDiscardingAttributes` method. Typically, this method should be invoked in the `boot` method of your application's `AppServiceProvider` class:
+Se quiser, você pode instruir o Laravel a lançar uma exceção ao tentar preencher um atributo não preenchível invocando o método `preventSilentlyDiscardingAttributes`. Normalmente, esse método deve ser invocado no método `boot` da classe `AppServiceProvider` da sua aplicação:
 
 ```php
 use Illuminate\Database\Eloquent\Model;
@@ -1127,7 +1127,7 @@ public function boot(): void
 <a name="upserts"></a>
 ### Upserts
 
-Eloquent's `upsert` method may be used to update or create records in a single, atomic operation. The method's first argument consists of the values to insert or update, while the second argument lists the column(s) that uniquely identify records within the associated table. The method's third and final argument is an array of the columns that should be updated if a matching record already exists in the database. The `upsert` method will automatically set the `created_at` and `updated_at` timestamps if timestamps are enabled on the model:
+O método `upsert` do Eloquent pode ser usado para atualizar ou criar registros em uma única operação atômica. O primeiro argumento do método consiste nos valores a serem inseridos ou atualizados, enquanto o segundo argumento lista a(s) coluna(s) que identificam os registros de forma única dentro da tabela associada. O terceiro e último argumento do método é um array das colunas que devem ser atualizadas se um registro correspondente já existir no banco de dados. O método `upsert` definirá automaticamente os timestamps `created_at` e `updated_at` se os timestamps estiverem habilitados no model:
 
 ```php
 Flight::upsert([
@@ -1137,12 +1137,12 @@ Flight::upsert([
 ```
 
 > [!WARNING]
-> All databases except SQL Server require the columns in the second argument of the `upsert` method to have a "primary" or "unique" index. In addition, the MariaDB and MySQL database drivers ignore the second argument of the `upsert` method and always use the "primary" and "unique" indexes of the table to detect existing records.
+> Todos os bancos de dados, exceto o SQL Server, exigem que as colunas no segundo argumento do método `upsert` tenham um índice "primary" ou "unique". Além disso, os drivers de banco de dados MariaDB e MySQL ignoram o segundo argumento do método `upsert` e sempre usam os índices "primary" e "unique" da tabela para detectar registros existentes.
 
 <a name="deleting-models"></a>
-## Deleting Models
+## Excluindo Models
 
-To delete a model, you may call the `delete` method on the model instance:
+Para excluir um model, você pode chamar o método `delete` na instância do model:
 
 ```php
 use App\Models\Flight;
@@ -1152,16 +1152,16 @@ $flight = Flight::find(1);
 $flight->delete();
 ```
 
-If you would like to delete the model within a database transaction, you may use the `deleteOrFail` method. If an exception is thrown during the delete, the transaction will automatically be rolled back:
+Se você quiser excluir o model dentro de uma transação do banco de dados, pode usar o método `deleteOrFail`. Se uma exceção for lançada durante a exclusão, a transação será revertida automaticamente:
 
 ```php
 $flight->deleteOrFail();
 ```
 
 <a name="deleting-an-existing-model-by-its-primary-key"></a>
-#### Deleting an Existing Model by its Primary Key
+#### Excluindo um Model Existente pela sua Chave Primária
 
-In the example above, we are retrieving the model from the database before calling the `delete` method. However, if you know the primary key of the model, you may delete the model without explicitly retrieving it by calling the `destroy` method. In addition to accepting the single primary key, the `destroy` method will accept multiple primary keys, an array of primary keys, or a [collection](/docs/{{version}}/collections) of primary keys:
+No exemplo acima, estamos recuperando o model do banco de dados antes de chamar o método `delete`. No entanto, se você conhecer a chave primária do model, pode excluir o model sem recuperá-lo explicitamente chamando o método `destroy`. Além de aceitar a chave primária única, o método `destroy` aceitará várias chaves primárias, um array de chaves primárias ou uma [coleção](/docs/{{version}}/collections) de chaves primárias:
 
 ```php
 Flight::destroy(1);
@@ -1173,37 +1173,37 @@ Flight::destroy([1, 2, 3]);
 Flight::destroy(collect([1, 2, 3]));
 ```
 
-If you are utilizing [soft deleting models](#soft-deleting), you may permanently delete models via the `forceDestroy` method:
+Se você estiver utilizando [models com soft delete](#soft-deleting), pode excluir models permanentemente por meio do método `forceDestroy`:
 
 ```php
 Flight::forceDestroy(1);
 ```
 
 > [!NOTE]
-> The `destroy` method loads each model individually and calls the `delete` method so that the `deleting` and `deleted` events are properly dispatched for each model.
+> O método `destroy` carrega cada model individualmente e chama o método `delete` para que os eventos `deleting` e `deleted` sejam devidamente despachados para cada model.
 
 <a name="deleting-models-using-queries"></a>
-#### Deleting Models Using Queries
+#### Excluindo Models Usando Consultas
 
-Of course, you may build an Eloquent query to delete all models matching your query's criteria. In this example, we will delete all flights that are marked as inactive. Like mass updates, mass deletes will not dispatch model events for the models that are deleted:
+É claro que você pode construir uma consulta do Eloquent para excluir todos os models que correspondem aos critérios da sua consulta. Neste exemplo, excluiremos todos os voos marcados como inativos. Como nas atualizações em massa, as exclusões em massa não despacham eventos de model para os models excluídos:
 
 ```php
 $deleted = Flight::where('active', 0)->delete();
 ```
 
-To delete all models in a table, you should execute a query without adding any conditions:
+Para excluir todos os models em uma tabela, você deve executar uma consulta sem adicionar nenhuma condição:
 
 ```php
 $deleted = Flight::query()->delete();
 ```
 
 > [!WARNING]
-> When executing a mass delete statement via Eloquent, the `deleting` and `deleted` model events will not be dispatched for the deleted models. This is because the models are never actually retrieved when executing the delete statement.
+> Ao executar uma instrução de exclusão em massa via Eloquent, os eventos de model `deleting` e `deleted` não serão despachados para os models excluídos. Isso ocorre porque os models nunca são realmente recuperados ao executar a instrução de exclusão.
 
 <a name="soft-deleting"></a>
-### Soft Deleting
+### Soft Delete
 
-In addition to actually removing records from your database, Eloquent can also "soft delete" models. When models are soft deleted, they are not actually removed from your database. Instead, a `deleted_at` attribute is set on the model indicating the date and time at which the model was "deleted". To enable soft deletes for a model, add the `Illuminate\Database\Eloquent\SoftDeletes` trait to the model:
+Além de realmente remover registros do seu banco de dados, o Eloquent também pode fazer "soft delete" de models. Quando os models sofrem soft delete, eles não são realmente removidos do seu banco de dados. Em vez disso, um atributo `deleted_at` é definido no model indicando a data e a hora em que o model foi "excluído". Para habilitar soft deletes para um model, adicione a trait `Illuminate\Database\Eloquent\SoftDeletes` ao model:
 
 ```php
 <?php
@@ -1220,9 +1220,9 @@ class Flight extends Model
 ```
 
 > [!NOTE]
-> The `SoftDeletes` trait will automatically cast the `deleted_at` attribute to a `DateTime` / `Carbon` instance for you.
+> A trait `SoftDeletes` converterá automaticamente o atributo `deleted_at` para uma instância de `DateTime` / `Carbon` para você.
 
-You should also add the `deleted_at` column to your database table. The Laravel [schema builder](/docs/{{version}}/migrations) contains a helper method to create this column:
+Você também deve adicionar a coluna `deleted_at` à sua tabela do banco de dados. O [construtor de esquema](/docs/{{version}}/migrations) do Laravel contém um método auxiliar para criar essa coluna:
 
 ```php
 use Illuminate\Database\Schema\Blueprint;
@@ -1237,9 +1237,9 @@ Schema::table('flights', function (Blueprint $table) {
 });
 ```
 
-Now, when you call the `delete` method on the model, the `deleted_at` column will be set to the current date and time. However, the model's database record will be left in the table. When querying a model that uses soft deletes, the soft deleted models will automatically be excluded from all query results.
+Agora, quando você chama o método `delete` no model, a coluna `deleted_at` será definida com a data e a hora atuais. No entanto, o registro do model no banco de dados permanecerá na tabela. Ao consultar um model que usa soft deletes, os models excluídos temporariamente serão excluídos automaticamente de todos os resultados de consulta.
 
-To determine if a given model instance has been soft deleted, you may use the `trashed` method:
+Para determinar se uma determinada instância de model sofreu soft delete, você pode usar o método `trashed`:
 
 ```php
 if ($flight->trashed()) {
@@ -1248,15 +1248,15 @@ if ($flight->trashed()) {
 ```
 
 <a name="restoring-soft-deleted-models"></a>
-#### Restoring Soft Deleted Models
+#### Restaurando Models Excluídos Temporariamente
 
-Sometimes you may wish to "un-delete" a soft deleted model. To restore a soft deleted model, you may call the `restore` method on a model instance. The `restore` method will set the model's `deleted_at` column to `null`:
+Às vezes, você pode querer "desexcluir" um model que sofreu soft delete. Para restaurar um model excluído temporariamente, você pode chamar o método `restore` em uma instância de model. O método `restore` definirá a coluna `deleted_at` do model como `null`:
 
 ```php
 $flight->restore();
 ```
 
-You may also use the `restore` method in a query to restore multiple models. Again, like other "mass" operations, this will not dispatch any model events for the models that are restored:
+Você também pode usar o método `restore` em uma consulta para restaurar vários models. Novamente, como em outras operações "em massa", isso não despachará nenhum evento de model para os models restaurados:
 
 ```php
 Flight::withTrashed()
@@ -1264,34 +1264,34 @@ Flight::withTrashed()
     ->restore();
 ```
 
-The `restore` method may also be used when building [relationship](/docs/{{version}}/eloquent-relationships) queries:
+O método `restore` também pode ser usado ao construir consultas de [relacionamento](/docs/{{version}}/eloquent-relationships):
 
 ```php
 $flight->history()->restore();
 ```
 
 <a name="permanently-deleting-models"></a>
-#### Permanently Deleting Models
+#### Excluindo Models Permanentemente
 
-Sometimes you may need to truly remove a model from your database. You may use the `forceDelete` method to permanently remove a soft deleted model from the database table:
+Às vezes, você pode precisar remover realmente um model do seu banco de dados. Você pode usar o método `forceDelete` para remover permanentemente um model excluído temporariamente da tabela do banco de dados:
 
 ```php
 $flight->forceDelete();
 ```
 
-You may also use the `forceDelete` method when building Eloquent relationship queries:
+Você também pode usar o método `forceDelete` ao construir consultas de relacionamento do Eloquent:
 
 ```php
 $flight->history()->forceDelete();
 ```
 
 <a name="querying-soft-deleted-models"></a>
-### Querying Soft Deleted Models
+### Consultando Models Excluídos Temporariamente
 
 <a name="including-soft-deleted-models"></a>
-#### Including Soft Deleted Models
+#### Incluindo Models Excluídos Temporariamente
 
-As noted above, soft deleted models will automatically be excluded from query results. However, you may force soft deleted models to be included in a query's results by calling the `withTrashed` method on the query:
+Como observado acima, os models excluídos temporariamente serão excluídos automaticamente dos resultados de consulta. No entanto, você pode forçar que models excluídos temporariamente sejam incluídos nos resultados de uma consulta chamando o método `withTrashed` na consulta:
 
 ```php
 use App\Models\Flight;
@@ -1301,16 +1301,16 @@ $flights = Flight::withTrashed()
     ->get();
 ```
 
-The `withTrashed` method may also be called when building a [relationship](/docs/{{version}}/eloquent-relationships) query:
+O método `withTrashed` também pode ser chamado ao construir uma consulta de [relacionamento](/docs/{{version}}/eloquent-relationships):
 
 ```php
 $flight->history()->withTrashed()->get();
 ```
 
 <a name="retrieving-only-soft-deleted-models"></a>
-#### Retrieving Only Soft Deleted Models
+#### Recuperando Apenas Models Excluídos Temporariamente
 
-The `onlyTrashed` method will retrieve **only** soft deleted models:
+O método `onlyTrashed` recuperará **apenas** models excluídos temporariamente:
 
 ```php
 $flights = Flight::onlyTrashed()
@@ -1319,9 +1319,9 @@ $flights = Flight::onlyTrashed()
 ```
 
 <a name="pruning-models"></a>
-## Pruning Models
+## Poda de Models
 
-Sometimes you may want to periodically delete models that are no longer needed. To accomplish this, you may add the `Illuminate\Database\Eloquent\Prunable` or `Illuminate\Database\Eloquent\MassPrunable` trait to the models you would like to periodically prune. After adding one of the traits to the model, implement a `prunable` method which returns an Eloquent query builder that resolves the models that are no longer needed:
+Às vezes, você pode querer excluir periodicamente models que não são mais necessários. Para isso, você pode adicionar a trait `Illuminate\Database\Eloquent\Prunable` ou `Illuminate\Database\Eloquent\MassPrunable` aos models que deseja podar periodicamente. Depois de adicionar uma das traits ao model, implemente um método `prunable` que retorna um construtor de consultas (query builder) do Eloquent que resolve os models que não são mais necessários:
 
 ```php
 <?php
@@ -1346,7 +1346,7 @@ class Flight extends Model
 }
 ```
 
-When marking models as `Prunable`, you may also define a `pruning` method on the model. This method will be called before the model is deleted. This method can be useful for deleting any additional resources associated with the model, such as stored files, before the model is permanently removed from the database:
+Ao marcar models como `Prunable`, você também pode definir um método `pruning` no model. Esse método será chamado antes de o model ser excluído. Esse método pode ser útil para excluir quaisquer recursos adicionais associados ao model, como arquivos armazenados, antes que o model seja removido permanentemente do banco de dados:
 
 ```php
 /**
@@ -1358,7 +1358,7 @@ protected function pruning(): void
 }
 ```
 
-After configuring your prunable model, you should schedule the `model:prune` Artisan command in your application's `routes/console.php` file. You are free to choose the appropriate interval at which this command should be run:
+Depois de configurar o seu model podável, você deve agendar o comando Artisan `model:prune` no arquivo `routes/console.php` da sua aplicação. Você pode escolher livremente o intervalo apropriado para executar esse comando:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -1366,7 +1366,7 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::command('model:prune')->daily();
 ```
 
-Behind the scenes, the `model:prune` command will automatically detect "Prunable" models within your application's `app/Models` directory. If your models are in a different location, you may use the `--model` option to specify the model class names:
+Por trás dos panos, o comando `model:prune` detectará automaticamente os models "Prunable" dentro do diretório `app/Models` da sua aplicação. Se os seus models estiverem em um local diferente, você pode usar a opção `--model` para especificar os nomes das classes de model:
 
 ```php
 Schedule::command('model:prune', [
@@ -1374,7 +1374,7 @@ Schedule::command('model:prune', [
 ])->daily();
 ```
 
-If you wish to exclude certain models from being pruned while pruning all other detected models, you may use the `--except` option:
+Se você quiser excluir determinados models da poda enquanto poda todos os outros models detectados, pode usar a opção `--except`:
 
 ```php
 Schedule::command('model:prune', [
@@ -1382,19 +1382,19 @@ Schedule::command('model:prune', [
 ])->daily();
 ```
 
-You may test your `prunable` query by executing the `model:prune` command with the `--pretend` option. When pretending, the `model:prune` command will simply report how many records would be pruned if the command were to actually run:
+Você pode testar a sua consulta `prunable` executando o comando `model:prune` com a opção `--pretend`. Ao apenas simular, o comando `model:prune` simplesmente informará quantos registros seriam podados se o comando fosse realmente executado:
 
 ```shell
 php artisan model:prune --pretend
 ```
 
 > [!WARNING]
-> Soft deleting models will be permanently deleted (`forceDelete`) if they match the prunable query.
+> Models com soft delete serão excluídos permanentemente (`forceDelete`) se corresponderem à consulta podável.
 
 <a name="mass-pruning"></a>
-#### Mass Pruning
+#### Poda em Massa
 
-When models are marked with the `Illuminate\Database\Eloquent\MassPrunable` trait, models are deleted from the database using mass-deletion queries. Therefore, the `pruning` method will not be invoked, nor will the `deleting` and `deleted` model events be dispatched. This is because the models are never actually retrieved before deletion, thus making the pruning process much more efficient:
+Quando os models são marcados com a trait `Illuminate\Database\Eloquent\MassPrunable`, os models são excluídos do banco de dados usando consultas de exclusão em massa. Portanto, o método `pruning` não será invocado, nem os eventos de model `deleting` e `deleted` serão despachados. Isso ocorre porque os models nunca são realmente recuperados antes da exclusão, tornando o processo de poda muito mais eficiente:
 
 ```php
 <?php
@@ -1420,9 +1420,9 @@ class Flight extends Model
 ```
 
 <a name="replicating-models"></a>
-## Replicating Models
+## Replicando Models
 
-You may create an unsaved copy of an existing model instance using the `replicate` method. This method is particularly useful when you have model instances that share many of the same attributes:
+Você pode criar uma cópia não salva de uma instância de model existente usando o método `replicate`. Esse método é particularmente útil quando você tem instâncias de model que compartilham muitos dos mesmos atributos:
 
 ```php
 use App\Models\Address;
@@ -1442,7 +1442,7 @@ $billing = $shipping->replicate()->fill([
 $billing->save();
 ```
 
-To exclude one or more attributes from being replicated to the new model, you may pass an array to the `replicate` method:
+Para excluir um ou mais atributos da replicação para o novo model, você pode passar um array para o método `replicate`:
 
 ```php
 $flight = Flight::create([
@@ -1459,26 +1459,26 @@ $flight = $flight->replicate([
 ```
 
 <a name="query-scopes"></a>
-## Query Scopes
+## Escopos de Consulta
 
 <a name="global-scopes"></a>
-### Global Scopes
+### Escopos Globais
 
-Global scopes allow you to add constraints to all queries for a given model. Laravel's own [soft delete](#soft-deleting) functionality utilizes global scopes to only retrieve "non-deleted" models from the database. Writing your own global scopes can provide a convenient, easy way to make sure every query for a given model receives certain constraints.
+Os escopos globais permitem adicionar restrições a todas as consultas de um determinado model. A própria funcionalidade de [soft delete](#soft-deleting) do Laravel utiliza escopos globais para recuperar apenas models "não excluídos" do banco de dados. Escrever seus próprios escopos globais pode oferecer uma maneira conveniente e fácil de garantir que toda consulta para um determinado model receba determinadas restrições.
 
 <a name="generating-scopes"></a>
-#### Generating Scopes
+#### Gerando Escopos
 
-To generate a new global scope, you may invoke the `make:scope` Artisan command, which will place the generated scope in your application's `app/Models/Scopes` directory:
+Para gerar um novo escopo global, você pode invocar o comando Artisan `make:scope`, que colocará o escopo gerado no diretório `app/Models/Scopes` da sua aplicação:
 
 ```shell
 php artisan make:scope AncientScope
 ```
 
 <a name="writing-global-scopes"></a>
-#### Writing Global Scopes
+#### Escrevendo Escopos Globais
 
-Writing a global scope is simple. First, use the `make:scope` command to generate a class that implements the `Illuminate\Database\Eloquent\Scope` interface. The `Scope` interface requires you to implement one method: `apply`. The `apply` method may add `where` constraints or other types of clauses to the query as needed:
+Escrever um escopo global é simples. Primeiro, use o comando `make:scope` para gerar uma classe que implementa a interface `Illuminate\Database\Eloquent\Scope`. A interface `Scope` exige que você implemente um método: `apply`. O método `apply` pode adicionar restrições `where` ou outros tipos de cláusulas à consulta conforme necessário:
 
 ```php
 <?php
@@ -1502,12 +1502,12 @@ class AncientScope implements Scope
 ```
 
 > [!NOTE]
-> If your global scope is adding columns to the select clause of the query, you should use the `addSelect` method instead of `select`. This will prevent the unintentional replacement of the query's existing select clause.
+> Se o seu escopo global estiver adicionando colunas à cláusula select da consulta, você deve usar o método `addSelect` em vez de `select`. Isso evitará a substituição não intencional da cláusula select existente da consulta.
 
 <a name="applying-global-scopes"></a>
-#### Applying Global Scopes
+#### Aplicando Escopos Globais
 
-To assign a global scope to a model, you may simply place the `ScopedBy` attribute on the model:
+Para atribuir um escopo global a um model, você pode simplesmente colocar o atributo `ScopedBy` no model:
 
 ```php
 <?php
@@ -1524,7 +1524,7 @@ class User extends Model
 }
 ```
 
-Or, you may manually register the global scope by overriding the model's `booted` method and invoke the model's `addGlobalScope` method. The `addGlobalScope` method accepts an instance of your scope as its only argument:
+Ou, você pode registrar manualmente o escopo global sobrescrevendo o método `booted` do model e invocando o método `addGlobalScope` do model. O método `addGlobalScope` aceita uma instância do seu escopo como seu único argumento:
 
 ```php
 <?php
@@ -1546,16 +1546,16 @@ class User extends Model
 }
 ```
 
-After adding the scope in the example above to the `App\Models\User` model, a call to the `User::all()` method will execute the following SQL query:
+Depois de adicionar o escopo no exemplo acima ao model `App\Models\User`, uma chamada ao método `User::all()` executará a seguinte consulta SQL:
 
 ```sql
 select * from `users` where `created_at` < 0021-02-18 00:00:00
 ```
 
 <a name="anonymous-global-scopes"></a>
-#### Anonymous Global Scopes
+#### Escopos Globais Anônimos
 
-Eloquent also allows you to define global scopes using closures, which is particularly useful for simple scopes that do not warrant a separate class of their own. When defining a global scope using a closure, you should provide a scope name of your own choosing as the first argument to the `addGlobalScope` method:
+O Eloquent também permite definir escopos globais usando closures, o que é particularmente útil para escopos simples que não justificam uma classe separada. Ao definir um escopo global usando uma closure, você deve fornecer um nome de escopo de sua escolha como primeiro argumento para o método `addGlobalScope`:
 
 ```php
 <?php
@@ -1580,21 +1580,21 @@ class User extends Model
 ```
 
 <a name="removing-global-scopes"></a>
-#### Removing Global Scopes
+#### Removendo Escopos Globais
 
-If you would like to remove a global scope for a given query, you may use the `withoutGlobalScope` method. This method accepts the class name of the global scope as its only argument:
+Se você quiser remover um escopo global de uma determinada consulta, pode usar o método `withoutGlobalScope`. Esse método aceita o nome da classe do escopo global como seu único argumento:
 
 ```php
 User::withoutGlobalScope(AncientScope::class)->get();
 ```
 
-Or, if you defined the global scope using a closure, you should pass the string name that you assigned to the global scope:
+Ou, se você definiu o escopo global usando uma closure, deve passar o nome em string que atribuiu ao escopo global:
 
 ```php
 User::withoutGlobalScope('ancient')->get();
 ```
 
-If you would like to remove several or even all of the query's global scopes, you may use the `withoutGlobalScopes` and `withoutGlobalScopesExcept` methods:
+Se você quiser remover vários ou até mesmo todos os escopos globais da consulta, pode usar os métodos `withoutGlobalScopes` e `withoutGlobalScopesExcept`:
 
 ```php
 // Remove all of the global scopes...
@@ -1612,11 +1612,11 @@ User::withoutGlobalScopesExcept([
 ```
 
 <a name="local-scopes"></a>
-### Local Scopes
+### Escopos Locais
 
-Local scopes allow you to define common sets of query constraints that you may easily re-use throughout your application. For example, you may need to frequently retrieve all users that are considered "popular". To define a scope, add the `Scope` attribute to an Eloquent method.
+Os escopos locais permitem definir conjuntos comuns de restrições de consulta que você pode reutilizar facilmente em toda a sua aplicação. Por exemplo, você pode precisar recuperar frequentemente todos os usuários considerados "populares". Para definir um escopo, adicione o atributo `Scope` a um método do Eloquent.
 
-Scopes should always return the same query builder instance or `void`:
+Os escopos devem sempre retornar a mesma instância do construtor de consultas ou `void`:
 
 ```php
 <?php
@@ -1650,9 +1650,9 @@ class User extends Model
 ```
 
 <a name="utilizing-a-local-scope"></a>
-#### Utilizing a Local Scope
+#### Utilizando um Escopo Local
 
-Once the scope has been defined, you may call the scope methods when querying the model. You can even chain calls to various scopes:
+Depois que o escopo tiver sido definido, você pode chamar os métodos de escopo ao consultar o model. Você pode até encadear chamadas para vários escopos:
 
 ```php
 use App\Models\User;
@@ -1660,7 +1660,7 @@ use App\Models\User;
 $users = User::popular()->active()->orderBy('created_at')->get();
 ```
 
-Combining multiple Eloquent model scopes via an `or` query operator may require the use of closures to achieve the correct [logical grouping](/docs/{{version}}/queries#logical-grouping):
+Combinar vários escopos de model do Eloquent por meio de um operador de consulta `or` pode exigir o uso de closures para alcançar o [agrupamento lógico](/docs/{{version}}/queries#logical-grouping) correto:
 
 ```php
 $users = User::popular()->orWhere(function (Builder $query) {
@@ -1668,16 +1668,16 @@ $users = User::popular()->orWhere(function (Builder $query) {
 })->get();
 ```
 
-However, since this can be cumbersome, Laravel provides a "higher order" `orWhere` method that allows you to fluently chain scopes together without the use of closures:
+No entanto, como isso pode ser complicado, o Laravel fornece um método `orWhere` "de ordem superior" (higher order) que permite encadear escopos fluentemente sem o uso de closures:
 
 ```php
 $users = User::popular()->orWhere->active()->get();
 ```
 
 <a name="dynamic-scopes"></a>
-#### Dynamic Scopes
+#### Escopos Dinâmicos
 
-Sometimes you may wish to define a scope that accepts parameters. To get started, just add your additional parameters to your scope method's signature. Scope parameters should be defined after the `$query` parameter:
+Às vezes, você pode querer definir um escopo que aceita parâmetros. Para começar, basta adicionar os seus parâmetros adicionais à assinatura do método de escopo. Os parâmetros do escopo devem ser definidos após o parâmetro `$query`:
 
 ```php
 <?php
@@ -1701,18 +1701,18 @@ class User extends Model
 }
 ```
 
-Once the expected arguments have been added to your scope method's signature, you may pass the arguments when calling the scope:
+Depois que os argumentos esperados tiverem sido adicionados à assinatura do método de escopo, você pode passar os argumentos ao chamar o escopo:
 
 ```php
 $users = User::ofType('admin')->get();
 ```
 
-Attributed scope methods should be `protected`. When calling an attributed scope from within the model class, call the scope through a query builder instance, such as `static::query()->ofType('admin')`, to ensure the call is routed through Eloquent's scope handling.
+Os métodos de escopo com atributos devem ser `protected`. Ao chamar um escopo com atributos a partir da classe do model, chame o escopo por meio de uma instância do construtor de consultas, como `static::query()->ofType('admin')`, para garantir que a chamada seja roteada pelo tratamento de escopos do Eloquent.
 
 <a name="pending-attributes"></a>
-### Pending Attributes
+### Atributos Pendentes
 
-If you would like to use scopes to create models that have the same attributes as those used to constrain the scope, you may use the `withAttributes` method when building the scope query:
+Se você quiser usar escopos para criar models que tenham os mesmos atributos usados para restringir o escopo, pode usar o método `withAttributes` ao construir a consulta do escopo:
 
 ```php
 <?php
@@ -1738,7 +1738,7 @@ class Post extends Model
 }
 ```
 
-The `withAttributes` method will add `where` conditions to the query using the given attributes, and it will also add the given attributes to any models created via the scope:
+O método `withAttributes` adicionará condições `where` à consulta usando os atributos fornecidos e também adicionará os atributos fornecidos a quaisquer models criados por meio do escopo:
 
 ```php
 $draft = Post::draft()->create(['title' => 'In Progress']);
@@ -1746,7 +1746,7 @@ $draft = Post::draft()->create(['title' => 'In Progress']);
 $draft->hidden; // true
 ```
 
-To instruct the `withAttributes` method to not add `where` conditions to the query, you may set the `asConditions` argument to `false`:
+Para instruir o método `withAttributes` a não adicionar condições `where` à consulta, você pode definir o argumento `asConditions` como `false`:
 
 ```php
 $query->withAttributes([
@@ -1755,9 +1755,9 @@ $query->withAttributes([
 ```
 
 <a name="after-query-callbacks"></a>
-### After Query Callbacks
+### Callbacks Pós-Consulta
 
-The `afterQuery` method allows you to register a closure that will be invoked with the results of the query after it has been executed. This is particularly useful within [local scopes](#local-scopes), as it allows the scope to modify the models it retrieves:
+O método `afterQuery` permite registrar uma closure que será invocada com os resultados da consulta depois que ela tiver sido executada. Isso é particularmente útil dentro de [escopos locais](#local-scopes), pois permite que o escopo modifique os models que recupera:
 
 ```php
 #[Scope]
@@ -1771,9 +1771,9 @@ protected function matching(Builder $query, string $term): void
 ```
 
 <a name="comparing-models"></a>
-## Comparing Models
+## Comparando Models
 
-Sometimes you may need to determine if two models are the "same" or not. The `is` and `isNot` methods may be used to quickly verify two models have the same primary key, table, and database connection or not:
+Às vezes, você pode precisar determinar se dois models são "iguais" ou não. Os métodos `is` e `isNot` podem ser usados para verificar rapidamente se dois models têm a mesma chave primária, tabela e conexão com o banco de dados ou não:
 
 ```php
 if ($post->is($anotherPost)) {
@@ -1785,7 +1785,7 @@ if ($post->isNot($anotherPost)) {
 }
 ```
 
-The `is` and `isNot` methods are also available when using the `belongsTo`, `hasOne`, `morphTo`, and `morphOne` [relationships](/docs/{{version}}/eloquent-relationships). This method is particularly helpful when you would like to compare a related model without issuing a query to retrieve that model:
+Os métodos `is` e `isNot` também estão disponíveis ao usar os [relacionamentos](/docs/{{version}}/eloquent-relationships) `belongsTo`, `hasOne`, `morphTo` e `morphOne`. Este método é particularmente útil quando você gostaria de comparar um model relacionado sem emitir uma consulta para recuperar aquele model:
 
 ```php
 if ($post->author()->is($user)) {
@@ -1794,16 +1794,16 @@ if ($post->author()->is($user)) {
 ```
 
 <a name="events"></a>
-## Events
+## Eventos
 
 > [!NOTE]
-> Want to broadcast your Eloquent events directly to your client-side application? Check out Laravel's [model event broadcasting](/docs/{{version}}/broadcasting#model-broadcasting).
+> Quer transmitir seus eventos do Eloquent diretamente para a sua aplicação do lado do cliente? Confira o [broadcasting de eventos de model](/docs/{{version}}/broadcasting#model-broadcasting) do Laravel.
 
-Eloquent models dispatch several events, allowing you to hook into the following moments in a model's lifecycle: `retrieved`, `creating`, `created`, `updating`, `updated`, `saving`, `saved`, `deleting`, `deleted`, `trashed`, `forceDeleting`, `forceDeleted`, `restoring`, `restored`, and `replicating`.
+Os models do Eloquent despacham vários eventos, permitindo que você se conecte aos seguintes momentos do ciclo de vida de um model: `retrieved`, `creating`, `created`, `updating`, `updated`, `saving`, `saved`, `deleting`, `deleted`, `trashed`, `forceDeleting`, `forceDeleted`, `restoring`, `restored` e `replicating`.
 
-The `retrieved` event will dispatch when an existing model is retrieved from the database. When a new model is saved for the first time, the `creating` and `created` events will dispatch. The `updating` / `updated` events will dispatch when an existing model is modified and the `save` method is called. The `saving` / `saved` events will dispatch when a model is created or updated - even if the model's attributes have not been changed. Event names ending with `-ing` are dispatched before any changes to the model are persisted, while events ending with `-ed` are dispatched after the changes to the model are persisted.
+O evento `retrieved` será despachado quando um model existente for recuperado do banco de dados. Quando um novo model é salvo pela primeira vez, os eventos `creating` e `created` serão despachados. Os eventos `updating` / `updated` serão despachados quando um model existente for modificado e o método `save` for chamado. Os eventos `saving` / `saved` serão despachados quando um model for criado ou atualizado - mesmo que os atributos do model não tenham sido alterados. Nomes de eventos que terminam em `-ing` são despachados antes de qualquer alteração no model ser persistida, enquanto eventos que terminam em `-ed` são despachados depois que as alterações no model são persistidas.
 
-To start listening to model events, define a `$dispatchesEvents` property on your Eloquent model. This property maps various points of the Eloquent model's lifecycle to your own [event classes](/docs/{{version}}/events). Each model event class should expect to receive an instance of the affected model via its constructor:
+Para começar a ouvir eventos de model, defina uma propriedade `$dispatchesEvents` no seu model do Eloquent. Essa propriedade mapeia vários pontos do ciclo de vida do model do Eloquent para suas próprias [classes de evento](/docs/{{version}}/events). Cada classe de evento de model deve esperar receber uma instância do model afetado por meio do seu construtor:
 
 ```php
 <?php
@@ -1831,15 +1831,15 @@ class User extends Authenticatable
 }
 ```
 
-After defining and mapping your Eloquent events, you may use [event listeners](/docs/{{version}}/events#defining-listeners) to handle the events.
+Depois de definir e mapear seus eventos do Eloquent, você pode usar [listeners de evento](/docs/{{version}}/events#defining-listeners) para tratar os eventos.
 
 > [!WARNING]
-> When issuing a mass update or delete query via Eloquent, the `saved`, `updated`, `deleting`, and `deleted` model events will not be dispatched for the affected models. This is because the models are never actually retrieved when performing mass updates or deletes.
+> Ao emitir uma consulta de atualização ou exclusão em massa via Eloquent, os eventos de model `saved`, `updated`, `deleting` e `deleted` serão despachados? Não serão despachados para os models afetados. Isso ocorre porque os models nunca são realmente recuperados ao realizar atualizações ou exclusões em massa.
 
 <a name="events-using-closures"></a>
-### Using Closures
+### Usando Closures
 
-Instead of using custom event classes, you may register closures that execute when various model events are dispatched. Typically, you should register these closures in the `booted` method of your model:
+Em vez de usar classes de evento personalizadas, você pode registrar closures que são executadas quando vários eventos de model são despachados. Normalmente, você deve registrar essas closures no método `booted` do seu model:
 
 ```php
 <?php
@@ -1862,7 +1862,7 @@ class User extends Model
 }
 ```
 
-If needed, you may utilize [queueable anonymous event listeners](/docs/{{version}}/events#queueable-anonymous-event-listeners) when registering model events. This will instruct Laravel to execute the model event listener in the background using your application's [queue](/docs/{{version}}/queues):
+Se necessário, você pode utilizar [listeners anônimos de evento enfileiráveis](/docs/{{version}}/events#queueable-anonymous-event-listeners) ao registrar eventos de model. Isso instruirá o Laravel a executar o listener de evento de model em segundo plano usando a [fila](/docs/{{version}}/queues) da sua aplicação:
 
 ```php
 use function Illuminate\Events\queueable;
@@ -1876,15 +1876,15 @@ static::created(queueable(function (User $user) {
 ### Observers
 
 <a name="defining-observers"></a>
-#### Defining Observers
+#### Definindo Observers
 
-If you are listening for many events on a given model, you may use observers to group all of your listeners into a single class. Observer classes have method names which reflect the Eloquent events you wish to listen for. Each of these methods receives the affected model as their only argument. The `make:observer` Artisan command is the easiest way to create a new observer class:
+Se você estiver ouvindo muitos eventos em um determinado model, pode usar observers para agrupar todos os seus listeners em uma única classe. As classes de observer têm nomes de métodos que refletem os eventos do Eloquent que você deseja ouvir. Cada um desses métodos recebe o model afetado como seu único argumento. O comando Artisan `make:observer` é a maneira mais fácil de criar uma nova classe de observer:
 
 ```shell
 php artisan make:observer UserObserver --model=User
 ```
 
-This command will place the new observer in your `app/Observers` directory. If this directory does not exist, Artisan will create it for you. Your fresh observer will look like the following:
+Esse comando colocará o novo observer no seu diretório `app/Observers`. Se esse diretório não existir, o Artisan o criará para você. Seu novo observer terá a seguinte aparência:
 
 ```php
 <?php
@@ -1937,7 +1937,7 @@ class UserObserver
 }
 ```
 
-To register an observer, you may place the `ObservedBy` attribute on the corresponding model:
+Para registrar um observer, você pode colocar o atributo `ObservedBy` no model correspondente:
 
 ```php
 use App\Observers\UserObserver;
@@ -1950,7 +1950,7 @@ class User extends Authenticatable
 }
 ```
 
-Or, you may manually register an observer by invoking the `observe` method on the model you wish to observe. You may register observers in the `boot` method of your application's `AppServiceProvider` class:
+Ou, você pode registrar manualmente um observer invocando o método `observe` no model que deseja observar. Você pode registrar observers no método `boot` da classe `AppServiceProvider` da sua aplicação:
 
 ```php
 use App\Models\User;
@@ -1966,12 +1966,12 @@ public function boot(): void
 ```
 
 > [!NOTE]
-> There are additional events an observer can listen to, such as `saving` and `retrieved`. These events are described within the [events](#events) documentation.
+> Existem eventos adicionais que um observer pode ouvir, como `saving` e `retrieved`. Esses eventos são descritos na documentação de [eventos](#events).
 
 <a name="observers-and-database-transactions"></a>
-#### Observers and Database Transactions
+#### Observers e Transações de Banco de Dados
 
-When models are being created within a database transaction, you may want to instruct an observer to only execute its event handlers after the database transaction is committed. You may accomplish this by implementing the `ShouldHandleEventsAfterCommit` interface on your observer. If a database transaction is not in progress, the event handlers will execute immediately:
+Quando os models estão sendo criados dentro de uma transação do banco de dados, você pode querer instruir um observer a executar seus tratadores de evento apenas depois que a transação do banco de dados for confirmada (committed). Você pode fazer isso implementando a interface `ShouldHandleEventsAfterCommit` no seu observer. Se uma transação do banco de dados não estiver em andamento, os tratadores de evento serão executados imediatamente:
 
 ```php
 <?php
@@ -1994,9 +1994,9 @@ class UserObserver implements ShouldHandleEventsAfterCommit
 ```
 
 <a name="muting-events"></a>
-### Muting Events
+### Silenciando Eventos
 
-You may occasionally need to temporarily "mute" all events fired by a model. You may achieve this using the `withoutEvents` method. The `withoutEvents` method accepts a closure as its only argument. Any code executed within this closure will not dispatch model events, and any value returned by the closure will be returned by the `withoutEvents` method:
+Você ocasionalmente pode precisar "silenciar" temporariamente todos os eventos disparados por um model. Você pode fazer isso usando o método `withoutEvents`. O método `withoutEvents` aceita uma closure como seu único argumento. Qualquer código executado dentro dessa closure não despachará eventos de model, e qualquer valor retornado pela closure será retornado pelo método `withoutEvents`:
 
 ```php
 use App\Models\User;
@@ -2009,9 +2009,9 @@ $user = User::withoutEvents(function () {
 ```
 
 <a name="saving-a-single-model-without-events"></a>
-#### Saving a Single Model Without Events
+#### Salvando um Único Model Sem Eventos
 
-Sometimes you may wish to "save" a given model without dispatching any events. You may accomplish this using the `saveQuietly` method:
+Às vezes, você pode querer "salvar" um determinado model sem despachar nenhum evento. Você pode fazer isso usando o método `saveQuietly`:
 
 ```php
 $user = User::findOrFail(1);
@@ -2021,7 +2021,7 @@ $user->name = 'Victoria Faith';
 $user->saveQuietly();
 ```
 
-You may also "update", "delete", "soft delete", "restore", and "replicate" a given model without dispatching any events:
+Você também pode "atualizar", "excluir", "fazer soft delete", "restaurar" e "replicar" um determinado model sem despachar nenhum evento:
 
 ```php
 $user->deleteQuietly();

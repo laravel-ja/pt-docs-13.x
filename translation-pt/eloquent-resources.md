@@ -1,46 +1,46 @@
-# Eloquent: API Resources
+# Eloquent: Recursos de API
 
-- [Introduction](#introduction)
-- [Generating Resources](#generating-resources)
-- [Concept Overview](#concept-overview)
-    - [Resource Collections](#resource-collections)
-- [Writing Resources](#writing-resources)
-    - [Data Wrapping](#data-wrapping)
-    - [Pagination](#pagination)
-    - [Conditional Attributes](#conditional-attributes)
-    - [Conditional Relationships](#conditional-relationships)
-    - [Adding Meta Data](#adding-meta-data)
-- [JSON:API Resources](#jsonapi-resources)
-    - [Generating JSON:API Resources](#generating-jsonapi-resources)
-    - [Defining Attributes](#defining-jsonapi-attributes)
-    - [Defining Relationships](#defining-jsonapi-relationships)
-    - [Resource Type and ID](#jsonapi-resource-type-and-id)
-    - [Sparse Fieldsets and Includes](#jsonapi-sparse-fieldsets-and-includes)
-    - [Links and Meta](#jsonapi-links-and-meta)
-- [Resource Responses](#resource-responses)
+- [Introdução](#introduction)
+- [Gerando Recursos](#generating-resources)
+- [Visão Geral do Conceito](#concept-overview)
+    - [Coleções de Recursos](#resource-collections)
+- [Escrevendo Recursos](#writing-resources)
+    - [Encapsulamento de Dados](#data-wrapping)
+    - [Paginação](#pagination)
+    - [Atributos Condicionais](#conditional-attributes)
+    - [Relacionamentos Condicionais](#conditional-relationships)
+    - [Adicionando Metadados](#adding-meta-data)
+- [Recursos JSON:API](#jsonapi-resources)
+    - [Gerando Recursos JSON:API](#generating-jsonapi-resources)
+    - [Definindo Atributos](#defining-jsonapi-attributes)
+    - [Definindo Relacionamentos](#defining-jsonapi-relationships)
+    - [Tipo e ID do Recurso](#jsonapi-resource-type-and-id)
+    - [Fieldsets Esparsos e Includes](#jsonapi-sparse-fieldsets-and-includes)
+    - [Links e Metadados](#jsonapi-links-and-meta)
+- [Respostas de Recursos](#resource-responses)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-When building an API, you may need a transformation layer that sits between your Eloquent models and the JSON responses that are actually returned to your application's users. For example, you may wish to display certain attributes for a subset of users and not others, or you may wish to always include certain relationships in the JSON representation of your models. Eloquent's resource classes allow you to expressively and easily transform your models and model collections into JSON.
+Ao construir uma API, você pode precisar de uma camada de transformação que fique entre seus models do Eloquent e as respostas JSON que são realmente retornadas aos usuários da sua aplicação. Por exemplo, você pode querer exibir determinados atributos para um subconjunto de usuários e não para outros, ou pode querer sempre incluir determinados relacionamentos na representação JSON dos seus models. As classes de recurso do Eloquent permitem transformar seus models e coleções de models em JSON de forma expressiva e fácil.
 
-Of course, you may always convert Eloquent models or collections to JSON using their `toJson` methods; however, Eloquent resources provide more granular and robust control over the JSON serialization of your models and their relationships.
+Claro, você sempre pode converter models ou coleções do Eloquent para JSON usando os métodos `toJson` deles; no entanto, os recursos do Eloquent oferecem um controle mais granular e robusto sobre a serialização JSON dos seus models e seus relacionamentos.
 
 <a name="generating-resources"></a>
-## Generating Resources
+## Gerando Recursos
 
-To generate a resource class, you may use the `make:resource` Artisan command. By default, resources will be placed in the `app/Http/Resources` directory of your application. Resources extend the `Illuminate\Http\Resources\Json\JsonResource` class:
+Para gerar uma classe de recurso, você pode usar o comando Artisan `make:resource`. Por padrão, os recursos serão colocados no diretório `app/Http/Resources` da sua aplicação. Os recursos estendem a classe `Illuminate\Http\Resources\Json\JsonResource`:
 
 ```shell
 php artisan make:resource UserResource
 ```
 
 <a name="generating-resource-collections"></a>
-#### Resource Collections
+#### Coleções de Recursos
 
-In addition to generating resources that transform individual models, you may generate resources that are responsible for transforming collections of models. This allows your JSON responses to include links and other meta information that is relevant to an entire collection of a given resource.
+Além de gerar recursos que transformam models individuais, você também pode gerar recursos responsáveis por transformar coleções de models. Isso permite que suas respostas JSON incluam links e outras informações de metadados relevantes para toda a coleção de um determinado recurso.
 
-To create a resource collection, you should use the `--collection` flag when creating the resource. Or, including the word `Collection` in the resource name will indicate to Laravel that it should create a collection resource. Collection resources extend the `Illuminate\Http\Resources\Json\ResourceCollection` class:
+Para criar uma coleção de recursos, você deve usar a flag `--collection` ao criar o recurso. Ou, incluir a palavra `Collection` no nome do recurso indicará ao Laravel que ele deve criar um recurso de coleção. Os recursos de coleção estendem a classe `Illuminate\Http\Resources\Json\ResourceCollection`:
 
 ```shell
 php artisan make:resource User --collection
@@ -49,12 +49,12 @@ php artisan make:resource UserCollection
 ```
 
 <a name="concept-overview"></a>
-## Concept Overview
+## Visão Geral do Conceito
 
 > [!NOTE]
-> This is a high-level overview of resources and resource collections. You are highly encouraged to read the other sections of this documentation to gain a deeper understanding of the customization and power offered to you by resources.
+> Esta é uma visão geral de alto nível dos recursos e das coleções de recursos. Recomendamos fortemente que você leia as outras seções desta documentação para obter uma compreensão mais profunda da personalização e do poder oferecidos pelos recursos.
 
-Before diving into all of the options available to you when writing resources, let's first take a high-level look at how resources are used within Laravel. A resource class represents a single model that needs to be transformed into a JSON structure. For example, here is a simple `UserResource` resource class:
+Antes de mergulhar em todas as opções disponíveis ao escrever recursos, vamos primeiro dar uma olhada geral em como os recursos são usados no Laravel. Uma classe de recurso representa um único model que precisa ser transformado em uma estrutura JSON. Por exemplo, aqui está uma classe de recurso `UserResource` simples:
 
 ```php
 <?php
@@ -84,9 +84,9 @@ class UserResource extends JsonResource
 }
 ```
 
-Every resource class defines a `toArray` method which returns the array of attributes that should be converted to JSON when the resource is returned as a response from a route or controller method.
+Toda classe de recurso define um método `toArray` que retorna o array de atributos que deve ser convertido para JSON quando o recurso é retornado como uma resposta a partir de uma rota ou método do controlador.
 
-Note that we can access model properties directly from the `$this` variable. This is because a resource class will automatically proxy property and method access down to the underlying model for convenient access. Once the resource is defined, it may be returned from a route or controller. The resource accepts the underlying model instance via its constructor:
+Observe que podemos acessar as propriedades do model diretamente a partir da variável `$this`. Isso acontece porque uma classe de recurso irá automaticamente delegar o acesso a propriedades e métodos ao model subjacente para facilitar o acesso. Depois que o recurso é definido, ele pode ser retornado a partir de uma rota ou controlador. O recurso aceita a instância do model subjacente por meio do seu construtor:
 
 ```php
 use App\Http\Resources\UserResource;
@@ -97,15 +97,15 @@ Route::get('/user/{id}', function (string $id) {
 });
 ```
 
-For convenience, you may use the model's `toResource` method, which will use framework conventions to automatically discover the model's underlying resource:
+Por conveniência, você pode usar o método `toResource` do model, que usará as convenções do framework para descobrir automaticamente o recurso subjacente do model:
 
 ```php
 return User::findOrFail($id)->toResource();
 ```
 
-When invoking the `toResource` method, Laravel will attempt to locate a resource that matches the model's name and is optionally suffixed with `Resource` within the `Http\Resources` namespace closest to the model's namespace.
+Ao invocar o método `toResource`, o Laravel tentará localizar um recurso que corresponda ao nome do model e seja opcionalmente sufixado com `Resource` dentro do namespace `Http\Resources` mais próximo do namespace do model.
 
-If your resource class doesn't follow this naming convention or is located in a different namespace, you may specify the default resource for the model using the `UseResource` attribute:
+Se a sua classe de recurso não seguir essa convenção de nomenclatura ou estiver localizada em um namespace diferente, você pode especificar o recurso padrão para o model usando o atributo `UseResource`:
 
 ```php
 <?php
@@ -123,16 +123,16 @@ class User extends Model
 }
 ```
 
-Alternatively, you may specify resource class by passing it to the `toResource` method:
+Alternativamente, você pode especificar a classe do recurso passando-a para o método `toResource`:
 
 ```php
 return User::findOrFail($id)->toResource(CustomUserResource::class);
 ```
 
 <a name="resource-collections"></a>
-### Resource Collections
+### Coleções de Recursos
 
-If you are returning a collection of resources or a paginated response, you should use the `collection` method provided by your resource class when creating the resource instance in your route or controller:
+Se você estiver retornando uma coleção de recursos ou uma resposta paginada, você deve usar o método `collection` fornecido pela sua classe de recurso ao criar a instância do recurso na sua rota ou controlador:
 
 ```php
 use App\Http\Resources\UserResource;
@@ -143,15 +143,15 @@ Route::get('/users', function () {
 });
 ```
 
-Or, for convenience, you may use the Eloquent collection's `toResourceCollection` method, which will use framework conventions to automatically discover the model's underlying resource collection:
+Ou, por conveniência, você pode usar o método `toResourceCollection` da coleção do Eloquent, que usará as convenções do framework para descobrir automaticamente a coleção de recursos subjacente do model:
 
 ```php
 return User::all()->toResourceCollection();
 ```
 
-When invoking the `toResourceCollection` method, Laravel will attempt to locate a resource collection that matches the model's name and is suffixed with `Collection` within the `Http\Resources` namespace closest to the model's namespace.
+Ao invocar o método `toResourceCollection`, o Laravel tentará localizar uma coleção de recursos que corresponda ao nome do model e seja sufixada com `Collection` dentro do namespace `Http\Resources` mais próximo do namespace do model.
 
-If your resource collection class doesn't follow this naming convention or is located in a different namespace, you may specify the default resource collection for the model using the `UseResourceCollection` attribute:
+Se a sua classe de coleção de recursos não seguir essa convenção de nomenclatura ou estiver localizada em um namespace diferente, você pode especificar a coleção de recursos padrão para o model usando o atributo `UseResourceCollection`:
 
 ```php
 <?php
@@ -169,22 +169,22 @@ class User extends Model
 }
 ```
 
-Alternatively, you may specify the resource collection class by passing it to the `toResourceCollection` method:
+Alternativamente, você pode especificar a classe da coleção de recursos passando-a para o método `toResourceCollection`:
 
 ```php
 return User::all()->toResourceCollection(CustomUserCollection::class);
 ```
 
 <a name="custom-resource-collections"></a>
-#### Custom Resource Collections
+#### Coleções de Recursos Personalizadas
 
-By default, resource collections do not allow any addition of custom meta data that may need to be returned with your collection. If you would like to customize the resource collection response, you may create a dedicated resource to represent the collection:
+Por padrão, as coleções de recursos não permitem a adição de metadados personalizados que possam precisar ser retornados junto com a sua coleção. Se você quiser personalizar a resposta da coleção de recursos, você pode criar um recurso dedicado para representar a coleção:
 
 ```shell
 php artisan make:resource UserCollection
 ```
 
-Once the resource collection class has been generated, you may easily define any meta data that should be included with the response:
+Depois que a classe da coleção de recursos é gerada, você pode facilmente definir quaisquer metadados que devem ser incluídos na resposta:
 
 ```php
 <?php
@@ -213,7 +213,7 @@ class UserCollection extends ResourceCollection
 }
 ```
 
-After defining your resource collection, it may be returned from a route or controller:
+Depois de definir sua coleção de recursos, ela pode ser retornada a partir de uma rota ou controlador:
 
 ```php
 use App\Http\Resources\UserCollection;
@@ -224,18 +224,18 @@ Route::get('/users', function () {
 });
 ```
 
-Or, for convenience, you may use the Eloquent collection's `toResourceCollection` method, which will use framework conventions to automatically discover the model's underlying resource collection:
+Ou, por conveniência, você pode usar o método `toResourceCollection` da coleção do Eloquent, que usará as convenções do framework para descobrir automaticamente a coleção de recursos subjacente do model:
 
 ```php
 return User::all()->toResourceCollection();
 ```
 
-When invoking the `toResourceCollection` method, Laravel will attempt to locate a resource collection that matches the model's name and is suffixed with `Collection` within the `Http\Resources` namespace closest to the model's namespace.
+Ao invocar o método `toResourceCollection`, o Laravel tentará localizar uma coleção de recursos que corresponda ao nome do model e seja sufixada com `Collection` dentro do namespace `Http\Resources` mais próximo do namespace do model.
 
 <a name="preserving-collection-keys"></a>
-#### Preserving Collection Keys
+#### Preservando as Chaves da Coleção
 
-When returning a resource collection from a route, Laravel resets the collection's keys so that they are in numerical order. However, you may use the `PreserveKeys` attribute on your resource class indicating whether a collection's original keys should be preserved:
+Ao retornar uma coleção de recursos a partir de uma rota, o Laravel redefine as chaves da coleção para que elas estejam em ordem numérica. No entanto, você pode usar o atributo `PreserveKeys` na sua classe de recurso indicando se as chaves originais de uma coleção devem ser preservadas:
 
 ```php
 <?php
@@ -252,7 +252,7 @@ class UserResource extends JsonResource
 }
 ```
 
-When the `preserveKeys` property is set to `true`, collection keys will be preserved when the collection is returned from a route or controller:
+Quando a propriedade `preserveKeys` é definida como `true`, as chaves da coleção serão preservadas quando a coleção for retornada a partir de uma rota ou controlador:
 
 ```php
 use App\Http\Resources\UserResource;
@@ -264,11 +264,11 @@ Route::get('/users', function () {
 ```
 
 <a name="customizing-the-underlying-resource-class"></a>
-#### Customizing the Underlying Resource Class
+#### Personalizando a Classe de Recurso Subjacente
 
-Typically, the `$this->collection` property of a resource collection is automatically populated with the result of mapping each item of the collection to its singular resource class. The singular resource class is assumed to be the collection's class name without the trailing `Collection` portion of the class name. In addition, depending on your personal preference, the singular resource class may or may not be suffixed with `Resource`.
+Normalmente, a propriedade `$this->collection` de uma coleção de recursos é automaticamente preenchida com o resultado do mapeamento de cada item da coleção para a sua classe de recurso singular. Assume-se que a classe de recurso singular é o nome da classe da coleção sem a parte final `Collection` do nome da classe. Além disso, dependendo da sua preferência pessoal, a classe de recurso singular pode ou não ser sufixada com `Resource`.
 
-For example, `UserCollection` will attempt to map the given user instances into the `UserResource` resource. To customize this behavior, you may use the `Collects` attribute on your resource collection:
+Por exemplo, `UserCollection` tentará mapear as instâncias de usuário fornecidas para o recurso `UserResource`. Para personalizar esse comportamento, você pode usar o atributo `Collects` na sua coleção de recursos:
 
 ```php
 <?php
@@ -286,12 +286,12 @@ class UserCollection extends ResourceCollection
 ```
 
 <a name="writing-resources"></a>
-## Writing Resources
+## Escrevendo Recursos
 
 > [!NOTE]
-> If you have not read the [concept overview](#concept-overview), you are highly encouraged to do so before proceeding with this documentation.
+> Se você não leu a [visão geral do conceito](#concept-overview), recomendamos fortemente que o faça antes de prosseguir com esta documentação.
 
-Resources only need to transform a given model into an array. So, each resource contains a `toArray` method which translates your model's attributes into an API friendly array that can be returned from your application's routes or controllers:
+Os recursos só precisam transformar um determinado model em um array. Portanto, cada recurso contém um método `toArray` que traduz os atributos do seu model em um array amigável para a API que pode ser retornado a partir das rotas ou controladores da sua aplicação:
 
 ```php
 <?php
@@ -321,7 +321,7 @@ class UserResource extends JsonResource
 }
 ```
 
-Once a resource has been defined, it may be returned directly from a route or controller:
+Depois que um recurso é definido, ele pode ser retornado diretamente a partir de uma rota ou controlador:
 
 ```php
 use App\Models\User;
@@ -332,9 +332,9 @@ Route::get('/user/{id}', function (string $id) {
 ```
 
 <a name="relationships"></a>
-#### Relationships
+#### Relacionamentos
 
-If you would like to include related resources in your response, you may add them to the array returned by your resource's `toArray` method. In this example, we will use the `PostResource` resource's `collection` method to add the user's blog posts to the resource response:
+Se você quiser incluir recursos relacionados na sua resposta, você pode adicioná-los ao array retornado pelo método `toArray` do seu recurso. Neste exemplo, usaremos o método `collection` do recurso `PostResource` para adicionar os posts do blog do usuário à resposta do recurso:
 
 ```php
 use App\Http\Resources\PostResource;
@@ -359,12 +359,12 @@ public function toArray(Request $request): array
 ```
 
 > [!NOTE]
-> If you would like to include relationships only when they have already been loaded, check out the documentation on [conditional relationships](#conditional-relationships).
+> Se você quiser incluir relacionamentos apenas quando eles já tiverem sido carregados, consulte a documentação sobre [relacionamentos condicionais](#conditional-relationships).
 
 <a name="writing-resource-collections"></a>
-#### Resource Collections
+#### Coleções de Recursos
 
-While resources transform a single model into an array, resource collections transform a collection of models into an array. However, it is not absolutely necessary to define a resource collection class for each one of your models since all Eloquent model collections provide a `toResourceCollection` method to generate an "ad-hoc" resource collection on the fly:
+Enquanto os recursos transformam um único model em um array, as coleções de recursos transformam uma coleção de models em um array. No entanto, não é absolutamente necessário definir uma classe de coleção de recursos para cada um dos seus models, já que todas as coleções de models do Eloquent fornecem um método `toResourceCollection` para gerar uma coleção de recursos "ad-hoc" rapidamente:
 
 ```php
 use App\Models\User;
@@ -374,7 +374,7 @@ Route::get('/users', function () {
 });
 ```
 
-However, if you need to customize the meta data returned with the collection, it is necessary to define your own resource collection:
+No entanto, se você precisar personalizar os metadados retornados com a coleção, é necessário definir sua própria coleção de recursos:
 
 ```php
 <?php
@@ -403,7 +403,7 @@ class UserCollection extends ResourceCollection
 }
 ```
 
-Like singular resources, resource collections may be returned directly from routes or controllers:
+Como os recursos singulares, as coleções de recursos podem ser retornadas diretamente a partir de rotas ou controladores:
 
 ```php
 use App\Http\Resources\UserCollection;
@@ -414,18 +414,18 @@ Route::get('/users', function () {
 });
 ```
 
-Or, for convenience, you may use the Eloquent collection's `toResourceCollection` method, which will use framework conventions to automatically discover the model's underlying resource collection:
+Ou, por conveniência, você pode usar o método `toResourceCollection` da coleção do Eloquent, que usará as convenções do framework para descobrir automaticamente a coleção de recursos subjacente do model:
 
 ```php
 return User::all()->toResourceCollection();
 ```
 
-When invoking the `toResourceCollection` method, Laravel will attempt to locate a resource collection that matches the model's name and is suffixed with `Collection` within the `Http\Resources` namespace closest to the model's namespace.
+Ao invocar o método `toResourceCollection`, o Laravel tentará localizar uma coleção de recursos que corresponda ao nome do model e seja sufixada com `Collection` dentro do namespace `Http\Resources` mais próximo do namespace do model.
 
 <a name="data-wrapping"></a>
-### Data Wrapping
+### Encapsulamento de Dados
 
-By default, your outermost resource is wrapped in a `data` key when the resource response is converted to JSON. So, for example, a typical resource collection response looks like the following:
+Por padrão, o seu recurso mais externo é encapsulado em uma chave `data` quando a resposta do recurso é convertida para JSON. Portanto, por exemplo, uma resposta típica de coleção de recursos se parece com o seguinte:
 
 ```json
 {
@@ -444,7 +444,7 @@ By default, your outermost resource is wrapped in a `data` key when the resource
 }
 ```
 
-If you would like to disable the wrapping of the outermost resource, you should invoke the `withoutWrapping` method on the base `Illuminate\Http\Resources\Json\JsonResource` class. Typically, you should call this method from your `AppServiceProvider` or another [service provider](/docs/{{version}}/providers) that is loaded on every request to your application:
+Se você quiser desabilitar o encapsulamento do recurso mais externo, você deve invocar o método `withoutWrapping` na classe base `Illuminate\Http\Resources\Json\JsonResource`. Normalmente, você deve chamar esse método a partir do seu `AppServiceProvider` ou de outro [service provider](/docs/{{version}}/providers) que seja carregado em cada requisição da sua aplicação:
 
 ```php
 <?php
@@ -475,14 +475,14 @@ class AppServiceProvider extends ServiceProvider
 ```
 
 > [!WARNING]
-> The `withoutWrapping` method only affects the outermost response and will not remove `data` keys that you manually add to your own resource collections.
+> O método `withoutWrapping` afeta apenas a resposta mais externa e não removerá as chaves `data` que você adicionar manualmente às suas próprias coleções de recursos.
 
 <a name="wrapping-nested-resources"></a>
-#### Wrapping Nested Resources
+#### Encapsulando Recursos Aninhados
 
-You have total freedom to determine how your resource's relationships are wrapped. If you would like all resource collections to be wrapped in a `data` key, regardless of their nesting, you should define a resource collection class for each resource and return the collection within a `data` key.
+Você tem total liberdade para determinar como os relacionamentos do seu recurso são encapsulados. Se você quiser que todas as coleções de recursos sejam encapsuladas em uma chave `data`, independentemente do seu aninhamento, você deve definir uma classe de coleção de recursos para cada recurso e retornar a coleção dentro de uma chave `data`.
 
-You may be wondering if this will cause your outermost resource to be wrapped in two `data` keys. Don't worry, Laravel will never let your resources be accidentally double-wrapped, so you don't have to be concerned about the nesting level of the resource collection you are transforming:
+Você pode estar se perguntando se isso fará com que o seu recurso mais externo seja encapsulado em duas chaves `data`. Não se preocupe, o Laravel nunca permitirá que os seus recursos sejam encapsulados duas vezes acidentalmente, então você não precisa se preocupar com o nível de aninhamento da coleção de recursos que está transformando:
 
 ```php
 <?php
@@ -506,9 +506,9 @@ class CommentsCollection extends ResourceCollection
 ```
 
 <a name="data-wrapping-and-pagination"></a>
-#### Data Wrapping and Pagination
+#### Encapsulamento de Dados e Paginação
 
-When returning paginated collections via a resource response, Laravel will wrap your resource data in a `data` key even if the `withoutWrapping` method has been called. This is because paginated responses always contain `meta` and `links` keys with information about the paginator's state:
+Ao retornar coleções paginadas por meio de uma resposta de recurso, o Laravel irá encapsular os dados do seu recurso em uma chave `data` mesmo se o método `withoutWrapping` tiver sido chamado. Isso acontece porque as respostas paginadas sempre contêm as chaves `meta` e `links` com informações sobre o estado do paginador:
 
 ```json
 {
@@ -543,9 +543,9 @@ When returning paginated collections via a resource response, Laravel will wrap 
 ```
 
 <a name="pagination"></a>
-### Pagination
+### Paginação
 
-You may pass a Laravel paginator instance to the `collection` method of a resource or to a custom resource collection:
+Você pode passar uma instância do paginador do Laravel para o método `collection` de um recurso ou para uma coleção de recursos personalizada:
 
 ```php
 use App\Http\Resources\UserCollection;
@@ -556,13 +556,13 @@ Route::get('/users', function () {
 });
 ```
 
-Or, for convenience, you may use the paginator's `toResourceCollection` method, which will use framework conventions to automatically discover the paginated model's underlying resource collection:
+Ou, por conveniência, você pode usar o método `toResourceCollection` do paginador, que usará as convenções do framework para descobrir automaticamente a coleção de recursos subjacente do model paginado:
 
 ```php
 return User::paginate()->toResourceCollection();
 ```
 
-Paginated responses always contain `meta` and `links` keys with information about the paginator's state:
+As respostas paginadas sempre contêm as chaves `meta` e `links` com informações sobre o estado do paginador:
 
 ```json
 {
@@ -597,9 +597,9 @@ Paginated responses always contain `meta` and `links` keys with information abou
 ```
 
 <a name="customizing-the-pagination-information"></a>
-#### Customizing the Pagination Information
+#### Personalizando as Informações de Paginação
 
-If you would like to customize the information included in the `links` or `meta` keys of the pagination response, you may define a `paginationInformation` method on the resource. This method will receive the `$paginated` data and the array of `$default` information, which is an array containing the `links` and `meta` keys:
+Se você quiser personalizar as informações incluídas nas chaves `links` ou `meta` da resposta de paginação, você pode definir um método `paginationInformation` no recurso. Esse método receberá os dados `$paginated` e o array de informações `$default`, que é um array contendo as chaves `links` e `meta`:
 
 ```php
 /**
@@ -619,9 +619,9 @@ public function paginationInformation($request, $paginated, $default)
 ```
 
 <a name="conditional-attributes"></a>
-### Conditional Attributes
+### Atributos Condicionais
 
-Sometimes you may wish to only include an attribute in a resource response if a given condition is met. For example, you may wish to only include a value if the current user is an "administrator". Laravel provides a variety of helper methods to assist you in this situation. The `when` method may be used to conditionally add an attribute to a resource response:
+Às vezes, você pode querer incluir um atributo em uma resposta de recurso apenas se uma determinada condição for atendida. Por exemplo, você pode querer incluir um valor apenas se o usuário atual for um "administrador". O Laravel fornece uma variedade de métodos auxiliares para ajudá-lo nessa situação. O método `when` pode ser usado para adicionar condicionalmente um atributo a uma resposta de recurso:
 
 ```php
 /**
@@ -642,9 +642,9 @@ public function toArray(Request $request): array
 }
 ```
 
-In this example, the `secret` key will only be returned in the final resource response if the authenticated user's `isAdmin` method returns `true`. If the method returns `false`, the `secret` key will be removed from the resource response before it is sent to the client. The `when` method allows you to expressively define your resources without resorting to conditional statements when building the array.
+Neste exemplo, a chave `secret` só será retornada na resposta final do recurso se o método `isAdmin` do usuário autenticado retornar `true`. Se o método retornar `false`, a chave `secret` será removida da resposta do recurso antes de ser enviada ao cliente. O método `when` permite definir seus recursos de forma expressiva sem recorrer a instruções condicionais ao construir o array.
 
-The `when` method also accepts a closure as its second argument, allowing you to calculate the resulting value only if the given condition is `true`:
+O método `when` também aceita uma closure como seu segundo argumento, permitindo calcular o valor resultante apenas se a condição fornecida for `true`:
 
 ```php
 'secret' => $this->when($request->user()->isAdmin(), function () {
@@ -652,22 +652,22 @@ The `when` method also accepts a closure as its second argument, allowing you to
 }),
 ```
 
-The `whenHas` method may be used to include an attribute if it is actually present on the underlying model:
+O método `whenHas` pode ser usado para incluir um atributo se ele estiver realmente presente no model subjacente:
 
 ```php
 'name' => $this->whenHas('name'),
 ```
 
-Additionally, the `whenNotNull` method may be used to include an attribute in the resource response if the attribute is not null:
+Além disso, o método `whenNotNull` pode ser usado para incluir um atributo na resposta do recurso se o atributo não for null:
 
 ```php
 'name' => $this->whenNotNull($this->name),
 ```
 
 <a name="merging-conditional-attributes"></a>
-#### Merging Conditional Attributes
+#### Mesclando Atributos Condicionais
 
-Sometimes you may have several attributes that should only be included in the resource response based on the same condition. In this case, you may use the `mergeWhen` method to include the attributes in the response only when the given condition is `true`:
+Às vezes, você pode ter vários atributos que só devem ser incluídos na resposta do recurso com base na mesma condição. Nesse caso, você pode usar o método `mergeWhen` para incluir os atributos na resposta apenas quando a condição fornecida for `true`:
 
 ```php
 /**
@@ -691,17 +691,17 @@ public function toArray(Request $request): array
 }
 ```
 
-Again, if the given condition is `false`, these attributes will be removed from the resource response before it is sent to the client.
+Novamente, se a condição fornecida for `false`, esses atributos serão removidos da resposta do recurso antes de ser enviada ao cliente.
 
 > [!WARNING]
-> The `mergeWhen` method should not be used within arrays that mix string and numeric keys. Furthermore, it should not be used within arrays with numeric keys that are not ordered sequentially.
+> O método `mergeWhen` não deve ser usado dentro de arrays que misturam chaves de string e numéricas. Além disso, ele não deve ser usado dentro de arrays com chaves numéricas que não estejam ordenadas sequencialmente.
 
 <a name="conditional-relationships"></a>
-### Conditional Relationships
+### Relacionamentos Condicionais
 
-In addition to conditionally loading attributes, you may conditionally include relationships on your resource responses based on if the relationship has already been loaded on the model. This allows your controller to decide which relationships should be loaded on the model and your resource can easily include them only when they have actually been loaded. Ultimately, this makes it easier to avoid "N+1" query problems within your resources.
+Além de carregar atributos condicionalmente, você pode incluir relacionamentos condicionalmente nas suas respostas de recursos com base em se o relacionamento já foi carregado no model. Isso permite que o seu controlador decida quais relacionamentos devem ser carregados no model e o seu recurso pode facilmente incluí-los apenas quando eles tiverem realmente sido carregados. Em última análise, isso facilita evitar problemas de consulta "N+1" dentro dos seus recursos.
 
-The `whenLoaded` method may be used to conditionally load a relationship. In order to avoid unnecessarily loading relationships, this method accepts the name of the relationship instead of the relationship itself:
+O método `whenLoaded` pode ser usado para carregar um relacionamento condicionalmente. Para evitar carregar relacionamentos desnecessariamente, esse método aceita o nome do relacionamento em vez do próprio relacionamento:
 
 ```php
 use App\Http\Resources\PostResource;
@@ -724,18 +724,18 @@ public function toArray(Request $request): array
 }
 ```
 
-In this example, if the relationship has not been loaded, the `posts` key will be removed from the resource response before it is sent to the client.
+Neste exemplo, se o relacionamento não tiver sido carregado, a chave `posts` será removida da resposta do recurso antes de ser enviada ao cliente.
 
 <a name="conditional-relationship-counts"></a>
-#### Conditional Relationship Counts
+#### Contagens de Relacionamentos Condicionais
 
-In addition to conditionally including relationships, you may conditionally include relationship "counts" on your resource responses based on if the relationship's count has been loaded on the model:
+Além de incluir relacionamentos condicionalmente, você pode incluir condicionalmente "contagens" de relacionamentos nas suas respostas de recursos com base em se a contagem do relacionamento foi carregada no model:
 
 ```php
 new UserResource($user->loadCount('posts'));
 ```
 
-The `whenCounted` method may be used to conditionally include a relationship's count in your resource response. This method avoids unnecessarily including the attribute if the relationships' count is not present:
+O método `whenCounted` pode ser usado para incluir condicionalmente a contagem de um relacionamento na sua resposta de recurso. Esse método evita incluir o atributo desnecessariamente se a contagem do relacionamento não estiver presente:
 
 ```php
 /**
@@ -756,9 +756,9 @@ public function toArray(Request $request): array
 }
 ```
 
-In this example, if the `posts` relationship's count has not been loaded, the `posts_count` key will be removed from the resource response before it is sent to the client.
+Neste exemplo, se a contagem do relacionamento `posts` não tiver sido carregada, a chave `posts_count` será removida da resposta do recurso antes de ser enviada ao cliente.
 
-Other types of aggregates, such as `avg`, `sum`, `min`, and `max` may also be conditionally loaded using the `whenAggregated` method:
+Outros tipos de agregados, como `avg`, `sum`, `min` e `max` também podem ser carregados condicionalmente usando o método `whenAggregated`:
 
 ```php
 'words_avg' => $this->whenAggregated('posts', 'words', 'avg'),
@@ -768,9 +768,9 @@ Other types of aggregates, such as `avg`, `sum`, `min`, and `max` may also be co
 ```
 
 <a name="conditional-pivot-information"></a>
-#### Conditional Pivot Information
+#### Informações de Pivot Condicionais
 
-In addition to conditionally including relationship information in your resource responses, you may conditionally include data from the intermediate tables of many-to-many relationships using the `whenPivotLoaded` method. The `whenPivotLoaded` method accepts the name of the pivot table as its first argument. The second argument should be a closure that returns the value to be returned if the pivot information is available on the model:
+Além de incluir informações de relacionamento condicionalmente nas suas respostas de recursos, você pode incluir condicionalmente dados das tabelas intermediárias de relacionamentos muitos para muitos usando o método `whenPivotLoaded`. O método `whenPivotLoaded` aceita o nome da tabela pivot como seu primeiro argumento. O segundo argumento deve ser uma closure que retorna o valor a ser retornado se as informações de pivot estiverem disponíveis no model:
 
 ```php
 /**
@@ -790,7 +790,7 @@ public function toArray(Request $request): array
 }
 ```
 
-If your relationship is using a [custom intermediate table model](/docs/{{version}}/eloquent-relationships#defining-custom-intermediate-table-models), you may pass an instance of the intermediate table model as the first argument to the `whenPivotLoaded` method:
+Se o seu relacionamento estiver usando um [model de tabela intermediária personalizado](/docs/{{version}}/eloquent-relationships#defining-custom-intermediate-table-models), você pode passar uma instância do model da tabela intermediária como o primeiro argumento para o método `whenPivotLoaded`:
 
 ```php
 'expires_at' => $this->whenPivotLoaded(new Membership, function () {
@@ -798,7 +798,7 @@ If your relationship is using a [custom intermediate table model](/docs/{{versio
 }),
 ```
 
-If your intermediate table is using an accessor other than `pivot`, you may use the `whenPivotLoadedAs` method:
+Se a sua tabela intermediária estiver usando um acessor diferente de `pivot`, você pode usar o método `whenPivotLoadedAs`:
 
 ```php
 /**
@@ -819,9 +819,9 @@ public function toArray(Request $request): array
 ```
 
 <a name="adding-meta-data"></a>
-### Adding Meta Data
+### Adicionando Metadados
 
-Some JSON API standards require the addition of meta data to your resource and resource collections responses. This often includes things like `links` to the resource or related resources, or meta data about the resource itself. If you need to return additional meta data about a resource, include it in your `toArray` method. For example, you might include `links` information when transforming a resource collection:
+Alguns padrões de JSON API exigem a adição de metadados às respostas do seu recurso e das suas coleções de recursos. Isso frequentemente inclui itens como `links` para o recurso ou recursos relacionados, ou metadados sobre o próprio recurso. Se você precisar retornar metadados adicionais sobre um recurso, inclua-os no seu método `toArray`. Por exemplo, você pode incluir informações de `links` ao transformar uma coleção de recursos:
 
 ```php
 /**
@@ -840,12 +840,12 @@ public function toArray(Request $request): array
 }
 ```
 
-When returning additional meta data from your resources, you never have to worry about accidentally overriding the `links` or `meta` keys that are automatically added by Laravel when returning paginated responses. Any additional `links` you define will be merged with the links provided by the paginator.
+Ao retornar metadados adicionais dos seus recursos, você nunca precisa se preocupar em sobrescrever acidentalmente as chaves `links` ou `meta` que são adicionadas automaticamente pelo Laravel ao retornar respostas paginadas. Quaisquer `links` adicionais que você definir serão mesclados com os links fornecidos pelo paginador.
 
 <a name="top-level-meta-data"></a>
-#### Top Level Meta Data
+#### Metadados de Nível Superior
 
-Sometimes you may wish to only include certain meta data with a resource response if the resource is the outermost resource being returned. Typically, this includes meta information about the response as a whole. To define this meta data, add a `with` method to your resource class. This method should return an array of meta data to be included with the resource response only when the resource is the outermost resource being transformed:
+Às vezes, você pode querer incluir determinados metadados em uma resposta de recurso apenas se o recurso for o recurso mais externo sendo retornado. Normalmente, isso inclui informações de metadados sobre a resposta como um todo. Para definir esses metadados, adicione um método `with` à sua classe de recurso. Esse método deve retornar um array de metadados a serem incluídos na resposta do recurso apenas quando o recurso for o recurso mais externo sendo transformado:
 
 ```php
 <?php
@@ -883,9 +883,9 @@ class UserCollection extends ResourceCollection
 ```
 
 <a name="adding-meta-data-when-constructing-resources"></a>
-#### Adding Meta Data When Constructing Resources
+#### Adicionando Metadados ao Construir Recursos
 
-You may also add top-level data when constructing resource instances in your route or controller. The `additional` method, which is available on all resources, accepts an array of data that should be added to the resource response:
+Você também pode adicionar dados de nível superior ao construir instâncias de recursos na sua rota ou controlador. O método `additional`, disponível em todos os recursos, aceita um array de dados que deve ser adicionado à resposta do recurso:
 
 ```php
 return User::all()
@@ -897,23 +897,23 @@ return User::all()
 ```
 
 <a name="jsonapi-resources"></a>
-## JSON:API Resources
+## Recursos JSON:API
 
-Laravel ships with `JsonApiResource`, a resource class that produces responses compliant with the [JSON:API specification](https://jsonapi.org/). It extends the standard `JsonResource` class and automatically handles resource object structure, relationships, sparse fieldsets, includes, lazy attribute evaluation, and sets the `Content-Type` header to `application/vnd.api+json`.
+O Laravel inclui `JsonApiResource`, uma classe de recurso que produz respostas em conformidade com a [especificação JSON:API](https://jsonapi.org/). Ela estende a classe padrão `JsonResource` e lida automaticamente com a estrutura do objeto de recurso, relacionamentos, fieldsets esparsos, includes, avaliação preguiçosa de atributos e define o cabeçalho `Content-Type` como `application/vnd.api+json`.
 
 > [!NOTE]
-> Laravel's JSON:API resources handle the serialization of your responses. If you also need to parse incoming JSON:API query parameters such as filters and sorts, [Spatie's Laravel Query Builder](https://spatie.be/docs/laravel-query-builder) is a great companion package.
+> Os recursos JSON:API do Laravel cuidam da serialização das suas respostas. Se você também precisar analisar parâmetros de consulta JSON:API recebidos, como filtros e ordenações, o [Laravel Query Builder da Spatie](https://spatie.be/docs/laravel-query-builder) é um ótimo pacote complementar.
 
 <a name="generating-jsonapi-resources"></a>
-### Generating JSON:API Resources
+### Gerando Recursos JSON:API
 
-To generate a JSON:API resource, use the `make:resource` Artisan command with the `--json-api` flag:
+Para gerar um recurso JSON:API, use o comando Artisan `make:resource` com a flag `--json-api`:
 
 ```shell
 php artisan make:resource PostResource --json-api
 ```
 
-The generated class will extend `Illuminate\Http\Resources\JsonApi\JsonApiResource` and include `$attributes` and `$relationships` properties for you to define:
+A classe gerada estenderá `Illuminate\Http\Resources\JsonApi\JsonApiResource` e incluirá as propriedades `$attributes` e `$relationships` para você definir:
 
 ```php
 <?php
@@ -941,7 +941,7 @@ class PostResource extends JsonApiResource
 }
 ```
 
-JSON:API resources may be returned from routes and controllers just like standard resources:
+Os recursos JSON:API podem ser retornados a partir de rotas e controladores assim como os recursos padrão:
 
 ```php
 use App\Http\Resources\PostResource;
@@ -952,7 +952,7 @@ Route::get('/api/posts/{post}', function (Post $post) {
 });
 ```
 
-Or, for convenience, you may use the model's `toResource` method:
+Ou, por conveniência, você pode usar o método `toResource` do model:
 
 ```php
 Route::get('/api/posts/{post}', function (Post $post) {
@@ -960,7 +960,7 @@ Route::get('/api/posts/{post}', function (Post $post) {
 });
 ```
 
-This will produce a JSON:API compliant response:
+Isso produzirá uma resposta em conformidade com o JSON:API:
 
 ```json
 {
@@ -975,7 +975,7 @@ This will produce a JSON:API compliant response:
 }
 ```
 
-To return a collection of JSON:API resources, use the `collection` method or the `toResourceCollection` convenience method:
+Para retornar uma coleção de recursos JSON:API, use o método `collection` ou o método de conveniência `toResourceCollection`:
 
 ```php
 return PostResource::collection(Post::all());
@@ -984,11 +984,11 @@ return Post::all()->toResourceCollection();
 ```
 
 <a name="defining-jsonapi-attributes"></a>
-### Defining Attributes
+### Definindo Atributos
 
-There are two ways to define which attributes are included in your JSON:API resource.
+Há duas maneiras de definir quais atributos são incluídos no seu recurso JSON:API.
 
-The simplest approach is to define an `$attributes` property on your resource. You may list attribute names as values, which will be read directly from the underlying model:
+A abordagem mais simples é definir uma propriedade `$attributes` no seu recurso. Você pode listar nomes de atributos como valores, que serão lidos diretamente do model subjacente:
 
 ```php
 public $attributes = [
@@ -998,9 +998,9 @@ public $attributes = [
 ];
 ```
 
-If an attribute is expensive to calculate, you may return it from `toAttributes` as a closure so it is only evaluated when the attribute is actually needed in the response.
+Se um atributo for caro de calcular, você pode retorná-lo de `toAttributes` como uma closure para que ele seja avaliado apenas quando o atributo for realmente necessário na resposta.
 
-Or, for full control over the resource's attributes, you may override the `toAttributes` method on the resource:
+Ou, para controle total sobre os atributos do recurso, você pode sobrescrever o método `toAttributes` no recurso:
 
 ```php
 /**
@@ -1021,13 +1021,13 @@ public function toAttributes(Request $request): array
 ```
 
 <a name="defining-jsonapi-relationships"></a>
-### Defining Relationships
+### Definindo Relacionamentos
 
-JSON:API resources support defining relationships that follow the JSON:API specification. Relationships are only serialized when requested by the client via the `include` query parameter.
+Os recursos JSON:API suportam a definição de relacionamentos que seguem a especificação JSON:API. Os relacionamentos só são serializados quando solicitados pelo cliente por meio do parâmetro de consulta `include`.
 
-#### The `$relationships` Property
+#### A Propriedade `$relationships`
 
-You may define your resource's includable relationships via the `$relationships` property on your resource:
+Você pode definir os relacionamentos incluíveis do seu recurso por meio da propriedade `$relationships` no seu recurso:
 
 ```php
 public $relationships = [
@@ -1036,7 +1036,7 @@ public $relationships = [
 ];
 ```
 
-When listing a relationship name as a value, Laravel will resolve the corresponding Eloquent relationship and automatically discover the appropriate resource class. If you need to specify the resource class explicitly, you may define the relationship as a key / class pair:
+Ao listar um nome de relacionamento como valor, o Laravel resolverá o relacionamento correspondente do Eloquent e descobrirá automaticamente a classe de recurso apropriada. Se você precisar especificar a classe de recurso explicitamente, você pode definir o relacionamento como um par chave / classe:
 
 ```php
 use App\Http\Resources\UserResource;
@@ -1047,7 +1047,7 @@ public $relationships = [
 ];
 ```
 
-Alternatively, you may override the `toRelationships` method on the resource:
+Alternativamente, você pode sobrescrever o método `toRelationships` no recurso:
 
 ```php
 /**
@@ -1066,17 +1066,17 @@ public function toRelationships(Request $request): array
 }
 ```
 
-Using closures gives you more control over the relationship payload, while still only resolving the relationship when the client requests it.
+Usar closures oferece mais controle sobre o payload do relacionamento, resolvendo o relacionamento apenas quando o cliente o solicitar.
 
-#### Including Relationships
+#### Incluindo Relacionamentos
 
-Clients may request related resources using the `include` query parameter:
+Os clientes podem solicitar recursos relacionados usando o parâmetro de consulta `include`:
 
 ```
 GET /api/posts/1?include=author,comments
 ```
 
-This produces a response with resource identifier objects in the `relationships` key and full resource objects in the top-level `included` array:
+Isso produz uma resposta com objetos identificadores de recurso na chave `relationships` e objetos de recurso completos no array `included` de nível superior:
 
 ```json
 {
@@ -1122,16 +1122,16 @@ This produces a response with resource identifier objects in the `relationships`
 }
 ```
 
-Nested relationships may be included using dot notation:
+Relacionamentos aninhados podem ser incluídos usando a notação de ponto:
 
 ```
 GET /api/posts/1?include=comments.author
 ```
 
 <a name="jsonapi-relationship-depth"></a>
-#### Relationship Depth
+#### Profundidade de Relacionamentos
 
-By default, nested relationship includes are limited to a maximum depth. You may customize this limit using the `maxRelationshipDepth` method, typically in one of your application's service provider:
+Por padrão, os includes de relacionamentos aninhados são limitados a uma profundidade máxima. Você pode personalizar esse limite usando o método `maxRelationshipDepth`, normalmente em um dos service providers da sua aplicação:
 
 ```php
 use Illuminate\Http\Resources\JsonApi\JsonApiResource;
@@ -1140,11 +1140,11 @@ JsonApiResource::maxRelationshipDepth(3);
 ```
 
 <a name="jsonapi-resource-type-and-id"></a>
-### Resource Type and ID
+### Tipo e ID do Recurso
 
-By default, the resource's `type` is derived from the resource class name. For example, `PostResource` produces the type `posts` and `BlogPostResource` produces `blog_posts`. The resource's `id` is resolved from the model's primary key.
+Por padrão, o `type` do recurso é derivado do nome da classe do recurso. Por exemplo, `PostResource` produz o tipo `posts` e `BlogPostResource` produz `blog_posts`. O `id` do recurso é resolvido a partir da chave primária do model.
 
-If you need to customize these values, you may override the `toType` and `toId` methods on your resource:
+Se você precisar personalizar esses valores, você pode sobrescrever os métodos `toType` e `toId` no seu recurso:
 
 ```php
 /**
@@ -1164,23 +1164,23 @@ public function toId(Request $request): string
 }
 ```
 
-This is particularly useful when a resource's type should differ from its class name, such as when an `AuthorResource` wraps a `User` model and should output the type `authors`.
+Isso é particularmente útil quando o tipo de um recurso deve ser diferente do nome da sua classe, como quando um `AuthorResource` encapsula um model `User` e deve gerar o tipo `authors`.
 
 <a name="jsonapi-sparse-fieldsets-and-includes"></a>
-### Sparse Fieldsets and Includes
+### Fieldsets Esparsos e Includes
 
-JSON:API resources support [sparse fieldsets](https://jsonapi.org/format/#fetching-sparse-fieldsets), allowing clients to request only specific attributes for each resource type using the `fields` query parameter:
+Os recursos JSON:API suportam [fieldsets esparsos](https://jsonapi.org/format/#fetching-sparse-fieldsets), permitindo que os clientes solicitem apenas atributos específicos para cada tipo de recurso usando o parâmetro de consulta `fields`:
 
 ```
 GET /api/posts?fields[posts]=title,created_at&fields[users]=name
 ```
 
-This will only include the `title` and `created_at` attributes for `posts` resources, and the `name` attribute for `users` resources.
+Isso incluirá apenas os atributos `title` e `created_at` para recursos `posts`, e o atributo `name` para recursos `users`.
 
 <a name="jsonapi-ignoring-query-string"></a>
-#### Ignoring the Query String
+#### Ignorando a Query String
 
-If you would like to disable sparse fieldset filtering for a given resource response, you may call the `ignoreFieldsAndIncludesInQueryString` method:
+Se você quiser desabilitar a filtragem de fieldsets esparsos para uma determinada resposta de recurso, você pode chamar o método `ignoreFieldsAndIncludesInQueryString`:
 
 ```php
 return $post->toResource()
@@ -1188,9 +1188,9 @@ return $post->toResource()
 ```
 
 <a name="jsonapi-including-previously-loaded-relationships"></a>
-#### Including Previously Loaded Relationships
+#### Incluindo Relacionamentos Carregados Anteriormente
 
-By default, relationships are only included in the response when requested via the `include` query parameter. If you would like to include all previously eager-loaded relationships regardless of the query string, you may call the `includePreviouslyLoadedRelationships` method:
+Por padrão, os relacionamentos só são incluídos na resposta quando solicitados por meio do parâmetro de consulta `include`. Se você quiser incluir todos os relacionamentos previamente carregados com carregamento antecipado, independentemente da query string, você pode chamar o método `includePreviouslyLoadedRelationships`:
 
 ```php
 return $post->load('author', 'comments')
@@ -1199,9 +1199,9 @@ return $post->load('author', 'comments')
 ```
 
 <a name="jsonapi-links-and-meta"></a>
-### Links and Meta
+### Links e Metadados
 
-You may add links and meta information to your JSON:API resource objects by overriding the `toLinks` and `toMeta` methods on the resource:
+Você pode adicionar links e informações de metadados aos seus objetos de recurso JSON:API sobrescrevendo os métodos `toLinks` e `toMeta` no recurso:
 
 ```php
 /**
@@ -1225,7 +1225,7 @@ public function toMeta(Request $request): array
 }
 ```
 
-This will add `links` and `meta` keys to the resource object in the response:
+Isso adicionará as chaves `links` e `meta` ao objeto de recurso na resposta:
 
 ```json
 {
@@ -1246,9 +1246,9 @@ This will add `links` and `meta` keys to the resource object in the response:
 ```
 
 <a name="resource-responses"></a>
-## Resource Responses
+## Respostas de Recursos
 
-As you have already read, resources may be returned directly from routes and controllers:
+Como você já leu, os recursos podem ser retornados diretamente a partir de rotas e controladores:
 
 ```php
 use App\Models\User;
@@ -1258,7 +1258,7 @@ Route::get('/user/{id}', function (string $id) {
 });
 ```
 
-However, sometimes you may need to customize the outgoing HTTP response before it is sent to the client. There are two ways to accomplish this. First, you may chain the `response` method onto the resource. This method will return an `Illuminate\Http\JsonResponse` instance, giving you full control over the response's headers:
+No entanto, às vezes você pode precisar personalizar a resposta HTTP de saída antes que ela seja enviada ao cliente. Há duas maneiras de fazer isso. Primeiro, você pode encadear o método `response` ao recurso. Esse método retornará uma instância de `Illuminate\Http\JsonResponse`, oferecendo controle total sobre os cabeçalhos da resposta:
 
 ```php
 use App\Http\Resources\UserResource;
@@ -1272,7 +1272,7 @@ Route::get('/user', function () {
 });
 ```
 
-Alternatively, you may define a `withResponse` method within the resource itself. This method will be called when the resource is returned as the outermost resource in a response:
+Alternativamente, você pode definir um método `withResponse` dentro do próprio recurso. Esse método será chamado quando o recurso for retornado como o recurso mais externo em uma resposta:
 
 ```php
 <?php

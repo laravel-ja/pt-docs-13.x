@@ -1,96 +1,96 @@
 # Laravel AI SDK
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-    - [Configuration](#configuration)
-    - [Custom Base URLs](#custom-base-urls)
-    - [OpenAI-Compatible Providers](#openai-compatible-providers)
-    - [On-Demand Providers](#on-demand-providers)
-    - [Provider Support](#provider-support)
-- [Agents](#agents)
-    - [Prompting](#prompting)
-    - [Conversation Context](#conversation-context)
-    - [Structured Output](#structured-output)
-    - [Attachments](#attachments)
+- [Introdução](#introduction)
+- [Instalação](#installation)
+    - [Configuração](#configuration)
+    - [URLs Base Personalizadas](#custom-base-urls)
+    - [Providers Compatíveis com OpenAI](#openai-compatible-providers)
+    - [Providers Sob Demanda](#on-demand-providers)
+    - [Suporte a Providers](#provider-support)
+- [Agentes](#agents)
+    - [Enviando Prompts](#prompting)
+    - [Contexto da Conversa](#conversation-context)
+    - [Saída Estruturada](#structured-output)
+    - [Anexos](#attachments)
     - [Streaming](#streaming)
     - [Broadcasting](#broadcasting)
-    - [Queueing](#queueing)
-    - [Tools](#tools)
-    - [Deferred Tool Loading](#deferred-tool-loading)
-    - [File Storage Tools](#file-storage-tools)
-    - [MCP Tools](#mcp-tools)
+    - [Enfileiramento](#queueing)
+    - [Ferramentas](#tools)
+    - [Carregamento Diferido de Ferramentas](#deferred-tool-loading)
+    - [Ferramentas de Armazenamento de Arquivos](#file-storage-tools)
+    - [Ferramentas MCP](#mcp-tools)
     - [Skills](#skills)
-    - [Provider Tools](#provider-tools)
-    - [Sub-Agents](#sub-agents)
+    - [Ferramentas do Provider](#provider-tools)
+    - [Subagentes](#sub-agents)
     - [Middleware](#middleware)
-    - [Anonymous Agents](#anonymous-agents)
-    - [Agent Configuration](#agent-configuration)
-    - [Provider Options](#provider-options)
-    - [Prompt Caching](#prompt-caching)
-- [Human Tool Approval](#human-tool-approval)
-    - [Complete Approval Flow](#complete-approval-flow)
-- [Images](#images)
-- [Audio (TTS)](#audio)
-- [Transcription (STT)](#transcription)
-- [Text Summarization](#text-summarization)
+    - [Agentes Anônimos](#anonymous-agents)
+    - [Configuração do Agente](#agent-configuration)
+    - [Opções do Provider](#provider-options)
+    - [Cache de Prompts](#prompt-caching)
+- [Aprovação Humana de Ferramentas](#human-tool-approval)
+    - [Fluxo Completo de Aprovação](#complete-approval-flow)
+- [Imagens](#images)
+- [Áudio (TTS)](#audio)
+- [Transcrição (STT)](#transcription)
+- [Resumo de Texto](#text-summarization)
 - [Embeddings](#embeddings)
-    - [Multimodal Embeddings](#multimodal-embeddings)
-    - [Querying Embeddings](#querying-embeddings)
-    - [Caching Embeddings](#caching-embeddings)
-- [Reranking](#reranking)
-    - [Reranking Collections](#reranking-collections)
-- [Classification](#classification)
-    - [Classifying Images](#classifying-images)
-    - [Yes or No Decisions](#yes-or-no-decisions)
-    - [Choosing From Collections](#choosing-from-collections)
-- [Files](#files)
-    - [Using Stored Files in Conversations](#using-stored-files-in-conversations)
-- [Vector Stores](#vector-stores)
-    - [Adding Files to Stores](#adding-files-to-stores)
-- [Usage](#usage)
+    - [Embeddings Multimodais](#multimodal-embeddings)
+    - [Consultando Embeddings](#querying-embeddings)
+    - [Cache de Embeddings](#caching-embeddings)
+- [Reordenação](#reranking)
+    - [Reordenando Coleções](#reranking-collections)
+- [Classificação](#classification)
+    - [Classificando Imagens](#classifying-images)
+    - [Decisões de Sim ou Não](#yes-or-no-decisions)
+    - [Escolhendo em Coleções](#choosing-from-collections)
+- [Arquivos](#files)
+    - [Usando Arquivos Armazenados em Conversas](#using-stored-files-in-conversations)
+- [Stores Vetoriais](#vector-stores)
+    - [Adicionando Arquivos às Stores](#adding-files-to-stores)
+- [Uso](#usage)
 - [Failover](#failover)
-- [Testing](#testing)
-    - [Agents](#testing-agents)
-    - [Images](#testing-images)
-    - [Audio](#testing-audio)
-    - [Transcriptions](#testing-transcriptions)
+- [Testes](#testing)
+    - [Agentes](#testing-agents)
+    - [Imagens](#testing-images)
+    - [Áudio](#testing-audio)
+    - [Transcrições](#testing-transcriptions)
     - [Embeddings](#testing-embeddings)
-    - [Reranking](#testing-reranking)
-    - [Classification](#testing-classification)
-    - [Files](#testing-files)
-    - [Vector Stores](#testing-vector-stores)
-- [Events](#events)
+    - [Reordenação](#testing-reranking)
+    - [Classificação](#testing-classification)
+    - [Arquivos](#testing-files)
+    - [Stores Vetoriais](#testing-vector-stores)
+- [Eventos](#events)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-The [Laravel AI SDK](https://github.com/laravel/ai) provides a unified, expressive API for interacting with AI providers such as OpenAI, Anthropic, Gemini, and more. With the AI SDK, you can build intelligent agents with tools and structured output, generate images, synthesize and transcribe audio, create vector embeddings, and much more — all using a consistent, Laravel-friendly interface.
+O [Laravel AI SDK](https://github.com/laravel/ai) fornece uma API unificada e expressiva para interagir com providers de IA como OpenAI, Anthropic, Gemini e outros. Com o AI SDK, você pode criar agentes inteligentes com ferramentas e saída estruturada, gerar imagens, sintetizar e transcrever áudio, criar embeddings vetoriais e muito mais — tudo usando uma interface consistente e amigável ao Laravel.
 
 <a name="installation"></a>
-## Installation
+## Instalação
 
-You can install the Laravel AI SDK via Composer:
+Você pode instalar o Laravel AI SDK via Composer:
 
 ```shell
 composer require laravel/ai
 ```
 
-Next, you should publish the AI SDK configuration and migration files using the `vendor:publish` Artisan command:
+Em seguida, você deve publicar os arquivos de configuração e de migration do AI SDK usando o comando Artisan `vendor:publish`:
 
 ```shell
 php artisan vendor:publish --provider="Laravel\Ai\AiServiceProvider"
 ```
 
-Finally, you should run your application's database migrations. This will create a `agent_conversations` and `agent_conversation_messages` table that the AI SDK uses to power its conversation storage:
+Por fim, você deve executar as migrations do banco de dados da sua aplicação. Isso criará as tabelas `agent_conversations` e `agent_conversation_messages` que o AI SDK usa para alimentar seu armazenamento de conversas:
 
 ```shell
 php artisan migrate
 ```
 
 <a name="configuration"></a>
-### Configuration
+### Configuração
 
-You may define your AI provider credentials in your application's `config/ai.php` configuration file or as environment variables in your application's `.env` file:
+Você pode definir suas credenciais de provider de IA no arquivo de configuração `config/ai.php` da sua aplicação ou como variáveis de ambiente no arquivo `.env` da sua aplicação:
 
 ```ini
 ANTHROPIC_API_KEY=
@@ -112,14 +112,14 @@ VOYAGEAI_API_KEY=
 XAI_API_KEY=
 ```
 
-The default models used for text, images, audio, transcription, and embeddings may also be configured in your application's `config/ai.php` configuration file.
+Os modelos padrão usados para texto, imagens, áudio, transcrição e embeddings também podem ser configurados no arquivo de configuração `config/ai.php` da sua aplicação.
 
 <a name="custom-base-urls"></a>
-### Custom Base URLs
+### URLs Base Personalizadas
 
-By default, the Laravel AI SDK connects directly to each provider's public API endpoint. However, you may need to route requests through a different endpoint - for example, when using a proxy service to centralize API key management, implement rate limiting, or route traffic through a corporate gateway.
+Por padrão, o Laravel AI SDK se conecta diretamente ao endpoint público da API de cada provider. No entanto, você pode precisar rotear as requisições por um endpoint diferente — por exemplo, ao usar um serviço de proxy para centralizar o gerenciamento de chaves de API, implementar limitação de taxa ou rotear o tráfego por um gateway corporativo.
 
-You may configure custom base URLs by adding a `url` parameter to your provider configuration:
+Você pode configurar URLs base personalizadas adicionando um parâmetro `url` à configuração do seu provider:
 
 ```php
 'providers' => [
@@ -137,14 +137,14 @@ You may configure custom base URLs by adding a `url` parameter to your provider 
 ],
 ```
 
-This is useful when routing requests through a proxy service (such as LiteLLM or Azure OpenAI Gateway) or using alternative endpoints.
+Isso é útil ao rotear requisições por um serviço de proxy (como LiteLLM ou Azure OpenAI Gateway) ou ao usar endpoints alternativos.
 
-Custom base URLs are supported for the following providers: OpenAI, Anthropic, Gemini, Groq, Cohere, DeepSeek, xAI, OpenRouter, and TypeSafe.
+URLs base personalizadas são suportadas pelos seguintes providers: OpenAI, Anthropic, Gemini, Groq, Cohere, DeepSeek, xAI, OpenRouter e TypeSafe.
 
 <a name="openai-compatible-providers"></a>
-### OpenAI-Compatible Providers
+### Providers Compatíveis com OpenAI
 
-If you are using an OpenAI-compatible API, such as LM Studio, vLLM, Together, Fireworks, or a local gateway, you may configure an `openai-compatible` provider. The `url` option is required, while the `key` option is optional and will be sent as a bearer token when present:
+Se você estiver usando uma API compatível com OpenAI, como LM Studio, vLLM, Together, Fireworks ou um gateway local, você pode configurar um provider `openai-compatible`. A opção `url` é obrigatória, enquanto a opção `key` é opcional e será enviada como um token bearer quando presente:
 
 ```php
 'providers' => [
@@ -156,13 +156,13 @@ If you are using an OpenAI-compatible API, such as LM Studio, vLLM, Together, Fi
 ],
 ```
 
-Once configured, you may use the named provider like any other provider:
+Uma vez configurado, você pode usar o provider nomeado como qualquer outro provider:
 
 ```php
 agent()->prompt('What is Laravel?', provider: 'local', model: 'local-model');
 ```
 
-You may also configure a default text model for the provider so that you do not need to pass a model explicitly:
+Você também pode configurar um modelo de texto padrão para o provider para não precisar passar um modelo explicitamente:
 
 ```php
 'local' => [
@@ -177,7 +177,7 @@ You may also configure a default text model for the provider so that you do not 
 ],
 ```
 
-You may add custom HTTP headers to every outgoing request for the provider by defining a `headers` array in its configuration. This is useful when an endpoint requires an additional identifying or authentication header beyond the bearer token:
+Você pode adicionar cabeçalhos HTTP personalizados a cada requisição enviada ao provider definindo um array `headers` na sua configuração. Isso é útil quando um endpoint exige um cabeçalho adicional de identificação ou autenticação além do token bearer:
 
 ```php
 'local' => [
@@ -190,12 +190,12 @@ You may add custom HTTP headers to every outgoing request for the provider by de
 ],
 ```
 
-OpenAI-compatible providers support text generation, streaming, tools, structured output, image attachments, embeddings, transcription, and classification. If your endpoint requires additional request body fields, provide them using [provider options](#provider-options).
+Providers compatíveis com OpenAI suportam geração de texto, streaming, ferramentas, saída estruturada, anexos de imagem, embeddings, transcrição e classificação. Se o seu endpoint exigir campos adicionais no corpo da requisição, forneça-os usando as [opções do provider](#provider-options).
 
 <a name="openai-compatible-embeddings"></a>
-#### OpenAI-Compatible Embeddings
+#### Embeddings Compatíveis com OpenAI
 
-Since arbitrary endpoints have no known models, you must configure a default embeddings model to use `embeddings()` with an OpenAI-compatible provider. You may also configure a fixed dimensions value; if omitted, the request is sent without a `dimensions` parameter and the model's native dimensions are used.
+Como endpoints arbitrários não têm modelos conhecidos, você deve configurar um modelo de embeddings padrão para usar `embeddings()` com um provider compatível com OpenAI. Você também pode configurar um valor fixo de dimensões; se omitido, a requisição é enviada sem um parâmetro `dimensions` e as dimensões nativas do modelo são utilizadas.
 
 ```php
 'local' => [
@@ -212,9 +212,9 @@ Since arbitrary endpoints have no known models, you must configure a default emb
 ```
 
 <a name="openai-compatible-transcriptions"></a>
-#### OpenAI-Compatible Transcriptions
+#### Transcrições Compatíveis com OpenAI
 
-Likewise, you must configure a default transcription model to use `Transcription` with an OpenAI-compatible provider. The audio will be uploaded to the endpoint's `/audio/transcriptions` route as a standard multipart request:
+Da mesma forma, você deve configurar um modelo de transcrição padrão para usar `Transcription` com um provider compatível com OpenAI. O áudio será enviado para a rota `/audio/transcriptions` do endpoint como uma requisição multipart padrão:
 
 ```php
 'local' => [
@@ -230,12 +230,12 @@ Likewise, you must configure a default transcription model to use `Transcription
 ```
 
 > [!NOTE]
-> OpenAI-compatible and Groq providers do not support diarization. Invoking the `diarize` method when using these providers will throw an exception.
+> Providers compatíveis com OpenAI e Groq não suportam diarização. Invocar o método `diarize` ao usar esses providers lançará uma exceção.
 
 <a name="openai-compatible-classification"></a>
-#### OpenAI-Compatible Classification
+#### Classificação Compatível com OpenAI
 
-If your endpoint implements OpenAI's decisions endpoint, you may use [classification](#classification) with an OpenAI-compatible provider. The SDK sends questions to the endpoint's `/decisions` route and supports [image attachments](#classifying-images). Since the SDK does not know which models your endpoint supports, configure a default classification model or pass a model to the `classify` method:
+Se o seu endpoint implementar o endpoint de decisões da OpenAI, você pode usar a [classificação](#classification) com um provider compatível com OpenAI. O SDK envia as perguntas para a rota `/decisions` do endpoint e suporta [anexos de imagem](#classifying-images). Como o SDK não sabe quais modelos o seu endpoint suporta, configure um modelo de classificação padrão ou passe um modelo para o método `classify`:
 
 ```php
 'local' => [
@@ -251,9 +251,9 @@ If your endpoint implements OpenAI's decisions endpoint, you may use [classifica
 ```
 
 <a name="on-demand-providers"></a>
-### On-Demand Providers
+### Providers Sob Demanda
 
-Sometimes you may need to use provider credentials that are not defined in your application's configuration file, such as API keys that are stored in your database for each tenant of a multi-tenant application. You may use the `Ai::build` method to create a provider from a configuration array. The array should have the same structure as a provider entry in your application's `config/ai.php` configuration file:
+Às vezes, você pode precisar usar credenciais de provider que não estão definidas no arquivo de configuração da sua aplicação, como chaves de API armazenadas no seu banco de dados para cada tenant de uma aplicação multitenant. Você pode usar o método `Ai::build` para criar um provider a partir de um array de configuração. O array deve ter a mesma estrutura de uma entrada de provider no arquivo de configuração `config/ai.php` da sua aplicação:
 
 ```php
 use App\Ai\Agents\SalesCoach;
@@ -267,7 +267,7 @@ $response = (new SalesCoach)->prompt('Analyze this sales transcript...', provide
 ]);
 ```
 
-On-demand providers may be used anywhere a provider is accepted, including [failover](#failover) lists and when generating images, audio, transcriptions, and embeddings. To specify a model for an on-demand provider, include a `models` array in its configuration:
+Providers sob demanda podem ser usados em qualquer lugar em que um provider seja aceito, incluindo listas de [failover](#failover) e ao gerar imagens, áudio, transcrições e embeddings. Para especificar um modelo para um provider sob demanda, inclua um array `models` na sua configuração:
 
 ```php
 $response = (new SalesCoach)->prompt('Analyze this sales transcript...', provider: [
@@ -280,7 +280,7 @@ $response = (new SalesCoach)->prompt('Analyze this sales transcript...', provide
 ]);
 ```
 
-When an agent should always use an on-demand provider, you may return the provider from the agent's `provider` method. Since the provider is rebuilt when the agent is used, this approach also works well for [queued](#queueing) agents:
+Quando um agente deve sempre usar um provider sob demanda, você pode retornar o provider a partir do método `provider` do agente. Como o provider é reconstruído quando o agente é usado, essa abordagem também funciona bem para agentes [enfileirados](#queueing):
 
 ```php
 use Laravel\Ai\Ai;
@@ -293,29 +293,29 @@ public function provider(): Provider
 ```
 
 > [!NOTE]
-> You should pass on-demand providers within an array, as shown in the examples above. If you give an on-demand provider a `name` in its configuration array, the name may not match a built-in provider or a provider defined in your `config/ai.php` configuration file.
+> Você deve passar providers sob demanda dentro de um array, como mostrado nos exemplos acima. Se você der um `name` a um provider sob demanda no seu array de configuração, o nome pode não corresponder a um provider integrado ou a um provider definido no seu arquivo de configuração `config/ai.php`.
 
 <a name="provider-support"></a>
-### Provider Support
+### Suporte a Providers
 
-The AI SDK supports a variety of providers across its features. The following table summarizes which providers are available for each feature:
+O AI SDK suporta uma variedade de providers em seus recursos. A tabela a seguir resume quais providers estão disponíveis para cada recurso:
 
 <div class="overflow-auto">
 
-| Feature | Providers |
+| Recurso | Providers |
 |---|---|
-| Text | OpenAI, OpenAI Compatible, Anthropic, Gemini, Azure, Bedrock, Groq, xAI, DeepSeek, Mistral, Ollama, OpenRouter, Cohere |
-| Images | OpenAI, Gemini, xAI, Azure, Bedrock, OpenRouter |
+| Texto | OpenAI, OpenAI Compatible, Anthropic, Gemini, Azure, Bedrock, Groq, xAI, DeepSeek, Mistral, Ollama, OpenRouter, Cohere |
+| Imagens | OpenAI, Gemini, xAI, Azure, Bedrock, OpenRouter |
 | TTS | OpenAI, ElevenLabs, Gemini, Mistral, OpenRouter |
 | STT | OpenAI, OpenAI Compatible, ElevenLabs, Groq, Mistral, Gemini, OpenRouter |
 | Embeddings | OpenAI, OpenAI Compatible, Gemini, Azure, Bedrock, Cohere, Mistral, Jina, VoyageAI, Ollama, OpenRouter |
-| Reranking | Cohere, Jina, VoyageAI, Bedrock, OpenRouter |
-| Classification | OpenAI, OpenAI Compatible, Gemini, TypeSafe, OpenRouter |
-| Files | OpenAI, Anthropic, Gemini, Azure, OpenRouter |
+| Reordenação | Cohere, Jina, VoyageAI, Bedrock, OpenRouter |
+| Classificação | OpenAI, OpenAI Compatible, Gemini, TypeSafe, OpenRouter |
+| Arquivos | OpenAI, Anthropic, Gemini, Azure, OpenRouter |
 
 </div>
 
-The `Laravel\Ai\Enums\Lab` enum may be used to reference providers throughout your code instead of using plain strings:
+O enum `Laravel\Ai\Enums\Lab` pode ser usado para referenciar providers em todo o seu código em vez de usar strings simples:
 
 ```php
 use Laravel\Ai\Enums\Lab;
@@ -328,11 +328,11 @@ Lab::Gemini;
 ```
 
 <a name="agents"></a>
-## Agents
+## Agentes
 
-Agents are the fundamental building block for interacting with AI providers in the Laravel AI SDK. Each agent is a dedicated PHP class that encapsulates the instructions, conversation context, tools, and output schema needed to interact with a large language model. Think of an agent as a specialized assistant — a sales coach, a document analyzer, a support bot — that you configure once and prompt as needed throughout your application.
+Agentes são o bloco fundamental para interagir com providers de IA no Laravel AI SDK. Cada agente é uma classe PHP dedicada que encapsula as instruções, o contexto da conversa, as ferramentas e o esquema de saída necessários para interagir com um modelo de linguagem grande. Pense em um agente como um assistente especializado — um treinador de vendas, um analisador de documentos, um bot de suporte — que você configura uma vez e aciona com prompts conforme necessário em toda a sua aplicação.
 
-You can create an agent via the `make:agent` Artisan command:
+Você pode criar um agente via o comando Artisan `make:agent`:
 
 ```shell
 php artisan make:agent SalesCoach
@@ -340,7 +340,7 @@ php artisan make:agent SalesCoach
 php artisan make:agent SalesCoach --structured
 ```
 
-Within the generated agent class, you can define the system prompt / instructions, message context, available tools, and output schema (if applicable):
+Dentro da classe do agente gerada, você pode definir o prompt do sistema / instruções, o contexto das mensagens, as ferramentas disponíveis e o esquema de saída (se aplicável):
 
 ```php
 <?php
@@ -414,9 +414,9 @@ class SalesCoach implements Agent, Conversational, HasTools, HasStructuredOutput
 ```
 
 <a name="prompting"></a>
-### Prompting
+### Enviando Prompts
 
-To prompt an agent, first create an instance using the `make` method or standard instantiation, then call `prompt`:
+Para enviar um prompt a um agente, primeiro crie uma instância usando o método `make` ou a instanciação padrão e, em seguida, chame `prompt`:
 
 ```php
 $response = (new SalesCoach)
@@ -425,13 +425,13 @@ $response = (new SalesCoach)
 return (string) $response;
 ```
 
-The `make` method resolves your agent from the container, allowing automatic dependency injection. You may also pass arguments to the agent's constructor:
+O método `make` resolve seu agente a partir do container, permitindo a injeção automática de dependências. Você também pode passar argumentos para o construtor do agente:
 
 ```php
 $agent = SalesCoach::make(user: $user);
 ```
 
-By passing additional arguments to the `prompt` method, you may override the default provider, model, or HTTP timeout when prompting:
+Ao passar argumentos adicionais para o método `prompt`, você pode substituir o provider, o modelo ou o timeout HTTP padrão ao enviar o prompt:
 
 ```php
 $response = (new SalesCoach)->prompt(
@@ -443,9 +443,9 @@ $response = (new SalesCoach)->prompt(
 ```
 
 <a name="raw-http-responses"></a>
-#### Raw HTTP Responses
+#### Respostas HTTP Brutas
 
-Every response returned from a text-generating agent exposes the raw HTTP response from the underlying provider API call via a `raw` property. This gives you access to provider-specific information that isn't part of the AI SDK's generic response - rate-limit headers, request IDs, or other exact payload fields:
+Toda resposta retornada por um agente gerador de texto expõe a resposta HTTP bruta da chamada subjacente à API do provider por meio de uma propriedade `raw`. Isso dá acesso a informações específicas do provider que não fazem parte da resposta genérica do AI SDK — cabeçalhos de limitação de taxa, IDs de requisição ou outros campos exatos do payload:
 
 ```php
 $response = (new SalesCoach)->prompt('Analyze this sales transcript...');
@@ -456,7 +456,7 @@ $response->raw->header('X-RateLimit-Remaining-Requests');
 $response->raw->json('id');
 ```
 
-In a tool-call loop, each step retains the raw response of its own request:
+Em um loop de chamada de ferramentas, cada etapa retém a resposta bruta da sua própria requisição:
 
 ```php
 foreach ($response->steps as $step) {
@@ -464,7 +464,7 @@ foreach ($response->steps as $step) {
 }
 ```
 
-Image, transcription, embeddings, reranking, classification, and file responses expose the same `raw` property. For example, you may read the cost that OpenRouter reports for a request:
+Respostas de imagem, transcrição, embeddings, reordenação, classificação e arquivos expõem a mesma propriedade `raw`. Por exemplo, você pode ler o custo que a OpenRouter relata para uma requisição:
 
 ```php
 use Laravel\Ai\Embeddings;
@@ -474,12 +474,12 @@ $response = Embeddings::for(['Hello world'])->generate(provider: 'openrouter');
 $response->raw?->json('usage.cost');
 ```
 
-> **Note:** The `raw` property is `null` when streaming a response, when using the Bedrock provider (which performs its API calls via the AWS SDK instead of an HTTP client), on embeddings that were entirely served from the [cache](#caching-embeddings), on serialized responses, and on faked responses unless one is provided explicitly via `withRawResponse`.
+> **Nota:** A propriedade `raw` é `null` ao transmitir uma resposta em streaming, ao usar o provider Bedrock (que realiza suas chamadas de API por meio do AWS SDK em vez de um cliente HTTP), em embeddings servidos integralmente a partir do [cache](#caching-embeddings), em respostas serializadas e em respostas simuladas, a menos que uma seja fornecida explicitamente via `withRawResponse`.
 
 <a name="conversation-context"></a>
-### Conversation Context
+### Contexto da Conversa
 
-If your agent implements the `Conversational` interface, you may use the `messages` method to return the previous conversation context, if applicable:
+Se o seu agente implementar a interface `Conversational`, você pode usar o método `messages` para retornar o contexto da conversa anterior, se aplicável:
 
 ```php
 /**
@@ -498,7 +498,7 @@ public function messages(): iterable
 }
 ```
 
-If your agent does not implement the `Conversational` interface, you may use the `withMessages` method to provide the conversation history for a single run, such as a history posted by your application's frontend:
+Se o seu agente não implementar a interface `Conversational`, você pode usar o método `withMessages` para fornecer o histórico da conversa para uma única execução, como um histórico publicado pelo frontend da sua aplicação:
 
 ```php
 use Laravel\Ai\Messages\Message;
@@ -511,14 +511,14 @@ $response = (new SalesCoach)
     ->prompt('What should they say next time?');
 ```
 
-Agents that implement the `Conversational` interface load their own history, so combining the two approaches will throw a `LogicException`.
+Agentes que implementam a interface `Conversational` carregam seu próprio histórico, portanto, combinar as duas abordagens lançará uma `LogicException`.
 
 <a name="remembering-conversations"></a>
-#### Remembering Conversations
+#### Lembrando Conversas
 
-> **Warning:** Before using the `RemembersConversations` trait, you should publish and run the AI SDK migrations using the `vendor:publish` Artisan command. These migrations will create the necessary database tables to store conversations.
+> **Aviso:** Antes de usar a trait `RemembersConversations`, você deve publicar e executar as migrations do AI SDK usando o comando Artisan `vendor:publish`. Essas migrations criarão as tabelas necessárias no banco de dados para armazenar as conversas.
 
-If you would like Laravel to automatically store and retrieve conversation history for your agent, you may use the `RemembersConversations` trait. This trait provides a simple way to persist conversation messages to the database without manually implementing the `Conversational` interface:
+Se você quiser que o Laravel armazene e recupere automaticamente o histórico de conversas do seu agente, você pode usar a trait `RemembersConversations`. Essa trait fornece uma maneira simples de persistir mensagens da conversa no banco de dados sem implementar manualmente a interface `Conversational`:
 
 ```php
 <?php
@@ -544,9 +544,9 @@ class SalesCoach implements Agent, Conversational
 }
 ```
 
-When using the `RemembersConversations` trait, do not manually define a `messages` method in your agent class. If a `messages` method is present, it will take precedence over the trait's implementation and conversation history will not be loaded from the database.
+Ao usar a trait `RemembersConversations`, não defina manualmente um método `messages` na classe do seu agente. Se um método `messages` estiver presente, ele terá precedência sobre a implementação da trait e o histórico da conversa não será carregado a partir do banco de dados.
 
-To start a new conversation for a user, call the `forUser` method before prompting:
+Para iniciar uma nova conversa para um usuário, chame o método `forUser` antes de enviar o prompt:
 
 ```php
 $response = (new SalesCoach)->forUser($user)->prompt('Hello!');
@@ -554,7 +554,7 @@ $response = (new SalesCoach)->forUser($user)->prompt('Hello!');
 $conversationId = $response->conversationId;
 ```
 
-The conversation ID is returned on the response and can be stored for future reference. If you would like to retrieve all of a user's conversations using Eloquent, you may add the `HasConversations` trait to your user model:
+O ID da conversa é retornado na resposta e pode ser armazenado para referência futura. Se você quiser recuperar todas as conversas de um usuário usando o Eloquent, você pode adicionar a trait `HasConversations` ao seu model de usuário:
 
 ```php
 <?php
@@ -570,7 +570,7 @@ class User extends Authenticatable
 }
 ```
 
-Once the trait has been added to your model, you may retrieve and query the user's conversations via the `conversations` relationship:
+Uma vez adicionada a trait ao seu model, você pode recuperar e consultar as conversas do usuário por meio do relacionamento `conversations`:
 
 ```php
 $conversations = $user->conversations()
@@ -578,7 +578,7 @@ $conversations = $user->conversations()
     ->paginate(20);
 ```
 
-To continue an existing conversation, use the `continue` method:
+Para continuar uma conversa existente, use o método `continue`:
 
 ```php
 $response = (new SalesCoach)
@@ -586,7 +586,7 @@ $response = (new SalesCoach)
     ->prompt('Tell me more about that.');
 ```
 
-The `continueOrStart` method may be used to continue the given conversation, or start a new conversation if the given ID is `null`:
+O método `continueOrStart` pode ser usado para continuar a conversa indicada ou iniciar uma nova conversa se o ID dado for `null`:
 
 ```php
 $response = (new SalesCoach)
@@ -594,7 +594,7 @@ $response = (new SalesCoach)
     ->prompt('Hello!');
 ```
 
-When using the `RemembersConversations` trait, previous messages are automatically loaded and included in the conversation context when prompting. New messages (both user and assistant) are automatically stored after each interaction. Each response also contains the IDs of the conversation and messages that were stored:
+Ao usar a trait `RemembersConversations`, as mensagens anteriores são carregadas automaticamente e incluídas no contexto da conversa ao enviar o prompt. Novas mensagens (tanto do usuário quanto do assistente) são armazenadas automaticamente após cada interação. Cada resposta também contém os IDs da conversa e das mensagens que foram armazenadas:
 
 ```php
 $response->conversationId;
@@ -603,9 +603,9 @@ $response->assistantMessageId;
 ```
 
 <a name="conversation-participants"></a>
-#### Conversation Participants
+#### Participantes da Conversa
 
-Although users are the most common conversation participants, conversations may belong to any Eloquent model. Use the `forParticipant` method to start a conversation for another type of model:
+Embora os usuários sejam os participantes de conversa mais comuns, as conversas podem pertencer a qualquer model Eloquent. Use o método `forParticipant` para iniciar uma conversa para outro tipo de model:
 
 ```php
 $response = (new SalesCoach)
@@ -613,9 +613,9 @@ $response = (new SalesCoach)
     ->prompt('Review our latest sales results.');
 ```
 
-The participant's morph class and primary key are stored with the conversation. Therefore, models of different types that have the same primary key, such as `User` ID `1` and `Team` ID `1`, have separate conversation histories. The `forUser` method is an alias for `forParticipant`.
+A classe morph e a chave primária do participante são armazenadas junto com a conversa. Portanto, models de tipos diferentes que têm a mesma chave primária, como `User` ID `1` e `Team` ID `1`, têm históricos de conversa separados. O método `forUser` é um alias de `forParticipant`.
 
-You may continue the participant's most recent conversation with the agent using the `continueLastConversation` method. Conversations are scoped to the agent, so only conversations that the agent participated in will be continued:
+Você pode continuar a conversa mais recente do participante com o agente usando o método `continueLastConversation`. As conversas são delimitadas ao agente, portanto, somente conversas das quais o agente participou serão continuadas:
 
 ```php
 $response = (new SalesCoach)
@@ -623,7 +623,7 @@ $response = (new SalesCoach)
     ->prompt('Tell me more about that.');
 ```
 
-When continuing a specific conversation, pass the participant to the `continue` method:
+Ao continuar uma conversa específica, passe o participante para o método `continue`:
 
 ```php
 $response = (new SalesCoach)
@@ -631,7 +631,7 @@ $response = (new SalesCoach)
     ->prompt('Tell me more about that.');
 ```
 
-The `HasConversations` trait may be added to any Eloquent model that participates in conversations. The resulting `conversations` relationship is a polymorphic relationship scoped to that model's type and primary key. You may also access the participant that owns a conversation through its inverse relationship:
+A trait `HasConversations` pode ser adicionada a qualquer model Eloquent que participe de conversas. O relacionamento `conversations` resultante é um relacionamento polimórfico delimitado ao tipo e à chave primária desse model. Você também pode acessar o participante que possui uma conversa por meio do seu relacionamento inverso:
 
 ```php
 $conversations = $team->conversations;
@@ -639,15 +639,15 @@ $conversations = $team->conversations;
 $participant = $conversation->participant;
 ```
 
-If your application uses multiple participant model types, you should consider defining an [Eloquent morph map](/docs/{{version}}/eloquent-relationships#custom-polymorphic-types) so that stored participant types are not coupled to your model class names.
+Se a sua aplicação usar vários tipos de model de participante, você deve considerar definir um [morph map do Eloquent](/docs/{{version}}/eloquent-relationships#custom-polymorphic-types) para que os tipos de participante armazenados não fiquem acoplados aos nomes das classes dos seus models.
 
 > [!WARNING]
-> The `continue` and `continueOrStart` methods do not verify that the given participant owns the conversation. Your application should authorize access to the conversation before continuing it.
+> Os métodos `continue` e `continueOrStart` não verificam se o participante indicado possui a conversa. A sua aplicação deve autorizar o acesso à conversa antes de continuá-la.
 
 <a name="inspecting-stored-conversations"></a>
-#### Inspecting Stored Conversations
+#### Inspecionando Conversas Armazenadas
 
-When displaying a conversation to your users, you often need details such as message IDs, timestamps, and tool calls. You may resolve the conversation store from the service container to read the stored messages without querying the AI SDK's tables directly:
+Ao exibir uma conversa aos seus usuários, você geralmente precisa de detalhes como IDs de mensagens, timestamps e chamadas de ferramentas. Você pode resolver o store de conversa a partir do service container para ler as mensagens armazenadas sem consultar diretamente as tabelas do AI SDK:
 
 ```php
 use Laravel\Ai\Contracts\ConversationStore;
@@ -655,7 +655,7 @@ use Laravel\Ai\Contracts\ConversationStore;
 $store = app(ConversationStore::class);
 ```
 
-Messages are paginated newest first using a cursor and are returned as `StoredMessage` instances, which contain each message's ID, timestamps, usage, metadata, and attachments:
+As mensagens são paginadas da mais recente para a mais antiga usando um cursor e são retornadas como instâncias de `StoredMessage`, que contêm o ID, os timestamps, o uso, os metadados e os anexos de cada mensagem:
 
 ```php
 $messages = $store->paginateConversationMessages($conversationId, perPage: 25);
@@ -670,7 +670,7 @@ foreach ($messages as $message) {
 }
 ```
 
-Each turn, which consists of a user prompt and the assistant's reply, is stored as a list of steps. A step is a single request to the provider, so a turn in which the model calls tools will contain several steps. Each tool result is recorded on the tool call that produced it. The `toolCalls`, `providerToolCalls`, and `toolResults` methods flatten these steps in order, so you do not need to traverse them yourself:
+Cada turno, que consiste em um prompt do usuário e a resposta do assistente, é armazenado como uma lista de etapas. Uma etapa é uma única requisição ao provider, portanto, um turno em que o modelo chama ferramentas conterá várias etapas. Cada resultado de ferramenta é registrado na chamada de ferramenta que o produziu. Os métodos `toolCalls`, `providerToolCalls` e `toolResults` achatam essas etapas em ordem, para que você não precise percorrê-las manualmente:
 
 ```php
 $message->steps;
@@ -680,11 +680,11 @@ $message->providerToolCalls();
 $message->toolResults();
 ```
 
-A tool call contains a `result` once it has been executed. Tool calls that contain an `approval_reason` but no `result` are still awaiting a [tool approval](#human-tool-approval).
+Uma chamada de ferramenta contém um `result` quando foi executada. Chamadas de ferramenta que contêm um `approval_reason`, mas nenhum `result`, ainda estão aguardando uma [aprovação de ferramenta](#human-tool-approval).
 
-The `status` property contains a `Laravel\Ai\Enums\MessageStatus` instance. A turn that failed partway through is stored as `Failed` along with the steps it had already completed, so tool calls that ran before the failure remain in the history. When the conversation continues, any tool call without a recorded result is sent to the model marked as interrupted, since Laravel cannot determine whether it ran.
+A propriedade `status` contém uma instância de `Laravel\Ai\Enums\MessageStatus`. Um turno que falhou no meio do caminho é armazenado como `Failed` junto com as etapas que já havia concluído, para que as chamadas de ferramenta executadas antes da falha permaneçam no histórico. Quando a conversa continua, qualquer chamada de ferramenta sem um resultado registrado é enviada ao modelo marcada como interrompida, pois o Laravel não consegue determinar se ela foi executada.
 
-Before continuing a conversation via an ID provided by your application's frontend, you should verify that the conversation was stored for the given participant:
+Antes de continuar uma conversa por meio de um ID fornecido pelo frontend da sua aplicação, você deve verificar se a conversa foi armazenada para o participante indicado:
 
 ```php
 abort_unless($store->conversationBelongsTo(
@@ -692,7 +692,7 @@ abort_unless($store->conversationBelongsTo(
 ), 403);
 ```
 
-If the most recent turn is paused awaiting [tool approval](#human-tool-approval), you may render its pending tool calls after a page reload without resuming the run:
+Se o turno mais recente estiver pausado aguardando [aprovação de ferramenta](#human-tool-approval), você pode renderizar suas chamadas de ferramenta pendentes após um recarregamento da página sem retomar a execução:
 
 ```php
 foreach ($store->pendingApprovalsFor($conversationId) as $approval) {
@@ -700,12 +700,12 @@ foreach ($store->pendingApprovalsFor($conversationId) as $approval) {
 }
 ```
 
-These methods are defined by the `PaginatesConversations`, `VerifiesConversationOwnership`, and `ResolvesPendingApprovals` contracts. The included database store implements all three, while a custom store may implement only the contracts it needs.
+Esses métodos são definidos pelos contratos `PaginatesConversations`, `VerifiesConversationOwnership` e `ResolvesPendingApprovals`. O store de banco de dados incluído implementa os três, enquanto um store personalizado pode implementar apenas os contratos de que necessita.
 
 <a name="structured-output"></a>
-### Structured Output
+### Saída Estruturada
 
-If you would like your agent to return structured output, implement the `HasStructuredOutput` interface, which requires that your agent define a `schema` method:
+Se você quiser que o seu agente retorne saída estruturada, implemente a interface `HasStructuredOutput`, que exige que o seu agente defina um método `schema`:
 
 ```php
 <?php
@@ -735,7 +735,7 @@ class SalesCoach implements Agent, HasStructuredOutput
 }
 ```
 
-When prompting an agent that returns structured output, you can access the returned `StructuredAgentResponse` like an array:
+Ao enviar um prompt a um agente que retorna saída estruturada, você pode acessar o `StructuredAgentResponse` retornado como um array:
 
 ```php
 $response = (new SalesCoach)->prompt('Analyze this sales transcript...');
@@ -744,9 +744,9 @@ return $response['score'];
 ```
 
 <a name="structured-output-nested-objects"></a>
-#### Nested Objects
+#### Objetos Aninhados
 
-To define nested structured output, use the `object` method with a closure:
+Para definir saída estruturada aninhada, use o método `object` com uma closure:
 
 ```php
 <?php
@@ -781,9 +781,9 @@ class SalesCoach implements Agent, HasStructuredOutput
 ```
 
 <a name="structured-output-arrays-of-objects"></a>
-#### Arrays of Objects
+#### Arrays de Objetos
 
-If your agent should return a list of structured items, combine the `array` and `object` methods:
+Se o seu agente deve retornar uma lista de itens estruturados, combine os métodos `array` e `object`:
 
 ```php
 public function schema(JsonSchema $schema): array
@@ -801,7 +801,7 @@ public function schema(JsonSchema $schema): array
 }
 ```
 
-If a value may match one of several schemas, use the `anyOf` method:
+Se um valor puder corresponder a um de vários esquemas, use o método `anyOf`:
 
 ```php
 public function schema(JsonSchema $schema): array
@@ -822,9 +822,9 @@ public function schema(JsonSchema $schema): array
 ```
 
 <a name="attachments"></a>
-### Attachments
+### Anexos
 
-When prompting, you may also pass attachments with the prompt to allow the model to inspect images and documents:
+Ao enviar um prompt, você também pode passar anexos junto com o prompt para permitir que o modelo inspecione imagens e documentos:
 
 ```php
 use App\Ai\Agents\SalesCoach;
@@ -840,7 +840,7 @@ $response = (new SalesCoach)->prompt(
 );
 ```
 
-Likewise, the `Laravel\Ai\Files\Image` class may be used to attach images to a prompt:
+Da mesma forma, a classe `Laravel\Ai\Files\Image` pode ser usada para anexar imagens a um prompt:
 
 ```php
 use App\Ai\Agents\ImageAnalyzer;
@@ -859,7 +859,7 @@ $response = (new ImageAnalyzer)->prompt(
 <a name="streaming"></a>
 ### Streaming
 
-You may stream an agent's response by invoking the `stream` method. The returned `StreamableAgentResponse` may be returned from a route to automatically send a streaming response (SSE) to the client:
+Você pode transmitir a resposta de um agente em streaming invocando o método `stream`. O `StreamableAgentResponse` retornado pode ser retornado de uma rota para enviar automaticamente uma resposta em streaming (SSE) ao cliente:
 
 ```php
 use App\Ai\Agents\SalesCoach;
@@ -869,7 +869,7 @@ Route::get('/coach', function () {
 });
 ```
 
-The `then` method may be used to provide a closure that will be invoked when the entire response has been streamed to the client:
+O método `then` pode ser usado para fornecer uma closure que será invocada quando toda a resposta tiver sido transmitida em streaming ao cliente:
 
 ```php
 use App\Ai\Agents\SalesCoach;
@@ -884,7 +884,7 @@ Route::get('/coach', function () {
 });
 ```
 
-Alternatively, you may iterate through the streamed events manually:
+Como alternativa, você pode iterar manualmente pelos eventos transmitidos em streaming:
 
 ```php
 $stream = (new SalesCoach)->stream('Analyze this sales transcript...');
@@ -894,7 +894,7 @@ foreach ($stream as $event) {
 }
 ```
 
-The response also contains the model's reasoning and any sources it cited. Both are stored with the assistant message when using the `RemembersConversations` trait:
+A resposta também contém o raciocínio do modelo e quaisquer fontes que ele tenha citado. Ambos são armazenados junto com a mensagem do assistente ao usar a trait `RemembersConversations`:
 
 ```php
 use Laravel\Ai\Responses\StreamedAgentResponse;
@@ -907,15 +907,15 @@ use Laravel\Ai\Responses\StreamedAgentResponse;
     });
 ```
 
-Reasoning is also available on responses returned by the `prompt` method.
+O raciocínio também está disponível nas respostas retornadas pelo método `prompt`.
 
 <a name="streaming-using-the-vercel-ai-sdk-protocol"></a>
 <a name="stream-protocols"></a>
-#### Stream Protocols
+#### Protocolos de Stream
 
-By default, streamed responses use the AI SDK's own event format. However, you may use a frontend streaming protocol instead, which allows you to pair your agent with an existing chat interface rather than building your own.
+Por padrão, as respostas transmitidas em streaming usam o próprio formato de eventos do AI SDK. No entanto, você pode usar um protocolo de streaming de frontend, o que permite parear o seu agente com uma interface de chat existente em vez de criar a sua própria.
 
-You may stream the events using the [Vercel AI SDK stream protocol](https://ai-sdk.dev/docs/ai-sdk-ui/stream-protocol) by invoking the `usingVercelDataProtocol` method on the streamable response:
+Você pode transmitir os eventos em streaming usando o [protocolo de stream do Vercel AI SDK](https://ai-sdk.dev/docs/ai-sdk-ui/stream-protocol) invocando o método `usingVercelDataProtocol` na resposta em stream:
 
 ```php
 use App\Ai\Agents\SalesCoach;
@@ -927,13 +927,13 @@ Route::get('/coach', function () {
 });
 ```
 
-You may pass a message ID if your application's frontend assigns its own:
+Você pode passar um ID de mensagem se o frontend da sua aplicação atribuir o seu próprio:
 
 ```php
 ->usingVercelDataProtocol($request->string('messageId'));
 ```
 
-Alternatively, the `usingAgentUserInteractionProtocol` method may be used to stream using the [Agent User Interaction (AG-UI) protocol](https://docs.ag-ui.com):
+Como alternativa, o método `usingAgentUserInteractionProtocol` pode ser usado para transmitir em streaming usando o [protocolo Agent User Interaction (AG-UI)](https://docs.ag-ui.com):
 
 ```php
 Route::post('/coach', function (Request $request) {
@@ -944,7 +944,7 @@ Route::post('/coach', function (Request $request) {
 });
 ```
 
-The `threadId` and `runId` arguments are optional and default to the conversation ID and the invocation ID:
+Os argumentos `threadId` e `runId` são opcionais e, por padrão, assumem os valores do ID da conversa e do ID da invocação:
 
 ```php
 ->usingAgentUserInteractionProtocol(
@@ -953,7 +953,7 @@ The `threadId` and `runId` arguments are optional and default to the conversatio
 );
 ```
 
-To use a protocol that the AI SDK does not implement, you may pass your own `Laravel\Ai\Streaming\Protocols\StreamProtocol` implementation to the `usingProtocol` method:
+Para usar um protocolo que o AI SDK não implementa, você pode passar sua própria implementação de `Laravel\Ai\Streaming\Protocols\StreamProtocol` para o método `usingProtocol`:
 
 ```php
 use App\Ai\Protocols\CustomProtocol;
@@ -965,11 +965,11 @@ return (new SalesCoach)
 
 <a name="chat-requests"></a>
 <a name="frontend-integration"></a>
-#### Frontend Integration
+#### Integração com o Frontend
 
-Chat interfaces built with libraries such as Vercel's `useChat` or CopilotKit already render messages, tool calls, and approval prompts, so your application only needs to handle the requests they send. Each request contains the conversation history, the newest user message, and any tool approval responses.
+Interfaces de chat criadas com bibliotecas como `useChat` da Vercel ou CopilotKit já renderizam mensagens, chamadas de ferramentas e prompts de aprovação, portanto, a sua aplicação só precisa lidar com as requisições que elas enviam. Cada requisição contém o histórico da conversa, a mensagem do usuário mais recente e quaisquer respostas de aprovação de ferramentas.
 
-The `Vercel::chat` and `AgentUserInteraction::chat` methods convert such a request into an object that may be passed directly to an agent's `stream` method:
+Os métodos `Vercel::chat` e `AgentUserInteraction::chat` convertem uma requisição desse tipo em um objeto que pode ser passado diretamente para o método `stream` de um agente:
 
 ```php
 use Laravel\Ai\Vercel\Vercel;
@@ -984,12 +984,12 @@ Route::post('/chat', function (Request $request) {
 });
 ```
 
-If the request contains [approval decisions](#human-tool-approval), the agent will resume using those decisions. Otherwise, the agent is prompted with the request's newest user message and attachments. The `protocol` method returns the protocol used by the client.
+Se a requisição contiver [decisões de aprovação](#human-tool-approval), o agente retomará a execução usando essas decisões. Caso contrário, o agente recebe como prompt a mensagem do usuário mais recente e os anexos da requisição. O método `protocol` retorna o protocolo usado pelo cliente.
 
 > [!NOTE]
-> Agents that implement the `Conversational` interface load their own history, so the `withMessages` method may be omitted.
+> Agentes que implementam a interface `Conversational` carregam seu próprio histórico, portanto, o método `withMessages` pode ser omitido.
 
-The `AgentUserInteraction::chat` method provides the same API for AG-UI clients, in addition to the request's thread and run IDs:
+O método `AgentUserInteraction::chat` fornece a mesma API para clientes AG-UI, além dos IDs de thread e de execução da requisição:
 
 ```php
 use Laravel\Ai\AgentUserInteraction\AgentUserInteraction;
@@ -1000,7 +1000,7 @@ $chat->threadId();
 $chat->runId();
 ```
 
-You may also convert stored messages back into the format a client expects, allowing the client to display a previous conversation, such as after a page reload:
+Você também pode converter mensagens armazenadas de volta para o formato que um cliente espera, permitindo que o cliente exiba uma conversa anterior, por exemplo, após um recarregamento da página:
 
 ```php
 $messages = $conversation->messages()->oldest()->get();
@@ -1008,7 +1008,7 @@ $messages = $conversation->messages()->oldest()->get();
 return ['messages' => Vercel::toUiMessages($messages)];
 ```
 
-The `AgentUserInteraction::toClientState` method performs the same conversion for AG-UI clients, in addition to returning any pending approval interrupts:
+O método `AgentUserInteraction::toClientState` realiza a mesma conversão para clientes AG-UI, além de retornar quaisquer interrupções por aprovação pendente:
 
 ```php
 return AgentUserInteraction::toClientState($messages);
@@ -1017,7 +1017,7 @@ return AgentUserInteraction::toClientState($messages);
 <a name="broadcasting"></a>
 ### Broadcasting
 
-You may broadcast streamed events in a few different ways. First, you can simply invoke the `broadcast` or `broadcastNow` method on a streamed event:
+Você pode transmitir eventos em streaming por broadcasting de algumas maneiras diferentes. Primeiro, você pode simplesmente invocar o método `broadcast` ou `broadcastNow` em um evento transmitido em streaming:
 
 ```php
 use App\Ai\Agents\SalesCoach;
@@ -1030,7 +1030,7 @@ foreach ($stream as $event) {
 }
 ```
 
-Or, you can invoke an agent's `broadcastOnQueue` method to queue the agent operation and broadcast the streamed events as they are available:
+Ou você pode invocar o método `broadcastOnQueue` de um agente para enfileirar a operação do agente e transmitir os eventos em streaming por broadcasting conforme eles ficam disponíveis:
 
 ```php
 (new SalesCoach)->broadcastOnQueue(
@@ -1039,7 +1039,7 @@ Or, you can invoke an agent's `broadcastOnQueue` method to queue the agent opera
 );
 ```
 
-Each event is broadcast under its type, such as `stream_start`, `text_delta`, `tool_call`, `tool_result`, and `stream_end`. Errors returned by the provider are always broadcast as `error`, and the provider's own error code is available in the payload's `type` key. When a queued broadcast fails, a `stream_failed` event is broadcast so your frontend can stop waiting for the response. Since these are [custom broadcast names](/docs/{{version}}/broadcasting#broadcast-name), you should prefix them with a `.` when [listening with Laravel Echo](/docs/{{version}}/broadcasting#listening-for-events):
+Cada evento é transmitido por broadcasting sob o seu tipo, como `stream_start`, `text_delta`, `tool_call`, `tool_result` e `stream_end`. Erros retornados pelo provider são sempre transmitidos por broadcasting como `error`, e o código de erro do próprio provider está disponível na chave `type` do payload. Quando um broadcasting enfileirado falha, um evento `stream_failed` é transmitido para que o seu frontend possa parar de aguardar a resposta. Como esses são [nomes de broadcast personalizados](/docs/{{version}}/broadcasting#broadcast-name), você deve prefixá-los com um `.` ao [escutar com o Laravel Echo](/docs/{{version}}/broadcasting#listening-for-events):
 
 ```js
 Echo.channel('channel-name')
@@ -1055,9 +1055,9 @@ Echo.channel('channel-name')
 ```
 
 <a name="skipping-oversized-events"></a>
-#### Skipping Oversized Events
+#### Ignorando Eventos de Grande Porte
 
-Some broadcasting platforms limit WebSocket messages to around 10KB. Data-heavy stream events, like large tool results, can exceed this limit and cause broadcasting to fail. You may exclude specific event types from broadcasting using the `WithoutBroadcasting` attribute:
+Algumas plataformas de broadcasting limitam mensagens WebSocket a aproximadamente 10 KB. Eventos de stream com muitos dados, como grandes resultados de ferramentas, podem exceder esse limite e fazer o broadcasting falhar. Você pode excluir tipos de evento específicos do broadcasting usando o atributo `WithoutBroadcasting`:
 
 ```php
 <?php
@@ -1080,12 +1080,12 @@ class SearchAgent implements Agent, HasTools
 }
 ```
 
-The excluded events are never broadcast, but they are still persisted to the `agent_conversation_messages` table, so your frontend can load the full tool data after the stream completes. This works for both queued (`broadcastOnQueue`) and synchronous (`broadcast` / `broadcastNow`) broadcasting.
+Os eventos excluídos nunca são transmitidos por broadcasting, mas ainda são persistidos na tabela `agent_conversation_messages`, para que o seu frontend possa carregar os dados completos das ferramentas após a conclusão do stream. Isso funciona tanto para broadcasting enfileirado (`broadcastOnQueue`) quanto síncrono (`broadcast` / `broadcastNow`).
 
 <a name="queueing"></a>
-### Queueing
+### Enfileiramento
 
-Using an agent's `queue` method, you may prompt the agent, but allow it to process the response in the background, keeping your application feeling fast and responsive. The `then` and `catch` methods may be used to register closures that will be invoked when a response is available or if an exception occurs:
+Usando o método `queue` de um agente, você pode enviar um prompt ao agente, mas permitir que ele processe a resposta em segundo plano, mantendo a sua aplicação rápida e responsiva. Os métodos `then` e `catch` podem ser usados para registrar closures que serão invocadas quando uma resposta estiver disponível ou se ocorrer uma exceção:
 
 ```php
 use Illuminate\Http\Request;
@@ -1107,15 +1107,15 @@ Route::post('/coach', function (Request $request) {
 ```
 
 <a name="tools"></a>
-### Tools
+### Ferramentas
 
-Tools may be used to give agents additional functionality that they can utilize while responding to prompts. Tools can be created using the `make:tool` Artisan command:
+Ferramentas podem ser usadas para dar aos agentes funcionalidades adicionais que eles podem utilizar ao responder a prompts. Ferramentas podem ser criadas usando o comando Artisan `make:tool`:
 
 ```shell
 php artisan make:tool RandomNumberGenerator
 ```
 
-The generated tool will be placed in your application's `app/Ai/Tools` directory. Each tool contains a `handle` method that will be invoked by the agent when it needs to utilize the tool:
+A ferramenta gerada será colocada no diretório `app/Ai/Tools` da sua aplicação. Cada ferramenta contém um método `handle` que será invocado pelo agente quando ele precisar utilizar a ferramenta:
 
 ```php
 <?php
@@ -1158,7 +1158,7 @@ class RandomNumberGenerator implements Tool
 }
 ```
 
-Once you have defined your tool, you may return it from the `tools` method of any of your agents:
+Uma vez definida a sua ferramenta, você pode retorná-la do método `tools` de qualquer um dos seus agentes:
 
 ```php
 use App\Ai\Tools\RandomNumberGenerator;
@@ -1177,9 +1177,9 @@ public function tools(): iterable
 ```
 
 <a name="runtime-tool-overrides"></a>
-#### Runtime Tool Overrides
+#### Substituições de Ferramentas em Tempo de Execução
 
-The `withTools` method may be used to replace the tools declared by an agent instance. This is useful for per-tenant or feature-flagged tool sets:
+O método `withTools` pode ser usado para substituir as ferramentas declaradas por uma instância de agente. Isso é útil para conjuntos de ferramentas por tenant ou controlados por feature flags:
 
 ```php
 $response = (new SupportAgent)
@@ -1187,7 +1187,7 @@ $response = (new SupportAgent)
     ->prompt('Where is order 12345?');
 ```
 
-You may also pass a closure, which receives the agent's declared tools, allowing you to append to or filter them:
+Você também pode passar uma closure, que recebe as ferramentas declaradas do agente, permitindo anexar ou filtrar essas ferramentas:
 
 ```php
 $response = (new SupportAgent)
@@ -1196,9 +1196,9 @@ $response = (new SupportAgent)
 ```
 
 <a name="validating-tool-arguments"></a>
-#### Validating Tool Arguments
+#### Validando Argumentos de Ferramentas
 
-Although your tool's schema constrains the arguments a model may provide, you may validate the incoming arguments using the request's `validate` method:
+Embora o esquema da sua ferramenta restrinja os argumentos que um modelo pode fornecer, você pode validar os argumentos recebidos usando o método `validate` da requisição:
 
 ```php
 public function handle(Request $request): Stringable|string
@@ -1212,12 +1212,12 @@ public function handle(Request $request): Stringable|string
 }
 ```
 
-When validation fails, the validation messages are returned to the model as the tool's result, allowing it to correct the arguments and call the tool again.
+Quando a validação falha, as mensagens de validação são retornadas ao modelo como o resultado da ferramenta, permitindo que ele corrija os argumentos e chame a ferramenta novamente.
 
 <a name="repairing-tool-calls"></a>
-#### Repairing Tool Calls
+#### Reparando Chamadas de Ferramentas
 
-Use the `RepairToolCalls` attribute to let an agent recover when a model calls an unknown local tool. Laravel returns the failed call to the model with the names of the available local tools, allowing it to correct the call:
+Use o atributo `RepairToolCalls` para permitir que um agente se recupere quando um modelo chama uma ferramenta local desconhecida. O Laravel retorna a chamada com falha ao modelo com os nomes das ferramentas locais disponíveis, permitindo que ele corrija a chamada:
 
 ```php
 use Laravel\Ai\Attributes\RepairToolCalls;
@@ -1234,25 +1234,25 @@ class SupportAgent implements Agent, HasTools
 }
 ```
 
-When Laravel derives the maximum number of steps automatically, this attribute adds one step for the repaired call. Explicit `MaxSteps` limits are unchanged.
+Quando o Laravel deriva o número máximo de etapas automaticamente, esse atributo adiciona uma etapa para a chamada reparada. Limites explícitos de `MaxSteps` permanecem inalterados.
 
 <a name="handling-tool-failures"></a>
-#### Handling Tool Failures
+#### Tratando Falhas de Ferramentas
 
-When a tool throws an exception, the agent's run continues. The exception is reported to your application's exception handler, a `ToolFailed` [event](#events) is dispatched, and the model receives the failure as the tool's result, allowing it to explain what went wrong or try another approach. For example, if a tool throws an exception with the message "Order 1234 can no longer be refunded.", the model receives:
+Quando uma ferramenta lança uma exceção, a execução do agente continua. A exceção é reportada ao manipulador de exceções da sua aplicação, um [evento](#events) `ToolFailed` é despachado e o modelo recebe a falha como o resultado da ferramenta, permitindo que ele explique o que deu errado ou tente outra abordagem. Por exemplo, se uma ferramenta lançar uma exceção com a mensagem "O pedido 1234 não pode mais ser reembolsado.", o modelo recebe:
 
 ```text
 The tool call failed: Order 1234 can no longer be refunded.
 ```
 
-The failed result is available through the response's `toolResults`, and streamed responses emit it as a failed `tool_result` event. [Sub-agents](#sub-agents) used as tools are handled the same way when they throw.
+O resultado com falha está disponível por meio de `toolResults` da resposta, e respostas em streaming o emitem como um evento `tool_result` com falha. [Subagentes](#sub-agents) usados como ferramentas são tratados da mesma maneira quando lançam exceções.
 
 <a name="similarity-search"></a>
-#### Similarity Search
+#### Busca por Similaridade
 
-The `SimilaritySearch` tool allows agents to search for documents similar to a given query using vector embeddings stored in your database. This is useful for retrieval-augmented generation (RAG) when you want to give agents access to search your application's data.
+A ferramenta `SimilaritySearch` permite que os agentes pesquisem documentos semelhantes a uma consulta usando embeddings vetoriais armazenados no seu banco de dados. Isso é útil para a geração aumentada por recuperação (RAG) quando você quer dar aos agentes acesso para pesquisar os dados da sua aplicação.
 
-The simplest way to create a similarity search tool is using the `usingModel` method with an Eloquent model that has vector embeddings:
+A maneira mais simples de criar uma ferramenta de busca por similaridade é usando o método `usingModel` com um model Eloquent que tenha embeddings vetoriais:
 
 ```php
 use App\Models\Document;
@@ -1266,9 +1266,9 @@ public function tools(): iterable
 }
 ```
 
-The first argument is the Eloquent model class, and the second argument is the column containing the vector embeddings.
+O primeiro argumento é a classe do model Eloquent e o segundo argumento é a coluna que contém os embeddings vetoriais.
 
-You may also provide a minimum similarity threshold between `0.0` and `1.0` and a closure to customize the query:
+Você também pode fornecer um limiar mínimo de similaridade entre `0.0` e `1.0` e uma closure para personalizar a consulta:
 
 ```php
 SimilaritySearch::usingModel(
@@ -1280,7 +1280,7 @@ SimilaritySearch::usingModel(
 ),
 ```
 
-For more control, you may create a similarity search tool with a custom closure that returns the search results:
+Para mais controle, você pode criar uma ferramenta de busca por similaridade com uma closure personalizada que retorna os resultados da busca:
 
 ```php
 use App\Models\Document;
@@ -1300,7 +1300,7 @@ public function tools(): iterable
 }
 ```
 
-You may customize the tool's description using the `withDescription` method:
+Você pode personalizar a descrição da ferramenta usando o método `withDescription`:
 
 ```php
 SimilaritySearch::usingModel(Document::class, 'embedding')
@@ -1308,9 +1308,9 @@ SimilaritySearch::usingModel(Document::class, 'embedding')
 ```
 
 <a name="deferred-tool-loading"></a>
-### Deferred Tool Loading
+### Carregamento Diferido de Ferramentas
 
-By default, every tool an agent exposes is sent to the provider with each request. When an agent provides a large number of tools, this consumes tokens and may reduce the accuracy of the model's tool selection. Using the `ToolSearch` provider tool with OpenAI, Azure, or Anthropic, you may defer tool definitions so that the provider only loads them when they are needed:
+Por padrão, cada ferramenta exposta por um agente é enviada ao provider a cada requisição. Quando um agente fornece um grande número de ferramentas, isso consome tokens e pode reduzir a precisão da seleção de ferramentas do modelo. Usando a ferramenta do provider `ToolSearch` com OpenAI, Azure ou Anthropic, você pode adiar as definições de ferramentas para que o provider só as carregue quando forem necessárias:
 
 ```php
 use App\Ai\Tools\RefundOrder;
@@ -1330,15 +1330,15 @@ public function tools(): iterable
 }
 ```
 
-The wrapped tools do not require any modification. The provider will search for and load them when they are relevant to the prompt, after which the agent may call them like any other tool.
+As ferramentas encapsuladas não requerem nenhuma modificação. O provider pesquisará e carregará essas ferramentas quando forem relevantes para o prompt, após o que o agente poderá chamá-las como qualquer outra ferramenta.
 
-When using Anthropic, the `strategy` argument may be used to determine how the provider should search for deferred tools. The supported strategies are `regex` (default) and `bm25`:
+Ao usar o Anthropic, o argumento `strategy` pode ser usado para determinar como o provider deve pesquisar as ferramentas diferidas. As estratégias suportadas são `regex` (padrão) e `bm25`:
 
 ```php
 new ToolSearch(tools: [new SearchInvoices], strategy: 'bm25'),
 ```
 
-When using Anthropic, additional provider-specific options may be passed to the search tool using the `withProviderOptions` method:
+Ao usar o Anthropic, opções adicionais específicas do provider podem ser passadas para a ferramenta de busca usando o método `withProviderOptions`:
 
 ```php
 (new ToolSearch(tools: [new SearchInvoices]))
@@ -1346,12 +1346,12 @@ When using Anthropic, additional provider-specific options may be passed to the 
 ```
 
 > [!WARNING]
-> Providers that do not support tool search will throw an exception rather than silently discarding the deferred tools. In addition, Anthropic requires that at least one tool is provided outside of the `ToolSearch` wrapper.
+> Providers que não suportam busca de ferramentas lançarão uma exceção em vez de descartar silenciosamente as ferramentas diferidas. Além disso, o Anthropic exige que pelo menos uma ferramenta seja fornecida fora do encapsulamento `ToolSearch`.
 
 <a name="file-storage-tools"></a>
-### File Storage Tools
+### Ferramentas de Armazenamento de Arquivos
 
-The `FileStorage` tool factory allows you to give agents access to a Laravel [filesystem disk](/docs/{{version}}/filesystem). The `all` method returns tools that allow the agent to list, read, inspect, generate URLs for, write, delete, copy, and move files on the given disk:
+A factory de ferramentas `FileStorage` permite dar aos agentes acesso a um [disco de filesystem](/docs/{{version}}/filesystem) do Laravel. O método `all` retorna ferramentas que permitem ao agente listar, ler, inspecionar, gerar URLs para, escrever, excluir, copiar e mover arquivos no disco dado:
 
 ```php
 use Laravel\Ai\Tools\FileStorage;
@@ -1362,13 +1362,13 @@ public function tools(): iterable
 }
 ```
 
-If your agent should only be able to inspect files, use the `readOnly` method:
+Se o seu agente deve funcionar apenas para inspecionar arquivos, use o método `readOnly`:
 
 ```php
 return FileStorage::readOnly('local');
 ```
 
-These methods return an `Illuminate\Support\Collection`, allowing you to further filter the tools that are provided to the agent:
+Esses métodos retornam um `Illuminate\Support\Collection`, permitindo filtrar ainda mais as ferramentas fornecidas ao agente:
 
 ```php
 use Laravel\Ai\Tools\Filesystem\DeleteFile;
@@ -1378,14 +1378,14 @@ return FileStorage::all('s3')
 ```
 
 <a name="mcp-tools"></a>
-### MCP Tools
+### Ferramentas MCP
 
-If your application uses [Laravel MCP](/docs/{{version}}/mcp), you may give your agents tools exposed by [Model Context Protocol](https://modelcontextprotocol.io) servers. Using the [Laravel MCP client](/docs/{{version}}/mcp#client), you may connect to a remote or local MCP server and pass its tools directly to your agent.
+Se a sua aplicação usar o [Laravel MCP](/docs/{{version}}/mcp), você pode dar aos seus agentes ferramentas expostas por servidores [Model Context Protocol](https://modelcontextprotocol.io). Usando o [cliente MCP do Laravel](/docs/{{version}}/mcp#client), você pode se conectar a um servidor MCP remoto ou local e passar suas ferramentas diretamente para o seu agente.
 
 > [!NOTE]
-> MCP tools require the [Laravel MCP](/docs/{{version}}/mcp) package to be installed in your application.
+> Ferramentas MCP exigem que o pacote [Laravel MCP](/docs/{{version}}/mcp) esteja instalado na sua aplicação.
 
-Because an MCP client's `tools` method returns a collection, spread it into your agent's `tools` array using the `...` operator:
+Como o método `tools` de um cliente MCP retorna uma coleção, espalhe-a no array `tools` do seu agente usando o operador `...`:
 
 ```php
 use App\Ai\Tools\RandomNumberGenerator;
@@ -1408,7 +1408,7 @@ public function tools(): iterable
 }
 ```
 
-The AI SDK automatically wraps each MCP tool so the agent can call it like any other tool. You may also use a [named MCP client](/docs/{{version}}/mcp#named-clients):
+O AI SDK encapsula automaticamente cada ferramenta MCP para que o agente possa chamá-la como qualquer outra ferramenta. Você também pode usar um [cliente MCP nomeado](/docs/{{version}}/mcp#named-clients):
 
 ```php
 use Laravel\Mcp\Facades\Mcp;
@@ -1421,7 +1421,7 @@ public function tools(): iterable
 }
 ```
 
-Or connect to a [local MCP server](/docs/{{version}}/mcp#client-connecting):
+Ou conecte-se a um [servidor MCP local](/docs/{{version}}/mcp#client-connecting):
 
 ```php
 use Laravel\Mcp\Client;
@@ -1434,14 +1434,14 @@ public function tools(): iterable
 }
 ```
 
-For more information on creating and authenticating MCP clients, including bearer tokens and OAuth, consult the [MCP client documentation](/docs/{{version}}/mcp#client).
+Para mais informações sobre como criar e autenticar clientes MCP, incluindo tokens bearer e OAuth, consulte a [documentação do cliente MCP](/docs/{{version}}/mcp#client).
 
 <a name="skills"></a>
 ### Skills
 
-[Agent Skills](https://agentskills.io) are folders of instructions and supporting files that teach an agent how to perform a specific task. Because skills follow an open standard, the same skill may be shared between your application's agents and the coding agents you use to build your application.
+[Agent Skills](https://agentskills.io) são pastas de instruções e arquivos de suporte que ensinam a um agente como executar uma tarefa específica. Como as skills seguem um padrão aberto, a mesma skill pode ser compartilhada entre os agentes da sua aplicação e os agentes de codificação que você usa para construir a sua aplicação.
 
-Each skill is a directory within your application's `resources/skills` directory that contains a `SKILL.md` file. Any other files in the directory, such as reference documents, are bundled with the skill:
+Cada skill é um diretório dentro do diretório `resources/skills` da sua aplicação que contém um arquivo `SKILL.md`. Quaisquer outros arquivos no diretório, como documentos de referência, são agrupados junto com a skill:
 
 ```text
 resources/skills/
@@ -1450,7 +1450,7 @@ resources/skills/
     └── references/EDGE-CASES.md
 ```
 
-The `SKILL.md` file begins with YAML frontmatter containing the skill's `name` and a `description` of when the skill should be used, followed by the skill's instructions:
+O arquivo `SKILL.md` começa com um frontmatter YAML contendo o `name` da skill e uma `description` de quando a skill deve ser usada, seguido pelas instruções da skill:
 
 ```markdown
 ---
@@ -1463,9 +1463,9 @@ description: Use when a customer asks for a refund or disputes a charge.
 Customers may request a full refund within 30 days of purchase...
 ```
 
-If the `name` is omitted, the name of the skill's directory will be used. Skills without a `description` are ignored.
+Se o `name` for omitido, o nome do diretório da skill será usado. Skills sem uma `description` são ignoradas.
 
-To give an agent access to your skills, implement the `HasSkills` interface and return your skill sources from the `skills` method:
+Para dar a um agente acesso às suas skills, implemente a interface `HasSkills` e retorne suas origens de skills a partir do método `skills`:
 
 ```php
 use Laravel\Ai\Contracts\HasSkills;
@@ -1489,23 +1489,23 @@ class SupportAgent implements Agent, HasSkills
 }
 ```
 
-Sources may be directories, `Skill` instances, or closures returning skills, which are only invoked once the agent needs them. When two skills share a name, the source listed first takes precedence.
+As origens podem ser diretórios, instâncias de `Skill` ou closures que retornam skills, as quais só são invocadas quando o agente precisa delas. Quando duas skills compartilham um nome, a origem listada primeiro tem precedência.
 
-The agent receives a `LoadSkill` tool that lists each skill's name and description, loading a skill's full instructions and bundled text files only when a prompt calls for it. Binary files and files larger than 256 KB are not returned.
+O agente recebe uma ferramenta `LoadSkill` que lista o nome e a descrição de cada skill, carregando as instruções completas e os arquivos de texto agrupados de uma skill somente quando um prompt exige isso. Arquivos binários e arquivos maiores que 256 KB não são retornados.
 
 <a name="provider-tools"></a>
-### Provider Tools
+### Ferramentas do Provider
 
-Provider tools are special tools implemented natively by AI providers, offering capabilities like web searching, URL fetching, and file searching. Unlike regular tools, provider tools are executed by the provider itself rather than your application.
+Ferramentas do provider são ferramentas especiais implementadas nativamente pelos providers de IA, oferecendo recursos como busca na web, obtenção de URLs e busca de arquivos. Diferentemente das ferramentas regulares, as ferramentas do provider são executadas pelo próprio provider, e não pela sua aplicação.
 
-Provider tools can be returned by your agent's `tools` method.
+Ferramentas do provider podem ser retornadas pelo método `tools` do seu agente.
 
 <a name="web-search"></a>
-#### Web Search
+#### Busca na Web
 
-The `WebSearch` provider tool allows agents to search the web for real-time information. This is useful for answering questions about current events, recent data, or topics that may have changed since the model's training cutoff.
+A ferramenta do provider `WebSearch` permite que os agentes pesquisem na web informações em tempo real. Isso é útil para responder a perguntas sobre eventos atuais, dados recentes ou tópicos que podem ter mudado desde o ponto de corte do treinamento do modelo.
 
-**Supported providers:** Anthropic, OpenAI, Azure, Gemini, xAI, Groq, OpenRouter
+**Providers suportados:** Anthropic, OpenAI, Azure, Gemini, xAI, Groq, OpenRouter
 
 ```php
 use Laravel\Ai\Providers\Tools\WebSearch;
@@ -1518,13 +1518,13 @@ public function tools(): iterable
 }
 ```
 
-You may configure the web search tool to limit the number of searches or restrict results to specific domains:
+Você pode configurar a ferramenta de busca na web para limitar o número de buscas ou restringir os resultados a domínios específicos:
 
 ```php
 (new WebSearch)->max(5)->allow(['laravel.com', 'php.net']),
 ```
 
-To refine search results based on user location, use the `location` method:
+Para refinar os resultados da busca com base na localização do usuário, use o método `location`:
 
 ```php
 (new WebSearch)->location(
@@ -1535,14 +1535,14 @@ To refine search results based on user location, use the `location` method:
 ```
 
 > [!NOTE]
-> Groq only supports web search on its GPT-OSS models, and ignores the `max`, `allow`, and `location` methods.
+> A Groq suporta busca na web apenas em seus modelos GPT-OSS e ignora os métodos `max`, `allow` e `location`.
 
 <a name="web-fetch"></a>
-#### Web Fetch
+#### Obtenção na Web
 
-The `WebFetch` provider tool allows agents to fetch and read the contents of web pages. This is useful when you need the agent to analyze specific URLs or retrieve detailed information from known web pages.
+A ferramenta do provider `WebFetch` permite que os agentes obtenham e leiam o conteúdo de páginas web. Isso é útil quando você precisa que o agente analise URLs específicas ou recupere informações detalhadas de páginas web conhecidas.
 
-**Supported providers:** Anthropic, Gemini, OpenRouter
+**Providers suportados:** Anthropic, Gemini, OpenRouter
 
 ```php
 use Laravel\Ai\Providers\Tools\WebFetch;
@@ -1555,18 +1555,18 @@ public function tools(): iterable
 }
 ```
 
-You may configure the web fetch tool to limit the number of fetches or restrict to specific domains:
+Você pode configurar a ferramenta de obtenção na web para limitar o número de obtenções ou restringir a domínios específicos:
 
 ```php
 (new WebFetch)->max(3)->allow(['docs.laravel.com']),
 ```
 
 <a name="file-search"></a>
-#### File Search
+#### Busca de Arquivos
 
-The `FileSearch` provider tool allows agents to search through [files](#files) stored in [vector stores](#vector-stores). This enables retrieval-augmented generation (RAG) by allowing the agent to search your uploaded documents for relevant information.
+A ferramenta do provider `FileSearch` permite que os agentes pesquisem [arquivos](#files) armazenados em [stores vetoriais](#vector-stores). Isso possibilita a geração aumentada por recuperação (RAG) ao permitir que o agente pesquise seus documentos enviados em busca de informações relevantes.
 
-**Supported providers:** OpenAI, Azure, Gemini, xAI
+**Providers suportados:** OpenAI, Azure, Gemini, xAI
 
 ```php
 use Laravel\Ai\Providers\Tools\FileSearch;
@@ -1579,13 +1579,13 @@ public function tools(): iterable
 }
 ```
 
-You may provide multiple vector store IDs to search across multiple stores:
+Você pode fornecer vários IDs de stores vetoriais para pesquisar em várias stores:
 
 ```php
 new FileSearch(stores: ['store_1', 'store_2']);
 ```
 
-If your files have [metadata](#adding-files-to-stores), you may filter the search results by providing a `where` argument. For simple equality filters, pass an array:
+Se os seus arquivos tiverem [metadados](#adding-files-to-stores), você pode filtrar os resultados da busca fornecendo um argumento `where`. Para filtros simples de igualdade, passe um array:
 
 ```php
 new FileSearch(stores: ['store_id'], where: [
@@ -1594,7 +1594,7 @@ new FileSearch(stores: ['store_id'], where: [
 ]);
 ```
 
-For more complex filters, you may pass a closure that receives a `FileSearchQuery` instance:
+Para filtros mais complexos, você pode passar uma closure que recebe uma instância de `FileSearchQuery`:
 
 ```php
 use Laravel\Ai\Providers\Tools\FileSearchQuery;
@@ -1607,11 +1607,11 @@ new FileSearch(stores: ['store_id'], where: fn (FileSearchQuery $query) =>
 ```
 
 <a name="code-execution"></a>
-#### Code Execution
+#### Execução de Código
 
-The `CodeExecution` provider tool allows agents to run code in a sandbox hosted by the AI provider. This is useful for performing calculations and analyzing data.
+A ferramenta do provider `CodeExecution` permite que os agentes executem código em um sandbox hospedado pelo provider de IA. Isso é útil para realizar cálculos e analisar dados.
 
-**Supported providers:** Anthropic, OpenAI, Azure, Gemini, xAI, Groq
+**Providers suportados:** Anthropic, OpenAI, Azure, Gemini, xAI, Groq
 
 ```php
 use Laravel\Ai\Providers\Tools\CodeExecution;
@@ -1622,7 +1622,7 @@ public function tools(): iterable
 }
 ```
 
-When using OpenAI or Azure, you may make [stored files](#files) available to the sandbox via provider options:
+Ao usar OpenAI ou Azure, você pode disponibilizar [arquivos armazenados](#files) ao sandbox por meio das opções do provider:
 
 ```php
 (new CodeExecution)->withProviderOptions([
@@ -1631,14 +1631,14 @@ When using OpenAI or Azure, you may make [stored files](#files) available to the
 ```
 
 > [!NOTE]
-> Groq only supports code execution on its GPT-OSS models.
+> A Groq suporta execução de código apenas em seus modelos GPT-OSS.
 
 <a name="sub-agents"></a>
-### Sub-Agents
+### Subagentes
 
-Agents may also be returned from another agent's `tools` method. When an agent is returned as a tool, the parent agent may delegate a specific task to the sub-agent and use the sub-agent's response while answering the original prompt. This is useful when a general-purpose agent needs access to specialized agents with their own instructions, tools, model configuration, or provider preferences.
+Agentes também podem ser retornados a partir do método `tools` de outro agente. Quando um agente é retornado como uma ferramenta, o agente pai pode delegar uma tarefa específica ao subagente e usar a resposta do subagente ao responder ao prompt original. Isso é útil quando um agente de propósito geral precisa de acesso a agentes especializados com suas próprias instruções, ferramentas, configuração de modelo ou preferências de provider.
 
-For example, a customer support agent could delegate refund eligibility questions to a dedicated refunds agent:
+Por exemplo, um agente de suporte ao cliente poderia delegar perguntas sobre elegibilidade para reembolso a um agente dedicado de reembolsos:
 
 ```php
 <?php
@@ -1675,7 +1675,7 @@ class CustomerSupportAgent implements Agent, HasTools
 }
 ```
 
-To customize how the sub-agent is exposed to the parent agent, implement the `CanActAsTool` interface on the sub-agent and define a tool-facing name and description:
+Para personalizar como o subagente é exposto ao agente pai, implemente a interface `CanActAsTool` no subagente e defina um nome e uma descrição voltados para ferramentas:
 
 ```php
 use Laravel\Ai\Attributes\Provider;
@@ -1705,12 +1705,12 @@ class RefundsAgent implements Agent, CanActAsTool, HasTools
 }
 ```
 
-If a sub-agent does not implement `CanActAsTool`, Laravel will use the agent's class basename as the tool name and a generic description that asks the parent agent to pass a clear, self-contained task description. Each sub-agent invocation runs in isolation and does not receive the parent agent's conversation history.
+Se um subagente não implementar `CanActAsTool`, o Laravel usará o nome-base da classe do agente como nome da ferramenta e uma descrição genérica que pede ao agente pai para passar uma descrição de tarefa clara e autossuficiente. Cada invocação de subagente é executada isoladamente e não recebe o histórico de conversa do agente pai.
 
 > [!WARNING]
-> Sub-agents do not currently support tools that require [human approval](#human-tool-approval). If a sub-agent's tool requires approval, the sub-agent pauses. However, the parent agent receives a normal tool result and continues its run without notifying your application of the pending approval. Register tools that require approval on the top-level agent.
+> Subagentes atualmente não suportam ferramentas que exigem [aprovação humana](#human-tool-approval). Se a ferramenta de um subagente exigir aprovação, o subagente pausa. No entanto, o agente pai recebe um resultado de ferramenta normal e continua sua execução sem notificar a sua aplicação sobre a aprovação pendente. Registre ferramentas que exigem aprovação no agente de nível superior.
 
-When the parent agent is [streaming](#streaming), its sub-agents stream as well, unless they produce [structured output](#structured-output). For streaming sub-agents, the parent agent emits preliminary `ToolResult` events containing the text the sub-agent has produced so far. The tool call's final result follows these events, so you may skip preliminary events when iterating events manually:
+Quando o agente pai está [transmitindo em streaming](#streaming), seus subagentes também transmitem em streaming, a menos que produzam [saída estruturada](#structured-output). Para subagentes em streaming, o agente pai emite eventos `ToolResult` preliminares contendo o texto que o subagente já produziu. O resultado final da chamada de ferramenta segue esses eventos, portanto, você pode ignorar os eventos preliminares ao iterar os eventos manualmente:
 
 ```php
 use Laravel\Ai\Streaming\Events\ToolResult;
@@ -1724,18 +1724,18 @@ foreach ($stream as $event) {
 }
 ```
 
-Response values such as `text`, `usage`, and `toolResults` ignore preliminary events. The [Vercel protocol](#stream-protocols) renders them as native streaming tool output, so `useChat` displays the progress without any custom code, while the AG-UI protocol reports them as activity snapshots. The sub-agent's final text becomes the tool call's result, which is available through the completed response's `toolResults`. The completed response's `text`, `reasoning`, `citations`, and `usage` only include the parent agent's own output. To track the usage of a sub-agent, you may listen for the `AgentStreamed` [event](#events) and compare the event's `prompt->parentInvocationId` with the parent response's `invocationId`.
+Valores da resposta como `text`, `usage` e `toolResults` ignoram os eventos preliminares. O [protocolo Vercel](#stream-protocols) os renderiza como saída de ferramenta em streaming nativa, para que o `useChat` exiba o progresso sem nenhum código personalizado, enquanto o protocolo AG-UI os relata como snapshots de atividade. O texto final do subagente se torna o resultado da chamada de ferramenta, que está disponível por meio de `toolResults` da resposta concluída. O `text`, `reasoning`, `citations` e `usage` da resposta concluída incluem apenas a própria saída do agente pai. Para rastrear o uso de um subagente, você pode escutar o [evento](#events) `AgentStreamed` e comparar o `prompt->parentInvocationId` do evento com o `invocationId` da resposta do pai.
 
 <a name="middleware"></a>
 ### Middleware
 
-Agents support middleware, allowing you to intercept and modify each generation step before it is sent to the provider. Middleware is invoked once per step, so a run that takes three steps will invoke it three times. Middleware can be created using the `make:agent-middleware` Artisan command:
+Agentes suportam middleware, permitindo interceptar e modificar cada etapa de geração antes que ela seja enviada ao provider. O middleware é invocado uma vez por etapa, portanto, uma execução que leva três etapas o invocará três vezes. Middleware pode ser criado usando o comando Artisan `make:agent-middleware`:
 
 ```shell
 php artisan make:agent-middleware LogPrompts
 ```
 
-The generated middleware will be placed in your application's `app/Ai/Middleware` directory. To add middleware to an agent, implement the `HasMiddleware` interface and define a `middleware` method that returns an array of middleware classes:
+O middleware gerado será colocado no diretório `app/Ai/Middleware` da sua aplicação. Para adicionar middleware a um agente, implemente a interface `HasMiddleware` e defina um método `middleware` que retorna um array de classes de middleware:
 
 ```php
 <?php
@@ -1765,7 +1765,7 @@ class SalesCoach implements Agent, HasMiddleware
 }
 ```
 
-Each middleware class should define a `handle` method that receives a `PendingStep` and a `Closure` that passes the step to the next middleware:
+Cada classe de middleware deve definir um método `handle` que recebe um `PendingStep` e uma `Closure` que passa a etapa para o próximo middleware:
 
 ```php
 <?php
@@ -1790,7 +1790,7 @@ class LogPrompts
 }
 ```
 
-In addition to the `provider`, `model`, `instructions`, `messages`, and `tools` that are about to be sent, the step exposes the steps that have already completed, their combined usage, and the progress of the run:
+Além de `provider`, `model`, `instructions`, `messages` e `tools` que estão prestes a ser enviados, a etapa expõe as etapas que já foram concluídas, seu uso combinado e o progresso da execução:
 
 ```php
 $step->steps;
@@ -1801,7 +1801,7 @@ $step->isFirstStep();
 $step->isFinalStep;
 ```
 
-The `withModel`, `withInstructions`, `withMessages`, `withTools`, `onlyTools`, `withoutTools`, `withToolChoice`, `withMaxTokens`, and `withProviderOptions` methods each return a copy of the step. For example, you may remove an expensive tool once the agent has used it:
+Os métodos `withModel`, `withInstructions`, `withMessages`, `withTools`, `onlyTools`, `withoutTools`, `withToolChoice`, `withMaxTokens` e `withProviderOptions` retornam cada um uma cópia da etapa. Por exemplo, você pode remover uma ferramenta cara depois que o agente a tiver usado:
 
 ```php
 public function handle(PendingStep $step, Closure $next)
@@ -1814,7 +1814,7 @@ public function handle(PendingStep $step, Closure $next)
 }
 ```
 
-Or, you may keep a long tool calling loop within the context window by summarizing the middle of the conversation:
+Ou você pode manter um longo loop de chamada de ferramentas dentro da janela de contexto resumindo o meio da conversa:
 
 ```php
 use App\Ai\Agents\Summarizer;
@@ -1838,9 +1838,9 @@ public function handle(PendingStep $step, Closure $next)
 }
 ```
 
-Messages passed to the `withMessages` method only change what is sent for the current step. Later steps and the stored conversation continue to use the full, unsummarized history.
+Mensagens passadas para o método `withMessages` alteram apenas o que é enviado para a etapa atual. Etapas posteriores e a conversa armazenada continuam usando o histórico completo e não resumido.
 
-You may use the `then` method to execute code once the model has answered the step, before its tool calls are executed. This works for both synchronous and streaming responses:
+Você pode usar o método `then` para executar código uma vez que o modelo tenha respondido à etapa, antes que suas chamadas de ferramenta sejam executadas. Isso funciona tanto para respostas síncronas quanto em streaming:
 
 ```php
 use Laravel\Ai\Gateway\StepResponse;
@@ -1853,12 +1853,12 @@ public function handle(PendingStep $step, Closure $next)
 }
 ```
 
-Middleware must return the result of `$next`, a `StepResponse`, or `StepResult::stop()`. Return a `StepResponse` to answer the step without invoking the model, such as when serving a cached response. Return `StepResult::stop()` to end the run. Any other return value causes a `LogicException`.
+O middleware deve retornar o resultado de `$next`, um `StepResponse` ou `StepResult::stop()`. Retorne um `StepResponse` para responder à etapa sem invocar o modelo, como ao servir uma resposta em cache. Retorne `StepResult::stop()` para encerrar a execução. Qualquer outro valor de retorno causa uma `LogicException`.
 
 <a name="stopping-runs"></a>
-#### Stopping Runs
+#### Encerrando Execuções
 
-To end an agent's run before its next model call, use the `Stop` middleware. For example, you may stop a run when a user presses a "stop" button or the run reaches an input-token budget. The response retains the completed steps and their combined usage:
+Para encerrar a execução de um agente antes da próxima chamada ao modelo, use o middleware `Stop`. Por exemplo, você pode interromper uma execução quando um usuário pressiona um botão "stop" ou quando a execução atinge um orçamento de tokens de entrada. A resposta retém as etapas concluídas e seu uso combinado:
 
 ```php
 use Illuminate\Support\Facades\Cache;
@@ -1878,9 +1878,9 @@ public function middleware(): array
 }
 ```
 
-Before each step, `when` stops the run if the condition is true, and `unless` stops the run if the condition is false. A stopped streaming run has a `cancelled` finish reason.
+Antes de cada etapa, `when` interrompe a execução se a condição for verdadeira, e `unless` interrompe a execução se a condição for falsa. Uma execução em streaming interrompida tem um motivo de término `cancelled`.
 
-Custom middleware may also end the run by returning `StepResult::stop()` instead of the result of `$next`:
+Middleware personalizado também pode encerrar a execução retornando `StepResult::stop()` em vez do resultado de `$next`:
 
 ```php
 use Laravel\Ai\Gateway\StepResult;
@@ -1892,9 +1892,9 @@ public function handle(PendingStep $step, Closure $next)
 ```
 
 <a name="anonymous-agents"></a>
-### Anonymous Agents
+### Agentes Anônimos
 
-Sometimes you may want to quickly interact with a model without creating a dedicated agent class. You can create an ad-hoc, anonymous agent using the `agent` function:
+Às vezes, você pode querer interagir rapidamente com um modelo sem criar uma classe de agente dedicada. Você pode criar um agente anônimo ad hoc usando a função `agent`:
 
 ```php
 use function Laravel\Ai\{agent};
@@ -1906,7 +1906,7 @@ $response = agent(
 )->prompt('Tell me about Laravel');
 ```
 
-Anonymous agents may also produce structured output:
+Agentes anônimos também podem produzir saída estruturada:
 
 ```php
 use Illuminate\Contracts\JsonSchema\JsonSchema;
@@ -1921,19 +1921,19 @@ $response = agent(
 ```
 
 <a name="agent-configuration"></a>
-### Agent Configuration
+### Configuração do Agente
 
-You may configure text generation options for an agent using PHP attributes. The following attributes are available:
+Você pode configurar opções de geração de texto para um agente usando atributos PHP. Os seguintes atributos estão disponíveis:
 
-- `MaxSteps`: The maximum number of steps the agent may take when using tools.
-- `MaxTokens`: The maximum number of tokens the model may generate.
-- `Model`: The model the agent should use.
-- `Provider`: The AI provider (or providers for failover) to use for the agent.
-- `Temperature`: The sampling temperature to use for generation (0.0 to 1.0).
-- `Timeout`: The HTTP timeout in seconds for agent requests (default: 60).
-- `TopP`: The nucleus sampling probability to use for generation (0.0 to 1.0).
-- `UseCheapestModel`: Use the provider's cheapest text model for cost optimization.
-- `UseSmartestModel`: Use the provider's most capable text model for complex tasks.
+- `MaxSteps`: O número máximo de etapas que o agente pode realizar ao usar ferramentas.
+- `MaxTokens`: O número máximo de tokens que o modelo pode gerar.
+- `Model`: O modelo que o agente deve usar.
+- `Provider`: O provider de IA (ou providers para failover) a ser usado pelo agente.
+- `Temperature`: A temperatura de amostragem a ser usada para a geração (0.0 a 1.0).
+- `Timeout`: O timeout HTTP em segundos para requisições do agente (padrão: 60).
+- `TopP`: A probabilidade de amostragem de nucleus a ser usada para a geração (0.0 a 1.0).
+- `UseCheapestModel`: Use o modelo de texto mais barato do provider para otimizar custos.
+- `UseSmartestModel`: Use o modelo de texto mais capaz do provider para tarefas complexas.
 
 ```php
 <?php
@@ -1966,7 +1966,7 @@ class SalesCoach implements Agent
 }
 ```
 
-The `UseCheapestModel` and `UseSmartestModel` attributes allow you to automatically select the most cost-effective or most capable model for a given provider without specifying a model name. This is useful when you want to optimize for cost or capability across different providers:
+Os atributos `UseCheapestModel` e `UseSmartestModel` permitem selecionar automaticamente o modelo mais econômico ou mais capaz de um determinado provider sem especificar um nome de modelo. Isso é útil quando você quer otimizar custo ou capacidade em diferentes providers:
 
 ```php
 use Laravel\Ai\Attributes\UseCheapestModel;
@@ -1992,12 +1992,12 @@ class ComplexReasoner implements Agent
 ```
 
 > [!NOTE]
-> The underlying model selected by `UseCheapestModel` and `UseSmartestModel` may change between releases of the Laravel AI SDK as providers release new models. Switching models can introduce behavioral changes, deprecated parameters, and significant cost differences. If you need a stable, predictable model and pricing, specify the model explicitly using the `Model` attribute.
+> O modelo subjacente selecionado por `UseCheapestModel` e `UseSmartestModel` pode mudar entre versões do Laravel AI SDK conforme os providers lançam novos modelos. Trocar de modelos pode introduzir mudanças de comportamento, parâmetros descontinuados e diferenças significativas de custo. Se você precisa de um modelo estável e previsível e de preços estáveis, especifique o modelo explicitamente usando o atributo `Model`.
 
 <a name="provider-options"></a>
-### Provider Options
+### Opções do Provider
 
-If your agent needs to pass provider-specific options (such as OpenAI reasoning effort or penalty settings), implement the `HasProviderOptions` contract and define a `providerOptions` method:
+Se o seu agente precisar passar opções específicas do provider (como o esforço de raciocínio ou configurações de penalidade da OpenAI), implemente o contrato `HasProviderOptions` e defina um método `providerOptions`:
 
 ```php
 <?php
@@ -2036,11 +2036,11 @@ class SalesCoach implements Agent, HasProviderOptions
 }
 ```
 
-The `providerOptions` method receives the provider currently being used (`Lab` enum or string), allowing you to return different options per provider. This is especially useful when using [failover](#failover), since each fallback provider can receive its own configuration.
+O método `providerOptions` recebe o provider atualmente em uso (enum `Lab` ou string), permitindo retornar opções diferentes por provider. Isso é especialmente útil ao usar [failover](#failover), pois cada provider reserva pode receber sua própria configuração.
 
-The Anthropic example above also enables [prompt caching](#prompt-caching) via `cache_control`.
+O exemplo da Anthropic acima também habilita o [cache de prompts](#prompt-caching) via `cache_control`.
 
-The [image](#images), [audio](#audio), [transcription](#transcription), [embedding](#embeddings), and [reranking](#reranking) builders accept provider options as well:
+Os builders de [imagem](#images), [áudio](#audio), [transcrição](#transcription), [embedding](#embeddings) e [reordenação](#reranking) também aceitam opções do provider:
 
 ```php
 use Laravel\Ai\Audio;
@@ -2050,12 +2050,12 @@ $audio = Audio::of('I love coding with Laravel.')
     ->generate();
 ```
 
-You may also pass a closure instead of an array, which will receive the provider currently being used.
+Você também pode passar uma closure em vez de um array, que receberá o provider atualmente em uso.
 
 <a name="custom-http-headers"></a>
-#### Custom HTTP Headers
+#### Cabeçalhos HTTP Personalizados
 
-Headers configured for a provider within your application's `config/ai.php` configuration file are sent with every request that provider makes. To send headers on a per-request basis, such as metadata used by an AI gateway, you may use the `withHeaders` method, which is available on the image, audio, transcription, embedding, and reranking builders, as well as on [file uploads](#files):
+Cabeçalhos configurados para um provider dentro do arquivo de configuração `config/ai.php` da sua aplicação são enviados com cada requisição que esse provider faz. Para enviar cabeçalhos por requisição, como metadados usados por um gateway de IA, você pode usar o método `withHeaders`, disponível nos builders de imagem, áudio, transcrição, embedding e reordenação, bem como em [uploads de arquivos](#files):
 
 ```php
 use Laravel\Ai\Embeddings;
@@ -2066,21 +2066,21 @@ $embeddings = Embeddings::for($chunks)
     ->generate();
 ```
 
-Headers may also be given as a closure, which receives the provider currently being used. Headers are not included in the request body and do not affect [embedding cache keys](#caching-embeddings).
+Cabeçalhos também podem ser fornecidos como uma closure, que recebe o provider atualmente em uso. Cabeçalhos não são incluídos no corpo da requisição e não afetam as [chaves de cache de embeddings](#caching-embeddings).
 
 <a name="prompt-caching"></a>
-### Prompt Caching
+### Cache de Prompts
 
-Most providers cache repeated prompt prefixes automatically and bill the cached portion at a discount. OpenAI, Gemini, Groq, DeepSeek, and xAI require no configuration, and you may inspect the savings via the response's usage:
+A maioria dos providers faz cache automaticamente de prefixos de prompt repetidos e cobra a parte em cache com desconto. OpenAI, Gemini, Groq, DeepSeek e xAI não exigem configuração, e você pode inspecionar as economias por meio do uso da resposta:
 
 ```php
 $response->usage->cacheReadInputTokens;
 $response->usage->cacheWriteInputTokens;
 ```
 
-Both of these counts are subsets of the input token total, which is discussed further in the [usage documentation](#usage).
+Ambas as contagens são subconjuntos do total de tokens de entrada, discutido mais detalhadamente na [documentação de uso](#usage).
 
-The `anthropic` and `bedrock` providers only cache when asked. The `CacheInstructions` and `CacheToolDefinitions` attributes place a cache breakpoint at the end of your agent's instructions and tool definitions, so every conversation reads that prefix from the cache instead of writing it again:
+Os providers `anthropic` e `bedrock` só fazem cache quando solicitados. Os atributos `CacheInstructions` e `CacheToolDefinitions` colocam um breakpoint de cache no final das instruções e das definições de ferramentas do seu agente, para que cada conversa leia esse prefixo do cache em vez de escrevê-lo novamente:
 
 ```php
 use Laravel\Ai\Attributes\CacheInstructions;
@@ -2096,29 +2096,29 @@ class SalesCoach implements Agent
 }
 ```
 
-If your instructions change on every request, such as when they embed the current date, use `CacheToolDefinitions` alone. Caching a prefix that changes on every request creates a new cache entry each time, so you pay to write it to the cache without ever reusing it.
+Se as suas instruções mudarem a cada requisição, como quando incorporam a data atual, use apenas `CacheToolDefinitions`. Fazer cache de um prefixo que muda a cada requisição cria uma nova entrada de cache a cada vez, portanto, você paga para escrever no cache sem nunca reutilizá-lo.
 
-Providers that do not support these attributes ignore them, so an agent may safely declare them while using [failover](#failover).
+Providers que não suportam esses atributos os ignoram, portanto, um agente pode declará-los com segurança ao usar [failover](#failover).
 
-Cached prefixes are retained for five minutes by default. Anthropic may retain them for an hour if you pass a TTL to the attribute:
+Prefixos em cache são mantidos por cinco minutos por padrão. A Anthropic pode mantê-los por uma hora se você passar um TTL ao atributo:
 
 ```php
 #[CacheInstructions('1h')]
 #[CacheToolDefinitions('1h')]
 ```
 
-Alternatively, Anthropic's automatic caching may be enabled via a top-level `cache_control` [provider option](#provider-options). This places a single breakpoint after the last block of the request, so the breakpoint advances as the conversation grows and each turn reads the previous turns from the cache. Both mechanisms may be combined.
+Como alternativa, o cache automático da Anthropic pode ser habilitado por meio de uma [opção de provider](#provider-options) `cache_control` no nível superior. Isso coloca um único breakpoint após o último bloco da requisição, de modo que o breakpoint avança conforme a conversa cresce e cada turno lê os turnos anteriores do cache. Ambos os mecanismos podem ser combinados.
 
 > [!WARNING]
-> Because providers build prompts in the order tools, instructions, and messages, caching instructions for an hour also requires caching tool definitions for an hour. Mixing the two throws an `InvalidArgumentException`.
+> Como os providers constroem prompts na ordem ferramentas, instruções e mensagens, fazer cache das instruções por uma hora também exige fazer cache das definições de ferramentas por uma hora. Misturar os dois lança uma `InvalidArgumentException`.
 
 <a name="human-tool-approval"></a>
-## Human Tool Approval
+## Aprovação Humana de Ferramentas
 
 > [!WARNING]
-> Tool approval requires the paused turn's history to be available when the run is resumed. You should either use a `Conversational` agent, such as one using the `RemembersConversations` trait, or provide the history from your application's frontend using the [`withMessages` method](#conversation-context). Agents that do neither will throw an `ApprovalNotResumableException` when a tool pauses.
+> A aprovação de ferramentas exige que o histórico do turno pausado esteja disponível quando a execução for retomada. Você deve usar um agente `Conversational`, como um que usa a trait `RemembersConversations`, ou fornecer o histórico a partir do frontend da sua aplicação usando o [método `withMessages`](#conversation-context). Agentes que não fazem nenhuma dessas duas coisas lançarão uma `ApprovalNotResumableException` quando uma ferramenta pausar.
 
-Tools that perform sensitive or irreversible actions may require human approval before they are executed. To make a tool approvable, implement the `Approvable` contract and use the `InteractsWithApprovals` trait. Approvable tools require approval by default:
+Ferramentas que executam ações sensíveis ou irreversíveis podem exigir aprovação humana antes de serem executadas. Para tornar uma ferramenta aprovável, implemente o contrato `Approvable` e use a trait `InteractsWithApprovals`. Ferramentas aprováveis exigem aprovação por padrão:
 
 ```php
 <?php
@@ -2167,7 +2167,7 @@ class DeleteFile implements Approvable, Tool
 }
 ```
 
-To determine whether approval is needed based on the tool call's arguments, define a `needsApproval` method on the tool. This method may return a boolean or an `Approval` instance that includes a reason for the approval request:
+Para determinar se uma aprovação é necessária com base nos argumentos da chamada de ferramenta, defina um método `needsApproval` na ferramenta. Esse método pode retornar um booleano ou uma instância de `Approval` que inclui um motivo para a solicitação de aprovação:
 
 ```php
 use Laravel\Ai\Approvals\Approval;
@@ -2183,7 +2183,7 @@ protected function needsApproval(Request $request): Approval|bool
 }
 ```
 
-You may override a tool's approval requirement when returning it from an agent's `tools` method:
+Você pode substituir a exigência de aprovação de uma ferramenta ao retorná-la a partir do método `tools` de um agente:
 
 ```php
 public function tools(): iterable
@@ -2195,7 +2195,7 @@ public function tools(): iterable
 }
 ```
 
-When an approvable tool is called, the agent pauses before executing it. You may inspect the response's pending approvals, which contain each tool call's ID, tool name, arguments, and approval reason:
+Quando uma ferramenta aprovável é chamada, o agente pausa antes de executá-la. Você pode inspecionar as aprovações pendentes da resposta, que contêm o ID de cada chamada de ferramenta, o nome da ferramenta, os argumentos e o motivo da aprovação:
 
 ```php
 $response = (new FileAssistant)
@@ -2212,7 +2212,7 @@ if ($response->hasPendingApprovals()) {
 }
 ```
 
-To resume the agent, continue the conversation and provide a `Decisions` instance containing a decision for each pending tool call. Decisions may approve the call, reject it, or edit its arguments before execution:
+Para retomar o agente, continue a conversa e forneça uma instância de `Decisions` contendo uma decisão para cada chamada de ferramenta pendente. As decisões podem aprovar a chamada, rejeitá-la ou editar seus argumentos antes da execução:
 
 ```php
 use Laravel\Ai\Approvals\Decision;
@@ -2227,9 +2227,9 @@ $response = (new FileAssistant)
 ```
 
 > [!WARNING]
-> Paused turns are matched by their conversation and pending tool calls, not by the participant that paused them. Therefore, your application should authorize access to the conversation before resuming it, as demonstrated in the [complete approval flow](#complete-approval-flow), or verify access using the conversation store's `conversationBelongsTo` method.
+> Turnos pausados são correspondidos pela sua conversa e pelas chamadas de ferramentas pendentes, e não pelo participante que os pausou. Portanto, a sua aplicação deve autorizar o acesso à conversa antes de retomá-la, como demonstrado no [fluxo completo de aprovação](#complete-approval-flow), ou verificar o acesso usando o método `conversationBelongsTo` do store de conversa.
 
-The boolean values `true` and `false` may be used as shorthand for approval and rejection. Every pending tool call must receive a decision. Unknown, missing, or previously resolved tool call IDs will cause an `ApprovalMismatchException` to be thrown. You may provide a default for calls without an explicit decision using the `approveRemaining` or `rejectRemaining` methods:
+Os valores booleanos `true` e `false` podem ser usados como forma abreviada para aprovação e rejeição. Cada chamada de ferramenta pendente deve receber uma decisão. IDs de chamada de ferramenta desconhecidos, ausentes ou previamente resolvidos causarão o lançamento de uma `ApprovalMismatchException`. Você pode fornecer um padrão para chamadas sem uma decisão explícita usando os métodos `approveRemaining` ou `rejectRemaining`:
 
 ```php
 $decisions = Decisions::from([
@@ -2241,13 +2241,13 @@ $response = (new FileAssistant)
     ->prompt($decisions);
 ```
 
-A rejection with a result, such as `Decision::reject('Not approved.')`, is returned to the model so it may continue responding. A rejection without a result stops the generation loop after recording the rejection.
+Uma rejeição com um resultado, como `Decision::reject('Não aprovado.')`, é retornada ao modelo para que ele possa continuar respondendo. Uma rejeição sem um resultado interrompe o loop de geração após registrar a rejeição.
 
-Tool approval is supported by the `prompt`, `stream`, `queue`, `broadcast`, `broadcastNow`, and `broadcastOnQueue` methods.
+A aprovação de ferramentas é suportada pelos métodos `prompt`, `stream`, `queue`, `broadcast`, `broadcastNow` e `broadcastOnQueue`.
 
-During streaming and broadcasting, a pause is represented by a `tool_approval_request` event. When using the [Vercel AI SDK stream protocol](#stream-protocols), approval requests and results are emitted using the protocol's native tool approval parts, and the Agent User Interaction protocol reports them as interrupts.
+Durante streaming e broadcasting, uma pausa é representada por um evento `tool_approval_request`. Ao usar o [protocolo de stream do Vercel AI SDK](#stream-protocols), solicitações de aprovação e resultados são emitidos usando as partes nativas de aprovação de ferramentas do protocolo, e o protocolo Agent User Interaction os relata como interrupções.
 
-Clients that use either protocol post their decisions along with the rest of the conversation, so a [chat request](#frontend-integration) may be passed directly to the agent:
+Clientes que usam qualquer um dos protocolos publicam suas decisões junto com o restante da conversa, portanto, uma [requisição de chat](#frontend-integration) pode ser passada diretamente ao agente:
 
 ```php
 $chat = Vercel::chat($request);
@@ -2258,16 +2258,16 @@ return (new FileAssistant)
     ->usingProtocol($chat->protocol());
 ```
 
-When a paused turn is resumed, the resumed steps are merged into that turn, so each turn is stored as a single assistant message. The response's `assistantMessageId` contains the ID of the paused message, and that message's usage includes both the pause and the resume.
+Quando um turno pausado é retomado, as etapas retomadas são mescladas nesse turno, de modo que cada turno é armazenado como uma única mensagem do assistente. O `assistantMessageId` da resposta contém o ID da mensagem pausada, e o uso dessa mensagem inclui tanto a pausa quanto a retomada.
 
-For queued agents, the resulting response is passed to the `then` callback, and Laravel also dispatches a `ToolApprovalRequested` event.
+Para agentes enfileirados, a resposta resultante é passada para o callback `then`, e o Laravel também despacha um evento `ToolApprovalRequested`.
 
-Laravel stores the result of an approved tool before asking the model to continue. If generation then fails, the approval has already been resolved. Continue the conversation with a normal text prompt instead of submitting the same approval decisions again.
+O Laravel armazena o resultado de uma ferramenta aprovada antes de pedir ao modelo para continuar. Se a geração então falhar, a aprovação já terá sido resolvida. Continue a conversa com um prompt de texto normal em vez de enviar as mesmas decisões de aprovação novamente.
 
 <a name="complete-approval-flow"></a>
-### Complete Approval Flow
+### Fluxo Completo de Aprovação
 
-The following route demonstrates a complete approval flow, accepting either a new text prompt or approval decisions from the chat screen. This example assumes the application's `User` model uses the `HasConversations` trait:
+A rota a seguir demonstra um fluxo completo de aprovação, aceitando um novo prompt de texto ou decisões de aprovação da tela de chat. Este exemplo pressupõe que o model `User` da aplicação usa a trait `HasConversations`:
 
 ```php
 use App\Ai\Agents\FileAssistant;
@@ -2311,7 +2311,7 @@ Route::post('/chat/{conversation}', function (Request $request, Conversation $co
 })->middleware('auth');
 ```
 
-When the response status is `awaiting_approval`, the chat screen should render the pending approvals and submit the user's choices to the same endpoint using the tool call ID as each decision's key. Otherwise, the screen may submit a plain `message` value:
+Quando o status da resposta for `awaiting_approval`, a tela de chat deve renderizar as aprovações pendentes e enviar as escolhas do usuário para o mesmo endpoint usando o ID da chamada de ferramenta como chave de cada decisão. Caso contrário, a tela pode enviar um valor simples de `message`:
 
 ```json
 {
@@ -2328,9 +2328,9 @@ When the response status is `awaiting_approval`, the chat screen should render t
 ```
 
 <a name="images"></a>
-## Images
+## Imagens
 
-The `Laravel\Ai\Image` class may be used to generate images using the `openai`, `gemini`, or `xai` providers:
+A classe `Laravel\Ai\Image` pode ser usada para gerar imagens usando os providers `openai`, `gemini` ou `xai`:
 
 ```php
 use Laravel\Ai\Image;
@@ -2340,7 +2340,7 @@ $image = Image::of('A donut sitting on the kitchen counter')->generate();
 $rawContent = (string) $image;
 ```
 
-The `square`, `portrait`, and `landscape` methods may be used to control the aspect ratio of the image, while the `quality` method may be used to guide the model on final image quality (`high`, `medium`, `low`). The `timeout` method may be used to specify the HTTP timeout in seconds:
+Os métodos `square`, `portrait` e `landscape` podem ser usados para controlar a proporção da imagem, enquanto o método `quality` pode ser usado para orientar o modelo sobre a qualidade final da imagem (`high`, `medium`, `low`). O método `timeout` pode ser usado para especificar o timeout HTTP em segundos:
 
 ```php
 use Laravel\Ai\Image;
@@ -2352,7 +2352,7 @@ $image = Image::of('A donut sitting on the kitchen counter')
     ->generate();
 ```
 
-You may attach reference images using the `attachments` method:
+Você pode anexar imagens de referência usando o método `attachments`:
 
 ```php
 use Laravel\Ai\Files;
@@ -2369,7 +2369,7 @@ $image = Image::of('Update this photo of me to be in the style of an impressioni
     ->generate();
 ```
 
-Some providers may generate multiple images in a single request. OpenAI, Azure, and xAI accept an `n` [provider option](#provider-options), and the response will contain every image that was returned:
+Alguns providers podem gerar várias imagens em uma única requisição. OpenAI, Azure e xAI aceitam uma [opção de provider](#provider-options) `n`, e a resposta conterá todas as imagens retornadas:
 
 ```php
 $response = Image::of('A donut sitting on the kitchen counter')
@@ -2381,7 +2381,7 @@ $response->images;          // A collection of generated images...
 $response->firstImage();    // The first generated image...
 ```
 
-Generated images may be easily stored on the default disk configured in your application's `config/filesystems.php` configuration file:
+Imagens geradas podem ser facilmente armazenadas no disco padrão configurado no arquivo de configuração `config/filesystems.php` da sua aplicação:
 
 ```php
 $image = Image::of('A donut sitting on the kitchen counter')->generate();
@@ -2392,7 +2392,7 @@ $path = $image->storePublicly();
 $path = $image->storePubliclyAs('image.jpg');
 ```
 
-Image generation may also be queued:
+A geração de imagens também pode ser enfileirada:
 
 ```php
 use Laravel\Ai\Image;
@@ -2409,9 +2409,9 @@ Image::of('A donut sitting on the kitchen counter')
 ```
 
 <a name="audio"></a>
-## Audio
+## Áudio
 
-The `Laravel\Ai\Audio` class may be used to generate audio from the given text:
+A classe `Laravel\Ai\Audio` pode ser usada para gerar áudio a partir do texto dado:
 
 ```php
 use Laravel\Ai\Audio;
@@ -2421,7 +2421,7 @@ $audio = Audio::of('I love coding with Laravel.')->generate();
 $rawContent = (string) $audio;
 ```
 
-You may also generate audio from a string using the `toAudio` method available via Laravel's `Stringable` class:
+Você também pode gerar áudio a partir de uma string usando o método `toAudio` disponível por meio da classe `Stringable` do Laravel:
 
 ```php
 use Illuminate\Support\Str;
@@ -2429,7 +2429,7 @@ use Illuminate\Support\Str;
 $audio = Str::of('I love coding with Laravel.')->toAudio();
 ```
 
-The `male`, `female`, and `voice` methods may be used to determine the voice of the generated audio:
+Os métodos `male`, `female` e `voice` podem ser usados para determinar a voz do áudio gerado:
 
 ```php
 $audio = Audio::of('I love coding with Laravel.')
@@ -2441,7 +2441,7 @@ $audio = Audio::of('I love coding with Laravel.')
     ->generate();
 ```
 
-Similarly, the `instructions` method may be used to dynamically coach the model on how the generated audio should sound:
+Da mesma forma, o método `instructions` pode ser usado para orientar dinamicamente o modelo sobre como o áudio gerado deve soar:
 
 ```php
 $audio = Audio::of('I love coding with Laravel.')
@@ -2450,7 +2450,7 @@ $audio = Audio::of('I love coding with Laravel.')
     ->generate();
 ```
 
-Generated audio may be easily stored on the default disk configured in your application's `config/filesystems.php` configuration file:
+Áudio gerado pode ser facilmente armazenado no disco padrão configurado no arquivo de configuração `config/filesystems.php` da sua aplicação:
 
 ```php
 $audio = Audio::of('I love coding with Laravel.')->generate();
@@ -2461,7 +2461,7 @@ $path = $audio->storePublicly();
 $path = $audio->storePubliclyAs('audio.mp3');
 ```
 
-Audio generation may also be queued:
+A geração de áudio também pode ser enfileirada:
 
 ```php
 use Laravel\Ai\Audio;
@@ -2477,9 +2477,9 @@ Audio::of('I love coding with Laravel.')
 ```
 
 <a name="transcription"></a>
-## Transcriptions
+## Transcrições
 
-The `Laravel\Ai\Transcription` class may be used to generate a transcript of the given audio:
+A classe `Laravel\Ai\Transcription` pode ser usada para gerar uma transcrição do áudio dado:
 
 ```php
 use Laravel\Ai\Transcription;
@@ -2491,7 +2491,7 @@ $transcript = Transcription::fromUpload($request->file('audio'))->generate();
 return (string) $transcript;
 ```
 
-The `diarize` method may be used to indicate you would like the response to include the diarized transcript in addition to the raw text transcript, allowing you to access the segmented transcript by speaker:
+O método `diarize` pode ser usado para indicar que você gostaria que a resposta incluísse a transcrição diarizada além da transcrição de texto bruto, permitindo acessar a transcrição segmentada por falante:
 
 ```php
 $transcript = Transcription::fromStorage('audio.mp3')
@@ -2499,7 +2499,7 @@ $transcript = Transcription::fromStorage('audio.mp3')
     ->generate();
 ```
 
-Transcription generation may also be queued:
+A geração de transcrições também pode ser enfileirada:
 
 ```php
 use Laravel\Ai\Transcription;
@@ -2513,9 +2513,9 @@ Transcription::fromStorage('audio.mp3')
 ```
 
 <a name="text-summarization"></a>
-## Text Summarization
+## Resumo de Texto
 
-You may summarize text using the `summarize` method available via Laravel's `Stringable` class. By default, the summary will contain no more than three sentences and will be generated using the configured provider's cheapest text model:
+Você pode resumir texto usando o método `summarize` disponível por meio da classe `Stringable` do Laravel. Por padrão, o resumo conterá no máximo três frases e será gerado usando o modelo de texto mais barato do provider configurado:
 
 ```php
 use Illuminate\Support\Str;
@@ -2523,7 +2523,7 @@ use Illuminate\Support\Str;
 $summary = Str::of($article)->summarize();
 ```
 
-You may specify the maximum number of sentences, provider, model, and timeout used to generate the summary. The `Str` class also offers a static version of the method:
+Você pode especificar o número máximo de frases, o provider, o modelo e o timeout usados para gerar o resumo. A classe `Str` também oferece uma versão estática do método:
 
 ```php
 use Laravel\Ai\Enums\Lab;
@@ -2541,7 +2541,7 @@ $summary = Str::summarize($article, sentences: 4);
 <a name="embeddings"></a>
 ## Embeddings
 
-You may easily generate vector embeddings for any given string using the new `toEmbeddings` method available via Laravel's `Stringable` class:
+Você pode gerar facilmente embeddings vetoriais para qualquer string usando o novo método `toEmbeddings` disponível por meio da classe `Stringable` do Laravel:
 
 ```php
 use Illuminate\Support\Str;
@@ -2549,7 +2549,7 @@ use Illuminate\Support\Str;
 $embeddings = Str::of('Napa Valley has great wine.')->toEmbeddings();
 ```
 
-Alternatively, you may use the `Embeddings` class to generate embeddings for multiple inputs at once:
+Como alternativa, você pode usar a classe `Embeddings` para gerar embeddings para várias entradas de uma só vez:
 
 ```php
 use Laravel\Ai\Embeddings;
@@ -2562,7 +2562,7 @@ $response = Embeddings::for([
 $response->embeddings; // [[0.123, 0.456, ...], [0.789, 0.012, ...]]
 ```
 
-You may specify the dimensions and provider for the embeddings:
+Você pode especificar as dimensões e o provider dos embeddings:
 
 ```php
 $response = Embeddings::for(['Napa Valley has great wine.'])
@@ -2571,9 +2571,9 @@ $response = Embeddings::for(['Napa Valley has great wine.'])
 ```
 
 <a name="multimodal-embeddings"></a>
-### Multimodal Embeddings
+### Embeddings Multimodais
 
-In addition to strings, the `Embeddings::for` method accepts image, audio, document, and video inputs, allowing you to generate embeddings for non-text content. Gemini supports image, audio, document, and video embeddings, while VoyageAI supports image and video embeddings:
+Além de strings, o método `Embeddings::for` aceita entradas de imagem, áudio, documento e vídeo, permitindo gerar embeddings para conteúdo que não é texto. A Gemini suporta embeddings de imagem, áudio, documento e vídeo, enquanto a VoyageAI suporta embeddings de imagem e vídeo:
 
 ```php
 use Laravel\Ai\Embeddings;
@@ -2588,7 +2588,7 @@ $response = Embeddings::for([
 ])->generate(Lab::Gemini);
 ```
 
-Multimodal inputs use the same [file classes used for attachments](#attachments). These files may be created from a local path, a filesystem disk, a remote URL, or Base64-encoded content. Images, documents, and videos may also be created from uploaded files, while documents may be created from raw string content:
+Entradas multimodais usam as mesmas [classes de arquivo usadas para anexos](#attachments). Esses arquivos podem ser criados a partir de um caminho local, de um disco de filesystem, de uma URL remota ou de conteúdo codificado em Base64. Imagens, documentos e vídeos também podem ser criados a partir de arquivos enviados, enquanto documentos podem ser criados a partir de conteúdo de string bruto:
 
 ```php
 use Laravel\Ai\Files\Audio;
@@ -2613,12 +2613,12 @@ Document::fromUpload($request->file('report'));
 ```
 
 > [!NOTE]
-> VoyageAI does not allow remote URL media and Base64-encoded media to be mixed in a single request. Local, stored, and uploaded files are sent as Base64-encoded content, and text inputs may be combined with either media source. Consult your provider's documentation to determine which multimodal models and inputs are available.
+> A VoyageAI não permite misturar mídias de URL remota e mídias codificadas em Base64 em uma única requisição. Arquivos locais, armazenados e enviados são enviados como conteúdo codificado em Base64, e entradas de texto podem ser combinadas com qualquer uma das fontes de mídia. Consulte a documentação do seu provider para determinar quais modelos e entradas multimodais estão disponíveis.
 
 <a name="querying-embeddings"></a>
-### Querying Embeddings
+### Consultando Embeddings
 
-Once you have generated embeddings, you will typically store them in a `vector` column in your database for later querying. Laravel provides native support for vector columns on PostgreSQL via the `pgvector` extension and MariaDB. To get started, define a `vector` column in your migration, specifying the number of dimensions:
+Uma vez gerados os embeddings, você geralmente os armazenará em uma coluna `vector` no seu banco de dados para consulta posterior. O Laravel fornece suporte nativo para colunas vetoriais no PostgreSQL por meio da extensão `pgvector` e no MariaDB. Para começar, defina uma coluna `vector` na sua migration, especificando o número de dimensões:
 
 ```php
 Schema::ensureVectorExtensionExists();
@@ -2632,13 +2632,13 @@ Schema::create('documents', function (Blueprint $table) {
 });
 ```
 
-You may also add a vector index to speed up similarity searches. When calling `index` on a vector column, Laravel will automatically create an HNSW index with cosine distance:
+Você também pode adicionar um índice vetorial para acelerar buscas por similaridade. Ao chamar `index` em uma coluna vetorial, o Laravel criará automaticamente um índice HNSW com distância cosseno:
 
 ```php
 $table->vector('embedding', dimensions: 1536)->index();
 ```
 
-On your Eloquent model, you should cast the vector column using the `AsVector` cast:
+No seu model Eloquent, você deve converter a coluna vetorial usando o cast `AsVector`:
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsVector;
@@ -2651,7 +2651,7 @@ protected function casts(): array
 }
 ```
 
-To query for similar records, use the `whereVectorSimilarTo` method. This method filters results by a minimum cosine similarity (between `0.0` and `1.0`, where `1.0` is identical) and orders the results by similarity:
+Para consultar registros semelhantes, use o método `whereVectorSimilarTo`. Esse método filtra os resultados por uma similaridade cosseno mínima (entre `0.0` e `1.0`, em que `1.0` é idêntico) e ordena os resultados por similaridade:
 
 ```php
 use App\Models\Document;
@@ -2662,7 +2662,7 @@ $documents = Document::query()
     ->get();
 ```
 
-The `$queryEmbedding` may be an array of floats or a plain string. When a string is given, Laravel will automatically generate embeddings for it:
+O `$queryEmbedding` pode ser um array de floats ou uma string simples. Quando uma string é dada, o Laravel gerará automaticamente embeddings para ela:
 
 ```php
 $documents = Document::query()
@@ -2671,7 +2671,7 @@ $documents = Document::query()
     ->get();
 ```
 
-If you need more control, you may use the lower-level `whereVectorDistanceLessThan`, `selectVectorDistance`, and `orderByVectorDistance` methods independently:
+Se você precisar de mais controle, você pode usar os métodos de nível mais baixo `whereVectorDistanceLessThan`, `selectVectorDistance` e `orderByVectorDistance` de forma independente:
 
 ```php
 $documents = Document::query()
@@ -2683,15 +2683,15 @@ $documents = Document::query()
     ->get();
 ```
 
-If you would like to give an agent the ability to perform similarity searches as a tool, check out the [Similarity Search](#similarity-search) tool documentation.
+Se você quiser dar a um agente a capacidade de realizar buscas por similaridade como uma ferramenta, consulte a documentação da ferramenta [Busca por Similaridade](#similarity-search).
 
 > [!NOTE]
-> Vector queries are currently supported on PostgreSQL connections using the `pgvector` extension, or on MariaDB 11.7 or later using its native vector support.
+> Consultas vetoriais atualmente são suportadas em conexões PostgreSQL usando a extensão `pgvector`, ou no MariaDB 11.7 ou posterior usando seu suporte vetorial nativo.
 
 <a name="caching-embeddings"></a>
-### Caching Embeddings
+### Cache de Embeddings
 
-Embedding generation can be cached to avoid redundant API calls for identical inputs. To enable caching, set the `ai.caching.embeddings.cache` configuration option to `true`:
+A geração de embeddings pode ser colocada em cache para evitar chamadas de API redundantes para entradas idênticas. Para habilitar o cache, defina a opção de configuração `ai.caching.embeddings.cache` como `true`:
 
 ```php
 'caching' => [
@@ -2704,11 +2704,11 @@ Embedding generation can be cached to avoid redundant API calls for identical in
 ],
 ```
 
-When caching is enabled, embeddings are cached for 30 days. The cache key is based on the provider, model, dimensions, and input content, ensuring that identical requests return cached results while different configurations generate fresh embeddings.
+Quando o cache está habilitado, os embeddings ficam em cache por 30 dias. A chave de cache é baseada no provider, no modelo, nas dimensões e no conteúdo de entrada, garantindo que requisições idênticas retornem resultados em cache, enquanto configurações diferentes geram embeddings novos.
 
-By default, each input's embedding is cached under its own key, so a later request may hit the cache for inputs it has seen before even when the set of inputs or their order has changed. To instead cache the entire set of inputs under a single key, set the `ai.caching.embeddings.individually` configuration option to `false`.
+Por padrão, o embedding de cada entrada é armazenado em cache sob sua própria chave, portanto, uma requisição posterior pode atingir o cache para entradas que já viu, mesmo quando o conjunto de entradas ou sua ordem mudou. Para, em vez disso, armazenar em cache o conjunto inteiro de entradas sob uma única chave, defina a opção de configuração `ai.caching.embeddings.individually` como `false`.
 
-You may also enable caching for a specific request using the `cache` method, even when global caching is disabled:
+Você também pode habilitar o cache para uma requisição específica usando o método `cache`, mesmo quando o cache global está desabilitado:
 
 ```php
 $response = Embeddings::for(['Napa Valley has great wine.'])
@@ -2716,7 +2716,7 @@ $response = Embeddings::for(['Napa Valley has great wine.'])
     ->generate();
 ```
 
-You may specify a custom cache duration in seconds:
+Você pode especificar uma duração personalizada de cache em segundos:
 
 ```php
 $response = Embeddings::for(['Napa Valley has great wine.'])
@@ -2724,7 +2724,7 @@ $response = Embeddings::for(['Napa Valley has great wine.'])
     ->generate();
 ```
 
-The `toEmbeddings` Stringable method also accepts a `cache` argument:
+O método Stringable `toEmbeddings` também aceita um argumento `cache`:
 
 ```php
 // Cache with default duration...
@@ -2735,11 +2735,11 @@ $embeddings = Str::of('Napa Valley has great wine.')->toEmbeddings(cache: 3600);
 ```
 
 <a name="reranking"></a>
-## Reranking
+## Reordenação
 
-Reranking allows you to reorder a list of documents based on their relevance to a given query. This is useful for improving search results by using semantic understanding:
+A reordenação permite reordenar uma lista de documentos com base em sua relevância para uma consulta dada. Isso é útil para melhorar os resultados de busca usando compreensão semântica:
 
-The `Laravel\Ai\Reranking` class may be used to rerank documents:
+A classe `Laravel\Ai\Reranking` pode ser usada para reordenar documentos:
 
 ```php
 use Laravel\Ai\Reranking;
@@ -2756,7 +2756,7 @@ $response->first()->score;    // 0.95
 $response->first()->index;    // 1 (original position)
 ```
 
-The `limit` method may be used to restrict the number of results returned, while the `timeout` method may be used to specify the HTTP timeout in seconds, which defaults to 30:
+O método `limit` pode ser usado para restringir o número de resultados retornados, enquanto o método `timeout` pode ser usado para especificar o timeout HTTP em segundos, que por padrão é 30:
 
 ```php
 $response = Reranking::of($documents)
@@ -2766,9 +2766,9 @@ $response = Reranking::of($documents)
 ```
 
 <a name="reranking-collections"></a>
-### Reranking Collections
+### Reordenando Coleções
 
-For convenience, Laravel collections may be reranked using the `rerank` macro. The first argument specifies which field(s) to use for reranking, and the second argument is the query:
+Por conveniência, coleções do Laravel podem ser reordenadas usando a macro `rerank`. O primeiro argumento especifica quais campo(s) usar para a reordenação, e o segundo argumento é a consulta:
 
 ```php
 // Rerank by a single field...
@@ -2785,7 +2785,7 @@ $reranked = $posts->rerank(
 );
 ```
 
-You may also limit the number of results and specify a provider:
+Você também pode limitar o número de resultados e especificar um provider:
 
 ```php
 $reranked = $posts->rerank(
@@ -2798,14 +2798,14 @@ $reranked = $posts->rerank(
 ```
 
 <a name="classification"></a>
-## Classification
+## Classificação
 
 > [!WARNING]
-> Classification is currently experimental and its API may change in future minor releases of the AI SDK.
+> A classificação atualmente é experimental e sua API pode mudar em futuras versões menores do AI SDK.
 
-Classification allows you to ask a fixed set of questions about a given string or array of data and receive a typed answer, backed by a probability, for each question instead of free-form text. This is useful for routing, moderation, and scoring, where you need to compare an answer against a threshold or make assertions about it in your tests.
+A classificação permite fazer um conjunto fixo de perguntas sobre uma string ou array de dados dado e receber uma resposta tipada, sustentada por uma probabilidade, para cada pergunta em vez de texto livre. Isso é útil para roteamento, moderação e pontuação, em que você precisa comparar uma resposta com um limiar ou fazer asserções sobre ela nos seus testes.
 
-The `Laravel\Ai\Classification` class may be used to classify content. Each question is given a key, and the corresponding answer may be retrieved from the response using that key:
+A classe `Laravel\Ai\Classification` pode ser usada para classificar conteúdo. Cada pergunta recebe uma chave, e a resposta correspondente pode ser recuperada da resposta usando essa chave:
 
 ```php
 use Laravel\Ai\Classification;
@@ -2833,14 +2833,14 @@ $result = Classification::of($supportRequest)
     ->classify();
 ```
 
-`Boolean` questions return the probability that the answer is "true". The `isTrue` method may be used to determine whether that probability meets a given threshold, which defaults to `0.5`:
+Perguntas `Boolean` retornam a probabilidade de a resposta ser "true". O método `isTrue` pode ser usado para determinar se essa probabilidade atinge um limiar dado, que por padrão é `0.5`:
 
 ```php
 $result['urgent']->probability;             // 0.94
 $result['urgent']->isTrue(threshold: 0.8);  // true
 ```
 
-`Choice` questions return one of the given options along with the probability of each option. The `confidence` property indicates how certain the provider is across the full set of probabilities, and will be `null` when the provider is unable to measure it:
+Perguntas `Choice` retornam uma das opções dadas junto com a probabilidade de cada opção. A propriedade `confidence` indica quão certo o provider está em todo o conjunto de probabilidades e será `null` quando o provider não conseguir medi-la:
 
 ```php
 $result['department']->choice;                      // 'technical'
@@ -2849,7 +2849,7 @@ $result['department']->probabilities;               // ['billing' => 0.08, 'tech
 $result['department']->confidence;                  // 0.82
 ```
 
-`Score` questions return a position on the ordered levels that were provided. The `score` property is probability-weighted and may fall between two levels, while the `level` and `label` methods describe the most probable level:
+Perguntas `Score` retornam uma posição entre os níveis ordenados fornecidos. A propriedade `score` é ponderada pela probabilidade e pode ficar entre dois níveis, enquanto os métodos `level` e `label` descrevem o nível mais provável:
 
 ```php
 $result['frustration']->score;          // 1.24, the probability-weighted level
@@ -2859,9 +2859,9 @@ $result['frustration']->normalized();   // 0.62, the score as a fraction of the 
 $result['frustration']->probabilities;  // [0.12, 0.52, 0.36]
 ```
 
-The criteria given to a `Boolean` question, the option descriptions given to a `Choice` question, and the levels given to a `Score` question may each be an array when a single sentence is not sufficient. `Choice` questions require at least two options, while `Score` questions require at least two levels.
+Os critérios dados a uma pergunta `Boolean`, as descrições das opções dadas a uma pergunta `Choice` e os níveis dados a uma pergunta `Score` podem cada um ser um array quando uma única frase não é suficiente. Perguntas `Choice` exigem pelo menos duas opções, enquanto perguntas `Score` exigem pelo menos dois níveis.
 
-The response may be iterated, counted, and accessed as an array. In addition, the `answer` method may be used to retrieve a single answer, while the `collect` method returns all of the answers as a [collection](/docs/{{version}}/collections):
+A resposta pode ser iterada, contada e acessada como um array. Além disso, o método `answer` pode ser usado para recuperar uma única resposta, enquanto o método `collect` retorna todas as respostas como uma [coleção](/docs/{{version}}/collections):
 
 ```php
 $result->answer('urgent');
@@ -2872,9 +2872,9 @@ $result->meta->provider;
 ```
 
 <a name="classifying-images"></a>
-### Classifying Images
+### Classificando Imagens
 
-When using the OpenAI, OpenAI-compatible, Gemini, TypeSafe, or OpenRouter providers, images may be classified alongside the given content by passing them as the second argument to the `of` method. Images may be created using the same [file classes used for attachments](#attachments):
+Ao usar os providers OpenAI, compatível com OpenAI, Gemini, TypeSafe ou OpenRouter, imagens podem ser classificadas junto com o conteúdo dado, passando-as como o segundo argumento para o método `of`. As imagens podem ser criadas usando as mesmas [classes de arquivo usadas para anexos](#attachments):
 
 ```php
 use Laravel\Ai\Classification;
@@ -2888,7 +2888,7 @@ $result = Classification::of('Inspect the product in this photo.', [
     ->classify(provider: 'openai');
 ```
 
-To refer to a specific image in a question, attach images with string keys. The SDK sends each image's key to the provider as its name:
+Para se referir a uma imagem específica em uma pergunta, anexe as imagens com chaves de string. O SDK envia a chave de cada imagem ao provider como seu nome:
 
 ```php
 $result = Classification::of('Inspect the products in these photos.', [
@@ -2900,9 +2900,9 @@ $result = Classification::of('Inspect the products in these photos.', [
 ```
 
 <a name="yes-or-no-decisions"></a>
-### Yes or No Decisions
+### Decisões de Sim ou Não
 
-For a single yes or no decision, you may use the `decide` method available via Laravel's `Stringable` class, which returns a boolean instead of a full response. You may describe what a "yes" and a "no" mean, and specify the probability the answer must reach, which defaults to `0.5`:
+Para uma única decisão de sim ou não, você pode usar o método `decide` disponível por meio da classe `Stringable` do Laravel, que retorna um booleano em vez de uma resposta completa. Você pode descrever o que um "sim" e um "não" significam e especificar a probabilidade que a resposta deve atingir, que por padrão é `0.5`:
 
 ```php
 use Illuminate\Support\Str;
@@ -2918,11 +2918,11 @@ $spam = Str::of($message)->decide('Is this spam?', criteria: [
 ```
 
 <a name="choosing-from-collections"></a>
-### Choosing From Collections
+### Escolhendo em Coleções
 
-To quickly choose a single item from a list of options, you may use the `decide` method available on Laravel's `Collection` class. The method accepts a question and the text to classify, and returns the chosen item from the collection.
+Para escolher rapidamente um único item de uma lista de opções, você pode usar o método `decide` disponível na classe `Collection` do Laravel. O método aceita uma pergunta e o texto a ser classificado e retorna o item escolhido da coleção.
 
-Collections of strings and enums may be used directly, while other items should be named using the `by` argument. You may also provide a field, array of fields, or closure via the `describe` argument to give the model more detail about each option:
+Coleções de strings e enums podem ser usadas diretamente, enquanto outros itens devem ser nomeados usando o argumento `by`. Você também pode fornecer um campo, um array de campos ou uma closure por meio do argumento `describe` para dar ao modelo mais detalhes sobre cada opção:
 
 ```php
 $department = collect(['billing', 'technical', 'sales'])
@@ -2939,7 +2939,7 @@ $department = Department::all()->decide(
 );
 ```
 
-The description defined via the `describe` argument serves as the criteria the model uses to determine whether the text matches that option, which is helpful when an option's name alone is ambiguous. When a closure is provided to the `describe` argument, it receives each item and should return a string or array describing it:
+A descrição definida por meio do argumento `describe` serve como o critério que o modelo usa para determinar se o texto corresponde àquela opção, o que é útil quando o nome de uma opção sozinho é ambíguo. Quando uma closure é fornecida ao argumento `describe`, ela recebe cada item e deve retornar uma string ou um array descrevendo-o:
 
 ```php
 $priority = collect(Priority::cases())->decide(
@@ -2949,7 +2949,7 @@ $priority = collect(Priority::cases())->decide(
 );
 ```
 
-When a collection of strings is keyed by strings, its keys are used as the options and its values as their descriptions, and the chosen key is returned. If a `threshold` is given and the probability of the chosen option is below it, `null` is returned:
+Quando uma coleção de strings é indexada por strings, suas chaves são usadas como as opções e seus valores como suas descrições, e a chave escolhida é retornada. Se um `threshold` for dado e a probabilidade da opção escolhida estiver abaixo dele, `null` é retornado:
 
 ```php
 $department = collect([
@@ -2959,9 +2959,9 @@ $department = collect([
 ```
 
 <a name="files"></a>
-## Files
+## Arquivos
 
-The `Laravel\Ai\Files` class or the individual file classes may be used to store files with your AI provider for later use in conversations. This is useful for large documents or files you want to reference multiple times without re-uploading:
+A classe `Laravel\Ai\Files` ou as classes de arquivo individuais podem ser usadas para armazenar arquivos junto ao seu provider de IA para uso posterior em conversas. Isso é útil para documentos grandes ou arquivos que você quer referenciar várias vezes sem reenviar:
 
 ```php
 use Laravel\Ai\Files\Document;
@@ -2982,7 +2982,7 @@ $response = Image::fromUrl('https://example.com/photo.jpg')->put();
 return $response->id;
 ```
 
-You may also store raw content or uploaded files:
+Você também pode armazenar conteúdo bruto ou arquivos enviados:
 
 ```php
 use Laravel\Ai\Files;
@@ -2995,7 +2995,7 @@ $stored = Document::fromString('Hello, World!', 'text/plain')->put();
 $stored = Document::fromUpload($request->file('document'))->put();
 ```
 
-Once a file has been stored, you may reference the file when generating text via agents instead of re-uploading the file:
+Uma vez armazenado um arquivo, você pode referenciar o arquivo ao gerar texto por meio de agentes em vez de reenviar o arquivo:
 
 ```php
 use App\Ai\Agents\SalesCoach;
@@ -3009,7 +3009,7 @@ $response = (new SalesCoach)->prompt(
 );
 ```
 
-To retrieve a previously stored file, use the `get` method on a file instance:
+Para recuperar um arquivo armazenado anteriormente, use o método `get` em uma instância de arquivo:
 
 ```php
 use Laravel\Ai\Files\Document;
@@ -3020,13 +3020,13 @@ $file->id;
 $file->mimeType();
 ```
 
-To delete a file from the provider, use the `delete` method:
+Para excluir um arquivo do provider, use o método `delete`:
 
 ```php
 Document::fromId('file-id')->delete();
 ```
 
-By default, the `Files` class uses the default AI provider configured in your application's `config/ai.php` configuration file. For most operations, you may specify a different provider using the `provider` argument:
+Por padrão, a classe `Files` usa o provider de IA padrão configurado no arquivo de configuração `config/ai.php` da sua aplicação. Para a maioria das operações, você pode especificar um provider diferente usando o argumento `provider`:
 
 ```php
 $response = Document::fromPath(
@@ -3034,7 +3034,7 @@ $response = Document::fromPath(
 )->put(provider: Lab::Anthropic);
 ```
 
-You may pass provider-specific upload options using the `withProviderOptions` method. For example, you may set OpenAI's file `purpose`:
+Você pode passar opções de upload específicas do provider usando o método `withProviderOptions`. Por exemplo, você pode definir o `purpose` de arquivo da OpenAI:
 
 ```php
 use Laravel\Ai\Files\Document;
@@ -3044,7 +3044,7 @@ $response = Document::fromPath('/home/laravel/knowledge.txt')
     ->put();
 ```
 
-To scope options per provider, pass a closure that receives the current provider:
+Para delimitar opções por provider, passe uma closure que recebe o provider atual:
 
 ```php
 use Laravel\Ai\Enums\Lab;
@@ -3059,9 +3059,9 @@ $response = Document::fromPath('/home/laravel/training.jsonl')
 ```
 
 <a name="using-stored-files-in-conversations"></a>
-### Using Stored Files in Conversations
+### Usando Arquivos Armazenados em Conversas
 
-Once a file has been stored with a provider, you may reference it in agent conversations using the `fromId` method on the `Document` or `Image` classes:
+Uma vez armazenado um arquivo junto a um provider, você pode referenciá-lo em conversas de agentes usando o método `fromId` nas classes `Document` ou `Image`:
 
 ```php
 use App\Ai\Agents\DocumentAnalyzer;
@@ -3078,7 +3078,7 @@ $response = (new DocumentAnalyzer)->prompt(
 );
 ```
 
-Similarly, stored images may be referenced using the `Image` class:
+Da mesma forma, imagens armazenadas podem ser referenciadas usando a classe `Image`:
 
 ```php
 use Laravel\Ai\Files;
@@ -3095,9 +3095,9 @@ $response = (new ImageAnalyzer)->prompt(
 ```
 
 <a name="vector-stores"></a>
-## Vector Stores
+## Stores Vetoriais
 
-Vector stores allow you to create searchable collections of files that can be used for retrieval-augmented generation (RAG). The `Laravel\Ai\Stores` class provides methods for creating, retrieving, and deleting vector stores:
+Stores vetoriais permitem criar coleções pesquisáveis de arquivos que podem ser usadas para geração aumentada por recuperação (RAG). A classe `Laravel\Ai\Stores` fornece métodos para criar, recuperar e excluir stores vetoriais:
 
 ```php
 use Laravel\Ai\Stores;
@@ -3115,7 +3115,7 @@ $store = Stores::create(
 return $store->id;
 ```
 
-To retrieve an existing vector store by its ID, use the `get` method:
+Para recuperar uma store vetorial existente por seu ID, use o método `get`:
 
 ```php
 use Laravel\Ai\Stores;
@@ -3128,7 +3128,7 @@ $store->fileCounts;
 $store->ready;
 ```
 
-To delete a vector store, use the `delete` method on the `Stores` class or the store instance:
+Para excluir uma store vetorial, use o método `delete` na classe `Stores` ou na instância da store:
 
 ```php
 use Laravel\Ai\Stores;
@@ -3143,9 +3143,9 @@ $store->delete();
 ```
 
 <a name="adding-files-to-stores"></a>
-### Adding Files to Stores
+### Adicionando Arquivos às Stores
 
-Once you have a vector store, you may add [files](#files) to it using the `add` method. Files added to a store are automatically indexed for semantic searching using the [file search provider tool](#file-search):
+Uma vez que você tenha uma store vetorial, você pode adicionar [arquivos](#files) a ela usando o método `add`. Arquivos adicionados a uma store são indexados automaticamente para busca semântica usando a [ferramenta do provider de busca de arquivos](#file-search):
 
 ```php
 use Laravel\Ai\Files\Document;
@@ -3166,11 +3166,11 @@ $document->id;
 $document->fileId;
 ```
 
-> **Note:** Typically, when adding previously stored files to vector stores, the returned document ID will match the file's previously assigned ID; however, some vector storage providers may return a new, different "document ID". Therefore, it's recommended that you always store both IDs in your database for future reference.
+> **Nota:** Normalmente, ao adicionar arquivos previamente armazenados a stores vetoriais, o ID de documento retornado corresponderá ao ID atribuído anteriormente ao arquivo; no entanto, alguns providers de armazenamento vetorial podem retornar um novo "ID de documento" diferente. Portanto, recomenda-se sempre armazenar ambos os IDs no seu banco de dados para referência futura.
 
-When adding a file to a Gemini store, Laravel waits for the import to finish so that the document is searchable once the call returns. A `Laravel\Ai\Exceptions\AiException` will be thrown if the import fails or exceeds five minutes, so you may wish to add Gemini files from a [queued job](/docs/{{version}}/queues).
+Ao adicionar um arquivo a uma store da Gemini, o Laravel aguarda a conclusão da importação para que o documento seja pesquisável quando a chamada retornar. Uma `Laravel\Ai\Exceptions\AiException` será lançada se a importação falhar ou exceder cinco minutos, portanto, você pode desejar adicionar arquivos da Gemini a partir de um [job enfileirado](/docs/{{version}}/queues).
 
-You may attach metadata to files when adding them to a store. This metadata can later be used to filter search results when using the [file search provider tool](#file-search):
+Você pode anexar metadados aos arquivos ao adicioná-los a uma store. Esses metadados podem ser posteriormente usados para filtrar os resultados da busca ao usar a [ferramenta do provider de busca de arquivos](#file-search):
 
 ```php
 $store->add(Document::fromPath('/path/to/document.pdf'), metadata: [
@@ -3180,22 +3180,22 @@ $store->add(Document::fromPath('/path/to/document.pdf'), metadata: [
 ]);
 ```
 
-To remove a file from a store, use the `remove` method:
+Para remover um arquivo de uma store, use o método `remove`:
 
 ```php
 $store->remove('file_id');
 ```
 
-Removing a file from a vector store does not remove it from the provider's [file storage](#files). To remove a file from the vector store and delete it permanently from file storage, use the `deleteFile` argument:
+Remover um arquivo de uma store vetorial não o remove do [armazenamento de arquivos](#files) do provider. Para remover um arquivo da store vetorial e excluí-lo permanentemente do armazenamento de arquivos, use o argumento `deleteFile`:
 
 ```php
 $store->remove('file_abc123', deleteFile: true);
 ```
 
 <a name="usage"></a>
-## Usage
+## Uso
 
-Every response contains a `usage` property containing the token counts reported by the provider. The input and output counts are totals, so tokens counted as cached or reasoning tokens are also included in the total they belong to:
+Toda resposta contém uma propriedade `usage` contendo as contagens de tokens relatadas pelo provider. As contagens de entrada e saída são totais, portanto, tokens contados como tokens em cache ou de raciocínio também estão incluídos no total ao qual pertencem:
 
 ```php
 $response = (new SalesCoach)->prompt('Analyze this sales transcript...');
@@ -3205,7 +3205,7 @@ $response->usage->outputTokens;
 $response->usage->totalTokens();
 ```
 
-Text generation returns a `Laravel\Ai\Responses\Data\TextUsage` instance, which breaks these totals down further. Each of these values will be `null`, rather than `0`, when the provider does not report it:
+A geração de texto retorna uma instância de `Laravel\Ai\Responses\Data\TextUsage`, que detalha ainda mais esses totais. Cada um desses valores será `null`, e não `0`, quando o provider não o relatar:
 
 ```php
 $response->usage->cacheReadInputTokens; // Subset of the input tokens read from a prompt cache...
@@ -3215,23 +3215,23 @@ $response->usage->reasoningTokens; // Subset of the output tokens spent on reaso
 $response->usage->uncachedInputTokens(); // Input tokens that were neither read from nor written to the cache...
 ```
 
-Cache reads, cache writes, and uncached input are billed at different rates, so you should price these three counts separately instead of using the input total alone.
+Leituras de cache, escritas em cache e entradas não armazenadas em cache são cobradas a taxas diferentes, portanto, você deve precificar essas três contagens separadamente em vez de usar apenas o total de entrada.
 
-The remaining capabilities return a usage object containing the counts specific to them:
+As demais capacidades retornam um objeto de uso contendo as contagens específicas delas:
 
 <div class="overflow-auto">
 
-| Capability | Usage object | Adds |
+| Capacidade | Objeto de uso | Adiciona |
 |---|---|---|
-| Text, classification | `TextUsage` | Cache read, cache write, and reasoning tokens |
-| Images | `ImageUsage` | `imageInputTokens` and `imageOutputTokens` |
-| Transcription | `TranscriptionUsage` | `audioSeconds`, the duration of the transcribed audio |
-| Reranking | `RerankingUsage` | `searchUnits`, which some providers bill instead of tokens |
-| Audio, embeddings | `Usage` | |
+| Texto, classificação | `TextUsage` | Tokens de leitura de cache, escrita em cache e raciocínio |
+| Imagens | `ImageUsage` | `imageInputTokens` e `imageOutputTokens` |
+| Transcrição | `TranscriptionUsage` | `audioSeconds`, a duração do áudio transcrito |
+| Reordenação | `RerankingUsage` | `searchUnits`, que alguns providers cobram em vez de tokens |
+| Áudio, embeddings | `Usage` | |
 
 </div>
 
-Not every provider reports every count, and counts that a provider does not report will be `null`:
+Nem todo provider relata todas as contagens, e contagens que um provider não relata serão `null`:
 
 ```php
 use Laravel\Ai\Image;
@@ -3245,7 +3245,7 @@ Transcription::fromPath('/home/laravel/meeting.mp3')->generate()->usage->audioSe
 <a name="failover"></a>
 ## Failover
 
-When prompting or generating other media, you may provide an array of providers / models to automatically failover to a backup provider / model if a service interruption or rate limit is encountered on the primary provider:
+Ao enviar prompts ou gerar outras mídias, você pode fornecer um array de providers / modelos para fazer failover automaticamente para um provider / modelo reserva caso ocorra uma interrupção de serviço ou limitação de taxa no provider principal:
 
 ```php
 use App\Ai\Agents\SalesCoach;
@@ -3261,9 +3261,9 @@ $image = Image::of('A donut sitting on the kitchen counter')
     ->generate(provider: [Lab::Gemini, Lab::xAI]);
 ```
 
-Failover only occurs when a `FailoverableException` is thrown — such as a rate limit (`RateLimitedException`), an overloaded or unavailable provider (`ProviderOverloadedException`), or insufficient credits (`InsufficientCreditsException`). Ordinary errors, like a validation or bad request error, will not trigger failover.
+O failover só ocorre quando uma `FailoverableException` é lançada — como uma limitação de taxa (`RateLimitedException`), um provider sobrecarregado ou indisponível (`ProviderOverloadedException`) ou créditos insuficientes (`InsufficientCreditsException`). Erros comuns, como um erro de validação ou de requisição inválida, não acionarão o failover.
 
-When you pass a plain list of providers, such as `[Lab::OpenAI, Lab::Anthropic]`, each provider uses its default model. To specify a particular model for each provider in the failover chain, pass an associative array keyed by the provider, using the `Lab` enum's `value` as the key (enum cases cannot be used directly as PHP array keys):
+Quando você passa uma lista simples de providers, como `[Lab::OpenAI, Lab::Anthropic]`, cada provider usa seu modelo padrão. Para especificar um modelo específico para cada provider na cadeia de failover, passe um array associativo indexado pelo provider, usando o `value` do enum `Lab` como a chave (casos de enum não podem ser usados diretamente como chaves de array PHP):
 
 ```php
 use Laravel\Ai\Enums\Lab;
@@ -3278,14 +3278,14 @@ $response = (new SalesCoach)->prompt(
 ```
 
 <a name="testing"></a>
-## Testing
+## Testes
 
-When faking queued image, audio, transcription, or embeddings generation, any `then` callback registered on the queued generation will be invoked with the faked response, allowing you to test the logic contained within the callback. If you would prefer that these callbacks are not invoked, you may fake the queue using `Queue::fake()` as well.
+Ao simular a geração enfileirada de imagem, áudio, transcrição ou embeddings, qualquer callback `then` registrado na geração enfileirada será invocado com a resposta simulada, permitindo testar a lógica contida no callback. Se você preferir que esses callbacks não sejam invocados, você também pode simular a fila usando `Queue::fake()`.
 
 <a name="testing-agents"></a>
-### Agents
+### Agentes
 
-To fake an agent's responses during tests, call the `fake` method on the agent class. You may optionally provide an array of responses or a closure:
+Para simular as respostas de um agente durante os testes, chame o método `fake` na classe do agente. Você pode opcionalmente fornecer um array de respostas ou uma closure:
 
 ```php
 use App\Ai\Agents\SalesCoach;
@@ -3306,7 +3306,7 @@ SalesCoach::fake(function (AgentPrompt $prompt) {
 });
 ```
 
-When faking an agent that returns structured output, you may provide arrays as responses. The agent will return a structured response containing the given data:
+Ao simular um agente que retorna saída estruturada, você pode fornecer arrays como respostas. O agente retornará uma resposta estruturada contendo os dados fornecidos:
 
 ```php
 SalesCoach::fake([
@@ -3314,7 +3314,7 @@ SalesCoach::fake([
 ]);
 ```
 
-You may also fake a response that is awaiting tool approval:
+Você também pode simular uma resposta que está aguardando aprovação de ferramenta:
 
 ```php
 use Laravel\Ai\Approvals\PendingApproval;
@@ -3336,7 +3336,7 @@ $response = (new FileAssistant)->prompt('Delete the invoice.');
 $response->hasPendingApprovals(); // true
 ```
 
-In addition, you can fake a response that includes reasoning. The fake emits reasoning events, so the reasoning is reported on streamed runs as well:
+Além disso, você pode simular uma resposta que inclui raciocínio. A simulação emite eventos de raciocínio, portanto, o raciocínio também é relatado em execuções em streaming:
 
 ```php
 use Laravel\Ai\Responses\AgentResponse;
@@ -3354,9 +3354,9 @@ foreach ($response as $event) {
 $response->reasoning; // 'They asked about pricing.'
 ```
 
-> **Note:** When `Agent::fake()` is invoked on an agent that returns structured output and fake output was not explicitly provided, Laravel will automatically generate fake data that matches your agent's defined output schema.
+> **Nota:** Quando `Agent::fake()` é invocado em um agente que retorna saída estruturada e nenhuma saída simulada foi fornecida explicitamente, o Laravel gerará automaticamente dados simulados que correspondem ao esquema de saída definido pelo seu agente.
 
-After prompting the agent, you may make assertions about the prompts that were received:
+Após enviar o prompt ao agente, você pode fazer asserções sobre os prompts recebidos:
 
 ```php
 use Laravel\Ai\Prompts\AgentPrompt;
@@ -3374,7 +3374,7 @@ SalesCoach::assertNotPrompted('Missing prompt');
 SalesCoach::assertNeverPrompted();
 ```
 
-When asserting an approval continuation, you may inspect the prompt's approval decisions:
+Ao afirmar uma continuação por aprovação, você pode inspecionar as decisões de aprovação do prompt:
 
 ```php
 use Laravel\Ai\Approvals\Decisions;
@@ -3392,7 +3392,7 @@ FileAssistant::assertPrompted(function (AgentPrompt $prompt) {
 });
 ```
 
-For queued agent invocations, use the queued assertion methods:
+Para invocações enfileiradas de agentes, use os métodos de asserção enfileirada:
 
 ```php
 use Laravel\Ai\QueuedAgentPrompt;
@@ -3408,16 +3408,16 @@ SalesCoach::assertNotQueued('Missing prompt');
 SalesCoach::assertNeverQueued();
 ```
 
-To ensure all agent invocations have a corresponding fake response, you may use `preventStrayPrompts`. If an agent is invoked without a defined fake response, an exception will be thrown:
+Para garantir que todas as invocações de agentes tenham uma resposta simulada correspondente, você pode usar `preventStrayPrompts`. Se um agente for invocado sem uma resposta simulada definida, uma exceção será lançada:
 
 ```php
 SalesCoach::fake()->preventStrayPrompts();
 ```
 
 <a name="testing-images"></a>
-### Images
+### Imagens
 
-Image generations may be faked by invoking the `fake` method on the `Image` class. Once image has been faked, various assertions may be performed against the recorded image generation prompts:
+Gerações de imagem podem ser simuladas invocando o método `fake` na classe `Image`. Uma vez simulada a imagem, várias asserções podem ser realizadas sobre os prompts de geração de imagem registrados:
 
 ```php
 use Laravel\Ai\Image;
@@ -3439,7 +3439,7 @@ Image::fake(function (ImagePrompt $prompt) {
 });
 ```
 
-After generating images, you may make assertions about the prompts that were received:
+Após gerar imagens, você pode fazer asserções sobre os prompts recebidos:
 
 ```php
 Image::assertGenerated(function (ImagePrompt $prompt) {
@@ -3453,7 +3453,7 @@ Image::assertNotGenerated(
 Image::assertNothingGenerated();
 ```
 
-For queued image generations, use the queued assertion methods:
+Para gerações enfileiradas de imagens, use os métodos de asserção enfileirada:
 
 ```php
 Image::assertQueued(
@@ -3467,16 +3467,16 @@ Image::assertNotQueued(
 Image::assertNothingQueued();
 ```
 
-To ensure all image generations have a corresponding fake response, you may use `preventStrayImages`. If an image is generated without a defined fake response, an exception will be thrown:
+Para garantir que todas as gerações de imagem tenham uma resposta simulada correspondente, você pode usar `preventStrayImages`. Se uma imagem for gerada sem uma resposta simulada definida, uma exceção será lançada:
 
 ```php
 Image::fake()->preventStrayImages();
 ```
 
 <a name="testing-audio"></a>
-### Audio
+### Áudio
 
-Audio generations may be faked by invoking the `fake` method on the `Audio` class. Once audio has been faked, various assertions may be performed against the recorded audio generation prompts:
+Gerações de áudio podem ser simuladas invocando o método `fake` na classe `Audio`. Uma vez simulado o áudio, várias asserções podem ser realizadas sobre os prompts de geração de áudio registrados:
 
 ```php
 use Laravel\Ai\Audio;
@@ -3498,7 +3498,7 @@ Audio::fake(function (AudioPrompt $prompt) {
 });
 ```
 
-After generating audio, you may make assertions about the prompts that were received:
+Após gerar áudio, você pode fazer asserções sobre os prompts recebidos:
 
 ```php
 Audio::assertGenerated(function (AudioPrompt $prompt) {
@@ -3512,7 +3512,7 @@ Audio::assertNotGenerated(
 Audio::assertNothingGenerated();
 ```
 
-For queued audio generations, use the queued assertion methods:
+Para gerações enfileiradas de áudio, use os métodos de asserção enfileirada:
 
 ```php
 Audio::assertQueued(
@@ -3526,16 +3526,16 @@ Audio::assertNotQueued(
 Audio::assertNothingQueued();
 ```
 
-To ensure all audio generations have a corresponding fake response, you may use `preventStrayAudio`. If audio is generated without a defined fake response, an exception will be thrown:
+Para garantir que todas as gerações de áudio tenham uma resposta simulada correspondente, você pode usar `preventStrayAudio`. Se um áudio for gerado sem uma resposta simulada definida, uma exceção será lançada:
 
 ```php
 Audio::fake()->preventStrayAudio();
 ```
 
 <a name="testing-transcriptions"></a>
-### Transcriptions
+### Transcrições
 
-Transcription generations may be faked by invoking the `fake` method on the `Transcription` class. Once transcription has been faked, various assertions may be performed against the recorded transcription generation prompts:
+Gerações de transcrição podem ser simuladas invocando o método `fake` na classe `Transcription`. Uma vez simulada a transcrição, várias asserções podem ser realizadas sobre os prompts de geração de transcrição registrados:
 
 ```php
 use Laravel\Ai\Transcription;
@@ -3557,7 +3557,7 @@ Transcription::fake(function (TranscriptionPrompt $prompt) {
 });
 ```
 
-After generating transcriptions, you may make assertions about the prompts that were received:
+Após gerar transcrições, você pode fazer asserções sobre os prompts recebidos:
 
 ```php
 Transcription::assertGenerated(function (TranscriptionPrompt $prompt) {
@@ -3571,7 +3571,7 @@ Transcription::assertNotGenerated(
 Transcription::assertNothingGenerated();
 ```
 
-For queued transcription generations, use the queued assertion methods:
+Para gerações enfileiradas de transcrição, use os métodos de asserção enfileirada:
 
 ```php
 Transcription::assertQueued(
@@ -3585,7 +3585,7 @@ Transcription::assertNotQueued(
 Transcription::assertNothingQueued();
 ```
 
-To ensure all transcription generations have a corresponding fake response, you may use `preventStrayTranscriptions`. If a transcription is generated without a defined fake response, an exception will be thrown:
+Para garantir que todas as gerações de transcrição tenham uma resposta simulada correspondente, você pode usar `preventStrayTranscriptions`. Se uma transcrição for gerada sem uma resposta simulada definida, uma exceção será lançada:
 
 ```php
 Transcription::fake()->preventStrayTranscriptions();
@@ -3594,7 +3594,7 @@ Transcription::fake()->preventStrayTranscriptions();
 <a name="testing-embeddings"></a>
 ### Embeddings
 
-Embeddings generations may be faked by invoking the `fake` method on the `Embeddings` class. Once embeddings has been faked, various assertions may be performed against the recorded embeddings generation prompts:
+Gerações de embeddings podem ser simuladas invocando o método `fake` na classe `Embeddings`. Uma vez simulados os embeddings, várias asserções podem ser realizadas sobre os prompts de geração de embeddings registrados:
 
 ```php
 use Laravel\Ai\Embeddings;
@@ -3619,7 +3619,7 @@ Embeddings::fake(function (EmbeddingsPrompt $prompt) {
 });
 ```
 
-After generating embeddings, you may make assertions about the prompts that were received:
+Após gerar embeddings, você pode fazer asserções sobre os prompts recebidos:
 
 ```php
 Embeddings::assertGenerated(function (EmbeddingsPrompt $prompt) {
@@ -3633,7 +3633,7 @@ Embeddings::assertNotGenerated(
 Embeddings::assertNothingGenerated();
 ```
 
-For queued embeddings generations, use the queued assertion methods:
+Para gerações enfileiradas de embeddings, use os métodos de asserção enfileirada:
 
 ```php
 Embeddings::assertQueued(
@@ -3647,16 +3647,16 @@ Embeddings::assertNotQueued(
 Embeddings::assertNothingQueued();
 ```
 
-To ensure all embeddings generations have a corresponding fake response, you may use `preventStrayEmbeddings`. If embeddings are generated without a defined fake response, an exception will be thrown:
+Para garantir que todas as gerações de embeddings tenham uma resposta simulada correspondente, você pode usar `preventStrayEmbeddings`. Se embeddings forem gerados sem uma resposta simulada definida, uma exceção será lançada:
 
 ```php
 Embeddings::fake()->preventStrayEmbeddings();
 ```
 
 <a name="testing-reranking"></a>
-### Reranking
+### Reordenação
 
-Reranking operations may be faked by invoking the `fake` method on the `Reranking` class:
+Operações de reordenação podem ser simuladas invocando o método `fake` na classe `Reranking`:
 
 ```php
 use Laravel\Ai\Reranking;
@@ -3675,7 +3675,7 @@ Reranking::fake([
 ]);
 ```
 
-After reranking, you may make assertions about the operations that were performed:
+Após reordenar, você pode fazer asserções sobre as operações realizadas:
 
 ```php
 Reranking::assertReranked(function (RerankingPrompt $prompt) {
@@ -3690,9 +3690,9 @@ Reranking::assertNothingReranked();
 ```
 
 <a name="testing-classification"></a>
-### Classification
+### Classificação
 
-Classification may be faked by invoking the `fake` method on the `Classification` class. If no custom responses are provided, Laravel will automatically generate answers that match the shape of each question:
+A classificação pode ser simulada invocando o método `fake` na classe `Classification`. Se nenhuma resposta personalizada for fornecida, o Laravel gerará automaticamente respostas que correspondem ao formato de cada pergunta:
 
 ```php
 use Laravel\Ai\Classification;
@@ -3721,9 +3721,9 @@ Classification::fake(fn (ClassificationPrompt $prompt) => [
 ]);
 ```
 
-Questions that are omitted from a fake response will still receive a generated answer, so your tests only need to provide the answers they make assertions against.
+Perguntas omitidas de uma resposta simulada ainda receberão uma resposta gerada, portanto, seus testes só precisam fornecer as respostas sobre as quais você faz asserções.
 
-After classifying, you may make assertions about the operations that were performed:
+Após classificar, você pode fazer asserções sobre as operações realizadas:
 
 ```php
 Classification::assertClassified(function (ClassificationPrompt $prompt) {
@@ -3738,9 +3738,9 @@ Classification::assertNothingClassified();
 ```
 
 <a name="testing-files"></a>
-### Files
+### Arquivos
 
-File operations may be faked by invoking the `fake` method on the `Files` class:
+Operações com arquivos podem ser simuladas invocando o método `fake` na classe `Files`:
 
 ```php
 use Laravel\Ai\Files;
@@ -3748,7 +3748,7 @@ use Laravel\Ai\Files;
 Files::fake();
 ```
 
-Once file operations have been faked, you may make assertions about the uploads and deletions that occurred:
+Uma vez simuladas as operações com arquivos, você pode fazer asserções sobre os uploads e exclusões que ocorreram:
 
 ```php
 use Laravel\Ai\Contracts\Files\StorableFile;
@@ -3772,7 +3772,7 @@ Files::assertNotStored(fn (StorableFile $file) =>
 Files::assertNothingStored();
 ```
 
-For asserting against file deletions, you may pass a file ID:
+Para afirmar sobre exclusões de arquivos, você pode passar um ID de arquivo:
 
 ```php
 Files::assertDeleted('file-id');
@@ -3781,9 +3781,9 @@ Files::assertNothingDeleted();
 ```
 
 <a name="testing-vector-stores"></a>
-### Vector Stores
+### Stores Vetoriais
 
-Vector store operations may be faked by invoking the `fake` method on the `Stores` class. Faking stores will also fake [file operations](#files) automatically:
+Operações com stores vetoriais podem ser simuladas invocando o método `fake` na classe `Stores`. Simular stores também simulará [operações com arquivos](#files) automaticamente:
 
 ```php
 use Laravel\Ai\Stores;
@@ -3791,7 +3791,7 @@ use Laravel\Ai\Stores;
 Stores::fake();
 ```
 
-Once store operations have been faked, you may make assertions about the stores that were created or deleted:
+Uma vez simuladas as operações com stores, você pode fazer asserções sobre as stores criadas ou excluídas:
 
 ```php
 use Laravel\Ai\Stores;
@@ -3811,7 +3811,7 @@ Stores::assertNotCreated('Other Store');
 Stores::assertNothingCreated();
 ```
 
-For asserting against store deletions, you may provide the store ID:
+Para afirmar sobre exclusões de stores, você pode fornecer o ID da store:
 
 ```php
 Stores::assertDeleted('store_id');
@@ -3819,7 +3819,7 @@ Stores::assertNotDeleted('other_store_id');
 Stores::assertNothingDeleted();
 ```
 
-To assert files were added or removed from a store, use the assertion methods on a given `Store` instance:
+Para afirmar que arquivos foram adicionados ou removidos de uma store, use os métodos de asserção em uma determinada instância de `Store`:
 
 ```php
 Stores::fake();
@@ -3838,7 +3838,7 @@ $store->assertNotAdded('other_file_id');
 $store->assertNotRemoved('other_file_id');
 ```
 
-If a file is stored in the provider's [file storage](#files) and added to a vector store in the same request, you may not know the file's provider ID. In this case, you can pass a closure to the `assertAdded` method to assert against the content of the added file:
+Se um arquivo for armazenado no [armazenamento de arquivos](#files) do provider e adicionado a uma store vetorial na mesma requisição, você pode não saber o ID do arquivo no provider. Nesse caso, você pode passar uma closure para o método `assertAdded` para afirmar sobre o conteúdo do arquivo adicionado:
 
 ```php
 use Laravel\Ai\Contracts\Files\StorableFile;
@@ -3851,9 +3851,9 @@ $store->assertAdded(fn (StorableFile $file) => $file->content() === 'Hello, Worl
 ```
 
 <a name="events"></a>
-## Events
+## Eventos
 
-The Laravel AI SDK dispatches a variety of [events](/docs/{{version}}/events), including:
+O Laravel AI SDK despacha uma variedade de [eventos](/docs/{{version}}/events), incluindo:
 
 - `AddingFileToStore`
 - `AddingFileToStoreFailed`
@@ -3903,4 +3903,4 @@ The Laravel AI SDK dispatches a variety of [events](/docs/{{version}}/events), i
 - `TranscriptionFailed`
 - `TranscriptionGenerated`
 
-You can listen to any of these events to log or store AI SDK usage information.
+Você pode escutar qualquer um desses eventos para registrar ou armazenar informações de uso do AI SDK.

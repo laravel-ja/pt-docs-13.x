@@ -1,67 +1,67 @@
 # Logging
 
-- [Introduction](#introduction)
-- [Configuration](#configuration)
-    - [Available Channel Drivers](#available-channel-drivers)
-    - [Channel Prerequisites](#channel-prerequisites)
-    - [Logging Deprecation Warnings](#logging-deprecation-warnings)
-- [Building Log Stacks](#building-log-stacks)
-- [Writing Log Messages](#writing-log-messages)
-    - [Contextual Information](#contextual-information)
-    - [Writing to Specific Channels](#writing-to-specific-channels)
-- [Monolog Channel Customization](#monolog-channel-customization)
-    - [Customizing Monolog for Channels](#customizing-monolog-for-channels)
-    - [Creating Monolog Handler Channels](#creating-monolog-handler-channels)
-    - [Creating Custom Channels via Factories](#creating-custom-channels-via-factories)
-- [Tailing Log Messages Using Pail](#tailing-log-messages-using-pail)
-    - [Installation](#pail-installation)
-    - [Usage](#pail-usage)
-    - [Filtering Logs](#pail-filtering-logs)
+- [Introdução](#introduction)
+- [Configuração](#configuration)
+    - [Drivers de Canal Disponíveis](#available-channel-drivers)
+    - [Pré-requisitos de Canal](#channel-prerequisites)
+    - [Avisos de Descontinuação em Logging](#logging-deprecation-warnings)
+- [Construindo Pilhas de Log](#building-log-stacks)
+- [Escrevendo Mensagens de Log](#writing-log-messages)
+    - [Informações de Contexto](#contextual-information)
+    - [Escrevendo em Canais Específicos](#writing-to-specific-channels)
+- [Personalização de Canal Monolog](#monolog-channel-customization)
+    - [Personalizando o Monolog para Canais](#customizing-monolog-for-channels)
+    - [Criando Canais de Manipulador Monolog](#creating-monolog-handler-channels)
+    - [Criando Canais Personalizados via Factories](#creating-custom-channels-via-factories)
+- [Acompanhando Mensagens de Log com o Pail](#tailing-log-messages-using-pail)
+    - [Instalação](#pail-installation)
+    - [Uso](#pail-usage)
+    - [Filtrando Logs](#pail-filtering-logs)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-To help you learn more about what's happening within your application, Laravel provides robust logging services that allow you to log messages to files, the system error log, and even to Slack to notify your entire team.
+Para ajudar você a saber mais sobre o que está acontecendo na sua aplicação, o Laravel fornece serviços robustos de logging que permitem registrar mensagens em arquivos, no log de erros do sistema e até mesmo no Slack para notificar toda a sua equipe.
 
-Laravel logging is based on "channels". Each channel represents a specific way of writing log information. For example, the `single` channel writes log files to a single log file, while the `slack` channel sends log messages to Slack. Log messages may be written to multiple channels based on their severity.
+O logging do Laravel é baseado em "canais". Cada canal representa uma forma específica de escrever informações de log. Por exemplo, o canal `single` escreve os arquivos de log em um único arquivo de log, enquanto o canal `slack` envia mensagens de log para o Slack. As mensagens de log podem ser escritas em vários canais, de acordo com a gravidade delas.
 
-Under the hood, Laravel utilizes the [Monolog](https://github.com/Seldaek/monolog) library, which provides support for a variety of powerful log handlers. Laravel makes it a cinch to configure these handlers, allowing you to mix and match them to customize your application's log handling.
+Por baixo dos panos, o Laravel usa a biblioteca [Monolog](https://github.com/Seldaek/monolog), que oferece suporte a uma variedade de manipuladores de log poderosos. O Laravel torna muito fácil configurar esses manipuladores, permitindo combiná-los como quiser para personalizar o tratamento de log da sua aplicação.
 
 <a name="configuration"></a>
-## Configuration
+## Configuração
 
-All of the configuration options that control your application's logging behavior are housed in the `config/logging.php` configuration file. This file allows you to configure your application's log channels, so be sure to review each of the available channels and their options. We'll review a few common options below.
+Todas as opções de configuração que controlam o comportamento de logging da sua aplicação ficam no arquivo de configuração `config/logging.php`. Esse arquivo permite configurar os canais de log da sua aplicação, então não deixe de revisar cada um dos canais disponíveis e suas opções. Vamos revisar algumas opções comuns abaixo.
 
-By default, Laravel will use the `stack` channel when logging messages. The `stack` channel is used to aggregate multiple log channels into a single channel. For more information on building stacks, check out the [documentation below](#building-log-stacks).
+Por padrão, o Laravel usará o canal `stack` ao registrar mensagens. O canal `stack` é usado para agregar vários canais de log em um único canal. Para obter mais informações sobre como construir pilhas, consulte a [documentação abaixo](#building-log-stacks).
 
 <a name="available-channel-drivers"></a>
-### Available Channel Drivers
+### Drivers de Canal Disponíveis
 
-Each log channel is powered by a "driver". The driver determines how and where the log message is actually recorded. The following log channel drivers are available in every Laravel application. An entry for most of these drivers is already present in your application's `config/logging.php` configuration file, so be sure to review this file to become familiar with its contents:
+Cada canal de log é alimentado por um "driver". O driver determina como e onde a mensagem de log é realmente registrada. Os drivers de canal de log a seguir estão disponíveis em toda aplicação Laravel. A entrada da maioria desses drivers já está presente no arquivo de configuração `config/logging.php` da sua aplicação, então não deixe de revisar esse arquivo para se familiarizar com o conteúdo dele:
 
 <div class="overflow-auto">
 
-| Name         | Description                                                          |
+| Nome | Descrição |
 | ------------ | -------------------------------------------------------------------- |
-| `custom`     | A driver that calls a specified factory to create a channel.         |
-| `daily`      | A `RotatingFileHandler` based Monolog driver which rotates daily.    |
-| `monthly`    | A `RotatingFileHandler` based Monolog driver which rotates monthly.  |
-| `errorlog`   | An `ErrorLogHandler` based Monolog driver.                           |
-| `monolog`    | A Monolog factory driver that may use any supported Monolog handler. |
-| `single`     | A single file or path based logger channel (`StreamHandler`).        |
-| `slack`      | A `SlackWebhookHandler` based Monolog driver.                        |
-| `stack`      | A wrapper to facilitate creating "multi-channel" channels.           |
-| `syslog`     | A `SyslogHandler` based Monolog driver.                              |
+| `custom` | Um driver que chama uma factory especificada para criar um canal. |
+| `daily` | Um driver Monolog baseado em `RotatingFileHandler` que faz rotação diariamente. |
+| `monthly` | Um driver Monolog baseado em `RotatingFileHandler` que faz rotação mensalmente. |
+| `errorlog` | Um driver Monolog baseado em `ErrorLogHandler`. |
+| `monolog` | Um driver de factory Monolog que pode usar qualquer manipulador Monolog suportado. |
+| `single` | Um canal de logger baseado em um único arquivo ou caminho (`StreamHandler`). |
+| `slack` | Um driver Monolog baseado em `SlackWebhookHandler`. |
+| `stack` | Um wrapper para facilitar a criação de canais "multicanal". |
+| `syslog` | Um driver Monolog baseado em `SyslogHandler`. |
 
 </div>
 
 > [!NOTE]
-> Check out the documentation on [advanced channel customization](#monolog-channel-customization) to learn more about the `monolog` and `custom` drivers.
+> Consulte a documentação sobre [personalização avançada de canais](#monolog-channel-customization) para saber mais sobre os drivers `monolog` e `custom`.
 
 <a name="configuring-the-channel-name"></a>
-#### Configuring the Channel Name
+#### Configurando o Nome do Canal
 
-By default, Monolog is instantiated with a "channel name" that matches the current environment, such as `production` or `local`. To change this value, you may add a `name` option to your channel's configuration:
+Por padrão, o Monolog é instanciado com um "nome de canal" que corresponde ao ambiente atual, como `production` ou `local`. Para alterar esse valor, você pode adicionar uma opção `name` à configuração do seu canal:
 
 ```php
 'stack' => [
@@ -72,41 +72,41 @@ By default, Monolog is instantiated with a "channel name" that matches the curre
 ```
 
 <a name="channel-prerequisites"></a>
-### Channel Prerequisites
+### Pré-requisitos de Canal
 
 <a name="configuring-the-single-daily-and-monthly-channels"></a>
-#### Configuring the Single, Daily, and Monthly Channels
+#### Configurando os Canais Single, Daily e Monthly
 
-The `single`, `daily`, and `monthly` channels have three optional configuration options: `bubble`, `permission`, and `locking`.
+Os canais `single`, `daily` e `monthly` têm três opções de configuração opcionais: `bubble`, `permission` e `locking`.
 
 <div class="overflow-auto">
 
-| Name         | Description                                                                   | Default |
+| Nome | Descrição | Padrão |
 | ------------ | ----------------------------------------------------------------------------- | ------- |
-| `bubble`     | Indicates if messages should bubble up to other channels after being handled. | `true`  |
-| `locking`    | Attempt to lock the log file before writing to it.                            | `false` |
-| `permission` | The log file's permissions.                                                   | `0644`  |
+| `bubble` | Indica se as mensagens devem ser propagadas para outros canais depois de serem tratadas. | `true` |
+| `locking` | Tenta bloquear o arquivo de log antes de escrever nele. | `false` |
+| `permission` | As permissões do arquivo de log. | `0644` |
 
 </div>
 
-Additionally, the retention policy for the `daily` and `monthly` channels can be configured via the `max_files` configuration option. The `LOG_DAILY_DAYS` environment variable may also be used to configure retention for the `daily` channel.
+Além disso, a política de retenção dos canais `daily` e `monthly` pode ser configurada pela opção de configuração `max_files`. A variável de ambiente `LOG_DAILY_DAYS` também pode ser usada para configurar a retenção do canal `daily`.
 
 <a name="configuring-the-papertrail-channel"></a>
-#### Configuring the Papertrail Channel
+#### Configurando o Canal Papertrail
 
-The `papertrail` channel requires `host` and `port` configuration options. These may be defined via the `PAPERTRAIL_URL` and `PAPERTRAIL_PORT` environment variables. You can obtain these values from [Papertrail](https://help.papertrailapp.com/kb/configuration/configuring-centralized-logging-from-php-apps/#send-events-from-php-app).
+O canal `papertrail` exige as opções de configuração `host` e `port`. Elas podem ser definidas pelas variáveis de ambiente `PAPERTRAIL_URL` e `PAPERTRAIL_PORT`. Você pode obter esses valores no [Papertrail](https://help.papertrailapp.com/kb/configuration/configuring-centralized-logging-from-php-apps/#send-events-from-php-app).
 
 <a name="configuring-the-slack-channel"></a>
-#### Configuring the Slack Channel
+#### Configurando o Canal Slack
 
-The `slack` channel requires a `url` configuration option. This value may be defined via the `LOG_SLACK_WEBHOOK_URL` environment variable. This URL should match a URL for an [incoming webhook](https://slack.com/apps/A0F7XDUAZ-incoming-webhooks) that you have configured for your Slack team.
+O canal `slack` exige uma opção de configuração `url`. Esse valor pode ser definido pela variável de ambiente `LOG_SLACK_WEBHOOK_URL`. Essa URL deve corresponder à URL de um [webhook de entrada](https://slack.com/apps/A0F7XDUAZ-incoming-webhooks) que você configurou para a sua equipe do Slack.
 
-By default, Slack will only receive logs at the `critical` level and above; however, you can adjust this using the `LOG_LEVEL` environment variable or by modifying the `level` configuration option within your Slack log channel's configuration array.
+Por padrão, o Slack receberá logs apenas no nível `critical` e acima; no entanto, você pode ajustar isso usando a variável de ambiente `LOG_LEVEL` ou modificando a opção de configuração `level` dentro do array de configuração do canal de log Slack.
 
 <a name="logging-deprecation-warnings"></a>
-### Logging Deprecation Warnings
+### Avisos de Descontinuação em Logging
 
-PHP, Laravel, and other libraries often notify their users that some of their features have been deprecated and will be removed in a future version. If you would like to log these deprecation warnings, you may specify your preferred `deprecations` log channel using the `LOG_DEPRECATIONS_CHANNEL` environment variable, or within your application's `config/logging.php` configuration file:
+O PHP, o Laravel e outras bibliotecas costumam notificar seus usuários de que alguns de seus recursos foram descontinuados e serão removidos em uma versão futura. Se você quiser registrar esses avisos de descontinuação, pode especificar o canal de log `deprecations` de sua preferência usando a variável de ambiente `LOG_DEPRECATIONS_CHANNEL`, ou dentro do arquivo de configuração `config/logging.php` da sua aplicação:
 
 ```php
 'deprecations' => [
@@ -119,7 +119,7 @@ PHP, Laravel, and other libraries often notify their users that some of their fe
 ]
 ```
 
-Or, you may define a log channel named `deprecations`. If a log channel with this name exists, it will always be used to log deprecations:
+Ou você pode definir um canal de log chamado `deprecations`. Se existir um canal de log com esse nome, ele sempre será usado para registrar descontinuações:
 
 ```php
 'channels' => [
@@ -131,9 +131,9 @@ Or, you may define a log channel named `deprecations`. If a log channel with thi
 ```
 
 <a name="building-log-stacks"></a>
-## Building Log Stacks
+## Construindo Pilhas de Log
 
-As mentioned previously, the `stack` driver allows you to combine multiple channels into a single log channel for convenience. To illustrate how to use log stacks, let's take a look at an example configuration that you might see in a production application:
+Como mencionado anteriormente, o driver `stack` permite combinar vários canais em um único canal de log por conveniência. Para ilustrar como usar pilhas de log, vamos dar uma olhada em um exemplo de configuração que você pode ver em uma aplicação em produção:
 
 ```php
 'channels' => [
@@ -161,29 +161,29 @@ As mentioned previously, the `stack` driver allows you to combine multiple chann
 ],
 ```
 
-Let's dissect this configuration. First, notice our `stack` channel aggregates two other channels via its `channels` option: `syslog` and `slack`. So, when logging messages, both of these channels will have the opportunity to log the message. However, as we will see below, whether these channels actually log the message may be determined by the message's severity / "level".
+Vamos analisar essa configuração. Primeiro, observe que nosso canal `stack` agrega dois outros canais por meio da sua opção `channels`: `syslog` e `slack`. Assim, ao registrar mensagens, ambos os canais terão a oportunidade de registrar a mensagem. No entanto, como veremos abaixo, se esses canais realmente registram a mensagem pode ser determinado pela gravidade / "nível" da mensagem.
 
 <a name="log-levels"></a>
-#### Log Levels
+#### Níveis de Log
 
-Take note of the `level` configuration option present on the `syslog` and `slack` channel configurations in the example above. This option determines the minimum "level" a message must be in order to be logged by the channel. Monolog, which powers Laravel's logging services, offers all of the log levels defined in the [RFC 5424 specification](https://tools.ietf.org/html/rfc5424). In descending order of severity, these log levels are: **emergency**, **alert**, **critical**, **error**, **warning**, **notice**, **info**, and **debug**.
+Observe a opção de configuração `level` presente nas configurações dos canais `syslog` e `slack` no exemplo acima. Essa opção determina o "nível" mínimo que uma mensagem precisa ter para ser registrada pelo canal. O Monolog, que sustenta os serviços de logging do Laravel, oferece todos os níveis de log definidos na [especificação RFC 5424](https://tools.ietf.org/html/rfc5424). Em ordem decrescente de gravidade, esses níveis de log são: **emergency**, **alert**, **critical**, **error**, **warning**, **notice**, **info** e **debug**.
 
-So, imagine we log a message using the `debug` method:
+Então, imagine que registramos uma mensagem usando o método `debug`:
 
 ```php
 Log::debug('An informational message.');
 ```
 
-Given our configuration, the `syslog` channel will write the message to the system log; however, since the error message is not `critical` or above, it will not be sent to Slack. However, if we log an `emergency` message, it will be sent to both the system log and Slack since the `emergency` level is above our minimum level threshold for both channels:
+Com a nossa configuração, o canal `syslog` escreverá a mensagem no log do sistema; no entanto, como a mensagem de erro não é `critical` ou acima, ela não será enviada ao Slack. Porém, se registrarmos uma mensagem `emergency`, ela será enviada tanto ao log do sistema quanto ao Slack, já que o nível `emergency` está acima do limite mínimo de nível para ambos os canais:
 
 ```php
 Log::emergency('The system is down!');
 ```
 
 <a name="writing-log-messages"></a>
-## Writing Log Messages
+## Escrevendo Mensagens de Log
 
-You may write information to the logs using the `Log` [facade](/docs/{{version}}/facades). As previously mentioned, the logger provides the eight logging levels defined in the [RFC 5424 specification](https://tools.ietf.org/html/rfc5424): **emergency**, **alert**, **critical**, **error**, **warning**, **notice**, **info** and **debug**:
+Você pode escrever informações nos logs usando a [facade](/docs/{{version}}/facades) `Log`. Como mencionado anteriormente, o logger fornece os oito níveis de logging definidos na [especificação RFC 5424](https://tools.ietf.org/html/rfc5424): **emergency**, **alert**, **critical**, **error**, **warning**, **notice**, **info** e **debug**:
 
 ```php
 use Illuminate\Support\Facades\Log;
@@ -198,7 +198,7 @@ Log::info($message);
 Log::debug($message);
 ```
 
-You may call any of these methods to log a message for the corresponding level. By default, the message will be written to the default log channel as configured by your `logging` configuration file:
+Você pode chamar qualquer um desses métodos para registrar uma mensagem no nível correspondente. Por padrão, a mensagem será escrita no canal de log padrão, conforme configurado pelo seu arquivo de configuração `logging`:
 
 ```php
 <?php
@@ -226,9 +226,9 @@ class UserController extends Controller
 ```
 
 <a name="contextual-information"></a>
-### Contextual Information
+### Informações de Contexto
 
-An array of contextual data may be passed to the log methods. This contextual data will be formatted and displayed with the log message:
+Um array de dados de contexto pode ser passado aos métodos de log. Esses dados de contexto serão formatados e exibidos junto com a mensagem de log:
 
 ```php
 use Illuminate\Support\Facades\Log;
@@ -236,7 +236,7 @@ use Illuminate\Support\Facades\Log;
 Log::info('User {id} failed to login.', ['id' => $user->id]);
 ```
 
-Occasionally, you may wish to specify some contextual information that should be included with all subsequent log entries in a particular channel. For example, you may wish to log a request ID that is associated with each incoming request to your application. To accomplish this, you may call the `Log` facade's `withContext` method:
+Às vezes, você pode querer especificar algumas informações de contexto que devem ser incluídas em todas as entradas de log subsequentes em um canal específico. Por exemplo, você pode querer registrar um ID de requisição associado a cada requisição recebida pela sua aplicação. Para isso, você pode chamar o método `withContext` da facade `Log`:
 
 ```php
 <?php
@@ -273,7 +273,7 @@ class AssignRequestId
 }
 ```
 
-If you would like to share contextual information across _all_ logging channels, you may invoke the `Log::shareContext()` method. This method will provide the contextual information to all created channels and any channels that are created subsequently:
+Se você quiser compartilhar informações de contexto em _todos_ os canais de logging, pode invocar o método `Log::shareContext()`. Esse método fornecerá as informações de contexto a todos os canais criados e a quaisquer canais criados posteriormente:
 
 ```php
 <?php
@@ -307,12 +307,12 @@ class AssignRequestId
 ```
 
 > [!NOTE]
-> If you need to share log context while processing queued jobs, you may utilize [job middleware](/docs/{{version}}/queues#job-middleware).
+> Se você precisar compartilhar o contexto de log ao processar jobs enfileirados, pode utilizar o [job middleware](/docs/{{version}}/queues#job-middleware).
 
 <a name="writing-to-specific-channels"></a>
-### Writing to Specific Channels
+### Escrevendo em Canais Específicos
 
-Sometimes you may wish to log a message to a channel other than your application's default channel. You may use the `channel` method on the `Log` facade to retrieve and log to any channel defined in your configuration file:
+Às vezes, você pode querer registrar uma mensagem em um canal diferente do canal padrão da sua aplicação. Você pode usar o método `channel` da facade `Log` para obter e registrar em qualquer canal definido no seu arquivo de configuração:
 
 ```php
 use Illuminate\Support\Facades\Log;
@@ -320,16 +320,16 @@ use Illuminate\Support\Facades\Log;
 Log::channel('slack')->info('Something happened!');
 ```
 
-If you would like to create an on-demand logging stack consisting of multiple channels, you may use the `stack` method:
+Se você quiser criar uma pilha de logging sob demanda composta por vários canais, pode usar o método `stack`:
 
 ```php
 Log::stack(['single', 'slack'])->info('Something happened!');
 ```
 
 <a name="on-demand-channels"></a>
-#### On-Demand Channels
+#### Canais Sob Demanda
 
-It is also possible to create an on-demand channel by providing the configuration at runtime without that configuration being present in your application's `logging` configuration file. To accomplish this, you may pass a configuration array to the `Log` facade's `build` method:
+Também é possível criar um canal sob demanda fornecendo a configuração em tempo de execução, sem que essa configuração esteja presente no arquivo de configuração `logging` da sua aplicação. Para isso, você pode passar um array de configuração ao método `build` da facade `Log`:
 
 ```php
 use Illuminate\Support\Facades\Log;
@@ -340,7 +340,7 @@ Log::build([
 ])->info('Something happened!');
 ```
 
-You may also wish to include an on-demand channel in an on-demand logging stack. This can be achieved by including your on-demand channel instance in the array passed to the `stack` method:
+Você também pode querer incluir um canal sob demanda em uma pilha de logging sob demanda. Isso pode ser feito incluindo a instância do seu canal sob demanda no array passado ao método `stack`:
 
 ```php
 use Illuminate\Support\Facades\Log;
@@ -354,14 +354,14 @@ Log::stack(['slack', $channel])->info('Something happened!');
 ```
 
 <a name="monolog-channel-customization"></a>
-## Monolog Channel Customization
+## Personalização de Canal Monolog
 
 <a name="customizing-monolog-for-channels"></a>
-### Customizing Monolog for Channels
+### Personalizando o Monolog para Canais
 
-Sometimes you may need complete control over how Monolog is configured for an existing channel. For example, you may want to configure a custom Monolog `FormatterInterface` implementation for Laravel's built-in `single` channel.
+Às vezes, você pode precisar de controle completo sobre como o Monolog é configurado para um canal existente. Por exemplo, você pode querer configurar uma implementação personalizada de `FormatterInterface` do Monolog para o canal `single` integrado do Laravel.
 
-To get started, define a `tap` array on the channel's configuration. The `tap` array should contain a list of classes that should have an opportunity to customize (or "tap" into) the Monolog instance after it is created. There is no conventional location where these classes should be placed, so you are free to create a directory within your application to contain these classes:
+Para começar, defina um array `tap` na configuração do canal. O array `tap` deve conter uma lista de classes que devem ter a oportunidade de personalizar (ou "tap") a instância do Monolog depois que ela for criada. Não há um local convencional onde essas classes devem ser colocadas, então você pode criar um diretório dentro da sua aplicação para conter essas classes:
 
 ```php
 'single' => [
@@ -373,7 +373,7 @@ To get started, define a `tap` array on the channel's configuration. The `tap` a
 ],
 ```
 
-Once you have configured the `tap` option on your channel, you're ready to define the class that will customize your Monolog instance. This class only needs a single method: `__invoke`, which receives an `Illuminate\Log\Logger` instance. The `Illuminate\Log\Logger` instance proxies all method calls to the underlying Monolog instance:
+Depois de configurar a opção `tap` no seu canal, você está pronto para definir a classe que personalizará a sua instância do Monolog. Essa classe precisa de apenas um único método: `__invoke`, que recebe uma instância de `Illuminate\Log\Logger`. A instância de `Illuminate\Log\Logger` faz proxy de todas as chamadas de método para a instância subjacente do Monolog:
 
 ```php
 <?php
@@ -400,14 +400,14 @@ class CustomizeFormatter
 ```
 
 > [!NOTE]
-> All of your "tap" classes are resolved by the [service container](/docs/{{version}}/container), so any constructor dependencies they require will automatically be injected.
+> Todas as suas classes "tap" são resolvidas pelo [service container](/docs/{{version}}/container), então quaisquer dependências de construtor que elas exigirem serão injetadas automaticamente.
 
 <a name="creating-monolog-handler-channels"></a>
-### Creating Monolog Handler Channels
+### Criando Canais de Manipulador Monolog
 
-Monolog has a variety of [available handlers](https://github.com/Seldaek/monolog/tree/main/src/Monolog/Handler) and Laravel does not include a built-in channel for each one. In some cases, you may wish to create a custom channel that is merely an instance of a specific Monolog handler that does not have a corresponding Laravel log driver. These channels can be easily created using the `monolog` driver.
+O Monolog tem uma variedade de [manipuladores disponíveis](https://github.com/Seldaek/monolog/tree/main/src/Monolog/Handler) e o Laravel não inclui um canal integrado para cada um deles. Em alguns casos, você pode querer criar um canal personalizado que seja apenas uma instância de um manipulador Monolog específico que não tenha um driver de log do Laravel correspondente. Esses canais podem ser criados facilmente usando o driver `monolog`.
 
-When using the `monolog` driver, the `handler` configuration option is used to specify which handler will be instantiated. Optionally, any constructor parameters the handler needs may be specified using the `handler_with` configuration option:
+Ao usar o driver `monolog`, a opção de configuração `handler` é usada para especificar qual manipulador será instanciado. Opcionalmente, quaisquer parâmetros do construtor que o manipulador precise podem ser especificados usando a opção de configuração `handler_with`:
 
 ```php
 'logentries' => [
@@ -421,9 +421,9 @@ When using the `monolog` driver, the `handler` configuration option is used to s
 ```
 
 <a name="monolog-formatters"></a>
-#### Monolog Formatters
+#### Formatadores Monolog
 
-When using the `monolog` driver, the Monolog `LineFormatter` will be used as the default formatter. However, you may customize the type of formatter passed to the handler using the `formatter` and `formatter_with` configuration options:
+Ao usar o driver `monolog`, o `LineFormatter` do Monolog será usado como o formatador padrão. No entanto, você pode personalizar o tipo de formatador passado ao manipulador usando as opções de configuração `formatter` e `formatter_with`:
 
 ```php
 'browser' => [
@@ -436,7 +436,7 @@ When using the `monolog` driver, the Monolog `LineFormatter` will be used as the
 ],
 ```
 
-If you are using a Monolog handler that is capable of providing its own formatter, you may set the value of the `formatter` configuration option to `default`:
+Se você estiver usando um manipulador Monolog capaz de fornecer seu próprio formatador, pode definir o valor da opção de configuração `formatter` como `default`:
 
 ```php
 'newrelic' => [
@@ -447,11 +447,11 @@ If you are using a Monolog handler that is capable of providing its own formatte
 ```
 
 <a name="monolog-processors"></a>
-#### Monolog Processors
+#### Processadores Monolog
 
-Monolog can also process messages before logging them. You can create your own processors or use the [existing processors offered by Monolog](https://github.com/Seldaek/monolog/tree/main/src/Monolog/Processor).
+O Monolog também pode processar mensagens antes de registrá-las. Você pode criar seus próprios processadores ou usar os [processadores existentes oferecidos pelo Monolog](https://github.com/Seldaek/monolog/tree/main/src/Monolog/Processor).
 
-If you would like to customize the processors for a `monolog` driver, add a `processors` configuration value to your channel's configuration:
+Se você quiser personalizar os processadores de um driver `monolog`, adicione um valor de configuração `processors` à configuração do seu canal:
 
 ```php
 'memory' => [
@@ -474,9 +474,9 @@ If you would like to customize the processors for a `monolog` driver, add a `pro
 ```
 
 <a name="creating-custom-channels-via-factories"></a>
-### Creating Custom Channels via Factories
+### Criando Canais Personalizados via Factories
 
-If you would like to define an entirely custom channel in which you have full control over Monolog's instantiation and configuration, you may specify a `custom` driver type in your `config/logging.php` configuration file. Your configuration should include a `via` option that contains the name of the factory class which will be invoked to create the Monolog instance:
+Se você quiser definir um canal totalmente personalizado no qual você tem controle total sobre a instanciação e a configuração do Monolog, pode especificar um tipo de driver `custom` no seu arquivo de configuração `config/logging.php`. Sua configuração deve incluir uma opção `via` que contenha o nome da classe factory que será invocada para criar a instância do Monolog:
 
 ```php
 'channels' => [
@@ -487,7 +487,7 @@ If you would like to define an entirely custom channel in which you have full co
 ],
 ```
 
-Once you have configured the `custom` driver channel, you're ready to define the class that will create your Monolog instance. This class only needs a single `__invoke` method which should return the Monolog logger instance. The method will receive the channels configuration array as its only argument:
+Depois de configurar o canal com o driver `custom`, você está pronto para definir a classe que criará a sua instância do Monolog. Essa classe precisa apenas de um único método `__invoke` que deve retornar a instância do logger Monolog. O método receberá o array de configuração do canal como seu único argumento:
 
 ```php
 <?php
@@ -509,56 +509,56 @@ class CreateCustomLogger
 ```
 
 <a name="tailing-log-messages-using-pail"></a>
-## Tailing Log Messages Using Pail
+## Acompanhando Mensagens de Log com o Pail
 
-Often you may need to tail your application's logs in real time. For example, when debugging an issue or when monitoring your application's logs for specific types of errors.
+Muitas vezes, você pode precisar acompanhar os logs da sua aplicação em tempo real. Por exemplo, ao depurar um problema ou ao monitorar os logs da sua aplicação em busca de tipos específicos de erros.
 
-Laravel Pail is a package that allows you to easily dive into your Laravel application's log files directly from the command line. Unlike the standard `tail` command, Pail is designed to work with any log driver, including [Laravel Nightwatch](https://nightwatch.laravel.com), Sentry, or Flare. In addition, Pail provides a set of useful filters to help you quickly find what you're looking for.
+O Laravel Pail é um pacote que permite mergulhar facilmente nos arquivos de log da sua aplicação Laravel diretamente pela linha de comando. Diferentemente do comando `tail` padrão, o Pail foi projetado para funcionar com qualquer driver de log, incluindo [Laravel Nightwatch](https://nightwatch.laravel.com), Sentry ou Flare. Além disso, o Pail fornece um conjunto de filtros úteis para ajudar você a encontrar rapidamente o que procura.
 
 <img src="https://laravel.com/img/docs/pail-example.png">
 
 <a name="pail-installation"></a>
-### Installation
+### Instalação
 
 > [!WARNING]
-> Laravel Pail requires the [PCNTL](https://www.php.net/manual/en/book.pcntl.php) PHP extension.
+> O Laravel Pail exige a extensão PHP [PCNTL](https://www.php.net/manual/en/book.pcntl.php).
 
-To get started, install Pail into your project using the Composer package manager:
+Para começar, instale o Pail no seu projeto usando o gerenciador de pacotes Composer:
 
 ```shell
 composer require --dev laravel/pail
 ```
 
 <a name="pail-usage"></a>
-### Usage
+### Uso
 
-To start tailing logs, run the `pail` command:
+Para começar a acompanhar os logs, execute o comando `pail`:
 
 ```shell
 php artisan pail
 ```
 
-To increase the verbosity of the output and avoid truncation (…), use the `-v` option:
+Para aumentar a verbosidade da saída e evitar o truncamento (…), use a opção `-v`:
 
 ```shell
 php artisan pail -v
 ```
 
-For maximum verbosity and to display exception stack traces, use the `-vv` option:
+Para obter a verbosidade máxima e exibir rastreamentos de pilha de exceções, use a opção `-vv`:
 
 ```shell
 php artisan pail -vv
 ```
 
-To stop tailing logs, press `Ctrl+C` at any time.
+Para parar de acompanhar os logs, pressione `Ctrl+C` a qualquer momento.
 
 <a name="pail-filtering-logs"></a>
-### Filtering Logs
+### Filtrando Logs
 
 <a name="pail-filtering-logs-filter-option"></a>
 #### `--filter`
 
-You may use the `--filter` option to filter logs by their type, file, message, and stack trace content:
+Você pode usar a opção `--filter` para filtrar logs pelo tipo, arquivo, mensagem e conteúdo do rastreamento de pilha deles:
 
 ```shell
 php artisan pail --filter="QueryException"
@@ -567,7 +567,7 @@ php artisan pail --filter="QueryException"
 <a name="pail-filtering-logs-message-option"></a>
 #### `--message`
 
-To filter logs by only their message, you may use the `--message` option:
+Para filtrar logs apenas pela mensagem deles, você pode usar a opção `--message`:
 
 ```shell
 php artisan pail --message="User created"
@@ -576,7 +576,7 @@ php artisan pail --message="User created"
 <a name="pail-filtering-logs-level-option"></a>
 #### `--level`
 
-The `--level` option may be used to filter logs by their [log level](#log-levels):
+A opção `--level` pode ser usada para filtrar logs pelo [nível de log](#log-levels) deles:
 
 ```shell
 php artisan pail --level=error
@@ -585,7 +585,7 @@ php artisan pail --level=error
 <a name="pail-filtering-logs-user-option"></a>
 #### `--user`
 
-To only display logs that were written while a given user was authenticated, you may provide the user's ID to the `--user` option:
+Para exibir apenas os logs que foram escritos enquanto um determinado usuário estava autenticado, você pode fornecer o ID do usuário à opção `--user`:
 
 ```shell
 php artisan pail --user=1

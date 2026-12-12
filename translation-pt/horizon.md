@@ -1,69 +1,69 @@
 # Laravel Horizon
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-    - [Configuration](#configuration)
-    - [Dashboard Authorization](#dashboard-authorization)
-    - [Max Job Attempts](#max-job-attempts)
-    - [Job Timeout](#job-timeout)
-    - [Job Backoff](#job-backoff)
-    - [Other Worker Options](#other-worker-options)
-    - [Silenced Jobs](#silenced-jobs)
-- [Balancing Strategies](#balancing-strategies)
-    - [Auto Balancing](#auto-balancing)
-    - [Simple Balancing](#simple-balancing)
-    - [No Balancing](#no-balancing)
-- [Upgrading Horizon](#upgrading-horizon)
-- [Running Horizon](#running-horizon)
-    - [Deploying Horizon](#deploying-horizon)
+- [Introdução](#introduction)
+- [Instalação](#installation)
+    - [Configuração](#configuration)
+    - [Autorização do Painel de Administração](#dashboard-authorization)
+    - [Número Máximo de Tentativas do Job](#max-job-attempts)
+    - [Timeout do Job](#job-timeout)
+    - [Backoff do Job](#job-backoff)
+    - [Outras Opções do Worker](#other-worker-options)
+    - [Jobs Silenciados](#silenced-jobs)
+- [Estratégias de Balanceamento](#balancing-strategies)
+    - [Balanceamento Automático](#auto-balancing)
+    - [Balanceamento Simples](#simple-balancing)
+    - [Sem Balanceamento](#no-balancing)
+- [Atualizando o Horizon](#upgrading-horizon)
+- [Executando o Horizon](#running-horizon)
+    - [Implantando o Horizon](#deploying-horizon)
 - [Tags](#tags)
-- [Notifications](#notifications)
-- [Metrics](#metrics)
-- [Deleting Failed Jobs](#deleting-failed-jobs)
-- [Clearing Jobs From Queues](#clearing-jobs-from-queues)
+- [Notificações](#notifications)
+- [Métricas](#metrics)
+- [Excluindo Jobs com Falha](#deleting-failed-jobs)
+- [Limpando Jobs das Filas](#clearing-jobs-from-queues)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
 > [!NOTE]
-> Before digging into Laravel Horizon, you should familiarize yourself with Laravel's base [queue services](/docs/{{version}}/queues). Horizon augments Laravel's queue with additional features that may be confusing if you are not already familiar with the basic queue features offered by Laravel.
+> Antes de se aprofundar no Laravel Horizon, você deve se familiarizar com os [serviços de fila](/docs/{{version}}/queues) base do Laravel. O Horizon aprimora a fila do Laravel com recursos adicionais que podem ser confusos se você ainda não estiver familiarizado com os recursos básicos de fila oferecidos pelo Laravel.
 
-[Laravel Horizon](https://github.com/laravel/horizon) provides a beautiful dashboard and code-driven configuration for your Laravel powered [Redis queues](/docs/{{version}}/queues). Horizon allows you to easily monitor key metrics of your queue system such as job throughput, runtime, and job failures.
+O [Laravel Horizon](https://github.com/laravel/horizon) oferece um painel de administração bonito e uma configuração orientada por código para suas [filas Redis](/docs/{{version}}/queues) alimentadas pelo Laravel. O Horizon permite monitorar facilmente métricas importantes do seu sistema de filas, como throughput de jobs, tempo de execução e falhas de jobs.
 
-When using Horizon, all of your queue worker configuration is stored in a single, simple configuration file. By defining your application's worker configuration in a version controlled file, you may easily scale or modify your application's queue workers when deploying your application.
+Ao usar o Horizon, toda a configuração do worker de fila é armazenada em um único arquivo de configuração simples. Ao definir a configuração do worker da sua aplicação em um arquivo controlado por versão, você pode escalar ou modificar facilmente os workers de fila da sua aplicação ao implantar sua aplicação.
 
 <img src="https://laravel.com/img/docs/horizon-example.png">
 
 <a name="installation"></a>
-## Installation
+## Instalação
 
 > [!WARNING]
-> Laravel Horizon requires that you use [Redis](https://redis.io) to power your queue. Therefore, you should ensure that your queue connection is set to `redis` in your application's `config/queue.php` configuration file. Horizon is not compatible with Redis Cluster at this time.
+> O Laravel Horizon exige que você use o [Redis](https://redis.io) para alimentar sua fila. Portanto, você deve garantir que sua conexão de fila esteja definida como `redis` no arquivo de configuração `config/queue.php` da sua aplicação. O Horizon não é compatível com o Redis Cluster no momento.
 
-You may install Horizon into your project using the Composer package manager:
+Você pode instalar o Horizon no seu projeto usando o gerenciador de pacotes Composer:
 
 ```shell
 composer require laravel/horizon
 ```
 
-After installing Horizon, publish its assets using the `horizon:install` Artisan command:
+Após instalar o Horizon, publique seus assets usando o comando Artisan `horizon:install`:
 
 ```shell
 php artisan horizon:install
 ```
 
 <a name="configuration"></a>
-### Configuration
+### Configuração
 
-After publishing Horizon's assets, its primary configuration file will be located at `config/horizon.php`. This configuration file allows you to configure the queue worker options for your application. Each configuration option includes a description of its purpose, so be sure to thoroughly explore this file.
+Após publicar os assets do Horizon, seu arquivo de configuração principal estará localizado em `config/horizon.php`. Esse arquivo de configuração permite configurar as opções do worker de fila da sua aplicação. Cada opção de configuração inclui uma descrição de sua finalidade, portanto, explore este arquivo detalhadamente.
 
 > [!WARNING]
-> Horizon uses a Redis connection named `horizon` internally. This Redis connection name is reserved and should not be assigned to another Redis connection in the `database.php` configuration file or as the value of the `use` option in the `horizon.php` configuration file.
+> O Horizon usa internamente uma conexão Redis chamada `horizon`. Esse nome de conexão Redis é reservado e não deve ser atribuído a outra conexão Redis no arquivo de configuração `database.php` nem como valor da opção `use` no arquivo de configuração `horizon.php`.
 
 <a name="content-security-policy-csp-nonce"></a>
-#### Content Security Policy (CSP) Nonce
+#### Nonce de Content Security Policy (CSP)
 
-If you would like to use a [nonce attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce) on the script and style tags used in Horizon views as part of your [Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP), you may use the `Horizon::cspNonce` method to specify the nonce to use. This method should typically be invoked within middleware so that a new nonce is assigned for each request:
+Se você quiser usar um [atributo nonce](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce) nas tags script e style usadas nas views do Horizon como parte da sua [Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP), você pode usar o método `Horizon::cspNonce` para especificar o nonce a ser usado. Esse método normalmente deve ser invocado dentro de um middleware para que um novo nonce seja atribuído a cada requisição:
 
 ```php
 use Closure;
@@ -79,7 +79,7 @@ public function handle(Request $request, Closure $next): Response
 }
 ```
 
-You may add this middleware to the `middleware` option in your application's `config/horizon.php` configuration file:
+Você pode adicionar esse middleware à opção `middleware` no arquivo de configuração `config/horizon.php` da sua aplicação:
 
 ```php
 'middleware' => [
@@ -89,9 +89,9 @@ You may add this middleware to the `middleware` option in your application's `co
 ```
 
 <a name="environments"></a>
-#### Environments
+#### Ambientes
 
-After installation, the primary Horizon configuration option that you should familiarize yourself with is the `environments` configuration option. This configuration option is an array of environments that your application runs on and defines the worker process options for each environment. By default, this entry contains a `production` and `local` environment. However, you are free to add more environments as needed:
+Após a instalação, a principal opção de configuração do Horizon com a qual você deve se familiarizar é a opção de configuração `environments`. Essa opção de configuração é um array de ambientes nos quais sua aplicação é executada e define as opções de processo de worker para cada ambiente. Por padrão, essa entrada contém um ambiente `production` e um `local`. No entanto, você pode adicionar mais ambientes conforme necessário:
 
 ```php
 'environments' => [
@@ -111,7 +111,7 @@ After installation, the primary Horizon configuration option that you should fam
 ],
 ```
 
-You may also define a wildcard environment (`*`) which will be used when no other matching environment is found:
+Você também pode definir um ambiente curinga (`*`) que será usado quando nenhum outro ambiente correspondente for encontrado:
 
 ```php
 'environments' => [
@@ -125,22 +125,22 @@ You may also define a wildcard environment (`*`) which will be used when no othe
 ],
 ```
 
-When you start Horizon, it will use the worker process configuration options for the environment that your application is running on. Typically, the environment is determined by the value of the `APP_ENV` [environment variable](/docs/{{version}}/configuration#determining-the-current-environment). For example, the default `local` Horizon environment is configured to start three worker processes and automatically balance the number of worker processes assigned to each queue. The default `production` environment is configured to start a maximum of 10 worker processes and automatically balance the number of worker processes assigned to each queue.
+Ao iniciar o Horizon, ele usará as opções de configuração de processo de worker do ambiente no qual sua aplicação está em execução. Normalmente, o ambiente é determinado pelo valor da [variável de ambiente](/docs/{{version}}/configuration#determining-the-current-environment) `APP_ENV`. Por exemplo, o ambiente `local` padrão do Horizon é configurado para iniciar três processos de worker e balancear automaticamente o número de processos de worker atribuídos a cada fila. O ambiente `production` padrão é configurado para iniciar no máximo 10 processos de worker e balancear automaticamente o número de processos de worker atribuídos a cada fila.
 
 > [!WARNING]
-> You should ensure that the `environments` portion of your `horizon` configuration file contains an entry for each [environment](/docs/{{version}}/configuration#environment-configuration) on which you plan to run Horizon.
+> Você deve garantir que a parte `environments` do seu arquivo de configuração `horizon` contenha uma entrada para cada [ambiente](/docs/{{version}}/configuration#environment-configuration) no qual você planeja executar o Horizon.
 
 <a name="supervisors"></a>
-#### Supervisors
+#### Supervisores
 
-As you can see in Horizon's default configuration file, each environment can contain one or more "supervisors". By default, the configuration file defines this supervisor as `supervisor-1`; however, you are free to name your supervisors whatever you want. Each supervisor is essentially responsible for "supervising" a group of worker processes and takes care of balancing worker processes across queues.
+Como você pode ver no arquivo de configuração padrão do Horizon, cada ambiente pode conter um ou mais "supervisores". Por padrão, o arquivo de configuração define esse supervisor como `supervisor-1`; no entanto, você pode nomear seus supervisores como quiser. Cada supervisor é essencialmente responsável por "supervisionar" um grupo de processos de worker e cuida do balanceamento dos processos de worker entre as filas.
 
-You may add additional supervisors to a given environment if you would like to define a new group of worker processes that should run in that environment. You may choose to do this if you would like to define a different balancing strategy or worker process count for a given queue used by your application.
+Você pode adicionar supervisores adicionais a um determinado ambiente se quiser definir um novo grupo de processos de worker que devem ser executados nesse ambiente. Você pode optar por fazer isso se quiser definir uma estratégia de balanceamento diferente ou uma contagem de processos de worker diferente para uma determinada fila usada pela sua aplicação.
 
 <a name="maintenance-mode"></a>
-#### Maintenance Mode
+#### Modo de Manutenção
 
-While your application is in [maintenance mode](/docs/{{version}}/configuration#maintenance-mode), queued jobs will not be processed by Horizon unless the supervisor's `force` option is defined as `true` within the Horizon configuration file:
+Enquanto sua aplicação estiver em [modo de manutenção](/docs/{{version}}/configuration#maintenance-mode), os jobs enfileirados não serão processados pelo Horizon, a menos que a opção `force` do supervisor seja definida como `true` no arquivo de configuração do Horizon:
 
 ```php
 'environments' => [
@@ -154,14 +154,14 @@ While your application is in [maintenance mode](/docs/{{version}}/configuration#
 ```
 
 <a name="default-values"></a>
-#### Default Values
+#### Valores Padrão
 
-Within Horizon's default configuration file, you will notice a `defaults` configuration option. This configuration option specifies the default values for your application's [supervisors](#supervisors). The supervisor's default configuration values will be merged into the supervisor's configuration for each environment, allowing you to avoid unnecessary repetition when defining your supervisors.
+No arquivo de configuração padrão do Horizon, você notará uma opção de configuração `defaults`. Essa opção de configuração especifica os valores padrão para os [supervisores](#supervisors) da sua aplicação. Os valores de configuração padrão do supervisor serão mesclados à configuração do supervisor de cada ambiente, permitindo que você evite repetições desnecessárias ao definir seus supervisores.
 
 <a name="dashboard-authorization"></a>
-### Dashboard Authorization
+### Autorização do Painel de Administração
 
-The Horizon dashboard may be accessed via the `/horizon` route. By default, you will only be able to access this dashboard in the `local` environment. However, within your `app/Providers/HorizonServiceProvider.php` file, there is an [authorization gate](/docs/{{version}}/authorization#gates) definition. This authorization gate controls access to Horizon in **non-local** environments. You are free to modify this gate as needed to restrict access to your Horizon installation:
+O painel de administração do Horizon pode ser acessado pela rota `/horizon`. Por padrão, você só poderá acessar esse painel de administração no ambiente `local`. No entanto, no seu arquivo `app/Providers/HorizonServiceProvider.php`, há uma definição de [gate de autorização](/docs/{{version}}/authorization#gates). Esse gate de autorização controla o acesso ao Horizon em ambientes **não locais**. Você pode modificar esse gate conforme necessário para restringir o acesso à sua instalação do Horizon:
 
 ```php
 /**
@@ -180,17 +180,17 @@ protected function gate(): void
 ```
 
 <a name="alternative-authentication-strategies"></a>
-#### Alternative Authentication Strategies
+#### Estratégias Alternativas de Autenticação
 
-Remember that Laravel automatically injects the authenticated user into the gate closure. If your application is providing Horizon security via another method, such as IP restrictions, then your Horizon users may not need to "login". Therefore, you will need to change `function (User $user)` closure signature above to `function (User $user = null)` in order to force Laravel to not require authentication.
+Lembre-se de que o Laravel injeta automaticamente o usuário autenticado na closure do gate. Se sua aplicação estiver fornecendo segurança ao Horizon por outro método, como restrições de IP, seus usuários do Horizon talvez não precisem fazer "login". Portanto, você precisará alterar a assinatura da closure `function (User $user)` acima para `function (User $user = null)` para forçar o Laravel a não exigir autenticação.
 
 <a name="max-job-attempts"></a>
-### Max Job Attempts
+### Número Máximo de Tentativas do Job
 
 > [!NOTE]
-> Before refining these options, make sure you are familiar with Laravel's default [queue services](/docs/{{version}}/queues#max-job-attempts-and-timeout) and the concept of 'attempts'.
+> Antes de refinar essas opções, certifique-se de estar familiarizado com os [serviços de fila](/docs/{{version}}/queues#max-job-attempts-and-timeout) padrão do Laravel e com o conceito de 'tentativas'.
 
-You can define the maximum number of attempts a job can consume within a supervisor's configuration:
+Você pode definir o número máximo de tentativas que um job pode consumir na configuração de um supervisor:
 
 ```php
 'environments' => [
@@ -204,18 +204,18 @@ You can define the maximum number of attempts a job can consume within a supervi
 ```
 
 > [!NOTE]
-> This option is similar to the `--tries` option when using the Artisan command to process queues.
+> Essa opção é semelhante à opção `--tries` ao usar o comando Artisan para processar filas.
 
-Adjusting the `tries` option is essential when using middlewares such as `WithoutOverlapping` or `RateLimited` because they consume attempts. To handle this, adjust the `tries` configuration value either at the supervisor level or by defining the `$tries` property on the job class.
+Ajustar a opção `tries` é essencial ao usar middlewares como `WithoutOverlapping` ou `RateLimited`, porque eles consomem tentativas. Para lidar com isso, ajuste o valor de configuração `tries` no nível do supervisor ou definindo a propriedade `$tries` na classe do job.
 
-If you don't set the `tries` option, Horizon defaults to a single attempt, unless the job class defines `$tries`, which takes precedence over the Horizon configuration.
+Se você não definir a opção `tries`, o Horizon usará por padrão uma única tentativa, a menos que a classe do job defina `$tries`, que tem precedência sobre a configuração do Horizon.
 
-Setting `tries` or `$tries` to 0 allows unlimited attempts, which is ideal when the number of attempts is uncertain. To prevent endless failures, you can limit the number of exceptions allowed by setting the `$maxExceptions` property on the job class.
+Definir `tries` ou `$tries` como 0 permite tentativas ilimitadas, o que é ideal quando o número de tentativas é incerto. Para evitar falhas intermináveis, você pode limitar o número de exceções permitidas definindo a propriedade `$maxExceptions` na classe do job.
 
 <a name="job-timeout"></a>
-### Job Timeout
+### Timeout do Job
 
-Similarly, you can set a `timeout` value at the supervisor level, which specifies how many seconds a worker process can run a job before it's forcefully terminated. Once terminated, the job will either be retried or marked as failed, depending on your queue configuration:
+Da mesma forma, você pode definir um valor `timeout` no nível do supervisor, que especifica quantos segundos um processo de worker pode executar um job antes de ser encerrado à força. Depois de encerrado, o job será tentado novamente ou marcado como com falha, dependendo da configuração da sua fila:
 
 ```php
 'environments' => [
@@ -229,12 +229,12 @@ Similarly, you can set a `timeout` value at the supervisor level, which specifie
 ```
 
 > [!WARNING]
-> When using the `auto` balancing strategy, Horizon will consider in-progress workers as "hanging" and force-kill them after the Horizon timeout during scale down. Always ensure the Horizon timeout is greater than any job-level timeout, otherwise jobs may be terminated mid-execution. In addition, the `timeout` value should always be at least a few seconds shorter than the `retry_after` value defined in your `config/queue.php` configuration file. Otherwise, your jobs may be processed twice.
+> Ao usar a estratégia de balanceamento `auto`, o Horizon considerará os workers em andamento como "travados" e os encerrará à força após o timeout do Horizon durante a redução de escala. Sempre garanta que o timeout do Horizon seja maior que qualquer timeout no nível do job; caso contrário, os jobs poderão ser encerrados no meio da execução. Além disso, o valor de `timeout` deve ser sempre pelo menos alguns segundos menor que o valor de `retry_after` definido no seu arquivo de configuração `config/queue.php`. Caso contrário, seus jobs poderão ser processados duas vezes.
 
 <a name="job-backoff"></a>
-### Job Backoff
+### Backoff do Job
 
-You can define the `backoff` value at the supervisor level to specify how long Horizon should wait before retrying a job that encounters an unhandled exception:
+Você pode definir o valor `backoff` no nível do supervisor para especificar quanto tempo o Horizon deve esperar antes de tentar novamente um job que encontra uma exceção não tratada:
 
 ```php
 'environments' => [
@@ -247,7 +247,7 @@ You can define the `backoff` value at the supervisor level to specify how long H
 ],
 ```
 
-You may also configure "exponential" backoffs by using an array for the `backoff` value. In this example, the retry delay will be 1 second for the first retry, 5 seconds for the second retry, 10 seconds for the third retry, and 10 seconds for every subsequent retry if there are more attempts remaining:
+Você também pode configurar backoffs "exponenciais" usando um array para o valor `backoff`. Neste exemplo, o atraso da nova tentativa será de 1 segundo para a primeira nova tentativa, 5 segundos para a segunda nova tentativa, 10 segundos para a terceira nova tentativa e 10 segundos para cada nova tentativa subsequente, se ainda houver tentativas restantes:
 
 ```php
 'environments' => [
@@ -261,9 +261,9 @@ You may also configure "exponential" backoffs by using an array for the `backoff
 ```
 
 <a name="other-worker-options"></a>
-### Other Worker Options
+### Outras Opções do Worker
 
-In addition to `tries`, `timeout`, and `backoff`, each supervisor accepts several other options that control how its worker processes behave and when they are automatically restarted. Periodically restarting workers is a good practice for long-running processes, as it helps guard against memory leaks:
+Além de `tries`, `timeout` e `backoff`, cada supervisor aceita várias outras opções que controlam como seus processos de worker se comportam e quando são reiniciados automaticamente. Reiniciar periodicamente os workers é uma boa prática para processos de longa duração, pois ajuda a proteger contra vazamentos de memória:
 
 ```php
 'environments' => [
@@ -283,19 +283,19 @@ In addition to `tries`, `timeout`, and `backoff`, each supervisor accepts severa
 
 <div class="content-list" markdown="1">
 
-- `memory` defines the maximum amount of memory, in megabytes, that a single worker process may consume before it is restarted. By default, this value is `128`.
-- `maxJobs` defines the number of jobs a worker should process before restarting. A value of `0` indicates that workers should not be restarted based on the number of jobs processed. By default, this value is `0`.
-- `maxTime` defines the number of seconds a worker should run before restarting. A value of `0` indicates that workers should not be restarted based on time. By default, this value is `0`.
-- `sleep` defines the number of seconds a worker should wait when no job is available before polling the queue for new jobs again. By default, this value is `3`.
-- `rest` defines the number of seconds to pause between processing each job. By default, this value is `0`.
-- `nice` defines the "niceness" (scheduling priority) of the worker processes. A higher value gives the process a lower priority. By default, this value is `0`.
+- `memory` define a quantidade máxima de memória, em megabytes, que um único processo de worker pode consumir antes de ser reiniciado. Por padrão, esse valor é `128`.
+- `maxJobs` define o número de jobs que um worker deve processar antes de reiniciar. Um valor de `0` indica que os workers não devem ser reiniciados com base no número de jobs processados. Por padrão, esse valor é `0`.
+- `maxTime` define o número de segundos que um worker deve ser executado antes de reiniciar. Um valor de `0` indica que os workers não devem ser reiniciados com base no tempo. Por padrão, esse valor é `0`.
+- `sleep` define o número de segundos que um worker deve esperar quando nenhum job estiver disponível antes de consultar a fila novamente em busca de novos jobs. Por padrão, esse valor é `3`.
+- `rest` define o número de segundos de pausa entre o processamento de cada job. Por padrão, esse valor é `0`.
+- `nice` define a "niceness" (prioridade de escalonamento) dos processos de worker. Um valor maior dá ao processo uma prioridade menor. Por padrão, esse valor é `0`.
 
 </div>
 
 <a name="silenced-jobs"></a>
-### Silenced Jobs
+### Jobs Silenciados
 
-Sometimes, you may not be interested in viewing certain jobs dispatched by your application or third-party packages. Instead of these jobs taking up space in your "Completed Jobs" list, you can silence them. To get started, add the job's class name to the `silenced` configuration option in your application's `horizon` configuration file:
+Às vezes, você pode não ter interesse em visualizar determinados jobs despachados pela sua aplicação ou por pacotes de terceiros. Em vez de esses jobs ocuparem espaço na sua lista de "Jobs Concluídos", você pode silenciá-los. Para começar, adicione o nome da classe do job à opção de configuração `silenced` no arquivo de configuração `horizon` da sua aplicação:
 
 ```php
 'silenced' => [
@@ -303,7 +303,7 @@ Sometimes, you may not be interested in viewing certain jobs dispatched by your 
 ],
 ```
 
-In addition to silencing individual job classes, Horizon also supports silencing jobs based on [tags](#tags). This can be useful if you want to hide multiple jobs that share a common tag:
+Além de silenciar classes de job individuais, o Horizon também suporta silenciar jobs com base em [tags](#tags). Isso pode ser útil se você quiser ocultar vários jobs que compartilham uma tag comum:
 
 ```php
 'silenced_tags' => [
@@ -311,7 +311,7 @@ In addition to silencing individual job classes, Horizon also supports silencing
 ],
 ```
 
-Alternatively, the job you wish to silence can implement the `Laravel\Horizon\Contracts\Silenced` interface. If a job implements this interface, it will automatically be silenced, even if it is not present in the `silenced` configuration array:
+Alternativamente, o job que você deseja silenciar pode implementar a interface `Laravel\Horizon\Contracts\Silenced`. Se um job implementar essa interface, ele será silenciado automaticamente, mesmo que não esteja presente no array de configuração `silenced`:
 
 ```php
 use Laravel\Horizon\Contracts\Silenced;
@@ -325,25 +325,25 @@ class ProcessPodcast implements ShouldQueue, Silenced
 ```
 
 <a name="balancing-strategies"></a>
-## Balancing Strategies
+## Estratégias de Balanceamento
 
-Each supervisor can process one or more queues but unlike Laravel's default queue system, Horizon allows you to choose from three worker balancing strategies: `auto`, `simple`, and `false`.
+Cada supervisor pode processar uma ou mais filas, mas, ao contrário do sistema de filas padrão do Laravel, o Horizon permite que você escolha entre três estratégias de balanceamento de workers: `auto`, `simple` e `false`.
 
 <a name="auto-balancing"></a>
-### Auto Balancing
+### Balanceamento Automático
 
-The `auto` strategy, which is the default strategy, adjusts the number of worker processes per queue based on the current workload of the queue. For example, if your `notifications` queue has 1,000 pending jobs while your `default` queue is empty, Horizon will allocate more workers to your `notifications` queue until the queue is empty.
+A estratégia `auto`, que é a estratégia padrão, ajusta o número de processos de worker por fila com base na carga de trabalho atual da fila. Por exemplo, se sua fila `notifications` tiver 1,000 jobs pendentes enquanto sua fila `default` estiver vazia, o Horizon alocará mais workers para sua fila `notifications` até que a fila esteja vazia.
 
-When using the `auto` strategy, you may also configure the `minProcesses` and `maxProcesses` configuration options:
+Ao usar a estratégia `auto`, você também pode configurar as opções de configuração `minProcesses` e `maxProcesses`:
 
 <div class="content-list" markdown="1">
 
-- `minProcesses` defines the minimum number of worker processes per queue. This value must be greater than or equal to 1.
-- `maxProcesses` defines the maximum total number of worker processes Horizon may scale up to across all queues. This value should typically be greater than the number of queues multiplied by the `minProcesses` value. To prevent the supervisor from spawning any processes, you may set this value to 0.
+- `minProcesses` define o número mínimo de processos de worker por fila. Esse valor deve ser maior ou igual a 1.
+- `maxProcesses` define o número total máximo de processos de worker até o qual o Horizon pode escalar em todas as filas. Esse valor normalmente deve ser maior que o número de filas multiplicado pelo valor de `minProcesses`. Para impedir que o supervisor crie qualquer processo, você pode definir esse valor como 0.
 
 </div>
 
-For example, you may configure Horizon to maintain at least one process per queue and scale up to a total of 10 worker processes:
+Por exemplo, você pode configurar o Horizon para manter pelo menos um processo por fila e escalar até um total de 10 processos de worker:
 
 ```php
 'environments' => [
@@ -362,24 +362,24 @@ For example, you may configure Horizon to maintain at least one process per queu
 ],
 ```
 
-The `autoScalingStrategy` configuration option determines how Horizon will assign more worker processes to queues. You can choose between three strategies:
+A opção de configuração `autoScalingStrategy` determina como o Horizon atribuirá mais processos de worker às filas. Você pode escolher entre três estratégias:
 
 <div class="content-list" markdown="1">
 
-- The `time` strategy will assign workers based on the total estimated amount of time it will take to clear the queue.
-- The `size` strategy will assign workers based on the total number of jobs on the queue.
-- The `log` strategy will assign workers based on the logarithm of the number of jobs on the queue. This prevents a significantly larger queue from receiving a disproportionately large share of workers.
+- A estratégia `time` atribuirá workers com base no tempo total estimado que levará para esvaziar a fila.
+- A estratégia `size` atribuirá workers com base no número total de jobs na fila.
+- A estratégia `log` atribuirá workers com base no logaritmo do número de jobs na fila. Isso impede que uma fila significativamente maior receba uma parcela desproporcional de workers.
 
 </div>
 
-The `balanceMaxShift` and `balanceCooldown` configuration values determine how quickly Horizon will scale to meet worker demand. In the example above, a maximum of one new process will be created or destroyed every three seconds. You are free to tweak these values as necessary based on your application's needs.
+Os valores de configuração `balanceMaxShift` e `balanceCooldown` determinam a rapidez com que o Horizon escalará para atender à demanda de workers. No exemplo acima, no máximo um novo processo será criado ou destruído a cada três segundos. Você pode ajustar esses valores conforme necessário com base nas necessidades da sua aplicação.
 
 <a name="auto-queue-priorities"></a>
-#### Queue Priorities and Auto Balancing
+#### Prioridades de Fila e Balanceamento Automático
 
-When using the `auto` balancing strategy, Horizon does not enforce strict priority between queues. The order of queues in a supervisor's configuration does not affect how worker processes are assigned. Instead, Horizon relies on the selected `autoScalingStrategy` to dynamically allocate worker processes based on queue load.
+Ao usar a estratégia de balanceamento `auto`, o Horizon não impõe prioridade estrita entre as filas. A ordem das filas na configuração de um supervisor não afeta como os processos de worker são atribuídos. Em vez disso, o Horizon depende da `autoScalingStrategy` selecionada para alocar dinamicamente os processos de worker com base na carga da fila.
 
-For example, in the following configuration, the high queue is not prioritized over the default queue, despite appearing first in the list:
+Por exemplo, na configuração a seguir, a fila high não tem prioridade sobre a fila default, apesar de aparecer primeiro na lista:
 
 ```php
 'environments' => [
@@ -394,7 +394,7 @@ For example, in the following configuration, the high queue is not prioritized o
 ],
 ```
 
-If you need to enforce a relative priority between queues, you may define multiple supervisors and explicitly allocate processing resources:
+Se você precisar impor uma prioridade relativa entre as filas, você pode definir vários supervisores e alocar explicitamente os recursos de processamento:
 
 ```php
 'environments' => [
@@ -415,15 +415,15 @@ If you need to enforce a relative priority between queues, you may define multip
 ],
 ```
 
-In this example, the default `queue` can scale up to 10 processes, while the `images` queue is limited to one process. This configuration ensures that your queues can scale independently.
+Neste exemplo, a `queue` padrão pode escalar até 10 processos, enquanto a fila `images` é limitada a um processo. Essa configuração garante que suas filas possam escalar independentemente.
 
 > [!NOTE]
-> When dispatching resource-intensive jobs, it's sometimes best to assign them to a dedicated queue with a limited `maxProcesses` value. Otherwise, these jobs could consume excessive CPU resources and overload your system.
+> Ao despachar jobs que consomem muitos recursos, às vezes é melhor atribuí-los a uma fila dedicada com um valor limitado de `maxProcesses`. Caso contrário, esses jobs poderão consumir recursos excessivos de CPU e sobrecarregar seu sistema.
 
 <a name="simple-balancing"></a>
-### Simple Balancing
+### Balanceamento Simples
 
-The `simple` strategy distributes worker processes evenly across the specified queues. With this strategy, Horizon does not automatically scale the number of worker processes. Rather, it uses a fixed number of processes:
+A estratégia `simple` distribui os processos de worker uniformemente entre as filas especificadas. Com essa estratégia, o Horizon não escala automaticamente o número de processos de worker. Em vez disso, ele usa um número fixo de processos:
 
 ```php
 'environments' => [
@@ -438,9 +438,9 @@ The `simple` strategy distributes worker processes evenly across the specified q
 ],
 ```
 
-In the example above, Horizon will assign 5 processes to each queue, splitting the total of 10 evenly.
+No exemplo acima, o Horizon atribuirá 5 processos a cada fila, dividindo o total de 10 uniformemente.
 
-If you'd like to control the number of worker processes assigned to each queue individually, you can define multiple supervisors:
+Se você quiser controlar individualmente o número de processos de worker atribuídos a cada fila, você pode definir vários supervisores:
 
 ```php
 'environments' => [
@@ -461,12 +461,12 @@ If you'd like to control the number of worker processes assigned to each queue i
 ],
 ```
 
-With this configuration, Horizon will assign 10 processes to the `default` queue and 2 processes to the `notifications` queue.
+Com essa configuração, o Horizon atribuirá 10 processos à fila `default` e 2 processos à fila `notifications`.
 
 <a name="no-balancing"></a>
-### No Balancing
+### Sem Balanceamento
 
-When the `balance` option is set to `false`, Horizon processes queues strictly in the order they're listed, similar to Laravel's default queue system. However, it will still scale the number of worker processes if jobs begin to accumulate:
+Quando a opção `balance` é definida como `false`, o Horizon processa as filas estritamente na ordem em que são listadas, semelhante ao sistema de filas padrão do Laravel. No entanto, ele ainda escalará o número de processos de worker se os jobs começarem a se acumular:
 
 ```php
 'environments' => [
@@ -482,32 +482,32 @@ When the `balance` option is set to `false`, Horizon processes queues strictly i
 ],
 ```
 
-In the example above, jobs in the `default` queue are always prioritized over jobs in the `notifications` queue. For instance, if there are 1,000 jobs in `default` and only 10 in `notifications`, Horizon will fully process all `default` jobs before handling any from `notifications`.
+No exemplo acima, os jobs da fila `default` sempre têm prioridade sobre os jobs da fila `notifications`. Por exemplo, se houver 1,000 jobs em `default` e apenas 10 em `notifications`, o Horizon processará completamente todos os jobs de `default` antes de lidar com qualquer um de `notifications`.
 
-You can control Horizon's ability to scale worker processes using the `minProcesses` and `maxProcesses` options:
+Você pode controlar a capacidade do Horizon de escalar processos de worker usando as opções `minProcesses` e `maxProcesses`:
 
 <div class="content-list" markdown="1">
 
-- `minProcesses` defines the minimum number of worker processes in total. This value must be greater than or equal to 1.
-- `maxProcesses` defines the maximum total number of worker processes Horizon may scale up to.
+- `minProcesses` define o número mínimo total de processos de worker. Esse valor deve ser maior ou igual a 1.
+- `maxProcesses` define o número total máximo de processos de worker até o qual o Horizon pode escalar.
 
 </div>
 
 <a name="upgrading-horizon"></a>
-## Upgrading Horizon
+## Atualizando o Horizon
 
-When upgrading to a new major version of Horizon, it's important that you carefully review [the upgrade guide](https://github.com/laravel/horizon/blob/master/UPGRADE.md).
+Ao atualizar para uma nova versão principal do Horizon, é importante que você revise cuidadosamente o [guia de atualização](https://github.com/laravel/horizon/blob/master/UPGRADE.md).
 
 <a name="running-horizon"></a>
-## Running Horizon
+## Executando o Horizon
 
-Once you have configured your supervisors and workers in your application's `config/horizon.php` configuration file, you may start Horizon using the `horizon` Artisan command. This single command will start all of the configured worker processes for the current environment:
+Depois de configurar seus supervisores e workers no arquivo de configuração `config/horizon.php` da sua aplicação, você pode iniciar o Horizon usando o comando Artisan `horizon`. Esse único comando iniciará todos os processos de worker configurados para o ambiente atual:
 
 ```shell
 php artisan horizon
 ```
 
-You may pause the Horizon process and instruct it to continue processing jobs using the `horizon:pause` and `horizon:continue` Artisan commands:
+Você pode pausar o processo do Horizon e instruí-lo a continuar processando jobs usando os comandos Artisan `horizon:pause` e `horizon:continue`:
 
 ```shell
 php artisan horizon:pause
@@ -515,7 +515,7 @@ php artisan horizon:pause
 php artisan horizon:continue
 ```
 
-You may also pause and continue specific Horizon [supervisors](#supervisors) using the `horizon:pause-supervisor` and `horizon:continue-supervisor` Artisan commands:
+Você também pode pausar e continuar [supervisores](#supervisors) específicos do Horizon usando os comandos Artisan `horizon:pause-supervisor` e `horizon:continue-supervisor`:
 
 ```shell
 php artisan horizon:pause-supervisor supervisor-1
@@ -523,46 +523,46 @@ php artisan horizon:pause-supervisor supervisor-1
 php artisan horizon:continue-supervisor supervisor-1
 ```
 
-You may check the current status of the Horizon process using the `horizon:status` Artisan command:
+Você pode verificar o status atual do processo do Horizon usando o comando Artisan `horizon:status`:
 
 ```shell
 php artisan horizon:status
 ```
 
-You may check the current status of a specific Horizon [supervisor](#supervisors) using the `horizon:supervisor-status` Artisan command:
+Você pode verificar o status atual de um [supervisor](#supervisors) específico do Horizon usando o comando Artisan `horizon:supervisor-status`:
 
 ```shell
 php artisan horizon:supervisor-status supervisor-1
 ```
 
-You may gracefully terminate the Horizon process using the `horizon:terminate` Artisan command. Any jobs that are currently being processed will be completed and then Horizon will stop executing:
+Você pode encerrar o processo do Horizon graciosamente usando o comando Artisan `horizon:terminate`. Quaisquer jobs que estejam sendo processados atualmente serão concluídos e, em seguida, o Horizon parará de ser executado:
 
 ```shell
 php artisan horizon:terminate
 ```
 
 <a name="automatically-restarting-horizon"></a>
-#### Automatically Restarting Horizon
+#### Reiniciando o Horizon Automaticamente
 
-During local development, you may run the `horizon:listen` command. When using the `horizon:listen` command, you don't have to manually restart Horizon when you want to reload your updated code. Before using this feature, you should ensure that [Node](https://nodejs.org) is installed within your local development environment. In addition, you should install the [Chokidar](https://github.com/paulmillr/chokidar) file-watching library within your project:
+Durante o desenvolvimento local, você pode executar o comando `horizon:listen`. Ao usar o comando `horizon:listen`, você não precisa reiniciar manualmente o Horizon quando quiser recarregar seu código atualizado. Antes de usar esse recurso, você deve garantir que o [Node](https://nodejs.org) esteja instalado no seu ambiente de desenvolvimento local. Além disso, você deve instalar a biblioteca de monitoramento de arquivos [Chokidar](https://github.com/paulmillr/chokidar) no seu projeto:
 
 ```shell
 npm install --save-dev chokidar
 ```
 
-Once Chokidar is installed, you may start Horizon using the `horizon:listen` command:
+Depois que o Chokidar for instalado, você pode iniciar o Horizon usando o comando `horizon:listen`:
 
 ```shell
 php artisan horizon:listen
 ```
 
-When running within Docker or Vagrant, you should use the `--poll` option:
+Ao executar no Docker ou no Vagrant, você deve usar a opção `--poll`:
 
 ```shell
 php artisan horizon:listen --poll
 ```
 
-You may configure the directories and files that should be watched using the `watch` configuration option within your application's `config/horizon.php` configuration file:
+Você pode configurar os diretórios e arquivos que devem ser monitorados usando a opção de configuração `watch` no arquivo de configuração `config/horizon.php` da sua aplicação:
 
 ```php
 'watch' => [
@@ -579,32 +579,32 @@ You may configure the directories and files that should be watched using the `wa
 ```
 
 <a name="deploying-horizon"></a>
-### Deploying Horizon
+### Implantando o Horizon
 
-When you're ready to deploy Horizon to your application's actual server, you should configure a process monitor to monitor the `php artisan horizon` command and restart it if it exits unexpectedly. Don't worry, we'll discuss how to install a process monitor below.
+Quando você estiver pronto para implantar o Horizon no servidor real da sua aplicação, você deve configurar um monitor de processos para monitorar o comando `php artisan horizon` e reiniciá-lo se ele sair inesperadamente. Não se preocupe, discutiremos como instalar um monitor de processos abaixo.
 
-During your application's deployment process, you should instruct the Horizon process to terminate so that it will be restarted by your process monitor and receive your code changes:
+Durante o processo de implantação da sua aplicação, você deve instruir o processo do Horizon a encerrar para que ele seja reiniciado pelo seu monitor de processos e receba suas alterações de código:
 
 ```shell
 php artisan horizon:terminate
 ```
 
 <a name="installing-supervisor"></a>
-#### Installing Supervisor
+#### Instalando o Supervisor
 
-Supervisor is a process monitor for the Linux operating system and will automatically restart your `horizon` process if it stops executing. To install Supervisor on Ubuntu, you may use the following command. If you are not using Ubuntu, you can likely install Supervisor using your operating system's package manager:
+O Supervisor é um monitor de processos para o sistema operacional Linux e reiniciará automaticamente seu processo `horizon` se ele parar de ser executado. Para instalar o Supervisor no Ubuntu, você pode usar o seguinte comando. Se você não estiver usando o Ubuntu, provavelmente poderá instalar o Supervisor usando o gerenciador de pacotes do seu sistema operacional:
 
 ```shell
 sudo apt-get install supervisor
 ```
 
 > [!NOTE]
-> If configuring Supervisor yourself sounds overwhelming, consider using [Laravel Cloud](https://cloud.laravel.com), which can manage background processes for your Laravel applications.
+> Se configurar o Supervisor por conta própria parecer complicado demais, considere usar o [Laravel Cloud](https://cloud.laravel.com), que pode gerenciar processos em segundo plano para suas aplicações Laravel.
 
 <a name="supervisor-configuration"></a>
-#### Supervisor Configuration
+#### Configuração do Supervisor
 
-Supervisor configuration files are typically stored within your server's `/etc/supervisor/conf.d` directory. Within this directory, you may create any number of configuration files that instruct supervisor how your processes should be monitored. For example, let's create a `horizon.conf` file that starts and monitors a `horizon` process:
+Os arquivos de configuração do Supervisor normalmente ficam armazenados no diretório `/etc/supervisor/conf.d` do seu servidor. Nesse diretório, você pode criar qualquer número de arquivos de configuração que instruam o supervisor sobre como seus processos devem ser monitorados. Por exemplo, vamos criar um arquivo `horizon.conf` que inicia e monitora um processo `horizon`:
 
 ```ini
 [program:horizon]
@@ -618,15 +618,15 @@ stdout_logfile=/home/forge/example.com/horizon.log
 stopwaitsecs=3600
 ```
 
-When defining your Supervisor configuration, you should ensure that the value of `stopwaitsecs` is greater than the number of seconds consumed by your longest running job. Otherwise, Supervisor may kill the job before it is finished processing.
+Ao definir sua configuração do Supervisor, você deve garantir que o valor de `stopwaitsecs` seja maior que o número de segundos consumidos pelo seu job de execução mais longa. Caso contrário, o Supervisor poderá encerrar o job antes que ele termine de ser processado.
 
 > [!NOTE]
-> While the examples above are valid for Ubuntu based servers, the location and file extension expected of Supervisor configuration files may vary between other server operating systems. Please consult your server's documentation for more information.
+> Embora os exemplos acima sejam válidos para servidores baseados no Ubuntu, o local e a extensão de arquivo esperados dos arquivos de configuração do Supervisor podem variar entre outros sistemas operacionais de servidor. Consulte a documentação do seu servidor para obter mais informações.
 
 <a name="starting-supervisor"></a>
-#### Starting Supervisor
+#### Iniciando o Supervisor
 
-Once the configuration file has been created, you may update the Supervisor configuration and start the monitored processes using the following commands:
+Depois que o arquivo de configuração for criado, você pode atualizar a configuração do Supervisor e iniciar os processos monitorados usando os seguintes comandos:
 
 ```shell
 sudo supervisorctl reread
@@ -637,12 +637,12 @@ sudo supervisorctl start horizon
 ```
 
 > [!NOTE]
-> For more information on running Supervisor, consult the [Supervisor documentation](http://supervisord.org/index.html).
+> Para obter mais informações sobre como executar o Supervisor, consulte a [documentação do Supervisor](http://supervisord.org/index.html).
 
 <a name="tags"></a>
 ## Tags
 
-Horizon allows you to assign "tags" to jobs, including mailables, broadcast events, notifications, and queued event listeners. In fact, Horizon will intelligently and automatically tag most jobs depending on the Eloquent models that are attached to the job. For example, take a look at the following job:
+O Horizon permite atribuir "tags" a jobs, incluindo mailables, eventos de broadcast, notificações e listeners de eventos enfileirados. Na verdade, o Horizon marcará a maioria dos jobs de forma inteligente e automática, dependendo dos models Eloquent anexados ao job. Por exemplo, observe o job a seguir:
 
 ```php
 <?php
@@ -674,7 +674,7 @@ class RenderVideo implements ShouldQueue
 }
 ```
 
-If this job is queued with an `App\Models\Video` instance that has an `id` attribute of `1`, it will automatically receive the tag `App\Models\Video:1`. This is because Horizon will search the job's properties for any Eloquent models. If Eloquent models are found, Horizon will intelligently tag the job using the model's class name and primary key:
+Se esse job for enfileirado com uma instância de `App\Models\Video` que tenha um atributo `id` de valor `1`, ele receberá automaticamente a tag `App\Models\Video:1`. Isso ocorre porque o Horizon procurará nas propriedades do job quaisquer models Eloquent. Se models Eloquent forem encontrados, o Horizon marcará o job de forma inteligente usando o nome da classe do model e a chave primária:
 
 ```php
 use App\Jobs\RenderVideo;
@@ -686,9 +686,9 @@ RenderVideo::dispatch($video);
 ```
 
 <a name="manually-tagging-jobs"></a>
-#### Manually Tagging Jobs
+#### Marcando Jobs Manualmente
 
-If you would like to manually define the tags for one of your queueable objects, you may define a `tags` method on the class:
+Se você quiser definir manualmente as tags de um dos seus objetos que podem ser enfileirados, você pode definir um método `tags` na classe:
 
 ```php
 class RenderVideo implements ShouldQueue
@@ -706,9 +706,9 @@ class RenderVideo implements ShouldQueue
 ```
 
 <a name="manually-tagging-event-listeners"></a>
-#### Manually Tagging Event Listeners
+#### Marcando Listeners de Eventos Manualmente
 
-When retrieving the tags for a queued event listener, Horizon will automatically pass the event instance to the `tags` method, allowing you to add event data to the tags:
+Ao recuperar as tags de um listener de eventos enfileirado, o Horizon passará automaticamente a instância do evento para o método `tags`, permitindo que você adicione dados do evento às tags:
 
 ```php
 class SendRenderNotifications implements ShouldQueue
@@ -726,12 +726,12 @@ class SendRenderNotifications implements ShouldQueue
 ```
 
 <a name="notifications"></a>
-## Notifications
+## Notificações
 
 > [!NOTE]
-> When configuring Horizon to send Slack or SMS notifications, you should review the [prerequisites for the relevant notification channel](/docs/{{version}}/notifications).
+> Ao configurar o Horizon para enviar notificações por Slack ou SMS, você deve revisar os [pré-requisitos para o canal de notificação relevante](/docs/{{version}}/notifications).
 
-If you would like to be notified when one of your queues has a long wait time, you may use the `Horizon::routeMailNotificationsTo`, `Horizon::routeSlackNotificationsTo`, and `Horizon::routeSmsNotificationsTo` methods. You may call these methods from the `boot` method of your application's `App\Providers\HorizonServiceProvider`:
+Se você quiser ser notificado quando uma das suas filas tiver um tempo de espera longo, você pode usar os métodos `Horizon::routeMailNotificationsTo`, `Horizon::routeSlackNotificationsTo` e `Horizon::routeSmsNotificationsTo`. Você pode chamar esses métodos a partir do método `boot` do `App\Providers\HorizonServiceProvider` da sua aplicação:
 
 ```php
 /**
@@ -748,9 +748,9 @@ public function boot(): void
 ```
 
 <a name="configuring-notification-wait-time-thresholds"></a>
-#### Configuring Notification Wait Time Thresholds
+#### Configurando Limites de Tempo de Espera de Notificação
 
-You may configure how many seconds are considered a "long wait" within your application's `config/horizon.php` configuration file. The `waits` configuration option within this file allows you to control the long wait threshold for each connection / queue combination. Any undefined connection / queue combinations will default to a long wait threshold of 60 seconds:
+Você pode configurar quantos segundos são considerados uma "espera longa" no arquivo de configuração `config/horizon.php` da sua aplicação. A opção de configuração `waits` nesse arquivo permite controlar o limite de espera longa para cada combinação de conexão / fila. Qualquer combinação de conexão / fila não definida usará por padrão um limite de espera longa de 60 segundos:
 
 ```php
 'waits' => [
@@ -760,12 +760,12 @@ You may configure how many seconds are considered a "long wait" within your appl
 ],
 ```
 
-Setting a queue's threshold to `0` will disable long wait notifications for that queue.
+Definir o limite de uma fila como `0` desativará as notificações de espera longa para essa fila.
 
 <a name="metrics"></a>
-## Metrics
+## Métricas
 
-Horizon includes a metrics dashboard which provides information regarding your job and queue wait times and throughput. In order to populate this dashboard, you should configure Horizon's `snapshot` Artisan command to run every five minutes in your application's `routes/console.php` file:
+O Horizon inclui um painel de métricas que fornece informações sobre os tempos de espera dos seus jobs e filas e sobre o throughput. Para popular esse painel, você deve configurar o comando Artisan `snapshot` do Horizon para ser executado a cada cinco minutos no arquivo `routes/console.php` da sua aplicação:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -773,7 +773,7 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::command('horizon:snapshot')->everyFiveMinutes();
 ```
 
-You may configure how many snapshots Horizon retains for its metrics graphs using the `metrics.trim_snapshots` option in your application's `config/horizon.php` configuration file. Because this option limits the number of snapshots rather than their age, the retention period depends on how frequently the `horizon:snapshot` command runs:
+Você pode configurar quantos snapshots o Horizon retém para seus gráficos de métricas usando a opção `metrics.trim_snapshots` no arquivo de configuração `config/horizon.php` da sua aplicação. Como essa opção limita o número de snapshots, e não a idade deles, o período de retenção depende da frequência com que o comando `horizon:snapshot` é executado:
 
 ```php
 'metrics' => [
@@ -784,37 +784,37 @@ You may configure how many snapshots Horizon retains for its metrics graphs usin
 ],
 ```
 
-If you would like to delete all metric data, you can invoke the `horizon:clear-metrics` Artisan command:
+Se você quiser excluir todos os dados de métricas, você pode invocar o comando Artisan `horizon:clear-metrics`:
 
 ```shell
 php artisan horizon:clear-metrics
 ```
 
 <a name="deleting-failed-jobs"></a>
-## Deleting Failed Jobs
+## Excluindo Jobs com Falha
 
-If you would like to delete a failed job, you may use the `horizon:forget` command. The `horizon:forget` command accepts the ID or UUID of the failed job as its only argument:
+Se você quiser excluir um job com falha, você pode usar o comando `horizon:forget`. O comando `horizon:forget` aceita o ID ou UUID do job com falha como seu único argumento:
 
 ```shell
 php artisan horizon:forget 5
 ```
 
-If you would like to delete all failed jobs, you may provide the `--all` option to the `horizon:forget` command:
+Se você quiser excluir todos os jobs com falha, você pode fornecer a opção `--all` ao comando `horizon:forget`:
 
 ```shell
 php artisan horizon:forget --all
 ```
 
 <a name="clearing-jobs-from-queues"></a>
-## Clearing Jobs From Queues
+## Limpando Jobs das Filas
 
-If you would like to delete all jobs from your application's default queue, you may do so using the `horizon:clear` Artisan command:
+Se você quiser excluir todos os jobs da fila padrão da sua aplicação, você pode fazer isso usando o comando Artisan `horizon:clear`:
 
 ```shell
 php artisan horizon:clear
 ```
 
-You may provide the `queue` option to delete jobs from a specific queue:
+Você pode fornecer a opção `queue` para excluir jobs de uma fila específica:
 
 ```shell
 php artisan horizon:clear --queue=emails

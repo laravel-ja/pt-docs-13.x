@@ -1,28 +1,28 @@
 # Eloquent: Factories
 
-- [Introduction](#introduction)
-- [Defining Model Factories](#defining-model-factories)
-    - [Generating Factories](#generating-factories)
-    - [Factory States](#factory-states)
-    - [Factory Callbacks](#factory-callbacks)
-- [Creating Models Using Factories](#creating-models-using-factories)
-    - [Instantiating Models](#instantiating-models)
-    - [Persisting Models](#persisting-models)
-    - [Sequences](#sequences)
-- [Factory Relationships](#factory-relationships)
-    - [Has Many Relationships](#has-many-relationships)
-    - [Belongs To Relationships](#belongs-to-relationships)
-    - [Many to Many Relationships](#many-to-many-relationships)
-    - [Polymorphic Relationships](#polymorphic-relationships)
-    - [Defining Relationships Within Factories](#defining-relationships-within-factories)
-    - [Recycling an Existing Model for Relationships](#recycling-an-existing-model-for-relationships)
+- [Introdução](#introduction)
+- [Definindo Factories de Modelos](#defining-model-factories)
+    - [Gerando Factories](#generating-factories)
+    - [Estados de Factory](#factory-states)
+    - [Callbacks de Factory](#factory-callbacks)
+- [Criando Models Usando Factories](#creating-models-using-factories)
+    - [Instanciando Models](#instantiating-models)
+    - [Persistindo Models](#persisting-models)
+    - [Sequências](#sequences)
+- [Relacionamentos de Factory](#factory-relationships)
+    - [Relacionamentos Has Many](#has-many-relationships)
+    - [Relacionamentos Belongs To](#belongs-to-relationships)
+    - [Relacionamentos Muitos para Muitos](#many-to-many-relationships)
+    - [Relacionamentos Polimórficos](#polymorphic-relationships)
+    - [Definindo Relacionamentos Dentro de Factories](#defining-relationships-within-factories)
+    - [Reciclando um Model Existente para Relacionamentos](#recycling-an-existing-model-for-relationships)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-When testing your application or seeding your database, you may need to insert a few records into your database. Instead of manually specifying the value of each column, Laravel allows you to define a set of default attributes for each of your [Eloquent models](/docs/{{version}}/eloquent) using model factories.
+Ao testar sua aplicação ou popular seu banco de dados com dados (seeding), talvez você precise inserir alguns registros no seu banco de dados. Em vez de especificar manualmente o valor de cada coluna, o Laravel permite definir um conjunto de atributos padrão para cada um dos seus [models do Eloquent](/docs/{{version}}/eloquent) usando factories de modelos.
 
-To see an example of how to write a factory, take a look at the `database/factories/UserFactory.php` file in your application. This factory is included with all new Laravel applications and contains the following factory definition:
+Para ver um exemplo de como escrever uma factory, consulte o arquivo `database/factories/UserFactory.php` na sua aplicação. Essa factory é incluída em todas as novas aplicações Laravel e contém a seguinte definição de factory:
 
 ```php
 namespace Database\Factories;
@@ -69,33 +69,33 @@ class UserFactory extends Factory
 }
 ```
 
-As you can see, in their most basic form, factories are classes that extend Laravel's base factory class and define a `definition` method. The `definition` method returns the default set of attribute values that should be applied when creating a model using the factory.
+Como você pode ver, em sua forma mais básica, as factories são classes que estendem a classe factory base do Laravel e definem um método `definition`. O método `definition` retorna o conjunto padrão de valores de atributos que devem ser aplicados ao criar um model usando a factory.
 
-Via the `fake` helper, factories have access to the [Faker](https://github.com/FakerPHP/Faker) PHP library, which allows you to conveniently generate various kinds of random data for testing and seeding.
+Por meio do helper `fake`, as factories têm acesso à biblioteca PHP [Faker](https://github.com/FakerPHP/Faker), que permite gerar convenientemente vários tipos de dados aleatórios para testes e seeding.
 
 > [!NOTE]
-> You can change your application's Faker locale by updating the `faker_locale` option in your `config/app.php` configuration file.
+> Você pode alterar o locale do Faker da sua aplicação atualizando a opção `faker_locale` no arquivo de configuração `config/app.php`.
 
 <a name="defining-model-factories"></a>
-## Defining Model Factories
+## Definindo Factories de Modelos
 
 <a name="generating-factories"></a>
-### Generating Factories
+### Gerando Factories
 
-To create a factory, execute the `make:factory` [Artisan command](/docs/{{version}}/artisan):
+Para criar uma factory, execute o [comando Artisan](/docs/{{version}}/artisan) `make:factory`:
 
 ```shell
 php artisan make:factory PostFactory
 ```
 
-The new factory class will be placed in your `database/factories` directory.
+A nova classe factory será colocada no diretório `database/factories` da sua aplicação.
 
 <a name="factory-and-model-discovery-conventions"></a>
-#### Model and Factory Discovery Conventions
+#### Convenções de Descoberta de Modelos e Factories
 
-Once you have defined your factories, you may use the static `factory` method provided to your models by the `Illuminate\Database\Eloquent\Factories\HasFactory` trait in order to instantiate a factory instance for that model.
+Depois de definir suas factories, você pode usar o método estático `factory` fornecido aos seus models pela trait `Illuminate\Database\Eloquent\Factories\HasFactory` para instanciar uma instância de factory para esse model.
 
-The `HasFactory` trait's `factory` method will use conventions to determine the proper factory for the model the trait is assigned to. Specifically, the method will look for a factory in the `Database\Factories` namespace that has a class name matching the model name and is suffixed with `Factory`. If these conventions do not apply to your particular application or factory, you may add the `UseFactory` attribute to the model to manually specify the model's factory:
+O método `factory` da trait `HasFactory` usará convenções para determinar a factory adequada para o model ao qual a trait é atribuída. Especificamente, o método procurará uma factory no namespace `Database\Factories` que tenha um nome de classe correspondente ao nome do model e seja sufixado com `Factory`. Se essas convenções não se aplicarem à sua aplicação ou factory em particular, você pode adicionar o atributo `UseFactory` ao model para especificar manualmente a factory do model:
 
 ```php
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
@@ -108,7 +108,7 @@ class Flight extends Model
 }
 ```
 
-Alternatively, you may overwrite the `newFactory` method on your model to return an instance of the model's corresponding factory directly:
+Como alternativa, você pode sobrescrever o método `newFactory` no seu model para retornar diretamente uma instância da factory correspondente do model:
 
 ```php
 use Database\Factories\Administration\FlightFactory;
@@ -122,7 +122,7 @@ protected static function newFactory()
 }
 ```
 
-Then, use the `UseModel` attribute on the corresponding factory to specify the model:
+Em seguida, use o atributo `UseModel` na factory correspondente para especificar o model:
 
 ```php
 use App\Administration\Flight;
@@ -137,11 +137,11 @@ class FlightFactory extends Factory
 ```
 
 <a name="factory-states"></a>
-### Factory States
+### Estados de Factory
 
-State manipulation methods allow you to define discrete modifications that can be applied to your model factories in any combination. For example, your `Database\Factories\UserFactory` factory might contain a `suspended` state method that modifies one of its default attribute values.
+Os métodos de manipulação de estado permitem definir modificações discretas que podem ser aplicadas às suas factories de modelos em qualquer combinação. Por exemplo, sua factory `Database\Factories\UserFactory` pode conter um método de estado `suspended` que modifica um de seus valores de atributo padrão.
 
-State transformation methods typically call the `state` method provided by Laravel's base factory class. The `state` method accepts a closure which will receive the array of raw attributes defined for the factory and should return an array of attributes to modify:
+Os métodos de transformação de estado geralmente chamam o método `state` fornecido pela classe factory base do Laravel. O método `state` aceita um closure que receberá o array de atributos brutos definidos para a factory e deve retornar um array de atributos a serem modificados:
 
 ```php
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -160,9 +160,9 @@ public function suspended(): Factory
 ```
 
 <a name="trashed-state"></a>
-#### "Trashed" State
+#### Estado "Trashed"
 
-If your Eloquent model can be [soft deleted](/docs/{{version}}/eloquent#soft-deleting), you may invoke the built-in `trashed` state method to indicate that the created model should already be "soft deleted". You do not need to manually define the `trashed` state as it is automatically available to all factories:
+Se o seu model do Eloquent pode ser [excluído temporariamente (soft delete)](/docs/{{version}}/eloquent#soft-deleting), você pode invocar o método de estado integrado `trashed` para indicar que o model criado já deve estar "excluído temporariamente". Você não precisa definir manualmente o estado `trashed`, pois ele está disponível automaticamente para todas as factories:
 
 ```php
 use App\Models\User;
@@ -171,9 +171,9 @@ $user = User::factory()->trashed()->create();
 ```
 
 <a name="factory-callbacks"></a>
-### Factory Callbacks
+### Callbacks de Factory
 
-Factory callbacks are registered using the `afterMaking` and `afterCreating` methods and allow you to perform additional tasks after making or creating a model. You should register these callbacks by defining a `configure` method on your factory class. This method will be automatically called by Laravel when the factory is instantiated:
+Os callbacks de factory são registrados usando os métodos `afterMaking` e `afterCreating` e permitem executar tarefas adicionais depois da instanciação em memória (making) ou da criação persistida (creating) de um model. Você deve registrar esses callbacks definindo um método `configure` na classe da sua factory. Esse método será chamado automaticamente pelo Laravel quando a factory for instanciada:
 
 ```php
 namespace Database\Factories;
@@ -199,7 +199,7 @@ class UserFactory extends Factory
 }
 ```
 
-You may also register factory callbacks within state methods to perform additional tasks that are specific to a given state:
+Você também pode registrar callbacks de factory dentro de métodos de estado para executar tarefas adicionais específicas de um determinado estado:
 
 ```php
 use App\Models\User;
@@ -223,12 +223,12 @@ public function suspended(): Factory
 ```
 
 <a name="creating-models-using-factories"></a>
-## Creating Models Using Factories
+## Criando Models Usando Factories
 
 <a name="instantiating-models"></a>
-### Instantiating Models
+### Instanciando Models
 
-Once you have defined your factories, you may use the static `factory` method provided to your models by the `Illuminate\Database\Eloquent\Factories\HasFactory` trait in order to instantiate a factory instance for that model. Let's take a look at a few examples of creating models. First, we'll use the `make` method to create models without persisting them to the database:
+Depois de definir suas factories, você pode usar o método estático `factory` fornecido aos seus models pela trait `Illuminate\Database\Eloquent\Factories\HasFactory` para instanciar uma instância de factory para esse model. Vamos analisar alguns exemplos de criação de models. Primeiro, usaremos o método `make` para criar models sem persistí-los no banco de dados:
 
 ```php
 use App\Models\User;
@@ -236,25 +236,25 @@ use App\Models\User;
 $user = User::factory()->make();
 ```
 
-You may create a collection of many models using the `count` method:
+Você pode criar uma coleção de muitos models usando o método `count`:
 
 ```php
 $users = User::factory()->count(3)->make();
 ```
 
 <a name="applying-states"></a>
-#### Applying States
+#### Aplicando Estados
 
-You may also apply any of your [states](#factory-states) to the models. If you would like to apply multiple state transformations to the models, you may simply call the state transformation methods directly:
+Você também pode aplicar qualquer um dos seus [estados](#factory-states) aos models. Se quiser aplicar várias transformações de estado aos models, basta chamar os métodos de transformação de estado diretamente:
 
 ```php
 $users = User::factory()->count(5)->suspended()->make();
 ```
 
 <a name="overriding-attributes"></a>
-#### Overriding Attributes
+#### Substituindo Atributos
 
-If you would like to override some of the default values of your models, you may pass an array of values to the `make` method. Only the specified attributes will be replaced while the rest of the attributes remain set to their default values as specified by the factory:
+Se quiser substituir alguns dos valores padrão dos seus models, você pode passar um array de valores para o método `make`. Apenas os atributos especificados serão substituídos, enquanto o restante dos atributos permanecerá com seus valores padrão, conforme especificado pela factory:
 
 ```php
 $user = User::factory()->make([
@@ -262,7 +262,7 @@ $user = User::factory()->make([
 ]);
 ```
 
-Alternatively, the `state` method may be called directly on the factory instance to perform an inline state transformation:
+Como alternativa, o método `state` pode ser chamado diretamente na instância da factory para executar uma transformação de estado inline:
 
 ```php
 $user = User::factory()->state([
@@ -271,12 +271,12 @@ $user = User::factory()->state([
 ```
 
 > [!NOTE]
-> [Mass assignment protection](/docs/{{version}}/eloquent#mass-assignment) is automatically disabled when creating models using factories.
+> A [proteção contra atribuição em massa](/docs/{{version}}/eloquent#mass-assignment) é desativada automaticamente ao criar models usando factories.
 
 <a name="persisting-models"></a>
-### Persisting Models
+### Persistindo Models
 
-The `create` method instantiates model instances and persists them to the database using Eloquent's `save` method:
+O método `create` instancia instâncias de model e as persiste no banco de dados usando o método `save` do Eloquent:
 
 ```php
 use App\Models\User;
@@ -288,7 +288,7 @@ $user = User::factory()->create();
 $users = User::factory()->count(3)->create();
 ```
 
-You may override the factory's default model attributes by passing an array of attributes to the `create` method:
+Você pode substituir os atributos padrão do model da factory passando um array de atributos para o método `create`:
 
 ```php
 $user = User::factory()->create([
@@ -297,9 +297,9 @@ $user = User::factory()->create([
 ```
 
 <a name="sequences"></a>
-### Sequences
+### Sequências
 
-Sometimes you may wish to alternate the value of a given model attribute for each created model. You may accomplish this by defining a state transformation as a sequence. For example, you may wish to alternate the value of an `admin` column between `Y` and `N` for each created user:
+Às vezes, você pode querer alternar o valor de um atributo específico do model para cada model criado. Você pode fazer isso definindo uma transformação de estado como uma sequência. Por exemplo, você pode querer alternar o valor de uma coluna `admin` entre `Y` e `N` para cada usuário criado:
 
 ```php
 use App\Models\User;
@@ -314,9 +314,9 @@ $users = User::factory()
     ->create();
 ```
 
-In this example, five users will be created with an `admin` value of `Y` and five users will be created with an `admin` value of `N`.
+Neste exemplo, cinco usuários serão criados com um valor de `admin` igual a `Y` e cinco usuários serão criados com um valor de `admin` igual a `N`.
 
-If necessary, you may include a closure as a sequence value. The closure will be invoked each time the sequence needs a new value:
+Se necessário, você pode incluir um closure como valor de sequência. O closure será invocado sempre que a sequência precisar de um novo valor:
 
 ```php
 use Illuminate\Database\Eloquent\Factories\Sequence;
@@ -329,7 +329,7 @@ $users = User::factory()
     ->create();
 ```
 
-Within a sequence closure, you may access the `$index` property on the sequence instance that is injected into the closure. The `$index` property contains the number of iterations through the sequence that have occurred thus far:
+Dentro de um closure de sequência, você pode acessar a propriedade `$index` na instância de sequência que é injetada no closure. A propriedade `$index` contém o número de iterações realizadas na sequência até o momento:
 
 ```php
 $users = User::factory()
@@ -340,7 +340,7 @@ $users = User::factory()
     ->create();
 ```
 
-For convenience, sequences may also be applied using the `sequence` method, which simply invokes the `state` method internally. The `sequence` method accepts a closure or arrays of sequenced attributes:
+Para maior conveniência, as sequências também podem ser aplicadas usando o método `sequence`, que simplesmente invoca o método `state` internamente. O método `sequence` aceita um closure ou arrays de atributos sequenciados:
 
 ```php
 $users = User::factory()
@@ -353,12 +353,12 @@ $users = User::factory()
 ```
 
 <a name="factory-relationships"></a>
-## Factory Relationships
+## Relacionamentos de Factory
 
 <a name="has-many-relationships"></a>
-### Has Many Relationships
+### Relacionamentos Has Many
 
-Next, let's explore building Eloquent model relationships using Laravel's fluent factory methods. First, let's assume our application has an `App\Models\User` model and an `App\Models\Post` model. Also, let's assume that the `User` model defines a `hasMany` relationship with `Post`. We can create a user that has three posts using the `has` method provided by the Laravel's factories. The `has` method accepts a factory instance:
+Em seguida, vamos explorar como construir relacionamentos entre models do Eloquent usando os métodos fluentes de factory do Laravel. Primeiro, vamos supor que nossa aplicação tenha um model `App\Models\User` e um model `App\Models\Post`. Além disso, vamos supor que o model `User` defina um relacionamento `hasMany` com `Post`. Podemos criar um usuário que tenha três posts usando o método `has` fornecido pelas factories do Laravel. O método `has` aceita uma instância de factory:
 
 ```php
 use App\Models\Post;
@@ -369,7 +369,7 @@ $user = User::factory()
     ->create();
 ```
 
-By convention, when passing a `Post` model to the `has` method, Laravel will assume that the `User` model must have a `posts` method that defines the relationship. If necessary, you may explicitly specify the name of the relationship that you would like to manipulate:
+Por convenção, ao passar um model `Post` para o método `has`, o Laravel presumirá que o model `User` deve ter um método `posts` que define o relacionamento. Se necessário, você pode especificar explicitamente o nome do relacionamento que deseja manipular:
 
 ```php
 $user = User::factory()
@@ -377,7 +377,7 @@ $user = User::factory()
     ->create();
 ```
 
-Of course, you may perform state manipulations on the related models. In addition, you may pass a closure-based state transformation if your state change requires access to the parent model:
+É claro que você pode executar manipulações de estado nos models relacionados. Além disso, você pode passar uma transformação de estado baseada em closure se a alteração de estado exigir acesso ao model pai:
 
 ```php
 $user = User::factory()
@@ -392,9 +392,9 @@ $user = User::factory()
 ```
 
 <a name="has-many-relationships-using-magic-methods"></a>
-#### Using Magic Methods
+#### Usando Métodos Mágicos
 
-For convenience, you may use Laravel's magic factory relationship methods to build relationships. For example, the following example will use convention to determine that the related models should be created via a `posts` relationship method on the `User` model:
+Para maior conveniência, você pode usar os métodos mágicos de relacionamento de factory do Laravel para construir relacionamentos. Por exemplo, o exemplo a seguir usará a convenção para determinar que os models relacionados devem ser criados por meio de um método de relacionamento `posts` no model `User`:
 
 ```php
 $user = User::factory()
@@ -402,7 +402,7 @@ $user = User::factory()
     ->create();
 ```
 
-When using magic methods to create factory relationships, you may pass an array of attributes to override on the related models:
+Ao usar métodos mágicos para criar relacionamentos de factory, você pode passar um array de atributos para substituir nos models relacionados:
 
 ```php
 $user = User::factory()
@@ -412,7 +412,7 @@ $user = User::factory()
     ->create();
 ```
 
-You may also pass multiple attribute arrays to create related models with per-model state. Laravel will apply each array in sequence:
+Você também pode passar vários arrays de atributos para criar models relacionados com estado por model. O Laravel aplicará cada array em sequência:
 
 ```php
 $user = User::factory()
@@ -424,7 +424,7 @@ $user = User::factory()
     ->create();
 ```
 
-You may provide a closure-based state transformation if your state change requires access to the parent model:
+Você pode fornecer uma transformação de estado baseada em closure se a alteração de estado exigir acesso ao model pai:
 
 ```php
 $user = User::factory()
@@ -435,9 +435,9 @@ $user = User::factory()
 ```
 
 <a name="belongs-to-relationships"></a>
-### Belongs To Relationships
+### Relacionamentos Belongs To
 
-Now that we have explored how to build "has many" relationships using factories, let's explore the inverse of the relationship. The `for` method may be used to define the parent model that factory created models belong to. For example, we can create three `App\Models\Post` model instances that belong to a single user:
+Agora que exploramos como construir relacionamentos "has many" usando factories, vamos explorar o inverso do relacionamento. O método `for` pode ser usado para definir o model pai ao qual os models criados pela factory pertencem. Por exemplo, podemos criar três instâncias do model `App\Models\Post` que pertencem a um único usuário:
 
 ```php
 use App\Models\Post;
@@ -451,7 +451,7 @@ $posts = Post::factory()
     ->create();
 ```
 
-If you already have a parent model instance that should be associated with the models you are creating, you may pass the model instance to the `for` method:
+Se você já tiver uma instância de model pai que deve ser associada aos models que está criando, você pode passar a instância do model para o método `for`:
 
 ```php
 $user = User::factory()->create();
@@ -463,9 +463,9 @@ $posts = Post::factory()
 ```
 
 <a name="belongs-to-relationships-using-magic-methods"></a>
-#### Using Magic Methods
+#### Usando Métodos Mágicos
 
-For convenience, you may use Laravel's magic factory relationship methods to define "belongs to" relationships. For example, the following example will use convention to determine that the three posts should belong to the `user` relationship on the `Post` model:
+Para maior conveniência, você pode usar os métodos mágicos de relacionamento de factory do Laravel para definir relacionamentos "belongs to". Por exemplo, o exemplo a seguir usará a convenção para determinar que os três posts devem pertencer ao relacionamento `user` no model `Post`:
 
 ```php
 $posts = Post::factory()
@@ -477,9 +477,9 @@ $posts = Post::factory()
 ```
 
 <a name="many-to-many-relationships"></a>
-### Many to Many Relationships
+### Relacionamentos Muitos para Muitos
 
-Like [has many relationships](#has-many-relationships), "many to many" relationships may be created using the `has` method:
+Como os [relacionamentos has many](#has-many-relationships), os relacionamentos "many to many" podem ser criados usando o método `has`:
 
 ```php
 use App\Models\Role;
@@ -491,9 +491,9 @@ $user = User::factory()
 ```
 
 <a name="pivot-table-attributes"></a>
-#### Pivot Table Attributes
+#### Atributos da Tabela Pivot
 
-If you need to define attributes that should be set on the pivot / intermediate table linking the models, you may use the `hasAttached` method. This method accepts an array of pivot table attribute names and values as its second argument:
+Se você precisar definir atributos que devem ser definidos na tabela pivot / intermediária que liga os models, você pode usar o método `hasAttached`. Esse método aceita um array de nomes e valores de atributos da tabela pivot como seu segundo argumento:
 
 ```php
 use App\Models\Role;
@@ -507,7 +507,7 @@ $user = User::factory()
     ->create();
 ```
 
-You may provide a closure-based state transformation if your state change requires access to the related model:
+Você pode fornecer uma transformação de estado baseada em closure se a alteração de estado exigir acesso ao model relacionado:
 
 ```php
 $user = User::factory()
@@ -522,7 +522,7 @@ $user = User::factory()
     ->create();
 ```
 
-You may also pass an array of pivot arrays to provide unique pivot data for each related model:
+Você também pode passar um array de arrays pivot para fornecer dados pivot únicos para cada model relacionado:
 
 ```php
 $user = User::factory()
@@ -536,7 +536,7 @@ $user = User::factory()
     ->create();
 ```
 
-If you already have model instances that you would like to be attached to the models you are creating, you may pass the model instances to the `hasAttached` method. In this example, the same three roles will be attached to all three users:
+Se você já tiver instâncias de model que gostaria de anexar aos models que está criando, você pode passar as instâncias de model para o método `hasAttached`. Neste exemplo, as mesmas três funções serão anexadas aos três usuários:
 
 ```php
 $roles = Role::factory()->count(3)->create();
@@ -548,9 +548,9 @@ $users = User::factory()
 ```
 
 <a name="many-to-many-relationships-using-magic-methods"></a>
-#### Using Magic Methods
+#### Usando Métodos Mágicos
 
-For convenience, you may use Laravel's magic factory relationship methods to define many to many relationships. For example, the following example will use convention to determine that the related models should be created via a `roles` relationship method on the `User` model:
+Para maior conveniência, você pode usar os métodos mágicos de relacionamento de factory do Laravel para definir relacionamentos muitos para muitos. Por exemplo, o exemplo a seguir usará a convenção para determinar que os models relacionados devem ser criados por meio de um método de relacionamento `roles` no model `User`:
 
 ```php
 $user = User::factory()
@@ -561,9 +561,9 @@ $user = User::factory()
 ```
 
 <a name="polymorphic-relationships"></a>
-### Polymorphic Relationships
+### Relacionamentos Polimórficos
 
-[Polymorphic relationships](/docs/{{version}}/eloquent-relationships#polymorphic-relationships) may also be created using factories. Polymorphic "morph many" relationships are created in the same way as typical "has many" relationships. For example, if an `App\Models\Post` model has a `morphMany` relationship with an `App\Models\Comment` model:
+[Relacionamentos polimórficos](/docs/{{version}}/eloquent-relationships#polymorphic-relationships) também podem ser criados usando factories. Os relacionamentos polimórficos "morph many" são criados da mesma forma que os relacionamentos típicos "has many". Por exemplo, se um model `App\Models\Post` tiver um relacionamento `morphMany` com um model `App\Models\Comment`:
 
 ```php
 use App\Models\Post;
@@ -572,9 +572,9 @@ $post = Post::factory()->hasComments(3)->create();
 ```
 
 <a name="morph-to-relationships"></a>
-#### Morph To Relationships
+#### Relacionamentos Morph To
 
-Magic methods may not be used to create `morphTo` relationships. Instead, the `for` method must be used directly and the name of the relationship must be explicitly provided. For example, imagine that the `Comment` model has a `commentable` method that defines a `morphTo` relationship. In this situation, we may create three comments that belong to a single post by using the `for` method directly:
+Os métodos mágicos não podem ser usados para criar relacionamentos `morphTo`. Em vez disso, o método `for` deve ser usado diretamente e o nome do relacionamento deve ser fornecido explicitamente. Por exemplo, imagine que o model `Comment` tenha um método `commentable` que define um relacionamento `morphTo`. Nessa situação, podemos criar três comentários que pertencem a um único post usando o método `for` diretamente:
 
 ```php
 $comments = Comment::factory()->count(3)->for(
@@ -583,9 +583,9 @@ $comments = Comment::factory()->count(3)->for(
 ```
 
 <a name="polymorphic-many-to-many-relationships"></a>
-#### Polymorphic Many to Many Relationships
+#### Relacionamentos Polimórficos Muitos para Muitos
 
-Polymorphic "many to many" (`morphToMany` / `morphedByMany`) relationships may be created just like non-polymorphic "many to many" relationships:
+Os relacionamentos polimórficos "many to many" (`morphToMany` / `morphedByMany`) podem ser criados da mesma forma que os relacionamentos "many to many" não polimórficos:
 
 ```php
 use App\Models\Tag;
@@ -599,7 +599,7 @@ $video = Video::factory()
     ->create();
 ```
 
-Of course, the magic `has` method may also be used to create polymorphic "many to many" relationships:
+É claro que o método mágico `has` também pode ser usado para criar relacionamentos polimórficos "many to many":
 
 ```php
 $video = Video::factory()
@@ -608,9 +608,9 @@ $video = Video::factory()
 ```
 
 <a name="defining-relationships-within-factories"></a>
-### Defining Relationships Within Factories
+### Definindo Relacionamentos Dentro de Factories
 
-To define a relationship within your model factory, you will typically assign a new factory instance to the foreign key of the relationship. This is normally done for the "inverse" relationships such as `belongsTo` and `morphTo` relationships. For example, if you would like to create a new user when creating a post, you may do the following:
+Para definir um relacionamento dentro da sua factory de model, normalmente você atribui uma nova instância de factory à chave estrangeira do relacionamento. Isso normalmente é feito para os relacionamentos "inversos", como os relacionamentos `belongsTo` e `morphTo`. Por exemplo, se você quiser criar um novo usuário ao criar um post, você pode fazer o seguinte:
 
 ```php
 use App\Models\User;
@@ -630,7 +630,7 @@ public function definition(): array
 }
 ```
 
-If the relationship's columns depend on the factory that defines it you may assign a closure to an attribute. The closure will receive the factory's evaluated attribute array:
+Se as colunas do relacionamento dependerem da factory que o define, você pode atribuir um closure a um atributo. O closure receberá o array de atributos avaliados da factory:
 
 ```php
 /**
@@ -652,11 +652,11 @@ public function definition(): array
 ```
 
 <a name="recycling-an-existing-model-for-relationships"></a>
-### Recycling an Existing Model for Relationships
+### Reciclando um Model Existente para Relacionamentos
 
-If you have models that share a common relationship with another model, you may use the `recycle` method to ensure a single instance of the related model is recycled for all of the relationships created by the factory.
+Se você tiver models que compartilham um relacionamento comum com outro model, você pode usar o método `recycle` para garantir que uma única instância do model relacionado seja reciclada para todos os relacionamentos criados pela factory.
 
-For example, imagine you have `Airline`, `Flight`, and `Ticket` models, where the ticket belongs to an airline and a flight, and the flight also belongs to an airline. When creating tickets, you will probably want the same airline for both the ticket and the flight, so you may pass an airline instance to the `recycle` method:
+Por exemplo, imagine que você tenha os models `Airline`, `Flight` e `Ticket`, em que o ticket pertence a uma companhia aérea e a um voo, e o voo também pertence a uma companhia aérea. Ao criar tickets, você provavelmente vai querer a mesma companhia aérea tanto para o ticket quanto para o voo, então você pode passar uma instância de companhia aérea para o método `recycle`:
 
 ```php
 Ticket::factory()
@@ -664,9 +664,9 @@ Ticket::factory()
     ->create();
 ```
 
-You may find the `recycle` method particularly useful if you have models belonging to a common user or team.
+Você pode achar o método `recycle` particularmente útil se tiver models pertencentes a um usuário ou equipe comum.
 
-The `recycle` method also accepts a collection of existing models. When a collection is provided to the `recycle` method, a random model from the collection will be chosen when the factory needs a model of that type:
+O método `recycle` também aceita uma coleção de models existentes. Quando uma coleção é fornecida ao método `recycle`, um model aleatório da coleção será escolhido quando a factory precisar de um model desse tipo:
 
 ```php
 Ticket::factory()

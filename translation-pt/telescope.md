@@ -1,54 +1,54 @@
 # Laravel Telescope
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-    - [Local Only Installation](#local-only-installation)
-    - [Configuration](#configuration)
-    - [Data Pruning](#data-pruning)
-    - [Dashboard Authorization](#dashboard-authorization)
-- [Upgrading Telescope](#upgrading-telescope)
-- [Filtering](#filtering)
-    - [Entries](#filtering-entries)
-    - [Batches](#filtering-batches)
-- [Tagging](#tagging)
-- [Available Watchers](#available-watchers)
-    - [Batch Watcher](#batch-watcher)
-    - [Cache Watcher](#cache-watcher)
-    - [Command Watcher](#command-watcher)
-    - [Dump Watcher](#dump-watcher)
-    - [Event Watcher](#event-watcher)
-    - [Exception Watcher](#exception-watcher)
-    - [Gate Watcher](#gate-watcher)
-    - [HTTP Client Watcher](#http-client-watcher)
-    - [Job Watcher](#job-watcher)
-    - [Log Watcher](#log-watcher)
-    - [Mail Watcher](#mail-watcher)
-    - [Model Watcher](#model-watcher)
-    - [Notification Watcher](#notification-watcher)
-    - [Query Watcher](#query-watcher)
-    - [Redis Watcher](#redis-watcher)
-    - [Request Watcher](#request-watcher)
-    - [Schedule Watcher](#schedule-watcher)
-    - [View Watcher](#view-watcher)
-- [Displaying User Avatars](#displaying-user-avatars)
+- [Introdução](#introduction)
+- [Instalação](#installation)
+    - [Instalação Somente Local](#local-only-installation)
+    - [Configuração](#configuration)
+    - [Limpeza de Dados](#data-pruning)
+    - [Autorização do Painel de Administração](#dashboard-authorization)
+- [Atualizando o Telescope](#upgrading-telescope)
+- [Filtragem](#filtering)
+    - [Entradas](#filtering-entries)
+    - [Lotes](#filtering-batches)
+- [Marcação](#tagging)
+- [Watchers Disponíveis](#available-watchers)
+    - [Watcher de Lote](#batch-watcher)
+    - [Watcher de Cache](#cache-watcher)
+    - [Watcher de Comando](#command-watcher)
+    - [Watcher de Dump](#dump-watcher)
+    - [Watcher de Eventos](#event-watcher)
+    - [Watcher de Exceções](#exception-watcher)
+    - [Watcher de Gate](#gate-watcher)
+    - [Watcher do Cliente HTTP](#http-client-watcher)
+    - [Watcher de Job](#job-watcher)
+    - [Watcher de Log](#log-watcher)
+    - [Watcher de E-mail](#mail-watcher)
+    - [Watcher de Model](#model-watcher)
+    - [Watcher de Notificações](#notification-watcher)
+    - [Watcher de Consultas](#query-watcher)
+    - [Watcher do Redis](#redis-watcher)
+    - [Watcher de Requisição](#request-watcher)
+    - [Watcher de Agendamento](#schedule-watcher)
+    - [Watcher de View](#view-watcher)
+- [Exibindo Avatares de Usuário](#displaying-user-avatars)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-[Laravel Telescope](https://github.com/laravel/telescope) makes a wonderful companion to your local Laravel development environment. Telescope provides insight into the requests coming into your application, exceptions, log entries, database queries, queued jobs, mail, notifications, cache operations, scheduled tasks, variable dumps, and more.
+[Laravel Telescope](https://github.com/laravel/telescope) é um excelente companheiro para o seu ambiente de desenvolvimento Laravel local. O Telescope fornece informações sobre as requisições que chegam à sua aplicação, exceções, entradas de log, consultas ao banco de dados, jobs enfileirados, e-mails, notificações, operações de cache, tarefas agendadas, dumps de variáveis e muito mais.
 
 <img src="https://laravel.com/img/docs/telescope-example.png">
 
 <a name="installation"></a>
-## Installation
+## Instalação
 
-You may use the Composer package manager to install Telescope into your Laravel project:
+Você pode usar o gerenciador de pacotes Composer para instalar o Telescope no seu projeto Laravel:
 
 ```shell
 composer require laravel/telescope
 ```
 
-After installing Telescope, publish its assets and migrations using the `telescope:install` Artisan command. After installing Telescope, you should also run the `migrate` command in order to create the tables needed to store Telescope's data:
+Depois de instalar o Telescope, publique seus assets e migrações usando o comando Artisan `telescope:install`. Depois de instalar o Telescope, você também deve executar o comando `migrate` para criar as tabelas necessárias para armazenar os dados do Telescope:
 
 ```shell
 php artisan telescope:install
@@ -56,12 +56,12 @@ php artisan telescope:install
 php artisan migrate
 ```
 
-Finally, you may access the Telescope dashboard via the `/telescope` route.
+Por fim, você pode acessar o painel de administração do Telescope pela rota `/telescope`.
 
 <a name="local-only-installation"></a>
-### Local Only Installation
+### Instalação Somente Local
 
-If you plan to only use Telescope to assist your local development, you may install Telescope using the `--dev` flag:
+Se você planeja usar o Telescope apenas para auxiliar seu desenvolvimento local, você pode instalar o Telescope usando a flag `--dev`:
 
 ```shell
 composer require laravel/telescope --dev
@@ -71,7 +71,7 @@ php artisan telescope:install
 php artisan migrate
 ```
 
-After running `telescope:install`, you should remove the `TelescopeServiceProvider` service provider registration from your application's `bootstrap/providers.php` configuration file. Instead, manually register Telescope's service providers in the `register` method of your `App\Providers\AppServiceProvider` class. We will ensure the current environment is `local` before registering the providers:
+Depois de executar `telescope:install`, você deve remover o registro do service provider `TelescopeServiceProvider` do arquivo de configuração `bootstrap/providers.php` da sua aplicação. Em vez disso, registre manualmente os service providers do Telescope no método `register` da sua classe `App\Providers\AppServiceProvider`. Garantiremos que o ambiente atual seja `local` antes de registrar os providers:
 
 ```php
 /**
@@ -86,7 +86,7 @@ public function register(): void
 }
 ```
 
-Finally, you should also prevent the Telescope package from being [auto-discovered](/docs/{{version}}/packages#package-discovery) by adding the following to your `composer.json` file:
+Por fim, você também deve impedir que o pacote do Telescope seja [descoberto automaticamente](/docs/{{version}}/packages#package-discovery) adicionando o seguinte ao seu arquivo `composer.json`:
 
 ```json
 "extra": {
@@ -99,20 +99,20 @@ Finally, you should also prevent the Telescope package from being [auto-discover
 ```
 
 <a name="configuration"></a>
-### Configuration
+### Configuração
 
-After publishing Telescope's assets, its primary configuration file will be located at `config/telescope.php`. This configuration file allows you to configure your [watcher options](#available-watchers). Each configuration option includes a description of its purpose, so be sure to thoroughly explore this file.
+Depois de publicar os assets do Telescope, seu principal arquivo de configuração ficará localizado em `config/telescope.php`. Esse arquivo de configuração permite configurar suas [opções de watcher](#available-watchers). Cada opção de configuração inclui uma descrição de sua finalidade, então certifique-se de explorar bem este arquivo.
 
-If desired, you may disable Telescope's data collection entirely using the `enabled` configuration option:
+Se desejar, você pode desativar completamente a coleta de dados do Telescope usando a opção de configuração `enabled`:
 
 ```php
 'enabled' => env('TELESCOPE_ENABLED', true),
 ```
 
 <a name="content-security-policy-csp-nonce"></a>
-#### Content Security Policy (CSP) Nonce
+#### Nonce da Content Security Policy (CSP)
 
-If you would like to use a [nonce attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce) on the script and style tags used in Telescope views as part of your [Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP), you may use the `Telescope::cspNonce` method to specify the nonce to use. This method should typically be invoked within middleware so that a new nonce is assigned for each request:
+Se você quiser usar um [atributo nonce](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce) nas tags de script e estilo usadas nas views do Telescope como parte da sua [Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP), você pode usar o método `Telescope::cspNonce` para especificar o nonce a ser usado. Esse método normalmente deve ser chamado dentro de um middleware para que um novo nonce seja atribuído a cada requisição:
 
 ```php
 use Closure;
@@ -128,7 +128,7 @@ public function handle(Request $request, Closure $next): Response
 }
 ```
 
-You may add this middleware to the `middleware` option in your application's `config/telescope.php` configuration file:
+Você pode adicionar esse middleware à opção `middleware` no arquivo de configuração `config/telescope.php` da sua aplicação:
 
 ```php
 'middleware' => [
@@ -139,9 +139,9 @@ You may add this middleware to the `middleware` option in your application's `co
 ```
 
 <a name="data-pruning"></a>
-### Data Pruning
+### Limpeza de Dados
 
-Without pruning, the `telescope_entries` table can accumulate records very quickly. To mitigate this, you should [schedule](/docs/{{version}}/scheduling) the `telescope:prune` Artisan command to run daily:
+Sem a limpeza, a tabela `telescope_entries` pode acumular registros muito rapidamente. Para mitigar isso, você deve [agendar](/docs/{{version}}/scheduling) o comando Artisan `telescope:prune` para ser executado diariamente:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -149,7 +149,7 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::command('telescope:prune')->daily();
 ```
 
-By default, all entries older than 24 hours will be pruned. You may use the `hours` option when calling the command to determine how long to retain Telescope data. For example, the following command will delete all records created over 48 hours ago:
+Por padrão, todas as entradas com mais de 24 horas serão limpas. Você pode usar a opção `hours` ao chamar o comando para determinar por quanto tempo manter os dados do Telescope. Por exemplo, o comando a seguir excluirá todos os registros criados há mais de 48 horas:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -158,9 +158,9 @@ Schedule::command('telescope:prune --hours=48')->daily();
 ```
 
 <a name="dashboard-authorization"></a>
-### Dashboard Authorization
+### Autorização do Painel de Administração
 
-The Telescope dashboard may be accessed via the `/telescope` route. By default, you will only be able to access this dashboard in the `local` environment. Within your `app/Providers/TelescopeServiceProvider.php` file, there is an [authorization gate](/docs/{{version}}/authorization#gates) definition. This authorization gate controls access to Telescope in **non-local** environments. You are free to modify this gate as needed to restrict access to your Telescope installation:
+O painel de administração do Telescope pode ser acessado pela rota `/telescope`. Por padrão, você só poderá acessar esse painel no ambiente `local`. No seu arquivo `app/Providers/TelescopeServiceProvider.php`, há uma definição de [gate de autorização](/docs/{{version}}/authorization#gates). Esse gate de autorização controla o acesso ao Telescope em ambientes **não locais**. Você pode modificar esse gate como achar necessário para restringir o acesso à sua instalação do Telescope:
 
 ```php
 use App\Models\User;
@@ -181,20 +181,20 @@ protected function gate(): void
 ```
 
 > [!WARNING]
-> You should ensure you change your `APP_ENV` environment variable to `production` in your production environment. Otherwise, your Telescope installation will be publicly available.
+> Certifique-se de alterar sua variável de ambiente `APP_ENV` para `production` no ambiente de produção. Caso contrário, sua instalação do Telescope ficará disponível publicamente.
 
 <a name="upgrading-telescope"></a>
-## Upgrading Telescope
+## Atualizando o Telescope
 
-When upgrading to a new major version of Telescope, it's important that you carefully review [the upgrade guide](https://github.com/laravel/telescope/blob/master/UPGRADE.md).
+Ao atualizar para uma nova versão principal do Telescope, é importante revisar cuidadosamente [o guia de atualização](https://github.com/laravel/telescope/blob/master/UPGRADE.md).
 
-In addition, when upgrading to any new Telescope version, you should re-publish Telescope's assets:
+Além disso, ao atualizar para qualquer nova versão do Telescope, você deve republicar os assets do Telescope:
 
 ```shell
 php artisan telescope:publish
 ```
 
-To keep the assets up-to-date and avoid issues in future updates, you may add the `vendor:publish --tag=laravel-assets` command to the `post-update-cmd` scripts in your application's `composer.json` file:
+Para manter os assets atualizados e evitar problemas em atualizações futuras, você pode adicionar o comando `vendor:publish --tag=laravel-assets` aos scripts `post-update-cmd` no arquivo `composer.json` da sua aplicação:
 
 ```json
 {
@@ -207,12 +207,12 @@ To keep the assets up-to-date and avoid issues in future updates, you may add th
 ```
 
 <a name="filtering"></a>
-## Filtering
+## Filtragem
 
 <a name="filtering-entries"></a>
-### Entries
+### Entradas
 
-You may filter the data that is recorded by Telescope via the `filter` closure that is defined in your `App\Providers\TelescopeServiceProvider` class. By default, this closure records all data in the `local` environment and exceptions, failed jobs, scheduled tasks, and data with monitored tags in all other environments:
+Você pode filtrar os dados registrados pelo Telescope por meio da closure `filter` definida na sua classe `App\Providers\TelescopeServiceProvider`. Por padrão, essa closure registra todos os dados no ambiente `local` e exceções, jobs com falha, tarefas agendadas e dados com tags monitoradas em todos os outros ambientes:
 
 ```php
 use Laravel\Telescope\IncomingEntry;
@@ -240,9 +240,9 @@ public function register(): void
 ```
 
 <a name="filtering-batches"></a>
-### Batches
+### Lotes
 
-While the `filter` closure filters data for individual entries, you may use the `filterBatch` method to register a closure that filters all data for a given request or console command. If the closure returns `true`, all of the entries are recorded by Telescope:
+Embora a closure `filter` filtre dados de entradas individuais, você pode usar o método `filterBatch` para registrar uma closure que filtra todos os dados de uma determinada requisição ou comando de console. Se a closure retornar `true`, todas as entradas serão registradas pelo Telescope:
 
 ```php
 use Illuminate\Support\Collection;
@@ -273,9 +273,9 @@ public function register(): void
 ```
 
 <a name="tagging"></a>
-## Tagging
+## Marcação
 
-Telescope allows you to search entries by "tag". Often, tags are Eloquent model class names or authenticated user IDs which Telescope automatically adds to entries. Occasionally, you may want to attach your own custom tags to entries. To accomplish this, you may use the `Telescope::tag` method. The `tag` method accepts a closure which should return an array of tags. The tags returned by the closure will be merged with any tags Telescope would automatically attach to the entry. Typically, you should call the `tag` method within the `register` method of your `App\Providers\TelescopeServiceProvider` class:
+O Telescope permite que você procure entradas por "tag". Frequentemente, as tags são nomes de classes de model do Eloquent ou IDs de usuários autenticados que o Telescope adiciona automaticamente às entradas. Ocasionalmente, você pode querer anexar suas próprias tags personalizadas às entradas. Para fazer isso, você pode usar o método `Telescope::tag`. O método `tag` aceita uma closure que deve retornar um array de tags. As tags retornadas pela closure serão mescladas com quaisquer tags que o Telescope anexaria automaticamente à entrada. Normalmente, você deve chamar o método `tag` dentro do método `register` da sua classe `App\Providers\TelescopeServiceProvider`:
 
 ```php
 use Laravel\Telescope\EntryType;
@@ -298,9 +298,9 @@ public function register(): void
 ```
 
 <a name="available-watchers"></a>
-## Available Watchers
+## Watchers Disponíveis
 
-Telescope "watchers" gather application data when a request or console command is executed. You may customize the list of watchers that you would like to enable within your `config/telescope.php` configuration file:
+Os "watchers" do Telescope coletam dados da aplicação quando uma requisição ou comando de console é executado. Você pode personalizar a lista de watchers que deseja ativar no seu arquivo de configuração `config/telescope.php`:
 
 ```php
 'watchers' => [
@@ -310,7 +310,7 @@ Telescope "watchers" gather application data when a request or console command i
 ],
 ```
 
-Some watchers also allow you to provide additional customization options:
+Alguns watchers também permitem fornecer opções adicionais de personalização:
 
 ```php
 'watchers' => [
@@ -323,19 +323,19 @@ Some watchers also allow you to provide additional customization options:
 ```
 
 <a name="batch-watcher"></a>
-### Batch Watcher
+### Watcher de Lote
 
-The batch watcher records information about queued [batches](/docs/{{version}}/queues#job-batching), including the job and connection information.
+O watcher de lote registra informações sobre [lotes](/docs/{{version}}/queues#job-batching) enfileirados, incluindo informações do job e da conexão.
 
 <a name="cache-watcher"></a>
-### Cache Watcher
+### Watcher de Cache
 
-The cache watcher records data when a cache key is hit, missed, updated and forgotten.
+O watcher de cache registra dados quando uma chave de cache sofre um hit, um miss, é atualizada e é esquecida.
 
 <a name="command-watcher"></a>
-### Command Watcher
+### Watcher de Comando
 
-The command watcher records the arguments, options, exit code, and output whenever an Artisan command is executed. If you would like to exclude certain commands from being recorded by the watcher, you may specify the command in the `ignore` option within your `config/telescope.php` file:
+O watcher de comando registra os argumentos, opções, código de saída e saída sempre que um comando Artisan é executado. Se você quiser excluir determinados comandos do registro pelo watcher, você pode especificar o comando na opção `ignore` no seu arquivo `config/telescope.php`:
 
 ```php
 'watchers' => [
@@ -348,24 +348,24 @@ The command watcher records the arguments, options, exit code, and output whenev
 ```
 
 <a name="dump-watcher"></a>
-### Dump Watcher
+### Watcher de Dump
 
-The dump watcher records and displays your variable dumps in Telescope. When using Laravel, variables may be dumped using the global `dump` function. The dump watcher tab must be open in a browser for the dump to be recorded, otherwise, the dumps will be ignored by the watcher.
+O watcher de dump registra e exibe seus dumps de variáveis no Telescope. Ao usar o Laravel, as variáveis podem ser despejadas usando a função global `dump`. A aba do watcher de dump precisa estar aberta em um navegador para que o dump seja registrado; caso contrário, os dumps serão ignorados pelo watcher.
 
 <a name="event-watcher"></a>
-### Event Watcher
+### Watcher de Eventos
 
-The event watcher records the payload, listeners, and broadcast data for any [events](/docs/{{version}}/events) dispatched by your application. The Laravel framework's internal events are ignored by the Event watcher.
+O watcher de eventos registra o payload, os listeners e os dados de broadcast de quaisquer [eventos](/docs/{{version}}/events) despachados pela sua aplicação. Os eventos internos do framework Laravel são ignorados pelo watcher de eventos.
 
 <a name="exception-watcher"></a>
-### Exception Watcher
+### Watcher de Exceções
 
-The exception watcher records the data and stack trace for any reportable exceptions that are thrown by your application.
+O watcher de exceções registra os dados e o stack trace de qualquer exceção reportável lançada pela sua aplicação.
 
 <a name="gate-watcher"></a>
-### Gate Watcher
+### Watcher de Gate
 
-The gate watcher records the data and result of [gate and policy](/docs/{{version}}/authorization) checks by your application. If you would like to exclude certain abilities from being recorded by the watcher, you may specify those in the `ignore_abilities` option in your `config/telescope.php` file:
+O watcher de gate registra os dados e o resultado das verificações de [gate e policy](/docs/{{version}}/authorization) feitas pela sua aplicação. Se você quiser excluir determinadas habilidades do registro pelo watcher, você pode especificá-las na opção `ignore_abilities` no seu arquivo `config/telescope.php`:
 
 ```php
 'watchers' => [
@@ -378,21 +378,21 @@ The gate watcher records the data and result of [gate and policy](/docs/{{versio
 ```
 
 <a name="http-client-watcher"></a>
-### HTTP Client Watcher
+### Watcher do Cliente HTTP
 
-The HTTP client watcher records outgoing [HTTP client requests](/docs/{{version}}/http-client) made by your application.
+O watcher do cliente HTTP registra as requisições de saída do [cliente HTTP](/docs/{{version}}/http-client) feitas pela sua aplicação.
 
 <a name="job-watcher"></a>
-### Job Watcher
+### Watcher de Job
 
-The job watcher records the data and status of any [jobs](/docs/{{version}}/queues) dispatched by your application.
+O watcher de job registra os dados e o status de quaisquer [jobs](/docs/{{version}}/queues) despachados pela sua aplicação.
 
 <a name="log-watcher"></a>
-### Log Watcher
+### Watcher de Log
 
-The log watcher records the [log data](/docs/{{version}}/logging) for any logs written by your application.
+O watcher de log registra os [dados de log](/docs/{{version}}/logging) de quaisquer logs escritos pela sua aplicação.
 
-By default, Telescope will only record logs at the `error` level and above. However, you can modify the `level` option in your application's `config/telescope.php` configuration file to modify this behavior:
+Por padrão, o Telescope só registrará logs no nível `error` e acima. No entanto, você pode modificar a opção `level` no arquivo de configuração `config/telescope.php` da sua aplicação para alterar esse comportamento:
 
 ```php
 'watchers' => [
@@ -406,14 +406,14 @@ By default, Telescope will only record logs at the `error` level and above. Howe
 ```
 
 <a name="mail-watcher"></a>
-### Mail Watcher
+### Watcher de E-mail
 
-The mail watcher allows you to view an in-browser preview of [emails](/docs/{{version}}/mail) sent by your application along with their associated data. You may also download the email as an `.eml` file.
+O watcher de e-mail permite visualizar uma pré-visualização no navegador dos [e-mails](/docs/{{version}}/mail) enviados pela sua aplicação, juntamente com seus dados associados. Você também pode baixar o e-mail como um arquivo `.eml`.
 
 <a name="model-watcher"></a>
-### Model Watcher
+### Watcher de Model
 
-The model watcher records model changes whenever an Eloquent [model event](/docs/{{version}}/eloquent#events) is dispatched. You may specify which model events should be recorded via the watcher's `events` option:
+O watcher de model registra alterações de model sempre que um [evento de model](/docs/{{version}}/eloquent#events) do Eloquent é despachado. Você pode especificar quais eventos de model devem ser registrados por meio da opção `events` do watcher:
 
 ```php
 'watchers' => [
@@ -425,7 +425,7 @@ The model watcher records model changes whenever an Eloquent [model event](/docs
 ],
 ```
 
-If you would like to record the number of models hydrated during a given request, enable the `hydrations` option:
+Se você quiser registrar o número de models hidratados durante uma determinada requisição, ative a opção `hydrations`:
 
 ```php
 'watchers' => [
@@ -439,14 +439,14 @@ If you would like to record the number of models hydrated during a given request
 ```
 
 <a name="notification-watcher"></a>
-### Notification Watcher
+### Watcher de Notificações
 
-The notification watcher records all [notifications](/docs/{{version}}/notifications) sent by your application. If the notification triggers an email and you have the mail watcher enabled, the email will also be available for preview on the mail watcher screen.
+O watcher de notificações registra todas as [notificações](/docs/{{version}}/notifications) enviadas pela sua aplicação. Se a notificação disparar um e-mail e você tiver o watcher de e-mail ativado, o e-mail também ficará disponível para visualização na tela do watcher de e-mail.
 
 <a name="query-watcher"></a>
-### Query Watcher
+### Watcher de Consultas
 
-The query watcher records the raw SQL, bindings, and execution time for all queries that are executed by your application. The watcher also tags any queries slower than 100 milliseconds as `slow`. You may customize the slow query threshold using the watcher's `slow` option:
+O watcher de consultas registra o SQL bruto, os bindings e o tempo de execução de todas as consultas executadas pela sua aplicação. O watcher também marca qualquer consulta mais lenta que 100 milissegundos como `slow`. Você pode personalizar o limiar de consultas lentas usando a opção `slow` do watcher:
 
 ```php
 'watchers' => [
@@ -459,14 +459,14 @@ The query watcher records the raw SQL, bindings, and execution time for all quer
 ```
 
 <a name="redis-watcher"></a>
-### Redis Watcher
+### Watcher do Redis
 
-The Redis watcher records all [Redis](/docs/{{version}}/redis) commands executed by your application. If you are using Redis for caching, cache commands will also be recorded by the Redis watcher.
+O watcher do Redis registra todos os comandos [Redis](/docs/{{version}}/redis) executados pela sua aplicação. Se você estiver usando o Redis para cache, os comandos de cache também serão registrados pelo watcher do Redis.
 
 <a name="request-watcher"></a>
-### Request Watcher
+### Watcher de Requisição
 
-The request watcher records the request, headers, session, and response data associated with any requests handled by the application. You may limit your recorded response data via the `size_limit` (in kilobytes) option:
+O watcher de requisição registra a requisição, os cabeçalhos, a sessão e os dados de resposta associados a quaisquer requisições tratadas pela aplicação. Você pode limitar os dados de resposta registrados por meio da opção `size_limit` (em kilobytes):
 
 ```php
 'watchers' => [
@@ -479,19 +479,19 @@ The request watcher records the request, headers, session, and response data ass
 ```
 
 <a name="schedule-watcher"></a>
-### Schedule Watcher
+### Watcher de Agendamento
 
-The schedule watcher records the command and output of any [scheduled tasks](/docs/{{version}}/scheduling) run by your application.
+O watcher de agendamento registra o comando e a saída de quaisquer [tarefas agendadas](/docs/{{version}}/scheduling) executadas pela sua aplicação.
 
 <a name="view-watcher"></a>
-### View Watcher
+### Watcher de View
 
-The view watcher records the [view](/docs/{{version}}/views) name, path, data, and "composers" used when rendering views.
+O watcher de view registra o nome, o caminho, os dados e os "composers" utilizados ao renderizar [views](/docs/{{version}}/views).
 
 <a name="displaying-user-avatars"></a>
-## Displaying User Avatars
+## Exibindo Avatares de Usuário
 
-The Telescope dashboard displays the user avatar for the user that was authenticated when a given entry was saved. By default, Telescope will retrieve avatars using the Gravatar web service. However, you may customize the avatar URL by registering a callback in your `App\Providers\TelescopeServiceProvider` class. The callback will receive the user's ID and email address and should return the user's avatar image URL:
+O painel de administração do Telescope exibe o avatar do usuário que estava autenticado quando uma determinada entrada foi salva. Por padrão, o Telescope recupera avatares usando o serviço web Gravatar. No entanto, você pode personalizar a URL do avatar registrando um callback na sua classe `App\Providers\TelescopeServiceProvider`. O callback receberá o ID e o endereço de e-mail do usuário e deverá retornar a URL da imagem do avatar do usuário:
 
 ```php
 use App\Models\User;

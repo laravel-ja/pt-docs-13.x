@@ -1,90 +1,90 @@
 # Laravel Dusk
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-    - [Managing ChromeDriver Installations](#managing-chromedriver-installations)
-    - [Using Other Browsers](#using-other-browsers)
-- [Getting Started](#getting-started)
-    - [Generating Tests](#generating-tests)
-    - [Resetting the Database After Each Test](#resetting-the-database-after-each-test)
-    - [Running Tests](#running-tests)
-    - [Environment Handling](#environment-handling)
-- [Browser Basics](#browser-basics)
-    - [Creating Browsers](#creating-browsers)
-    - [Navigation](#navigation)
-    - [Resizing Browser Windows](#resizing-browser-windows)
-    - [Browser Macros](#browser-macros)
-    - [Authentication](#authentication)
+- [Introdução](#introduction)
+- [Instalação](#installation)
+    - [Gerenciando Instalações do ChromeDriver](#managing-chromedriver-installations)
+    - [Usando Outros Navegadores](#using-other-browsers)
+- [Começando](#getting-started)
+    - [Gerando Testes](#generating-tests)
+    - [Redefinindo o Banco de Dados Após Cada Teste](#resetting-the-database-after-each-test)
+    - [Executando Testes](#running-tests)
+    - [Tratamento do Ambiente](#environment-handling)
+- [Noções Básicas do Navegador](#browser-basics)
+    - [Criando Navegadores](#creating-browsers)
+    - [Navegação](#navigation)
+    - [Redimensionando Janelas do Navegador](#resizing-browser-windows)
+    - [Macros do Navegador](#browser-macros)
+    - [Autenticação](#authentication)
     - [Cookies](#cookies)
-    - [Executing JavaScript](#executing-javascript)
-    - [Taking a Screenshot](#taking-a-screenshot)
-    - [Storing Console Output to Disk](#storing-console-output-to-disk)
-    - [Storing Page Source to Disk](#storing-page-source-to-disk)
-- [Interacting With Elements](#interacting-with-elements)
-    - [Dusk Selectors](#dusk-selectors)
-    - [Text, Values, and Attributes](#text-values-and-attributes)
-    - [Interacting With Forms](#interacting-with-forms)
-    - [Attaching Files](#attaching-files)
-    - [Pressing Buttons](#pressing-buttons)
-    - [Clicking Links](#clicking-links)
-    - [Using the Keyboard](#using-the-keyboard)
-    - [Using the Mouse](#using-the-mouse)
-    - [JavaScript Dialogs](#javascript-dialogs)
-    - [Interacting With Inline Frames](#interacting-with-iframes)
-    - [Scoping Selectors](#scoping-selectors)
-    - [Waiting for Elements](#waiting-for-elements)
-    - [Scrolling an Element Into View](#scrolling-an-element-into-view)
-- [Available Assertions](#available-assertions)
-- [Pages](#pages)
-    - [Generating Pages](#generating-pages)
-    - [Configuring Pages](#configuring-pages)
-    - [Navigating to Pages](#navigating-to-pages)
-    - [Shorthand Selectors](#shorthand-selectors)
-    - [Page Methods](#page-methods)
-- [Components](#components)
-    - [Generating Components](#generating-components)
-    - [Using Components](#using-components)
-- [Continuous Integration](#continuous-integration)
+    - [Executando JavaScript](#executing-javascript)
+    - [Fazendo uma Captura de Tela](#taking-a-screenshot)
+    - [Armazenando a Saída do Console em Disco](#storing-console-output-to-disk)
+    - [Armazenando o Código-Fonte da Página em Disco](#storing-page-source-to-disk)
+- [Interagindo com Elementos](#interacting-with-elements)
+    - [Seletores do Dusk](#dusk-selectors)
+    - [Texto, Valores e Atributos](#text-values-and-attributes)
+    - [Interagindo com Formulários](#interacting-with-forms)
+    - [Anexando Arquivos](#attaching-files)
+    - [Pressionando Botões](#pressing-buttons)
+    - [Clicando em Links](#clicking-links)
+    - [Usando o Teclado](#using-the-keyboard)
+    - [Usando o Mouse](#using-the-mouse)
+    - [Diálogos JavaScript](#javascript-dialogs)
+    - [Interagindo com Frames Inline](#interacting-with-iframes)
+    - [Escopando Seletores](#scoping-selectors)
+    - [Aguardando Elementos](#waiting-for-elements)
+    - [Rolando um Elemento para a Visualização](#scrolling-an-element-into-view)
+- [Asserções Disponíveis](#available-assertions)
+- [Páginas](#pages)
+    - [Gerando Páginas](#generating-pages)
+    - [Configurando Páginas](#configuring-pages)
+    - [Navegando para Páginas](#navigating-to-pages)
+    - [Seletores Abreviados](#shorthand-selectors)
+    - [Métodos de Página](#page-methods)
+- [Componentes](#components)
+    - [Gerando Componentes](#generating-components)
+    - [Usando Componentes](#using-components)
+- [Integração Contínua](#continuous-integration)
     - [Heroku CI](#running-tests-on-heroku-ci)
     - [Travis CI](#running-tests-on-travis-ci)
     - [GitHub Actions](#running-tests-on-github-actions)
     - [Chipper CI](#running-tests-on-chipper-ci)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
 > [!WARNING]
-> [Pest 4](https://pestphp.com/) now includes automated browser testing which offers significant performance and usability improvements compared to Laravel Dusk. For new projects, we recommend using Pest for browser testing.
+> [Pest 4](https://pestphp.com/) agora inclui testes automatizados de navegador, que oferecem melhorias significativas de desempenho e usabilidade em comparação com o Laravel Dusk. Para novos projetos, recomendamos usar o Pest para testes de navegador.
 
-[Laravel Dusk](https://github.com/laravel/dusk) provides an expressive, easy-to-use browser automation and testing API. By default, Dusk does not require you to install JDK or Selenium on your local computer. Instead, Dusk uses a standalone [ChromeDriver](https://sites.google.com/chromium.org/driver) installation. However, you are free to utilize any other Selenium compatible driver you wish.
+[Laravel Dusk](https://github.com/laravel/dusk) fornece uma API expressiva e fácil de usar para automação e testes de navegador. Por padrão, o Dusk não exige que você instale o JDK ou o Selenium no seu computador local. Em vez disso, o Dusk usa uma instalação autônoma do [ChromeDriver](https://sites.google.com/chromium.org/driver). No entanto, você pode utilizar qualquer outro driver compatível com o Selenium que desejar.
 
 <a name="installation"></a>
-## Installation
+## Instalação
 
-To get started, you should install [Google Chrome](https://www.google.com/chrome) and add the `laravel/dusk` Composer dependency to your project:
+Para começar, você deve instalar o [Google Chrome](https://www.google.com/chrome) e adicionar a dependência do Composer `laravel/dusk` ao seu projeto:
 
 ```shell
 composer require laravel/dusk --dev
 ```
 
 > [!WARNING]
-> If you are manually registering Dusk's service provider, you should **never** register it in your production environment, as doing so could lead to arbitrary users being able to authenticate with your application.
+> Se você estiver registrando manualmente o service provider do Dusk, você **nunca** deve registrá-lo no seu ambiente de produção, pois isso pode permitir que usuários arbitrários se autentiquem na sua aplicação.
 
-After installing the Dusk package, execute the `dusk:install` Artisan command. The `dusk:install` command will create a `tests/Browser` directory, an example Dusk test, and install the Chrome Driver binary for your operating system:
+Após instalar o pacote Dusk, execute o comando Artisan `dusk:install`. O comando `dusk:install` criará um diretório `tests/Browser`, um teste Dusk de exemplo e instalará o binário do Chrome Driver para o seu sistema operacional:
 
 ```shell
 php artisan dusk:install
 ```
 
-Next, set the `APP_URL` environment variable in your application's `.env` file. This value should match the URL you use to access your application in a browser.
+Em seguida, defina a variável de ambiente `APP_URL` no arquivo `.env` da sua aplicação. Esse valor deve corresponder à URL que você usa para acessar sua aplicação em um navegador.
 
 > [!NOTE]
-> If you are using [Laravel Sail](/docs/{{version}}/sail) to manage your local development environment, please also consult the Sail documentation on [configuring and running Dusk tests](/docs/{{version}}/sail#laravel-dusk).
+> Se você estiver usando o [Laravel Sail](/docs/{{version}}/sail) para gerenciar seu ambiente de desenvolvimento local, consulte também a documentação do Sail sobre [configurar e executar testes do Dusk](/docs/{{version}}/sail#laravel-dusk).
 
 <a name="managing-chromedriver-installations"></a>
-### Managing ChromeDriver Installations
+### Gerenciando Instalações do ChromeDriver
 
-If you would like to install a different version of ChromeDriver than what is installed by Laravel Dusk via the `dusk:install` command, you may use the `dusk:chrome-driver` command:
+Se você quiser instalar uma versão diferente do ChromeDriver daquela instalada pelo Laravel Dusk por meio do comando `dusk:install`, você pode usar o comando `dusk:chrome-driver`:
 
 ```shell
 # Install the latest version of ChromeDriver for your OS...
@@ -101,14 +101,14 @@ php artisan dusk:chrome-driver --detect
 ```
 
 > [!WARNING]
-> Dusk requires the `chromedriver` binaries to be executable. If you're having problems running Dusk, you should ensure the binaries are executable using the following command: `chmod -R 0755 vendor/laravel/dusk/bin/`.
+> O Dusk exige que os binários `chromedriver` sejam executáveis. Se você estiver tendo problemas para executar o Dusk, você deve garantir que os binários sejam executáveis usando o seguinte comando: `chmod -R 0755 vendor/laravel/dusk/bin/`.
 
 <a name="using-other-browsers"></a>
-### Using Other Browsers
+### Usando Outros Navegadores
 
-By default, Dusk uses Google Chrome and a standalone [ChromeDriver](https://sites.google.com/chromium.org/driver) installation to run your browser tests. However, you may start your own Selenium server and run your tests against any browser you wish.
+Por padrão, o Dusk usa o Google Chrome e uma instalação autônoma do [ChromeDriver](https://sites.google.com/chromium.org/driver) para executar seus testes de navegador. No entanto, você pode iniciar seu próprio servidor Selenium e executar seus testes em qualquer navegador que desejar.
 
-To get started, open your `tests/DuskTestCase.php` file, which is the base Dusk test case for your application. Within this file, you can remove the call to the `startChromeDriver` method. This will stop Dusk from automatically starting the ChromeDriver:
+Para começar, abra o arquivo `tests/DuskTestCase.php`, que é o caso de teste base do Dusk para a sua aplicação. Dentro desse arquivo, você pode remover a chamada ao método `startChromeDriver`. Isso impedirá que o Dusk inicie o ChromeDriver automaticamente:
 
 ```php
 /**
@@ -122,7 +122,7 @@ public static function prepare(): void
 }
 ```
 
-Next, you may modify the `driver` method to connect to the URL and port of your choice. In addition, you may modify the "desired capabilities" that should be passed to the WebDriver:
+Em seguida, você pode modificar o método `driver` para se conectar à URL e à porta de sua escolha. Além disso, você pode modificar as “capacidades desejadas” que devem ser passadas ao WebDriver:
 
 ```php
 use Facebook\WebDriver\Remote\RemoteWebDriver;
@@ -139,26 +139,26 @@ protected function driver(): RemoteWebDriver
 ```
 
 <a name="getting-started"></a>
-## Getting Started
+## Começando
 
 <a name="generating-tests"></a>
-### Generating Tests
+### Gerando Testes
 
-To generate a Dusk test, use the `dusk:make` Artisan command. The generated test will be placed in the `tests/Browser` directory:
+Para gerar um teste do Dusk, use o comando Artisan `dusk:make`. O teste gerado será colocado no diretório `tests/Browser`:
 
 ```shell
 php artisan dusk:make LoginTest
 ```
 
 <a name="resetting-the-database-after-each-test"></a>
-### Resetting the Database After Each Test
+### Redefinindo o Banco de Dados Após Cada Teste
 
-Most of the tests you write will interact with pages that retrieve data from your application's database; however, your Dusk tests should never use the `RefreshDatabase` trait. The `RefreshDatabase` trait leverages database transactions which will not be applicable or available across HTTP requests. Instead, you have two options: the `DatabaseMigrations` trait and the `DatabaseTruncation` trait.
+A maioria dos testes que você escreve interagirá com páginas que recuperam dados do banco de dados da sua aplicação; no entanto, seus testes do Dusk nunca devem usar a trait `RefreshDatabase`. A trait `RefreshDatabase` utiliza transações de banco de dados que não serão aplicáveis nem disponíveis entre requisições HTTP. Em vez disso, você tem duas opções: a trait `DatabaseMigrations` e a trait `DatabaseTruncation`.
 
 <a name="reset-migrations"></a>
-#### Using Database Migrations
+#### Usando Migrações de Banco de Dados
 
-The `DatabaseMigrations` trait will run your database migrations before each test. However, dropping and re-creating your database tables for each test is typically slower than truncating the tables:
+A trait `DatabaseMigrations` executará as migrações do seu banco de dados antes de cada teste. No entanto, descartar e recriar as tabelas do seu banco de dados a cada teste geralmente é mais lento do que truncar as tabelas:
 
 ```php tab=Pest
 <?php
@@ -188,12 +188,12 @@ class ExampleTest extends DuskTestCase
 ```
 
 > [!WARNING]
-> SQLite in-memory databases may not be used when executing Dusk tests. Since the browser executes within its own process, it will not be able to access the in-memory databases of other processes.
+> Bancos de dados SQLite em memória não podem ser usados ao executar testes do Dusk. Como o navegador é executado em seu próprio processo, ele não poderá acessar os bancos de dados em memória de outros processos.
 
 <a name="reset-truncation"></a>
-#### Using Database Truncation
+#### Usando Truncamento de Banco de Dados
 
-The `DatabaseTruncation` trait will migrate your database on the first test in order to ensure your database tables have been properly created. However, on subsequent tests, the database's tables will simply be truncated - providing a speed boost over re-running all of your database migrations:
+A trait `DatabaseTruncation` migrará seu banco de dados no primeiro teste para garantir que as tabelas do seu banco de dados tenham sido criadas corretamente. No entanto, nos testes subsequentes, as tabelas do banco de dados serão simplesmente truncadas — proporcionando um aumento de velocidade em comparação com a execução de todas as suas migrações de banco de dados novamente:
 
 ```php tab=Pest
 <?php
@@ -223,10 +223,10 @@ class ExampleTest extends DuskTestCase
 }
 ```
 
-By default, this trait will truncate all tables except the `migrations` table. If you would like to customize the tables that should be truncated, you may define a `$tablesToTruncate` property on your test class:
+Por padrão, essa trait truncará todas as tabelas, exceto a tabela `migrations`. Se você quiser personalizar as tabelas que devem ser truncadas, você pode definir uma propriedade `$tablesToTruncate` na sua classe de teste:
 
 > [!NOTE]
-> If you are using Pest, you should define properties or methods on the base `DuskTestCase` class or on any class your test file extends.
+> Se você estiver usando o Pest, você deve definir propriedades ou métodos na classe base `DuskTestCase` ou em qualquer classe que o seu arquivo de teste estenda.
 
 ```php
 /**
@@ -237,7 +237,7 @@ By default, this trait will truncate all tables except the `migrations` table. I
 protected $tablesToTruncate = ['users'];
 ```
 
-Alternatively, you may define an `$exceptTables` property on your test class to specify which tables should be excluded from truncation:
+Alternativamente, você pode definir uma propriedade `$exceptTables` na sua classe de teste para especificar quais tabelas devem ser excluídas do truncamento:
 
 ```php
 /**
@@ -248,7 +248,7 @@ Alternatively, you may define an `$exceptTables` property on your test class to 
 protected $exceptTables = ['users'];
 ```
 
-To specify the database connections that should have their tables truncated, you may define a `$connectionsToTruncate` property on your test class:
+Para especificar as conexões de banco de dados que devem ter suas tabelas truncadas, você pode definir uma propriedade `$connectionsToTruncate` na sua classe de teste:
 
 ```php
 /**
@@ -259,7 +259,7 @@ To specify the database connections that should have their tables truncated, you
 protected $connectionsToTruncate = ['mysql'];
 ```
 
-If you would like to execute code before or after database truncation is performed, you may define `beforeTruncatingDatabase` or `afterTruncatingDatabase` methods on your test class:
+Se você quiser executar código antes ou depois do truncamento do banco de dados, você pode definir métodos `beforeTruncatingDatabase` ou `afterTruncatingDatabase` na sua classe de teste:
 
 ```php
 /**
@@ -280,33 +280,33 @@ protected function afterTruncatingDatabase(): void
 ```
 
 <a name="running-tests"></a>
-### Running Tests
+### Executando Testes
 
-To run your browser tests, execute the `dusk` Artisan command:
+Para executar seus testes de navegador, execute o comando Artisan `dusk`:
 
 ```shell
 php artisan dusk
 ```
 
-If you had test failures the last time you ran the `dusk` command, you may save time by re-running the failing tests first using the `dusk:fails` command:
+Se você teve falhas de teste na última vez que executou o comando `dusk`, você pode economizar tempo executando primeiro novamente os testes que falharam usando o comando `dusk:fails`:
 
 ```shell
 php artisan dusk:fails
 ```
 
-The `dusk` command accepts any argument that is normally accepted by the Pest / PHPUnit test runner, such as allowing you to only run the tests for a given [group](https://docs.phpunit.de/en/10.5/annotations.html#group):
+O comando `dusk` aceita qualquer argumento normalmente aceito pelo executor de testes do Pest / PHPUnit, como permitir que você execute apenas os testes de um determinado [grupo](https://docs.phpunit.de/en/10.5/annotations.html#group):
 
 ```shell
 php artisan dusk --group=foo
 ```
 
 > [!NOTE]
-> If you are using [Laravel Sail](/docs/{{version}}/sail) to manage your local development environment, please consult the Sail documentation on [configuring and running Dusk tests](/docs/{{version}}/sail#laravel-dusk).
+> Se você estiver usando o [Laravel Sail](/docs/{{version}}/sail) para gerenciar seu ambiente de desenvolvimento local, consulte a documentação do Sail sobre [configurar e executar testes do Dusk](/docs/{{version}}/sail#laravel-dusk).
 
 <a name="manually-starting-chromedriver"></a>
-#### Manually Starting ChromeDriver
+#### Iniciando o ChromeDriver Manualmente
 
-By default, Dusk will automatically attempt to start ChromeDriver. If this does not work for your particular system, you may manually start ChromeDriver before running the `dusk` command. If you choose to start ChromeDriver manually, you should comment out the following line of your `tests/DuskTestCase.php` file:
+Por padrão, o Dusk tentará iniciar o ChromeDriver automaticamente. Se isso não funcionar no seu sistema específico, você pode iniciar o ChromeDriver manualmente antes de executar o comando `dusk`. Se você optar por iniciar o ChromeDriver manualmente, você deve comentar a seguinte linha do arquivo `tests/DuskTestCase.php`:
 
 ```php
 /**
@@ -320,7 +320,7 @@ public static function prepare(): void
 }
 ```
 
-In addition, if you start ChromeDriver on a port other than 9515, you should modify the `driver` method of the same class to reflect the correct port:
+Além disso, se você iniciar o ChromeDriver em uma porta diferente da 9515, você deve modificar o método `driver` da mesma classe para refletir a porta correta:
 
 ```php
 use Facebook\WebDriver\Remote\RemoteWebDriver;
@@ -337,19 +337,19 @@ protected function driver(): RemoteWebDriver
 ```
 
 <a name="environment-handling"></a>
-### Environment Handling
+### Tratamento do Ambiente
 
-To force Dusk to use its own environment file when running tests, create a `.env.dusk.{environment}` file in the root of your project. For example, if you will be initiating the `dusk` command from your `local` environment, you should create a `.env.dusk.local` file.
+Para forçar o Dusk a usar seu próprio arquivo de ambiente ao executar testes, crie um arquivo `.env.dusk.{environment}` na raiz do seu projeto. Por exemplo, se você for iniciar o comando `dusk` a partir do ambiente `local`, você deve criar um arquivo `.env.dusk.local`.
 
-When running tests, Dusk will back-up your `.env` file and rename your Dusk environment to `.env`. Once the tests have completed, your `.env` file will be restored.
+Ao executar testes, o Dusk fará backup do seu arquivo `.env` e renomeará seu ambiente do Dusk para `.env`. Depois que os testes forem concluídos, seu arquivo `.env` será restaurado.
 
 <a name="browser-basics"></a>
-## Browser Basics
+## Noções Básicas do Navegador
 
 <a name="creating-browsers"></a>
-### Creating Browsers
+### Criando Navegadores
 
-To get started, let's write a test that verifies we can log into our application. After generating a test, we can modify it to navigate to the login page, enter some credentials, and click the "Login" button. To create a browser instance, you may call the `browse` method from within your Dusk test:
+Para começar, vamos escrever um teste que verifica se podemos fazer login na nossa aplicação. Depois de gerar um teste, podemos modificá-lo para navegar até a página de login, inserir algumas credenciais e clicar no botão “Login”. Para criar uma instância de navegador, você pode chamar o método `browse` dentro do seu teste do Dusk:
 
 ```php tab=Pest
 <?php
@@ -408,12 +408,12 @@ class ExampleTest extends DuskTestCase
 }
 ```
 
-As you can see in the example above, the `browse` method accepts a closure. A browser instance will automatically be passed to this closure by Dusk and is the main object used to interact with and make assertions against your application.
+Como você pode ver no exemplo acima, o método `browse` aceita uma closure. Uma instância de navegador será automaticamente passada para essa closure pelo Dusk e é o principal objeto usado para interagir com a sua aplicação e fazer asserções sobre ela.
 
 <a name="creating-multiple-browsers"></a>
-#### Creating Multiple Browsers
+#### Criando Vários Navegadores
 
-Sometimes you may need multiple browsers in order to properly carry out a test. For example, multiple browsers may be needed to test a chat screen that interacts with websockets. To create multiple browsers, simply add more browser arguments to the signature of the closure given to the `browse` method:
+Às vezes você pode precisar de vários navegadores para realizar um teste corretamente. Por exemplo, vários navegadores podem ser necessários para testar uma tela de bate-papo que interage com websockets. Para criar vários navegadores, simplesmente adicione mais argumentos de navegador à assinatura da closure fornecida ao método `browse`:
 
 ```php
 $this->browse(function (Browser $first, Browser $second) {
@@ -433,21 +433,21 @@ $this->browse(function (Browser $first, Browser $second) {
 ```
 
 <a name="navigation"></a>
-### Navigation
+### Navegação
 
-The `visit` method may be used to navigate to a given URI within your application:
+O método `visit` pode ser usado para navegar até um determinado URI dentro da sua aplicação:
 
 ```php
 $browser->visit('/login');
 ```
 
-You may use the `visitRoute` method to navigate to a [named route](/docs/{{version}}/routing#named-routes):
+Você pode usar o método `visitRoute` para navegar até uma [rota nomeada](/docs/{{version}}/routing#named-routes):
 
 ```php
 $browser->visitRoute($routeName, $parameters);
 ```
 
-You may navigate "back" and "forward" using the `back` and `forward` methods:
+Você pode navegar “para trás” e “para frente” usando os métodos `back` e `forward`:
 
 ```php
 $browser->back();
@@ -455,49 +455,49 @@ $browser->back();
 $browser->forward();
 ```
 
-You may use the `refresh` method to refresh the page:
+Você pode usar o método `refresh` para atualizar a página:
 
 ```php
 $browser->refresh();
 ```
 
 <a name="resizing-browser-windows"></a>
-### Resizing Browser Windows
+### Redimensionando Janelas do Navegador
 
-You may use the `resize` method to adjust the size of the browser window:
+Você pode usar o método `resize` para ajustar o tamanho da janela do navegador:
 
 ```php
 $browser->resize(1920, 1080);
 ```
 
-The `maximize` method may be used to maximize the browser window:
+O método `maximize` pode ser usado para maximizar a janela do navegador:
 
 ```php
 $browser->maximize();
 ```
 
-The `fitContent` method will resize the browser window to match the size of its content:
+O método `fitContent` redimensionará a janela do navegador para corresponder ao tamanho do seu conteúdo:
 
 ```php
 $browser->fitContent();
 ```
 
-When a test fails, Dusk will automatically resize the browser to fit the content prior to taking a screenshot. You may disable this feature by calling the `disableFitOnFailure` method within your test:
+Quando um teste falha, o Dusk redimensionará automaticamente o navegador para caber o conteúdo antes de capturar uma captura de tela. Você pode desativar esse recurso chamando o método `disableFitOnFailure` dentro do seu teste:
 
 ```php
 $browser->disableFitOnFailure();
 ```
 
-You may use the `move` method to move the browser window to a different position on your screen:
+Você pode usar o método `move` para mover a janela do navegador para uma posição diferente na sua tela:
 
 ```php
 $browser->move($x = 100, $y = 100);
 ```
 
 <a name="browser-macros"></a>
-### Browser Macros
+### Macros do Navegador
 
-If you would like to define a custom browser method that you can re-use in a variety of your tests, you may use the `macro` method on the `Browser` class. Typically, you should call this method from a [service provider's](/docs/{{version}}/providers) `boot` method:
+Se você quiser definir um método personalizado de navegador que possa ser reutilizado em vários dos seus testes, você pode usar o método `macro` na classe `Browser`. Normalmente, você deve chamar esse método a partir do método `boot` de um [service provider](/docs/{{version}}/providers):
 
 ```php
 <?php
@@ -523,7 +523,7 @@ class DuskServiceProvider extends ServiceProvider
 }
 ```
 
-The `macro` function accepts a name as its first argument, and a closure as its second. The macro's closure will be executed when calling the macro as a method on a `Browser` instance:
+A função `macro` aceita um nome como seu primeiro argumento e uma closure como seu segundo. A closure da macro será executada ao chamar a macro como um método em uma instância de `Browser`:
 
 ```php
 $this->browse(function (Browser $browser) use ($user) {
@@ -534,9 +534,9 @@ $this->browse(function (Browser $browser) use ($user) {
 ```
 
 <a name="authentication"></a>
-### Authentication
+### Autenticação
 
-Often, you will be testing pages that require authentication. You can use Dusk's `loginAs` method in order to avoid interacting with your application's login screen during every test. The `loginAs` method accepts a primary key associated with your authenticatable model or an authenticatable model instance:
+Muitas vezes, você estará testando páginas que exigem autenticação. Você pode usar o método `loginAs` do Dusk para evitar interagir com a tela de login da sua aplicação durante cada teste. O método `loginAs` aceita uma chave primária associada ao seu modelo autenticável ou uma instância de modelo autenticável:
 
 ```php
 use App\Models\User;
@@ -549,12 +549,12 @@ $this->browse(function (Browser $browser) {
 ```
 
 > [!WARNING]
-> After using the `loginAs` method, the user session will be maintained for all tests within the file.
+> Depois de usar o método `loginAs`, a sessão do usuário será mantida para todos os testes dentro do arquivo.
 
 <a name="cookies"></a>
 ### Cookies
 
-You may use the `cookie` method to get or set an encrypted cookie's value. By default, all of the cookies created by Laravel are encrypted:
+Você pode usar o método `cookie` para obter ou definir o valor de um cookie criptografado. Por padrão, todos os cookies criados pelo Laravel são criptografados:
 
 ```php
 $browser->cookie('name');
@@ -562,7 +562,7 @@ $browser->cookie('name');
 $browser->cookie('name', 'Taylor');
 ```
 
-You may use the `plainCookie` method to get or set an unencrypted cookie's value:
+Você pode usar o método `plainCookie` para obter ou definir o valor de um cookie não criptografado:
 
 ```php
 $browser->plainCookie('name');
@@ -570,16 +570,16 @@ $browser->plainCookie('name');
 $browser->plainCookie('name', 'Taylor');
 ```
 
-You may use the `deleteCookie` method to delete the given cookie:
+Você pode usar o método `deleteCookie` para excluir o cookie informado:
 
 ```php
 $browser->deleteCookie('name');
 ```
 
 <a name="executing-javascript"></a>
-### Executing JavaScript
+### Executando JavaScript
 
-You may use the `script` method to execute arbitrary JavaScript statements within the browser:
+Você pode usar o método `script` para executar instruções JavaScript arbitrárias dentro do navegador:
 
 ```php
 $browser->script('document.documentElement.scrollTop = 0');
@@ -593,51 +593,51 @@ $output = $browser->script('return window.location.pathname');
 ```
 
 <a name="taking-a-screenshot"></a>
-### Taking a Screenshot
+### Fazendo uma Captura de Tela
 
-You may use the `screenshot` method to take a screenshot and store it with the given filename. All screenshots will be stored within the `tests/Browser/screenshots` directory:
+Você pode usar o método `screenshot` para fazer uma captura de tela e armazená-la com o nome de arquivo informado. Todas as capturas de tela serão armazenadas dentro do diretório `tests/Browser/screenshots`:
 
 ```php
 $browser->screenshot('filename');
 ```
 
-The `responsiveScreenshots` method may be used to take a series of screenshots at various breakpoints:
+O método `responsiveScreenshots` pode ser usado para fazer uma série de capturas de tela em vários breakpoints:
 
 ```php
 $browser->responsiveScreenshots('filename');
 ```
 
-The `screenshotElement` method may be used to take a screenshot of a specific element on the page:
+O método `screenshotElement` pode ser usado para fazer uma captura de tela de um elemento específico na página:
 
 ```php
 $browser->screenshotElement('#selector', 'filename');
 ```
 
 <a name="storing-console-output-to-disk"></a>
-### Storing Console Output to Disk
+### Armazenando a Saída do Console em Disco
 
-You may use the `storeConsoleLog` method to write the current browser's console output to disk with the given filename. Console output will be stored within the `tests/Browser/console` directory:
+Você pode usar o método `storeConsoleLog` para gravar a saída do console do navegador atual em disco com o nome de arquivo informado. A saída do console será armazenada dentro do diretório `tests/Browser/console`:
 
 ```php
 $browser->storeConsoleLog('filename');
 ```
 
 <a name="storing-page-source-to-disk"></a>
-### Storing Page Source to Disk
+### Armazenando o Código-Fonte da Página em Disco
 
-You may use the `storeSource` method to write the current page's source to disk with the given filename. The page source will be stored within the `tests/Browser/source` directory:
+Você pode usar o método `storeSource` para gravar o código-fonte da página atual em disco com o nome de arquivo informado. O código-fonte da página será armazenado dentro do diretório `tests/Browser/source`:
 
 ```php
 $browser->storeSource('filename');
 ```
 
 <a name="interacting-with-elements"></a>
-## Interacting With Elements
+## Interagindo com Elementos
 
 <a name="dusk-selectors"></a>
-### Dusk Selectors
+### Seletores do Dusk
 
-Choosing good CSS selectors for interacting with elements is one of the hardest parts of writing Dusk tests. Over time, frontend changes can cause CSS selectors like the following to break your tests:
+Escolher bons seletores CSS para interagir com elementos é uma das partes mais difíceis de escrever testes do Dusk. Com o tempo, alterações no frontend podem fazer com que seletores CSS como o seguinte quebrem seus testes:
 
 ```html
 // HTML...
@@ -651,7 +651,7 @@ Choosing good CSS selectors for interacting with elements is one of the hardest 
 $browser->click('.login-page .container div > button');
 ```
 
-Dusk selectors allow you to focus on writing effective tests rather than remembering CSS selectors. To define a selector, add a `dusk` attribute to your HTML element. Then, when interacting with a Dusk browser, prefix the selector with `@` to manipulate the attached element within your test:
+Os seletores do Dusk permitem que você se concentre em escrever testes eficazes em vez de memorizar seletores CSS. Para definir um seletor, adicione um atributo `dusk` ao seu elemento HTML. Em seguida, ao interagir com um navegador do Dusk, prefixe o seletor com `@` para manipular o elemento anexado dentro do seu teste:
 
 ```html
 // HTML...
@@ -665,7 +665,7 @@ Dusk selectors allow you to focus on writing effective tests rather than remembe
 $browser->click('@login-button');
 ```
 
-If desired, you may customize the HTML attribute that the Dusk selector utilizes via the `selectorHtmlAttribute` method. Typically, this method should be called from the `boot` method of your application's `AppServiceProvider`:
+Se desejar, você pode personalizar o atributo HTML que o seletor do Dusk utiliza por meio do método `selectorHtmlAttribute`. Normalmente, esse método deve ser chamado a partir do método `boot` do `AppServiceProvider` da sua aplicação:
 
 ```php
 use Laravel\Dusk\Dusk;
@@ -674,12 +674,12 @@ Dusk::selectorHtmlAttribute('data-dusk');
 ```
 
 <a name="text-values-and-attributes"></a>
-### Text, Values, and Attributes
+### Texto, Valores e Atributos
 
 <a name="retrieving-setting-values"></a>
-#### Retrieving and Setting Values
+#### Recuperando e Definindo Valores
 
-Dusk provides several methods for interacting with the current value, display text, and attributes of elements on the page. For example, to get the "value" of an element that matches a given CSS or Dusk selector, use the `value` method:
+O Dusk fornece vários métodos para interagir com o valor atual, o texto de exibição e os atributos de elementos na página. Por exemplo, para obter o “valor” de um elemento que corresponde a um determinado seletor CSS ou do Dusk, use o método `value`:
 
 ```php
 // Retrieve the value...
@@ -689,58 +689,58 @@ $value = $browser->value('selector');
 $browser->value('selector', 'value');
 ```
 
-You may use the `inputValue` method to get the "value" of an input element that has a given field name:
+Você pode usar o método `inputValue` para obter o “valor” de um elemento de entrada que tem um determinado nome de campo:
 
 ```php
 $value = $browser->inputValue('field');
 ```
 
 <a name="retrieving-text"></a>
-#### Retrieving Text
+#### Recuperando Texto
 
-The `text` method may be used to retrieve the display text of an element that matches the given selector:
+O método `text` pode ser usado para recuperar o texto de exibição de um elemento que corresponde ao seletor informado:
 
 ```php
 $text = $browser->text('selector');
 ```
 
 <a name="retrieving-attributes"></a>
-#### Retrieving Attributes
+#### Recuperando Atributos
 
-Finally, the `attribute` method may be used to retrieve the value of an attribute of an element matching the given selector:
+Por fim, o método `attribute` pode ser usado para recuperar o valor de um atributo de um elemento que corresponde ao seletor informado:
 
 ```php
 $attribute = $browser->attribute('selector', 'value');
 ```
 
 <a name="interacting-with-forms"></a>
-### Interacting With Forms
+### Interagindo com Formulários
 
 <a name="typing-values"></a>
-#### Typing Values
+#### Digitando Valores
 
-Dusk provides a variety of methods for interacting with forms and input elements. First, let's take a look at an example of typing text into an input field:
+O Dusk fornece uma variedade de métodos para interagir com formulários e elementos de entrada. Primeiro, vamos dar uma olhada em um exemplo de digitação de texto em um campo de entrada:
 
 ```php
 $browser->type('email', 'taylor@laravel.com');
 ```
 
-Note that, although the method accepts one if necessary, we are not required to pass a CSS selector into the `type` method. If a CSS selector is not provided, Dusk will search for an `input` or `textarea` field with the given `name` attribute.
+Observe que, embora o método aceite um se necessário, não somos obrigados a passar um seletor CSS para o método `type`. Se um seletor CSS não for fornecido, o Dusk procurará um campo `input` ou `textarea` com o atributo `name` informado.
 
-To append text to a field without clearing its content, you may use the `append` method:
+Para anexar texto a um campo sem limpar seu conteúdo, você pode usar o método `append`:
 
 ```php
 $browser->type('tags', 'foo')
     ->append('tags', ', bar, baz');
 ```
 
-You may clear the value of an input using the `clear` method:
+Você pode limpar o valor de uma entrada usando o método `clear`:
 
 ```php
 $browser->clear('email');
 ```
 
-You can instruct Dusk to type slowly using the `typeSlowly` method. By default, Dusk will pause for 100 milliseconds between key presses. To customize the amount of time between key presses, you may pass the appropriate number of milliseconds as the third argument to the method:
+Você pode instruir o Dusk a digitar lentamente usando o método `typeSlowly`. Por padrão, o Dusk pausará por 100 milissegundos entre cada tecla pressionada. Para personalizar o tempo entre cada tecla pressionada, você pode passar o número apropriado de milissegundos como o terceiro argumento do método:
 
 ```php
 $browser->typeSlowly('mobile', '+1 (202) 555-5555');
@@ -748,7 +748,7 @@ $browser->typeSlowly('mobile', '+1 (202) 555-5555');
 $browser->typeSlowly('mobile', '+1 (202) 555-5555', 300);
 ```
 
-You may use the `appendSlowly` method to append text slowly:
+Você pode usar o método `appendSlowly` para anexar texto lentamente:
 
 ```php
 $browser->type('tags', 'foo')
@@ -756,72 +756,72 @@ $browser->type('tags', 'foo')
 ```
 
 <a name="dropdowns"></a>
-#### Dropdowns
+#### Listas Suspensas
 
-To select a value available on a `select` element, you may use the `select` method. Like the `type` method, the `select` method does not require a full CSS selector. When passing a value to the `select` method, you should pass the underlying option value instead of the display text:
+Para selecionar um valor disponível em um elemento `select`, você pode usar o método `select`. Como o método `type`, o método `select` não exige um seletor CSS completo. Ao passar um valor para o método `select`, você deve passar o valor subjacente da opção em vez do texto de exibição:
 
 ```php
 $browser->select('size', 'Large');
 ```
 
-You may select a random option by omitting the second argument:
+Você pode selecionar uma opção aleatória omitindo o segundo argumento:
 
 ```php
 $browser->select('size');
 ```
 
-By providing an array as the second argument to the `select` method, you can instruct the method to select multiple options:
+Ao fornecer um array como o segundo argumento do método `select`, você pode instruir o método a selecionar várias opções:
 
 ```php
 $browser->select('categories', ['Art', 'Music']);
 ```
 
 <a name="checkboxes"></a>
-#### Checkboxes
+#### Caixas de Seleção
 
-To "check" a checkbox input, you may use the `check` method. Like many other input related methods, a full CSS selector is not required. If a CSS selector match can't be found, Dusk will search for a checkbox with a matching `name` attribute:
+Para “marcar” uma entrada de caixa de seleção, você pode usar o método `check`. Como muitos outros métodos relacionados a entradas, um seletor CSS completo não é necessário. Se nenhum seletor CSS correspondente puder ser encontrado, o Dusk procurará uma caixa de seleção com um atributo `name` correspondente:
 
 ```php
 $browser->check('terms');
 ```
 
-The `uncheck` method may be used to "uncheck" a checkbox input:
+O método `uncheck` pode ser usado para “desmarcar” uma entrada de caixa de seleção:
 
 ```php
 $browser->uncheck('terms');
 ```
 
 <a name="radio-buttons"></a>
-#### Radio Buttons
+#### Botões de Rádio
 
-To "select" a `radio` input option, you may use the `radio` method. Like many other input related methods, a full CSS selector is not required. If a CSS selector match can't be found, Dusk will search for a `radio` input with matching `name` and `value` attributes:
+Para “selecionar” uma opção de entrada `radio`, você pode usar o método `radio`. Como muitos outros métodos relacionados a entradas, um seletor CSS completo não é necessário. Se nenhum seletor CSS correspondente puder ser encontrado, o Dusk procurará uma entrada `radio` com atributos `name` e `value` correspondentes:
 
 ```php
 $browser->radio('size', 'large');
 ```
 
 <a name="attaching-files"></a>
-### Attaching Files
+### Anexando Arquivos
 
-The `attach` method may be used to attach a file to a `file` input element. Like many other input related methods, a full CSS selector is not required. If a CSS selector match can't be found, Dusk will search for a `file` input with a matching `name` attribute:
+O método `attach` pode ser usado para anexar um arquivo a um elemento de entrada `file`. Como muitos outros métodos relacionados a entradas, um seletor CSS completo não é necessário. Se nenhum seletor CSS correspondente puder ser encontrado, o Dusk procurará uma entrada `file` com um atributo `name` correspondente:
 
 ```php
 $browser->attach('photo', __DIR__.'/photos/mountains.png');
 ```
 
 > [!WARNING]
-> The attach function requires the `Zip` PHP extension to be installed and enabled on your server.
+> A função attach exige que a extensão PHP `Zip` esteja instalada e habilitada no seu servidor.
 
 <a name="pressing-buttons"></a>
-### Pressing Buttons
+### Pressionando Botões
 
-The `press` method may be used to click a button element on the page. The argument given to the `press` method may be either the display text of the button or a CSS / Dusk selector:
+O método `press` pode ser usado para clicar em um elemento de botão na página. O argumento fornecido ao método `press` pode ser o texto de exibição do botão ou um seletor CSS / do Dusk:
 
 ```php
 $browser->press('Login');
 ```
 
-When submitting forms, many applications disable the form's submission button after it is pressed and then re-enable the button when the form submission's HTTP request is complete. To press a button and wait for the button to be re-enabled, you may use the `pressAndWaitFor` method:
+Ao enviar formulários, muitas aplicações desativam o botão de envio do formulário depois que ele é pressionado e reativam o botão quando a requisição HTTP do envio do formulário é concluída. Para pressionar um botão e aguardar que o botão seja reativado, você pode usar o método `pressAndWaitFor`:
 
 ```php
 // Press the button and wait a maximum of 5 seconds for it to be enabled...
@@ -832,15 +832,15 @@ $browser->pressAndWaitFor('Save', 1);
 ```
 
 <a name="clicking-links"></a>
-### Clicking Links
+### Clicando em Links
 
-To click a link, you may use the `clickLink` method on the browser instance. The `clickLink` method will click the link that has the given display text:
+Para clicar em um link, você pode usar o método `clickLink` na instância do navegador. O método `clickLink` clicará no link que tem o texto de exibição informado:
 
 ```php
 $browser->clickLink($linkText);
 ```
 
-You may use the `seeLink` method to determine if a link with the given display text is visible on the page:
+Você pode usar o método `seeLink` para determinar se um link com o texto de exibição informado está visível na página:
 
 ```php
 if ($browser->seeLink($linkText)) {
@@ -849,30 +849,30 @@ if ($browser->seeLink($linkText)) {
 ```
 
 > [!WARNING]
-> These methods interact with jQuery. If jQuery is not available on the page, Dusk will automatically inject it into the page so it is available for the test's duration.
+> Esses métodos interagem com o jQuery. Se o jQuery não estiver disponível na página, o Dusk o injetará automaticamente na página para que esteja disponível durante a duração do teste.
 
 <a name="using-the-keyboard"></a>
-### Using the Keyboard
+### Usando o Teclado
 
-The `keys` method allows you to provide more complex input sequences to a given element than normally allowed by the `type` method. For example, you may instruct Dusk to hold modifier keys while entering values. In this example, the `shift` key will be held while `taylor` is entered into the element matching the given selector. After `taylor` is typed, `swift` will be typed without any modifier keys:
+O método `keys` permite fornecer sequências de entrada mais complexas a um determinado elemento do que normalmente é permitido pelo método `type`. Por exemplo, você pode instruir o Dusk a manter teclas modificadoras pressionadas enquanto insere valores. Neste exemplo, a tecla `shift` será mantida enquanto `taylor` é inserido no elemento que corresponde ao seletor informado. Depois que `taylor` for digitado, `swift` será digitado sem nenhuma tecla modificadora:
 
 ```php
 $browser->keys('selector', ['{shift}', 'taylor'], 'swift');
 ```
 
-Another valuable use case for the `keys` method is sending a "keyboard shortcut" combination to the primary CSS selector for your application:
+Outro caso de uso valioso para o método `keys` é enviar uma combinação de “atalho de teclado” para o seletor CSS principal da sua aplicação:
 
 ```php
 $browser->keys('.app', ['{command}', 'j']);
 ```
 
 > [!NOTE]
-> All modifier keys such as `{command}` are wrapped in `{}` characters, and match the constants defined in the `Facebook\WebDriver\WebDriverKeys` class, which can be [found on GitHub](https://github.com/php-webdriver/php-webdriver/blob/master/lib/WebDriverKeys.php).
+> Todas as teclas modificadoras, como `{command}`, são envolvidas pelos caracteres `{}`, e correspondem às constantes definidas na classe `Facebook\WebDriver\WebDriverKeys`, que podem ser [encontradas no GitHub](https://github.com/php-webdriver/php-webdriver/blob/master/lib/WebDriverKeys.php).
 
 <a name="fluent-keyboard-interactions"></a>
-#### Fluent Keyboard Interactions
+#### Interações Fluentes com o Teclado
 
-Dusk also provides a `withKeyboard` method, allowing you to fluently perform complex keyboard interactions via the `Laravel\Dusk\Keyboard` class. The `Keyboard` class provides `press`, `release`, `type`, and `pause` methods:
+O Dusk também fornece um método `withKeyboard`, permitindo que você execute interações complexas com o teclado de forma fluente por meio da classe `Laravel\Dusk\Keyboard`. A classe `Keyboard` fornece os métodos `press`, `release`, `type` e `pause`:
 
 ```php
 use Laravel\Dusk\Keyboard;
@@ -886,9 +886,9 @@ $browser->withKeyboard(function (Keyboard $keyboard) {
 ```
 
 <a name="keyboard-macros"></a>
-#### Keyboard Macros
+#### Macros do Teclado
 
-If you would like to define custom keyboard interactions that you can easily re-use throughout your test suite, you may use the `macro` method provided by the `Keyboard` class. Typically, you should call this method from a [service provider's](/docs/{{version}}/providers) `boot` method:
+Se você quiser definir interações personalizadas com o teclado que possam ser facilmente reutilizadas em toda a sua suíte de testes, você pode usar o método `macro` fornecido pela classe `Keyboard`. Normalmente, você deve chamar esse método a partir do método `boot` de um [service provider](/docs/{{version}}/providers):
 
 ```php
 <?php
@@ -926,7 +926,7 @@ class DuskServiceProvider extends ServiceProvider
 }
 ```
 
-The `macro` function accepts a name as its first argument and a closure as its second. The macro's closure will be executed when calling the macro as a method on a `Keyboard` instance:
+A função `macro` aceita um nome como seu primeiro argumento e uma closure como seu segundo. A closure da macro será executada ao chamar a macro como um método em uma instância de `Keyboard`:
 
 ```php
 $browser->click('@textarea')
@@ -936,30 +936,30 @@ $browser->click('@textarea')
 ```
 
 <a name="using-the-mouse"></a>
-### Using the Mouse
+### Usando o Mouse
 
 <a name="clicking-on-elements"></a>
-#### Clicking on Elements
+#### Clicando em Elementos
 
-The `click` method may be used to click on an element matching the given CSS or Dusk selector:
+O método `click` pode ser usado para clicar em um elemento que corresponde ao seletor CSS ou do Dusk informado:
 
 ```php
 $browser->click('.selector');
 ```
 
-The `clickAtXPath` method may be used to click on an element matching the given XPath expression:
+O método `clickAtXPath` pode ser usado para clicar em um elemento que corresponde à expressão XPath informada:
 
 ```php
 $browser->clickAtXPath('//div[@class = "selector"]');
 ```
 
-The `clickAtPoint` method may be used to click on the topmost element at a given pair of coordinates relative to the viewable area of the browser:
+O método `clickAtPoint` pode ser usado para clicar no elemento mais superior em um determinado par de coordenadas em relação à área visível do navegador:
 
 ```php
 $browser->clickAtPoint($x = 0, $y = 0);
 ```
 
-The `doubleClick` method may be used to simulate the double click of a mouse:
+O método `doubleClick` pode ser usado para simular o clique duplo de um mouse:
 
 ```php
 $browser->doubleClick();
@@ -967,7 +967,7 @@ $browser->doubleClick();
 $browser->doubleClick('.selector');
 ```
 
-The `rightClick` method may be used to simulate the right click of a mouse:
+O método `rightClick` pode ser usado para simular o clique direito de um mouse:
 
 ```php
 $browser->rightClick();
@@ -975,7 +975,7 @@ $browser->rightClick();
 $browser->rightClick('.selector');
 ```
 
-The `clickAndHold` method may be used to simulate a mouse button being clicked and held down. A subsequent call to the `releaseMouse` method will undo this behavior and release the mouse button:
+O método `clickAndHold` pode ser usado para simular um botão do mouse sendo clicado e mantido pressionado. Uma chamada subsequente ao método `releaseMouse` desfará esse comportamento e liberará o botão do mouse:
 
 ```php
 $browser->clickAndHold('.selector');
@@ -985,7 +985,7 @@ $browser->clickAndHold()
     ->releaseMouse();
 ```
 
-The `controlClick` method may be used to simulate the `ctrl+click` event within the browser:
+O método `controlClick` pode ser usado para simular o evento `ctrl+click` dentro do navegador:
 
 ```php
 $browser->controlClick();
@@ -993,7 +993,7 @@ $browser->controlClick();
 $browser->controlClick('.selector');
 ```
 
-The `clickWhenVisible` or `clickWhenEnabled` method may be used to wait for an element to be ready before clicking it exactly once:
+O método `clickWhenVisible` ou `clickWhenEnabled` pode ser usado para aguardar que um elemento esteja pronto antes de clicar nele exatamente uma vez:
 
 ```php
 $browser->clickWhenVisible('@save-button');
@@ -1003,22 +1003,22 @@ $browser->clickWhenEnabled('@submit-button');
 <a name="mouseover"></a>
 #### Mouseover
 
-The `mouseover` method may be used when you need to move the mouse over an element matching the given CSS or Dusk selector:
+O método `mouseover` pode ser usado quando você precisa mover o mouse sobre um elemento que corresponde ao seletor CSS ou do Dusk informado:
 
 ```php
 $browser->mouseover('.selector');
 ```
 
 <a name="drag-drop"></a>
-#### Drag and Drop
+#### Arrastar e Soltar
 
-The `drag` method may be used to drag an element matching the given selector to another element:
+O método `drag` pode ser usado para arrastar um elemento que corresponde ao seletor informado para outro elemento:
 
 ```php
 $browser->drag('.from-selector', '.to-selector');
 ```
 
-Or, you may drag an element in a single direction:
+Ou você pode arrastar um elemento em uma única direção:
 
 ```php
 $browser->dragLeft('.selector', $pixels = 10);
@@ -1027,49 +1027,49 @@ $browser->dragUp('.selector', $pixels = 10);
 $browser->dragDown('.selector', $pixels = 10);
 ```
 
-Finally, you may drag an element by a given offset:
+Por fim, você pode arrastar um elemento por um determinado deslocamento:
 
 ```php
 $browser->dragOffset('.selector', $x = 10, $y = 10);
 ```
 
 <a name="javascript-dialogs"></a>
-### JavaScript Dialogs
+### Diálogos JavaScript
 
-Dusk provides various methods to interact with JavaScript Dialogs. For example, you may use the `waitForDialog` method to wait for a JavaScript dialog to appear. This method accepts an optional argument indicating how many seconds to wait for the dialog to appear:
+O Dusk fornece vários métodos para interagir com Diálogos JavaScript. Por exemplo, você pode usar o método `waitForDialog` para aguardar que um diálogo JavaScript apareça. Esse método aceita um argumento opcional indicando quantos segundos aguardar até que o diálogo apareça:
 
 ```php
 $browser->waitForDialog($seconds = null);
 ```
 
-The `assertDialogOpened` method may be used to assert that a dialog has been displayed and contains the given message:
+O método `assertDialogOpened` pode ser usado para afirmar que um diálogo foi exibido e contém a mensagem informada:
 
 ```php
 $browser->assertDialogOpened('Dialog message');
 ```
 
-If the JavaScript dialog contains a prompt, you may use the `typeInDialog` method to type a value into the prompt:
+Se o diálogo JavaScript contiver um prompt, você pode usar o método `typeInDialog` para digitar um valor no prompt:
 
 ```php
 $browser->typeInDialog('Hello World');
 ```
 
-To close an open JavaScript dialog by clicking the "OK" button, you may invoke the `acceptDialog` method:
+Para fechar um diálogo JavaScript aberto clicando no botão “OK”, você pode invocar o método `acceptDialog`:
 
 ```php
 $browser->acceptDialog();
 ```
 
-To close an open JavaScript dialog by clicking the "Cancel" button, you may invoke the `dismissDialog` method:
+Para fechar um diálogo JavaScript aberto clicando no botão “Cancelar”, você pode invocar o método `dismissDialog`:
 
 ```php
 $browser->dismissDialog();
 ```
 
 <a name="interacting-with-iframes"></a>
-### Interacting With Inline Frames
+### Interagindo com Frames Inline
 
-If you need to interact with elements within an iframe, you may use the `withinFrame` method. All element interactions that take place within the closure provided to the `withinFrame` method will be scoped to the context of the specified iframe:
+Se você precisar interagir com elementos dentro de um iframe, você pode usar o método `withinFrame`. Todas as interações com elementos que ocorrem dentro da closure fornecida ao método `withinFrame` terão escopo limitado ao contexto do iframe especificado:
 
 ```php
 $browser->withinFrame('#credit-card-details', function ($browser) {
@@ -1081,9 +1081,9 @@ $browser->withinFrame('#credit-card-details', function ($browser) {
 ```
 
 <a name="scoping-selectors"></a>
-### Scoping Selectors
+### Escopando Seletores
 
-Sometimes you may wish to perform several operations while scoping all of the operations within a given selector. For example, you may wish to assert that some text exists only within a table and then click a button within that table. You may use the `with` method to accomplish this. All operations performed within the closure given to the `with` method will be scoped to the original selector:
+Às vezes você pode desejar realizar várias operações mantendo todas as operações dentro de um determinado seletor. Por exemplo, você pode desejar afirmar que algum texto existe apenas dentro de uma tabela e, em seguida, clicar em um botão dentro dessa tabela. Você pode usar o método `with` para isso. Todas as operações realizadas dentro da closure fornecida ao método `with` terão escopo limitado ao seletor original:
 
 ```php
 $browser->with('.table', function (Browser $table) {
@@ -1092,7 +1092,7 @@ $browser->with('.table', function (Browser $table) {
 });
 ```
 
-You may occasionally need to execute assertions outside of the current scope. You may use the `elsewhere` and `elsewhereWhenAvailable` methods to accomplish this:
+Você ocasionalmente pode precisar executar asserções fora do escopo atual. Você pode usar os métodos `elsewhere` e `elsewhereWhenAvailable` para isso:
 
 ```php
 $browser->with('.table', function (Browser $table) {
@@ -1111,35 +1111,35 @@ $browser->with('.table', function (Browser $table) {
 ```
 
 <a name="waiting-for-elements"></a>
-### Waiting for Elements
+### Aguardando Elementos
 
-When testing applications that use JavaScript extensively, it often becomes necessary to "wait" for certain elements or data to be available before proceeding with a test. Dusk makes this a cinch. Using a variety of methods, you may wait for elements to become visible on the page or even wait until a given JavaScript expression evaluates to `true`.
+Ao testar aplicações que usam JavaScript extensivamente, muitas vezes se torna necessário “aguardar” que certos elementos ou dados estejam disponíveis antes de continuar com um teste. O Dusk torna isso fácil. Usando uma variedade de métodos, você pode aguardar que elementos se tornem visíveis na página ou até aguardar até que uma determinada expressão JavaScript seja avaliada como `true`.
 
 <a name="waiting"></a>
-#### Waiting
+#### Aguardando
 
-If you just need to pause the test for a given number of milliseconds, use the `pause` method:
+Se você só precisar pausar o teste por um determinado número de milissegundos, use o método `pause`:
 
 ```php
 $browser->pause(1000);
 ```
 
-If you need to pause the test only if a given condition is `true`, use the `pauseIf` method:
+Se você precisar pausar o teste somente se uma determinada condição for `true`, use o método `pauseIf`:
 
 ```php
 $browser->pauseIf(App::environment('production'), 1000);
 ```
 
-Likewise, if you need to pause the test unless a given condition is `true`, you may use the `pauseUnless` method:
+Da mesma forma, se você precisar pausar o teste a menos que uma determinada condição seja `true`, você pode usar o método `pauseUnless`:
 
 ```php
 $browser->pauseUnless(App::environment('testing'), 1000);
 ```
 
 <a name="waiting-for-selectors"></a>
-#### Waiting for Selectors
+#### Aguardando Seletores
 
-The `waitFor` method may be used to pause the execution of the test until the element matching the given CSS or Dusk selector is displayed on the page. By default, this will pause the test for a maximum of five seconds before throwing an exception. If necessary, you may pass a custom timeout threshold as the second argument to the method:
+O método `waitFor` pode ser usado para pausar a execução do teste até que o elemento que corresponde ao seletor CSS ou do Dusk informado seja exibido na página. Por padrão, isso pausará o teste por no máximo cinco segundos antes de lançar uma exceção. Se necessário, você pode passar um limite de timeout personalizado como segundo argumento do método:
 
 ```php
 // Wait a maximum of five seconds for the selector...
@@ -1149,7 +1149,7 @@ $browser->waitFor('.selector');
 $browser->waitFor('.selector', 1);
 ```
 
-You may also wait until the element matching the given selector contains the given text:
+Você também pode aguardar até que o elemento que corresponde ao seletor informado contenha o texto informado:
 
 ```php
 // Wait a maximum of five seconds for the selector to contain the given text...
@@ -1159,7 +1159,7 @@ $browser->waitForTextIn('.selector', 'Hello World');
 $browser->waitForTextIn('.selector', 'Hello World', 1);
 ```
 
-You may also wait until the element matching the given selector is missing from the page:
+Você também pode aguardar até que o elemento que corresponde ao seletor informado esteja ausente da página:
 
 ```php
 // Wait a maximum of five seconds until the selector is missing...
@@ -1169,7 +1169,7 @@ $browser->waitUntilMissing('.selector');
 $browser->waitUntilMissing('.selector', 1);
 ```
 
-Or, you may wait until the element matching the given selector is enabled or disabled:
+Ou você pode aguardar até que o elemento que corresponde ao seletor informado esteja habilitado ou desabilitado:
 
 ```php
 // Wait a maximum of five seconds until the selector is enabled...
@@ -1186,9 +1186,9 @@ $browser->waitUntilDisabled('.selector', 1);
 ```
 
 <a name="scoping-selectors-when-available"></a>
-#### Scoping Selectors When Available
+#### Escopando Seletores Quando Disponíveis
 
-Occasionally, you may wish to wait for an element to appear that matches a given selector and then interact with the element. For example, you may wish to wait until a modal window is available and then press the "OK" button within the modal. The `whenAvailable` method may be used to accomplish this. All element operations performed within the given closure will be scoped to the original selector:
+Ocasionalmente, você pode desejar aguardar que um elemento que corresponde a um determinado seletor apareça e, em seguida, interagir com o elemento. Por exemplo, você pode desejar aguardar até que uma janela modal esteja disponível e, em seguida, pressionar o botão “OK” dentro do modal. O método `whenAvailable` pode ser usado para isso. Todas as operações com elementos realizadas dentro da closure informada terão escopo limitado ao seletor original:
 
 ```php
 $browser->whenAvailable('.modal', function (Browser $modal) {
@@ -1198,9 +1198,9 @@ $browser->whenAvailable('.modal', function (Browser $modal) {
 ```
 
 <a name="waiting-for-text"></a>
-#### Waiting for Text
+#### Aguardando Texto
 
-The `waitForText` method may be used to wait until the given text is displayed on the page:
+O método `waitForText` pode ser usado para aguardar até que o texto informado seja exibido na página:
 
 ```php
 // Wait a maximum of five seconds for the text...
@@ -1210,7 +1210,7 @@ $browser->waitForText('Hello World');
 $browser->waitForText('Hello World', 1);
 ```
 
-You may use the `waitUntilMissingText` method to wait until the displayed text has been removed from the page:
+Você pode usar o método `waitUntilMissingText` para aguardar até que o texto exibido tenha sido removido da página:
 
 ```php
 // Wait a maximum of five seconds for the text to be removed...
@@ -1221,9 +1221,9 @@ $browser->waitUntilMissingText('Hello World', 1);
 ```
 
 <a name="waiting-for-links"></a>
-#### Waiting for Links
+#### Aguardando Links
 
-The `waitForLink` method may be used to wait until the given link text is displayed on the page:
+O método `waitForLink` pode ser usado para aguardar até que o texto do link informado seja exibido na página:
 
 ```php
 // Wait a maximum of five seconds for the link...
@@ -1234,9 +1234,9 @@ $browser->waitForLink('Create', 1);
 ```
 
 <a name="waiting-for-inputs"></a>
-#### Waiting for Inputs
+#### Aguardando Entradas
 
-The `waitForInput` method may be used to wait until the given input field is visible on the page:
+O método `waitForInput` pode ser usado para aguardar até que o campo de entrada informado esteja visível na página:
 
 ```php
 // Wait a maximum of five seconds for the input...
@@ -1247,30 +1247,30 @@ $browser->waitForInput($field, 1);
 ```
 
 <a name="waiting-on-the-page-location"></a>
-#### Waiting on the Page Location
+#### Aguardando no Local da Página
 
-When making a path assertion such as `$browser->assertPathIs('/home')`, the assertion can fail if `window.location.pathname` is being updated asynchronously. You may use the `waitForLocation` method to wait for the location to be a given value:
+Ao fazer uma asserção de caminho como `$browser->assertPathIs('/home')`, a asserção pode falhar se `window.location.pathname` estiver sendo atualizado de forma assíncrona. Você pode usar o método `waitForLocation` para aguardar que o local seja um determinado valor:
 
 ```php
 $browser->waitForLocation('/secret');
 ```
 
-The `waitForLocation` method can also be used to wait for the current window location to be a fully qualified URL:
+O método `waitForLocation` também pode ser usado para aguardar que o local atual da janela seja uma URL completa:
 
 ```php
 $browser->waitForLocation('https://example.com/path');
 ```
 
-You may also wait for a [named route's](/docs/{{version}}/routing#named-routes) location:
+Você também pode aguardar pelo local de uma [rota nomeada](/docs/{{version}}/routing#named-routes):
 
 ```php
 $browser->waitForRoute($routeName, $parameters);
 ```
 
 <a name="waiting-for-page-reloads"></a>
-#### Waiting for Page Reloads
+#### Aguardando Recarregamentos da Página
 
-If you need to wait for a page to reload after performing an action, use the `waitForReload` method:
+Se você precisar aguardar que uma página seja recarregada após executar uma ação, use o método `waitForReload`:
 
 ```php
 use Laravel\Dusk\Browser;
@@ -1281,7 +1281,7 @@ $browser->waitForReload(function (Browser $browser) {
 ->assertSee('Success!');
 ```
 
-Since the need to wait for the page to reload typically occurs after clicking a button, you may use the `clickAndWaitForReload` method for convenience:
+Como a necessidade de aguardar que a página seja recarregada geralmente ocorre após clicar em um botão, você pode usar o método `clickAndWaitForReload` por conveniência:
 
 ```php
 $browser->clickAndWaitForReload('.selector')
@@ -1289,9 +1289,9 @@ $browser->clickAndWaitForReload('.selector')
 ```
 
 <a name="waiting-on-javascript-expressions"></a>
-#### Waiting on JavaScript Expressions
+#### Aguardando Expressões JavaScript
 
-Sometimes you may wish to pause the execution of a test until a given JavaScript expression evaluates to `true`. You may easily accomplish this using the `waitUntil` method. When passing an expression to this method, you do not need to include the `return` keyword or an ending semi-colon:
+Às vezes você pode desejar pausar a execução de um teste até que uma determinada expressão JavaScript seja avaliada como `true`. Você pode fazer isso facilmente usando o método `waitUntil`. Ao passar uma expressão para esse método, você não precisa incluir a palavra-chave `return` nem um ponto e vírgula final:
 
 ```php
 // Wait a maximum of five seconds for the expression to be true...
@@ -1302,9 +1302,9 @@ $browser->waitUntil('App.data.servers.length > 0', 1);
 ```
 
 <a name="waiting-on-vue-expressions"></a>
-#### Waiting on Vue Expressions
+#### Aguardando Expressões Vue
 
-The `waitUntilVue` and `waitUntilVueIsNot` methods may be used to wait until a [Vue component](https://vuejs.org) attribute has a given value:
+Os métodos `waitUntilVue` e `waitUntilVueIsNot` podem ser usados para aguardar até que um atributo de um [componente Vue](https://vuejs.org) tenha um determinado valor:
 
 ```php
 // Wait until the component attribute contains the given value...
@@ -1315,15 +1315,15 @@ $browser->waitUntilVueIsNot('user.name', null, '@user');
 ```
 
 <a name="waiting-for-javascript-events"></a>
-#### Waiting for JavaScript Events
+#### Aguardando Eventos JavaScript
 
-The `waitForEvent` method can be used to pause the execution of a test until a JavaScript event occurs:
+O método `waitForEvent` pode ser usado para pausar a execução de um teste até que um evento JavaScript ocorra:
 
 ```php
 $browser->waitForEvent('load');
 ```
 
-The event listener is attached to the current scope, which is the `body` element by default. When using a scoped selector, the event listener will be attached to the matching element:
+O listener de eventos é anexado ao escopo atual, que é o elemento `body` por padrão. Ao usar um seletor com escopo, o listener de eventos será anexado ao elemento correspondente:
 
 ```php
 $browser->with('iframe', function (Browser $iframe) {
@@ -1332,13 +1332,13 @@ $browser->with('iframe', function (Browser $iframe) {
 });
 ```
 
-You may also provide a selector as the second argument to the `waitForEvent` method to attach the event listener to a specific element:
+Você também pode fornecer um seletor como segundo argumento do método `waitForEvent` para anexar o listener de eventos a um elemento específico:
 
 ```php
 $browser->waitForEvent('load', '.selector');
 ```
 
-You may also wait for events on the `document` and `window` objects:
+Você também pode aguardar eventos nos objetos `document` e `window`:
 
 ```php
 // Wait until the document is scrolled...
@@ -1349,9 +1349,9 @@ $browser->waitForEvent('resize', 'window', 5);
 ```
 
 <a name="waiting-with-a-callback"></a>
-#### Waiting With a Callback
+#### Aguardando com um Callback
 
-Many of the "wait" methods in Dusk rely on the underlying `waitUsing` method. You may use this method directly to wait for a given closure to return `true`. The `waitUsing` method accepts the maximum number of seconds to wait, the interval at which the closure should be evaluated, the closure, and an optional failure message:
+Muitos dos métodos “wait” no Dusk dependem do método subjacente `waitUsing`. Você pode usar esse método diretamente para aguardar que uma determinada closure retorne `true`. O método `waitUsing` aceita o número máximo de segundos para aguardar, o intervalo no qual a closure deve ser avaliada, a closure e uma mensagem de falha opcional:
 
 ```php
 $browser->waitUsing(10, 1, function () use ($something) {
@@ -1360,9 +1360,9 @@ $browser->waitUsing(10, 1, function () use ($something) {
 ```
 
 <a name="scrolling-an-element-into-view"></a>
-### Scrolling an Element Into View
+### Rolando um Elemento para a Visualização
 
-Sometimes you may not be able to click on an element because it is outside of the viewable area of the browser. The `scrollIntoView` method will scroll the browser window until the element at the given selector is within the view:
+Às vezes você pode não conseguir clicar em um elemento porque ele está fora da área visível do navegador. O método `scrollIntoView` rolará a janela do navegador até que o elemento no seletor informado esteja dentro da visualização:
 
 ```php
 $browser->scrollIntoView('.selector')
@@ -1370,9 +1370,9 @@ $browser->scrollIntoView('.selector')
 ```
 
 <a name="available-assertions"></a>
-## Available Assertions
+## Asserções Disponíveis
 
-Dusk provides a variety of assertions that you may make against your application. All of the available assertions are documented in the list below:
+O Dusk fornece uma variedade de asserções que você pode fazer sobre a sua aplicação. Todas as asserções disponíveis estão documentadas na lista abaixo:
 
 <style>
     .collection-method-list > p {
@@ -1474,7 +1474,7 @@ Dusk provides a variety of assertions that you may make against your application
 <a name="assert-title"></a>
 #### assertTitle
 
-Assert that the page title matches the given text:
+Afirme que o título da página corresponde ao texto informado:
 
 ```php
 $browser->assertTitle($title);
@@ -1483,7 +1483,7 @@ $browser->assertTitle($title);
 <a name="assert-title-contains"></a>
 #### assertTitleContains
 
-Assert that the page title contains the given text:
+Afirme que o título da página contém o texto informado:
 
 ```php
 $browser->assertTitleContains($title);
@@ -1492,7 +1492,7 @@ $browser->assertTitleContains($title);
 <a name="assert-url-is"></a>
 #### assertUrlIs
 
-Assert that the current URL (without the query string) matches the given string:
+Afirme que a URL atual (sem a query string) corresponde à string informada:
 
 ```php
 $browser->assertUrlIs($url);
@@ -1501,7 +1501,7 @@ $browser->assertUrlIs($url);
 <a name="assert-scheme-is"></a>
 #### assertSchemeIs
 
-Assert that the current URL scheme matches the given scheme:
+Afirme que o esquema da URL atual corresponde ao esquema informado:
 
 ```php
 $browser->assertSchemeIs($scheme);
@@ -1510,7 +1510,7 @@ $browser->assertSchemeIs($scheme);
 <a name="assert-scheme-is-not"></a>
 #### assertSchemeIsNot
 
-Assert that the current URL scheme does not match the given scheme:
+Afirme que o esquema da URL atual não corresponde ao esquema informado:
 
 ```php
 $browser->assertSchemeIsNot($scheme);
@@ -1519,7 +1519,7 @@ $browser->assertSchemeIsNot($scheme);
 <a name="assert-host-is"></a>
 #### assertHostIs
 
-Assert that the current URL host matches the given host:
+Afirme que o host da URL atual corresponde ao host informado:
 
 ```php
 $browser->assertHostIs($host);
@@ -1528,7 +1528,7 @@ $browser->assertHostIs($host);
 <a name="assert-host-is-not"></a>
 #### assertHostIsNot
 
-Assert that the current URL host does not match the given host:
+Afirme que o host da URL atual não corresponde ao host informado:
 
 ```php
 $browser->assertHostIsNot($host);
@@ -1537,7 +1537,7 @@ $browser->assertHostIsNot($host);
 <a name="assert-port-is"></a>
 #### assertPortIs
 
-Assert that the current URL port matches the given port:
+Afirme que a porta da URL atual corresponde à porta informada:
 
 ```php
 $browser->assertPortIs($port);
@@ -1546,7 +1546,7 @@ $browser->assertPortIs($port);
 <a name="assert-port-is-not"></a>
 #### assertPortIsNot
 
-Assert that the current URL port does not match the given port:
+Afirme que a porta da URL atual não corresponde à porta informada:
 
 ```php
 $browser->assertPortIsNot($port);
@@ -1555,7 +1555,7 @@ $browser->assertPortIsNot($port);
 <a name="assert-path-begins-with"></a>
 #### assertPathBeginsWith
 
-Assert that the current URL path begins with the given path:
+Afirme que o caminho da URL atual começa com o caminho informado:
 
 ```php
 $browser->assertPathBeginsWith('/home');
@@ -1564,7 +1564,7 @@ $browser->assertPathBeginsWith('/home');
 <a name="assert-path-ends-with"></a>
 #### assertPathEndsWith
 
-Assert that the current URL path ends with the given path:
+Afirme que o caminho da URL atual termina com o caminho informado:
 
 ```php
 $browser->assertPathEndsWith('/home');
@@ -1573,7 +1573,7 @@ $browser->assertPathEndsWith('/home');
 <a name="assert-path-contains"></a>
 #### assertPathContains
 
-Assert that the current URL path contains the given path:
+Afirme que o caminho da URL atual contém o caminho informado:
 
 ```php
 $browser->assertPathContains('/home');
@@ -1582,7 +1582,7 @@ $browser->assertPathContains('/home');
 <a name="assert-path-is"></a>
 #### assertPathIs
 
-Assert that the current path matches the given path:
+Afirme que o caminho atual corresponde ao caminho informado:
 
 ```php
 $browser->assertPathIs('/home');
@@ -1591,7 +1591,7 @@ $browser->assertPathIs('/home');
 <a name="assert-path-is-not"></a>
 #### assertPathIsNot
 
-Assert that the current path does not match the given path:
+Afirme que o caminho atual não corresponde ao caminho informado:
 
 ```php
 $browser->assertPathIsNot('/home');
@@ -1600,7 +1600,7 @@ $browser->assertPathIsNot('/home');
 <a name="assert-route-is"></a>
 #### assertRouteIs
 
-Assert that the current URL matches the given [named route's](/docs/{{version}}/routing#named-routes) URL:
+Afirme que a URL atual corresponde à URL da [rota nomeada](/docs/{{version}}/routing#named-routes) informada:
 
 ```php
 $browser->assertRouteIs($name, $parameters);
@@ -1609,13 +1609,13 @@ $browser->assertRouteIs($name, $parameters);
 <a name="assert-query-string-has"></a>
 #### assertQueryStringHas
 
-Assert that the given query string parameter is present:
+Afirme que o parâmetro de query string informado está presente:
 
 ```php
 $browser->assertQueryStringHas($name);
 ```
 
-Assert that the given query string parameter is present and has a given value:
+Afirme que o parâmetro de query string informado está presente e tem um determinado valor:
 
 ```php
 $browser->assertQueryStringHas($name, $value);
@@ -1624,7 +1624,7 @@ $browser->assertQueryStringHas($name, $value);
 <a name="assert-query-string-missing"></a>
 #### assertQueryStringMissing
 
-Assert that the given query string parameter is missing:
+Afirme que o parâmetro de query string informado está ausente:
 
 ```php
 $browser->assertQueryStringMissing($name);
@@ -1633,7 +1633,7 @@ $browser->assertQueryStringMissing($name);
 <a name="assert-fragment-is"></a>
 #### assertFragmentIs
 
-Assert that the URL's current hash fragment matches the given fragment:
+Afirme que o fragmento hash atual da URL corresponde ao fragmento informado:
 
 ```php
 $browser->assertFragmentIs('anchor');
@@ -1642,7 +1642,7 @@ $browser->assertFragmentIs('anchor');
 <a name="assert-fragment-begins-with"></a>
 #### assertFragmentBeginsWith
 
-Assert that the URL's current hash fragment begins with the given fragment:
+Afirme que o fragmento hash atual da URL começa com o fragmento informado:
 
 ```php
 $browser->assertFragmentBeginsWith('anchor');
@@ -1651,7 +1651,7 @@ $browser->assertFragmentBeginsWith('anchor');
 <a name="assert-fragment-is-not"></a>
 #### assertFragmentIsNot
 
-Assert that the URL's current hash fragment does not match the given fragment:
+Afirme que o fragmento hash atual da URL não corresponde ao fragmento informado:
 
 ```php
 $browser->assertFragmentIsNot('anchor');
@@ -1660,7 +1660,7 @@ $browser->assertFragmentIsNot('anchor');
 <a name="assert-has-cookie"></a>
 #### assertHasCookie
 
-Assert that the given encrypted cookie is present:
+Afirme que o cookie criptografado informado está presente:
 
 ```php
 $browser->assertHasCookie($name);
@@ -1669,7 +1669,7 @@ $browser->assertHasCookie($name);
 <a name="assert-has-plain-cookie"></a>
 #### assertHasPlainCookie
 
-Assert that the given unencrypted cookie is present:
+Afirme que o cookie não criptografado informado está presente:
 
 ```php
 $browser->assertHasPlainCookie($name);
@@ -1678,7 +1678,7 @@ $browser->assertHasPlainCookie($name);
 <a name="assert-cookie-missing"></a>
 #### assertCookieMissing
 
-Assert that the given encrypted cookie is not present:
+Afirme que o cookie criptografado informado não está presente:
 
 ```php
 $browser->assertCookieMissing($name);
@@ -1687,7 +1687,7 @@ $browser->assertCookieMissing($name);
 <a name="assert-plain-cookie-missing"></a>
 #### assertPlainCookieMissing
 
-Assert that the given unencrypted cookie is not present:
+Afirme que o cookie não criptografado informado não está presente:
 
 ```php
 $browser->assertPlainCookieMissing($name);
@@ -1696,7 +1696,7 @@ $browser->assertPlainCookieMissing($name);
 <a name="assert-cookie-value"></a>
 #### assertCookieValue
 
-Assert that an encrypted cookie has a given value:
+Afirme que um cookie criptografado tem um determinado valor:
 
 ```php
 $browser->assertCookieValue($name, $value);
@@ -1705,7 +1705,7 @@ $browser->assertCookieValue($name, $value);
 <a name="assert-plain-cookie-value"></a>
 #### assertPlainCookieValue
 
-Assert that an unencrypted cookie has a given value:
+Afirme que um cookie não criptografado tem um determinado valor:
 
 ```php
 $browser->assertPlainCookieValue($name, $value);
@@ -1714,7 +1714,7 @@ $browser->assertPlainCookieValue($name, $value);
 <a name="assert-see"></a>
 #### assertSee
 
-Assert that the given text is present on the page:
+Afirme que o texto informado está presente na página:
 
 ```php
 $browser->assertSee($text);
@@ -1723,7 +1723,7 @@ $browser->assertSee($text);
 <a name="assert-dont-see"></a>
 #### assertDontSee
 
-Assert that the given text is not present on the page:
+Afirme que o texto informado não está presente na página:
 
 ```php
 $browser->assertDontSee($text);
@@ -1732,7 +1732,7 @@ $browser->assertDontSee($text);
 <a name="assert-see-in"></a>
 #### assertSeeIn
 
-Assert that the given text is present within the selector:
+Afirme que o texto informado está presente dentro do seletor:
 
 ```php
 $browser->assertSeeIn($selector, $text);
@@ -1741,7 +1741,7 @@ $browser->assertSeeIn($selector, $text);
 <a name="assert-dont-see-in"></a>
 #### assertDontSeeIn
 
-Assert that the given text is not present within the selector:
+Afirme que o texto informado não está presente dentro do seletor:
 
 ```php
 $browser->assertDontSeeIn($selector, $text);
@@ -1750,7 +1750,7 @@ $browser->assertDontSeeIn($selector, $text);
 <a name="assert-see-anything-in"></a>
 #### assertSeeAnythingIn
 
-Assert that any text is present within the selector:
+Afirme que qualquer texto está presente dentro do seletor:
 
 ```php
 $browser->assertSeeAnythingIn($selector);
@@ -1759,7 +1759,7 @@ $browser->assertSeeAnythingIn($selector);
 <a name="assert-see-nothing-in"></a>
 #### assertSeeNothingIn
 
-Assert that no text is present within the selector:
+Afirme que nenhum texto está presente dentro do seletor:
 
 ```php
 $browser->assertSeeNothingIn($selector);
@@ -1768,7 +1768,7 @@ $browser->assertSeeNothingIn($selector);
 <a name="assert-count"></a>
 #### assertCount
 
-Assert that elements matching the given selector appear the specified number of times:
+Afirme que os elementos que correspondem ao seletor informado aparecem o número de vezes especificado:
 
 ```php
 $browser->assertCount($selector, $count);
@@ -1777,7 +1777,7 @@ $browser->assertCount($selector, $count);
 <a name="assert-script"></a>
 #### assertScript
 
-Assert that the given JavaScript expression evaluates to the given value:
+Afirme que a expressão JavaScript informada é avaliada como o valor informado:
 
 ```php
 $browser->assertScript('window.isLoaded')
@@ -1787,7 +1787,7 @@ $browser->assertScript('window.isLoaded')
 <a name="assert-source-has"></a>
 #### assertSourceHas
 
-Assert that the given source code is present on the page:
+Afirme que o código-fonte informado está presente na página:
 
 ```php
 $browser->assertSourceHas($code);
@@ -1796,7 +1796,7 @@ $browser->assertSourceHas($code);
 <a name="assert-source-missing"></a>
 #### assertSourceMissing
 
-Assert that the given source code is not present on the page:
+Afirme que o código-fonte informado não está presente na página:
 
 ```php
 $browser->assertSourceMissing($code);
@@ -1805,7 +1805,7 @@ $browser->assertSourceMissing($code);
 <a name="assert-see-link"></a>
 #### assertSeeLink
 
-Assert that the given link is present on the page:
+Afirme que o link informado está presente na página:
 
 ```php
 $browser->assertSeeLink($linkText);
@@ -1814,7 +1814,7 @@ $browser->assertSeeLink($linkText);
 <a name="assert-dont-see-link"></a>
 #### assertDontSeeLink
 
-Assert that the given link is not present on the page:
+Afirme que o link informado não está presente na página:
 
 ```php
 $browser->assertDontSeeLink($linkText);
@@ -1823,7 +1823,7 @@ $browser->assertDontSeeLink($linkText);
 <a name="assert-input-value"></a>
 #### assertInputValue
 
-Assert that the given input field has the given value:
+Afirme que o campo de entrada informado tem o valor informado:
 
 ```php
 $browser->assertInputValue($field, $value);
@@ -1832,7 +1832,7 @@ $browser->assertInputValue($field, $value);
 <a name="assert-input-value-is-not"></a>
 #### assertInputValueIsNot
 
-Assert that the given input field does not have the given value:
+Afirme que o campo de entrada informado não tem o valor informado:
 
 ```php
 $browser->assertInputValueIsNot($field, $value);
@@ -1841,7 +1841,7 @@ $browser->assertInputValueIsNot($field, $value);
 <a name="assert-checked"></a>
 #### assertChecked
 
-Assert that the given checkbox is checked:
+Afirme que a caixa de seleção informada está marcada:
 
 ```php
 $browser->assertChecked($field);
@@ -1850,7 +1850,7 @@ $browser->assertChecked($field);
 <a name="assert-not-checked"></a>
 #### assertNotChecked
 
-Assert that the given checkbox is not checked:
+Afirme que a caixa de seleção informada não está marcada:
 
 ```php
 $browser->assertNotChecked($field);
@@ -1859,7 +1859,7 @@ $browser->assertNotChecked($field);
 <a name="assert-indeterminate"></a>
 #### assertIndeterminate
 
-Assert that the given checkbox is in an indeterminate state:
+Afirme que a caixa de seleção informada está em um estado indeterminado:
 
 ```php
 $browser->assertIndeterminate($field);
@@ -1868,7 +1868,7 @@ $browser->assertIndeterminate($field);
 <a name="assert-radio-selected"></a>
 #### assertRadioSelected
 
-Assert that the given radio field is selected:
+Afirme que o campo de rádio informado está selecionado:
 
 ```php
 $browser->assertRadioSelected($field, $value);
@@ -1877,7 +1877,7 @@ $browser->assertRadioSelected($field, $value);
 <a name="assert-radio-not-selected"></a>
 #### assertRadioNotSelected
 
-Assert that the given radio field is not selected:
+Afirme que o campo de rádio informado não está selecionado:
 
 ```php
 $browser->assertRadioNotSelected($field, $value);
@@ -1886,7 +1886,7 @@ $browser->assertRadioNotSelected($field, $value);
 <a name="assert-selected"></a>
 #### assertSelected
 
-Assert that the given dropdown has the given value selected:
+Afirme que a lista suspensa informada tem o valor informado selecionado:
 
 ```php
 $browser->assertSelected($field, $value);
@@ -1895,7 +1895,7 @@ $browser->assertSelected($field, $value);
 <a name="assert-not-selected"></a>
 #### assertNotSelected
 
-Assert that the given dropdown does not have the given value selected:
+Afirme que a lista suspensa informada não tem o valor informado selecionado:
 
 ```php
 $browser->assertNotSelected($field, $value);
@@ -1904,7 +1904,7 @@ $browser->assertNotSelected($field, $value);
 <a name="assert-select-has-options"></a>
 #### assertSelectHasOptions
 
-Assert that the given array of values are available to be selected:
+Afirme que o array de valores informado está disponível para seleção:
 
 ```php
 $browser->assertSelectHasOptions($field, $values);
@@ -1913,7 +1913,7 @@ $browser->assertSelectHasOptions($field, $values);
 <a name="assert-select-missing-options"></a>
 #### assertSelectMissingOptions
 
-Assert that the given array of values are not available to be selected:
+Afirme que o array de valores informado não está disponível para seleção:
 
 ```php
 $browser->assertSelectMissingOptions($field, $values);
@@ -1922,7 +1922,7 @@ $browser->assertSelectMissingOptions($field, $values);
 <a name="assert-select-has-option"></a>
 #### assertSelectHasOption
 
-Assert that the given value is available to be selected on the given field:
+Afirme que o valor informado está disponível para seleção no campo informado:
 
 ```php
 $browser->assertSelectHasOption($field, $value);
@@ -1931,7 +1931,7 @@ $browser->assertSelectHasOption($field, $value);
 <a name="assert-select-missing-option"></a>
 #### assertSelectMissingOption
 
-Assert that the given value is not available to be selected:
+Afirme que o valor informado não está disponível para seleção:
 
 ```php
 $browser->assertSelectMissingOption($field, $value);
@@ -1940,7 +1940,7 @@ $browser->assertSelectMissingOption($field, $value);
 <a name="assert-value"></a>
 #### assertValue
 
-Assert that the element matching the given selector has the given value:
+Afirme que o elemento que corresponde ao seletor informado tem o valor informado:
 
 ```php
 $browser->assertValue($selector, $value);
@@ -1949,7 +1949,7 @@ $browser->assertValue($selector, $value);
 <a name="assert-value-is-not"></a>
 #### assertValueIsNot
 
-Assert that the element matching the given selector does not have the given value:
+Afirme que o elemento que corresponde ao seletor informado não tem o valor informado:
 
 ```php
 $browser->assertValueIsNot($selector, $value);
@@ -1958,7 +1958,7 @@ $browser->assertValueIsNot($selector, $value);
 <a name="assert-attribute"></a>
 #### assertAttribute
 
-Assert that the element matching the given selector has the given value in the provided attribute:
+Afirme que o elemento que corresponde ao seletor informado tem o valor informado no atributo fornecido:
 
 ```php
 $browser->assertAttribute($selector, $attribute, $value);
@@ -1967,7 +1967,7 @@ $browser->assertAttribute($selector, $attribute, $value);
 <a name="assert-attribute-missing"></a>
 #### assertAttributeMissing
 
-Assert that the element matching the given selector is missing the provided attribute:
+Afirme que o elemento que corresponde ao seletor informado está sem o atributo fornecido:
 
 ```php
 $browser->assertAttributeMissing($selector, $attribute);
@@ -1976,7 +1976,7 @@ $browser->assertAttributeMissing($selector, $attribute);
 <a name="assert-attribute-contains"></a>
 #### assertAttributeContains
 
-Assert that the element matching the given selector contains the given value in the provided attribute:
+Afirme que o elemento que corresponde ao seletor informado contém o valor informado no atributo fornecido:
 
 ```php
 $browser->assertAttributeContains($selector, $attribute, $value);
@@ -1985,7 +1985,7 @@ $browser->assertAttributeContains($selector, $attribute, $value);
 <a name="assert-attribute-doesnt-contain"></a>
 #### assertAttributeDoesntContain
 
-Assert that the element matching the given selector does not contain the given value in the provided attribute:
+Afirme que o elemento que corresponde ao seletor informado não contém o valor informado no atributo fornecido:
 
 ```php
 $browser->assertAttributeDoesntContain($selector, $attribute, $value);
@@ -1994,13 +1994,13 @@ $browser->assertAttributeDoesntContain($selector, $attribute, $value);
 <a name="assert-aria-attribute"></a>
 #### assertAriaAttribute
 
-Assert that the element matching the given selector has the given value in the provided aria attribute:
+Afirme que o elemento que corresponde ao seletor informado tem o valor informado no atributo aria fornecido:
 
 ```php
 $browser->assertAriaAttribute($selector, $attribute, $value);
 ```
 
-For example, given the markup `<button aria-label="Add"></button>`, you may assert against the `aria-label` attribute like so:
+Por exemplo, dado o markup `<button aria-label="Add"></button>`, você pode fazer uma asserção sobre o atributo `aria-label` assim:
 
 ```php
 $browser->assertAriaAttribute('button', 'label', 'Add');
@@ -2009,13 +2009,13 @@ $browser->assertAriaAttribute('button', 'label', 'Add');
 <a name="assert-data-attribute"></a>
 #### assertDataAttribute
 
-Assert that the element matching the given selector has the given value in the provided data attribute:
+Afirme que o elemento que corresponde ao seletor informado tem o valor informado no atributo data fornecido:
 
 ```php
 $browser->assertDataAttribute($selector, $attribute, $value);
 ```
 
-For example, given the markup `<tr id="row-1" data-content="attendees"></tr>`, you may assert against the `data-content` attribute like so:
+Por exemplo, dado o markup `<tr id="row-1" data-content="attendees"></tr>`, você pode fazer uma asserção sobre o atributo `data-content` assim:
 
 ```php
 $browser->assertDataAttribute('#row-1', 'content', 'attendees');
@@ -2024,7 +2024,7 @@ $browser->assertDataAttribute('#row-1', 'content', 'attendees');
 <a name="assert-visible"></a>
 #### assertVisible
 
-Assert that the element matching the given selector is visible:
+Afirme que o elemento que corresponde ao seletor informado está visível:
 
 ```php
 $browser->assertVisible($selector);
@@ -2033,7 +2033,7 @@ $browser->assertVisible($selector);
 <a name="assert-present"></a>
 #### assertPresent
 
-Assert that the element matching the given selector is present in the source:
+Afirme que o elemento que corresponde ao seletor informado está presente no código-fonte:
 
 ```php
 $browser->assertPresent($selector);
@@ -2042,7 +2042,7 @@ $browser->assertPresent($selector);
 <a name="assert-not-present"></a>
 #### assertNotPresent
 
-Assert that the element matching the given selector is not present in the source:
+Afirme que o elemento que corresponde ao seletor informado não está presente no código-fonte:
 
 ```php
 $browser->assertNotPresent($selector);
@@ -2051,7 +2051,7 @@ $browser->assertNotPresent($selector);
 <a name="assert-missing"></a>
 #### assertMissing
 
-Assert that the element matching the given selector is not visible:
+Afirme que o elemento que corresponde ao seletor informado não está visível:
 
 ```php
 $browser->assertMissing($selector);
@@ -2060,7 +2060,7 @@ $browser->assertMissing($selector);
 <a name="assert-input-present"></a>
 #### assertInputPresent
 
-Assert that an input with the given name is present:
+Afirme que uma entrada com o nome informado está presente:
 
 ```php
 $browser->assertInputPresent($name);
@@ -2069,7 +2069,7 @@ $browser->assertInputPresent($name);
 <a name="assert-input-missing"></a>
 #### assertInputMissing
 
-Assert that an input with the given name is not present in the source:
+Afirme que uma entrada com o nome informado não está presente no código-fonte:
 
 ```php
 $browser->assertInputMissing($name);
@@ -2078,7 +2078,7 @@ $browser->assertInputMissing($name);
 <a name="assert-dialog-opened"></a>
 #### assertDialogOpened
 
-Assert that a JavaScript dialog with the given message has been opened:
+Afirme que um diálogo JavaScript com a mensagem informada foi aberto:
 
 ```php
 $browser->assertDialogOpened($message);
@@ -2087,7 +2087,7 @@ $browser->assertDialogOpened($message);
 <a name="assert-enabled"></a>
 #### assertEnabled
 
-Assert that the given field is enabled:
+Afirme que o campo informado está habilitado:
 
 ```php
 $browser->assertEnabled($field);
@@ -2096,7 +2096,7 @@ $browser->assertEnabled($field);
 <a name="assert-disabled"></a>
 #### assertDisabled
 
-Assert that the given field is disabled:
+Afirme que o campo informado está desabilitado:
 
 ```php
 $browser->assertDisabled($field);
@@ -2105,7 +2105,7 @@ $browser->assertDisabled($field);
 <a name="assert-button-enabled"></a>
 #### assertButtonEnabled
 
-Assert that the given button is enabled:
+Afirme que o botão informado está habilitado:
 
 ```php
 $browser->assertButtonEnabled($button);
@@ -2114,7 +2114,7 @@ $browser->assertButtonEnabled($button);
 <a name="assert-button-disabled"></a>
 #### assertButtonDisabled
 
-Assert that the given button is disabled:
+Afirme que o botão informado está desabilitado:
 
 ```php
 $browser->assertButtonDisabled($button);
@@ -2123,7 +2123,7 @@ $browser->assertButtonDisabled($button);
 <a name="assert-focused"></a>
 #### assertFocused
 
-Assert that the given field is focused:
+Afirme que o campo informado está focado:
 
 ```php
 $browser->assertFocused($field);
@@ -2132,7 +2132,7 @@ $browser->assertFocused($field);
 <a name="assert-not-focused"></a>
 #### assertNotFocused
 
-Assert that the given field is not focused:
+Afirme que o campo informado não está focado:
 
 ```php
 $browser->assertNotFocused($field);
@@ -2141,7 +2141,7 @@ $browser->assertNotFocused($field);
 <a name="assert-authenticated"></a>
 #### assertAuthenticated
 
-Assert that the user is authenticated:
+Afirme que o usuário está autenticado:
 
 ```php
 $browser->assertAuthenticated();
@@ -2150,7 +2150,7 @@ $browser->assertAuthenticated();
 <a name="assert-guest"></a>
 #### assertGuest
 
-Assert that the user is not authenticated:
+Afirme que o usuário não está autenticado:
 
 ```php
 $browser->assertGuest();
@@ -2159,7 +2159,7 @@ $browser->assertGuest();
 <a name="assert-authenticated-as"></a>
 #### assertAuthenticatedAs
 
-Assert that the user is authenticated as the given user:
+Afirme que o usuário está autenticado como o usuário informado:
 
 ```php
 $browser->assertAuthenticatedAs($user);
@@ -2168,7 +2168,7 @@ $browser->assertAuthenticatedAs($user);
 <a name="assert-vue"></a>
 #### assertVue
 
-Dusk even allows you to make assertions on the state of [Vue component](https://vuejs.org) data. For example, imagine your application contains the following Vue component:
+O Dusk até permite que você faça asserções sobre o estado dos dados de um [componente Vue](https://vuejs.org). Por exemplo, imagine que sua aplicação contém o seguinte componente Vue:
 
     // HTML...
 
@@ -2188,7 +2188,7 @@ Dusk even allows you to make assertions on the state of [Vue component](https://
         }
     });
 
-You may assert on the state of the Vue component like so:
+Você pode fazer uma asserção sobre o estado do componente Vue assim:
 
 ```php tab=Pest
 test('vue', function () {
@@ -2215,7 +2215,7 @@ public function test_vue(): void
 <a name="assert-vue-is-not"></a>
 #### assertVueIsNot
 
-Assert that a given Vue component data property does not match the given value:
+Afirme que uma determinada propriedade de dados de um componente Vue não corresponde ao valor informado:
 
 ```php
 $browser->assertVueIsNot($property, $value, $componentSelector = null);
@@ -2224,7 +2224,7 @@ $browser->assertVueIsNot($property, $value, $componentSelector = null);
 <a name="assert-vue-contains"></a>
 #### assertVueContains
 
-Assert that a given Vue component data property is an array and contains the given value:
+Afirme que uma determinada propriedade de dados de um componente Vue é um array e contém o valor informado:
 
 ```php
 $browser->assertVueContains($property, $value, $componentSelector = null);
@@ -2233,35 +2233,35 @@ $browser->assertVueContains($property, $value, $componentSelector = null);
 <a name="assert-vue-doesnt-contain"></a>
 #### assertVueDoesntContain
 
-Assert that a given Vue component data property is an array and does not contain the given value:
+Afirme que uma determinada propriedade de dados de um componente Vue é um array e não contém o valor informado:
 
 ```php
 $browser->assertVueDoesntContain($property, $value, $componentSelector = null);
 ```
 
 <a name="pages"></a>
-## Pages
+## Páginas
 
-Sometimes, tests require several complicated actions to be performed in sequence. This can make your tests harder to read and understand. Dusk Pages allow you to define expressive actions that may then be performed on a given page via a single method. Pages also allow you to define short-cuts to common selectors for your application or for a single page.
+Às vezes, os testes exigem que várias ações complicadas sejam realizadas em sequência. Isso pode tornar seus testes mais difíceis de ler e entender. As Páginas do Dusk permitem que você defina ações expressivas que podem então ser realizadas em uma determinada página por meio de um único método. As Páginas também permitem definir atalhos para seletores comuns da sua aplicação ou de uma única página.
 
 <a name="generating-pages"></a>
-### Generating Pages
+### Gerando Páginas
 
-To generate a page object, execute the `dusk:page` Artisan command. All page objects will be placed in your application's `tests/Browser/Pages` directory:
+Para gerar um objeto de página, execute o comando Artisan `dusk:page`. Todos os objetos de página serão colocados no diretório `tests/Browser/Pages` da sua aplicação:
 
 ```shell
 php artisan dusk:page Login
 ```
 
 <a name="configuring-pages"></a>
-### Configuring Pages
+### Configurando Páginas
 
-By default, pages have three methods: `url`, `assert`, and `elements`. We will discuss the `url` and `assert` methods now. The `elements` method will be [discussed in more detail below](#shorthand-selectors).
+Por padrão, as páginas têm três métodos: `url`, `assert` e `elements`. Discutiremos agora os métodos `url` e `assert`. O método `elements` será [discutido em mais detalhes abaixo](#shorthand-selectors).
 
 <a name="the-url-method"></a>
-#### The `url` Method
+#### O Método `url`
 
-The `url` method should return the path of the URL that represents the page. Dusk will use this URL when navigating to the page in the browser:
+O método `url` deve retornar o caminho da URL que representa a página. O Dusk usará essa URL ao navegar para a página no navegador:
 
 ```php
 /**
@@ -2274,9 +2274,9 @@ public function url(): string
 ```
 
 <a name="the-assert-method"></a>
-#### The `assert` Method
+#### O Método `assert`
 
-The `assert` method may make any assertions necessary to verify that the browser is actually on the given page. It is not actually necessary to place anything within this method; however, you are free to make these assertions if you wish. These assertions will be run automatically when navigating to the page:
+O método `assert` pode fazer qualquer asserção necessária para verificar se o navegador está realmente na página informada. Não é realmente necessário colocar nada dentro desse método; no entanto, você pode fazer essas asserções se desejar. Essas asserções serão executadas automaticamente ao navegar para a página:
 
 ```php
 /**
@@ -2289,9 +2289,9 @@ public function assert(Browser $browser): void
 ```
 
 <a name="navigating-to-pages"></a>
-### Navigating to Pages
+### Navegando para Páginas
 
-Once a page has been defined, you may navigate to it using the `visit` method:
+Depois que uma página for definida, você pode navegar até ela usando o método `visit`:
 
 ```php
 use Tests\Browser\Pages\Login;
@@ -2299,7 +2299,7 @@ use Tests\Browser\Pages\Login;
 $browser->visit(new Login);
 ```
 
-Sometimes you may already be on a given page and need to "load" the page's selectors and methods into the current test context. This is common when pressing a button and being redirected to a given page without explicitly navigating to it. In this situation, you may use the `on` method to load the page:
+Às vezes você já pode estar em uma determinada página e precisar “carregar” os seletores e métodos da página no contexto atual do teste. Isso é comum ao pressionar um botão e ser redirecionado para uma determinada página sem navegar explicitamente até ela. Nessa situação, você pode usar o método `on` para carregar a página:
 
 ```php
 use Tests\Browser\Pages\CreatePlaylist;
@@ -2311,9 +2311,9 @@ $browser->visit('/dashboard')
 ```
 
 <a name="shorthand-selectors"></a>
-### Shorthand Selectors
+### Seletores Abreviados
 
-The `elements` method within page classes allows you to define quick, easy-to-remember shortcuts for any CSS selector on your page. For example, let's define a shortcut for the "email" input field of the application's login page:
+O método `elements` dentro das classes de página permite definir atalhos rápidos e fáceis de lembrar para qualquer seletor CSS na sua página. Por exemplo, vamos definir um atalho para o campo de entrada “email” da página de login da aplicação:
 
 ```php
 /**
@@ -2329,16 +2329,16 @@ public function elements(): array
 }
 ```
 
-Once the shortcut has been defined, you may use the shorthand selector anywhere you would typically use a full CSS selector:
+Depois que o atalho for definido, você pode usar o seletor abreviado em qualquer lugar onde normalmente usaria um seletor CSS completo:
 
 ```php
 $browser->type('@email', 'taylor@laravel.com');
 ```
 
 <a name="global-shorthand-selectors"></a>
-#### Global Shorthand Selectors
+#### Seletores Abreviados Globais
 
-After installing Dusk, a base `Page` class will be placed in your `tests/Browser/Pages` directory. This class contains a `siteElements` method which may be used to define global shorthand selectors that should be available on every page throughout your application:
+Depois de instalar o Dusk, uma classe `Page` base será colocada no diretório `tests/Browser/Pages`. Essa classe contém um método `siteElements` que pode ser usado para definir seletores abreviados globais que devem estar disponíveis em todas as páginas da sua aplicação:
 
 ```php
 /**
@@ -2355,9 +2355,9 @@ public static function siteElements(): array
 ```
 
 <a name="page-methods"></a>
-### Page Methods
+### Métodos de Página
 
-In addition to the default methods defined on pages, you may define additional methods which may be used throughout your tests. For example, let's imagine we are building a music management application. A common action for one page of the application might be to create a playlist. Instead of re-writing the logic to create a playlist in each test, you may define a `createPlaylist` method on a page class:
+Além dos métodos padrão definidos nas páginas, você pode definir métodos adicionais que podem ser usados em seus testes. Por exemplo, imagine que estamos construindo uma aplicação de gerenciamento de música. Uma ação comum para uma página da aplicação pode ser criar uma playlist. Em vez de reescrever a lógica para criar uma playlist em cada teste, você pode definir um método `createPlaylist` em uma classe de página:
 
 ```php
 <?php
@@ -2383,7 +2383,7 @@ class Dashboard extends Page
 }
 ```
 
-Once the method has been defined, you may use it within any test that utilizes the page. The browser instance will automatically be passed as the first argument to custom page methods:
+Depois que o método for definido, você pode usá-lo em qualquer teste que utilize a página. A instância do navegador será automaticamente passada como o primeiro argumento para métodos personalizados de página:
 
 ```php
 use Tests\Browser\Pages\Dashboard;
@@ -2394,20 +2394,20 @@ $browser->visit(new Dashboard)
 ```
 
 <a name="components"></a>
-## Components
+## Componentes
 
-Components are similar to Dusk's "page objects", but are intended for pieces of UI and functionality that are re-used throughout your application, such as a navigation bar or notification window. As such, components are not bound to specific URLs.
+Os componentes são semelhantes aos “objetos de página” do Dusk, mas são destinados a partes da interface do usuário e funcionalidades reutilizadas em toda a sua aplicação, como uma barra de navegação ou uma janela de notificação. Como tal, os componentes não estão vinculados a URLs específicas.
 
 <a name="generating-components"></a>
-### Generating Components
+### Gerando Componentes
 
-To generate a component, execute the `dusk:component` Artisan command. New components are placed in the `tests/Browser/Components` directory:
+Para gerar um componente, execute o comando Artisan `dusk:component`. Novos componentes são colocados no diretório `tests/Browser/Components`:
 
 ```shell
 php artisan dusk:component DatePicker
 ```
 
-As shown above, a "date picker" is an example of a component that might exist throughout your application on a variety of pages. It can become cumbersome to manually write the browser automation logic to select a date in dozens of tests throughout your test suite. Instead, we can define a Dusk component to represent the date picker, allowing us to encapsulate that logic within the component:
+Como mostrado acima, um “seletor de data” é um exemplo de componente que pode existir em várias páginas da sua aplicação. Pode se tornar trabalhoso escrever manualmente a lógica de automação do navegador para selecionar uma data em dezenas de testes em toda a sua suíte de testes. Em vez disso, podemos definir um componente do Dusk para representar o seletor de data, permitindo encapsular essa lógica dentro do componente:
 
 ```php
 <?php
@@ -2470,9 +2470,9 @@ class DatePicker extends BaseComponent
 ```
 
 <a name="using-components"></a>
-### Using Components
+### Usando Componentes
 
-Once the component has been defined, we can easily select a date within the date picker from any test. And, if the logic necessary to select a date changes, we only need to update the component:
+Depois que o componente for definido, podemos selecionar facilmente uma data dentro do seletor de data a partir de qualquer teste. E, se a lógica necessária para selecionar uma data mudar, só precisamos atualizar o componente:
 
 ```php tab=Pest
 <?php
@@ -2521,7 +2521,7 @@ class ExampleTest extends DuskTestCase
 }
 ```
 
-The `component` method may be used to retrieve a browser instance scoped to the given component:
+O método `component` pode ser usado para recuperar uma instância de navegador com escopo limitado ao componente informado:
 
 ```php
 $datePicker = $browser->component(new DatePickerComponent);
@@ -2532,15 +2532,15 @@ $datePicker->assertSee('January');
 ```
 
 <a name="continuous-integration"></a>
-## Continuous Integration
+## Integração Contínua
 
 > [!WARNING]
-> Most Dusk continuous integration configurations expect your Laravel application to be served using the built-in PHP development server on port 8000. Therefore, before continuing, you should ensure that your continuous integration environment has an `APP_URL` environment variable value of `http://127.0.0.1:8000`.
+> A maioria das configurações de integração contínua do Dusk espera que sua aplicação Laravel seja servida usando o servidor de desenvolvimento integrado do PHP na porta 8000. Portanto, antes de continuar, você deve garantir que seu ambiente de integração contínua tenha um valor de variável de ambiente `APP_URL` de `http://127.0.0.1:8000`.
 
 <a name="running-tests-on-heroku-ci"></a>
 ### Heroku CI
 
-To run Dusk tests on [Heroku CI](https://www.heroku.com/continuous-integration), add the following Google Chrome buildpack and scripts to your Heroku `app.json` file:
+Para executar testes do Dusk no [Heroku CI](https://www.heroku.com/continuous-integration), adicione o seguinte buildpack do Google Chrome e scripts ao arquivo `app.json` do seu Heroku:
 
 ```json
 {
@@ -2562,7 +2562,7 @@ To run Dusk tests on [Heroku CI](https://www.heroku.com/continuous-integration),
 <a name="running-tests-on-travis-ci"></a>
 ### Travis CI
 
-To run your Dusk tests on [Travis CI](https://travis-ci.org), use the following `.travis.yml` configuration. Since Travis CI is not a graphical environment, we will need to take some extra steps in order to launch a Chrome browser. In addition, we will use `php artisan serve` to launch PHP's built-in web server:
+Para executar seus testes do Dusk no [Travis CI](https://travis-ci.org), use a seguinte configuração `.travis.yml`. Como o Travis CI não é um ambiente gráfico, precisaremos tomar algumas medidas extras para iniciar um navegador Chrome. Além disso, usaremos `php artisan serve` para iniciar o servidor web integrado do PHP:
 
 ```yaml
 language: php
@@ -2590,7 +2590,7 @@ script:
 <a name="running-tests-on-github-actions"></a>
 ### GitHub Actions
 
-If you are using [GitHub Actions](https://github.com/features/actions) to run your Dusk tests, you may use the following configuration file as a starting point. Like TravisCI, we will use the `php artisan serve` command to launch PHP's built-in web server:
+Se você estiver usando o [GitHub Actions](https://github.com/features/actions) para executar seus testes do Dusk, você pode usar o seguinte arquivo de configuração como ponto de partida. Como o TravisCI, usaremos o comando `php artisan serve` para iniciar o servidor web integrado do PHP:
 
 ```yaml
 name: CI
@@ -2641,7 +2641,7 @@ jobs:
 <a name="running-tests-on-chipper-ci"></a>
 ### Chipper CI
 
-If you are using [Chipper CI](https://chipperci.com) to run your Dusk tests, you may use the following configuration file as a starting point. We will use PHP's built-in server to run Laravel so we can listen for requests:
+Se você estiver usando o [Chipper CI](https://chipperci.com) para executar seus testes do Dusk, você pode usar o seguinte arquivo de configuração como ponto de partida. Usaremos o servidor integrado do PHP para executar o Laravel para que possamos ouvir requisições:
 
 ```yaml
 # file .chipperci.yml
@@ -2684,4 +2684,4 @@ pipeline:
       php artisan dusk --env=ci
 ```
 
-To learn more about running Dusk tests on Chipper CI, including how to use databases, consult the [official Chipper CI documentation](https://chipperci.com/docs/testing/laravel-dusk-new/).
+Para saber mais sobre como executar testes do Dusk no Chipper CI, incluindo como usar bancos de dados, consulte a [documentação oficial do Chipper CI](https://chipperci.com/docs/testing/laravel-dusk-new/).

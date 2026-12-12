@@ -1,65 +1,65 @@
 # Prompts
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-- [Available Prompts](#available-prompts)
-    - [Text](#text)
-    - [Textarea](#textarea)
-    - [Number](#number)
-    - [Password](#password)
-    - [Confirm](#confirm)
-    - [Select](#select)
-    - [Multi-select](#multiselect)
-    - [Suggest](#suggest)
-    - [Search](#search)
-    - [Multi-search](#multisearch)
-    - [Pause](#pause)
-    - [Autocomplete](#autocomplete)
-- [Transforming Input Before Validation](#transforming-input-before-validation)
-- [Forms](#forms)
-- [Informational Messages](#informational-messages)
+- [Introdução](#introduction)
+- [Instalação](#installation)
+- [Prompts Disponíveis](#available-prompts)
+    - [Texto](#text)
+    - [Área de Texto](#textarea)
+    - [Número](#number)
+    - [Senha](#password)
+    - [Confirmação](#confirm)
+    - [Seleção](#select)
+    - [Seleção Múltipla](#multiselect)
+    - [Sugestão](#suggest)
+    - [Pesquisa](#search)
+    - [Pesquisa Múltipla](#multisearch)
+    - [Pausa](#pause)
+    - [Preenchimento Automático](#autocomplete)
+- [Transformando a Entrada Antes da Validação](#transforming-input-before-validation)
+- [Formulários](#forms)
+- [Mensagens Informativas](#informational-messages)
 - [Callouts](#callouts)
-- [Tables](#tables)
+- [Tabelas](#tables)
 - [Spin](#spin)
-- [Progress Bar](#progress)
-- [Task](#task)
+- [Barra de Progresso](#progress)
+- [Tarefa](#task)
 - [Stream](#stream)
-- [Terminal Title](#terminal-title)
-- [Clearing the Terminal](#clear)
-- [Terminal Considerations](#terminal-considerations)
-- [Unsupported Environments and Fallbacks](#fallbacks)
-- [Testing](#testing)
+- [Título do Terminal](#terminal-title)
+- [Limpando o Terminal](#clear)
+- [Considerações sobre o Terminal](#terminal-considerations)
+- [Ambientes Não Suportados e Fallbacks](#fallbacks)
+- [Testes](#testing)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-[Laravel Prompts](https://github.com/laravel/prompts) is a PHP package for adding beautiful and user-friendly forms to your command-line applications, with browser-like features including placeholder text and validation.
+[Laravel Prompts](https://github.com/laravel/prompts) é um pacote PHP para adicionar formulários bonitos e fáceis de usar às suas aplicações de linha de comando, com recursos semelhantes aos de um navegador, incluindo texto de placeholder e validação.
 
 <img src="https://laravel.com/img/docs/prompts-example.png">
 
-Laravel Prompts is perfect for accepting user input in your [Artisan console commands](/docs/{{version}}/artisan#writing-commands), but it may also be used in any command-line PHP project.
+Laravel Prompts é perfeito para aceitar a entrada do usuário em seus [comandos de console Artisan](/docs/{{version}}/artisan#writing-commands), mas também pode ser usado em qualquer projeto PHP de linha de comando.
 
 > [!NOTE]
-> Laravel Prompts supports macOS, Linux, and Windows with WSL. For more information, please see our documentation on [unsupported environments & fallbacks](#fallbacks).
+> Laravel Prompts é compatível com macOS, Linux e Windows com WSL. Para mais informações, consulte nossa documentação sobre [ambientes não suportados e fallbacks](#fallbacks).
 
 <a name="installation"></a>
-## Installation
+## Instalação
 
-Laravel Prompts is already included with the latest release of Laravel.
+Laravel Prompts já está incluído na versão mais recente do Laravel.
 
-Laravel Prompts may also be installed in your other PHP projects by using the Composer package manager:
+Laravel Prompts também pode ser instalado em seus outros projetos PHP usando o gerenciador de pacotes Composer:
 
 ```shell
 composer require laravel/prompts
 ```
 
 <a name="available-prompts"></a>
-## Available Prompts
+## Prompts Disponíveis
 
 <a name="text"></a>
-### Text
+### Texto
 
-The `text` function will prompt the user with the given question, accept their input, and then return it:
+A função `text` exibirá a pergunta ao usuário, aceitará a entrada dele e a retornará:
 
 ```php
 use function Laravel\Prompts\text;
@@ -67,7 +67,7 @@ use function Laravel\Prompts\text;
 $name = text('What is your name?');
 ```
 
-You may also include placeholder text, a default value, and an informational hint:
+Você também pode incluir texto de placeholder, um valor padrão e uma dica informativa:
 
 ```php
 $name = text(
@@ -79,9 +79,9 @@ $name = text(
 ```
 
 <a name="text-required"></a>
-#### Required Values
+#### Valores Obrigatórios
 
-If you require a value to be entered, you may pass the `required` argument:
+Se você exigir um valor, poderá passar o argumento `required`:
 
 ```php
 $name = text(
@@ -90,7 +90,7 @@ $name = text(
 );
 ```
 
-If you would like to customize the validation message, you may also pass a string:
+Se quiser personalizar a mensagem de validação, você também pode passar uma string:
 
 ```php
 $name = text(
@@ -100,9 +100,9 @@ $name = text(
 ```
 
 <a name="text-validation"></a>
-#### Additional Validation
+#### Validação Adicional
 
-Finally, if you would like to perform additional validation logic, you may pass a closure to the `validate` argument:
+Por fim, se quiser executar uma lógica de validação adicional, você pode passar uma closure para o argumento `validate`:
 
 ```php
 $name = text(
@@ -115,9 +115,9 @@ $name = text(
 );
 ```
 
-The closure will receive the value that has been entered and may return an error message, or `null` if the validation passes.
+A closure receberá o valor inserido e poderá retornar uma mensagem de erro, ou `null` se a validação for aprovada.
 
-Alternatively, you may leverage the power of Laravel's [validator](/docs/{{version}}/validation). To do so, provide an array containing the name of the attribute and the desired validation rules to the `validate` argument:
+Como alternativa, você pode aproveitar o poder do [validador](/docs/{{version}}/validation) do Laravel. Para isso, forneça um array contendo o nome do atributo e as regras de validação desejadas para o argumento `validate`:
 
 ```php
 $name = text(
@@ -127,9 +127,9 @@ $name = text(
 ```
 
 <a name="textarea"></a>
-### Textarea
+### Área de Texto
 
-The `textarea` function will prompt the user with the given question, accept their input via a multi-line textarea, and then return it:
+A função `textarea` exibirá a pergunta ao usuário, aceitará a entrada dele por meio de uma área de texto multilinha e a retornará:
 
 ```php
 use function Laravel\Prompts\textarea;
@@ -137,7 +137,7 @@ use function Laravel\Prompts\textarea;
 $story = textarea('Tell me a story.');
 ```
 
-You may also include placeholder text, a default value, and an informational hint:
+Você também pode incluir texto de placeholder, um valor padrão e uma dica informativa:
 
 ```php
 $story = textarea(
@@ -148,9 +148,9 @@ $story = textarea(
 ```
 
 <a name="textarea-required"></a>
-#### Required Values
+#### Valores Obrigatórios
 
-If you require a value to be entered, you may pass the `required` argument:
+Se você exigir um valor, poderá passar o argumento `required`:
 
 ```php
 $story = textarea(
@@ -159,7 +159,7 @@ $story = textarea(
 );
 ```
 
-If you would like to customize the validation message, you may also pass a string:
+Se quiser personalizar a mensagem de validação, você também pode passar uma string:
 
 ```php
 $story = textarea(
@@ -169,9 +169,9 @@ $story = textarea(
 ```
 
 <a name="textarea-validation"></a>
-#### Additional Validation
+#### Validação Adicional
 
-Finally, if you would like to perform additional validation logic, you may pass a closure to the `validate` argument:
+Por fim, se quiser executar uma lógica de validação adicional, você pode passar uma closure para o argumento `validate`:
 
 ```php
 $story = textarea(
@@ -184,9 +184,9 @@ $story = textarea(
 );
 ```
 
-The closure will receive the value that has been entered and may return an error message, or `null` if the validation passes.
+A closure receberá o valor inserido e poderá retornar uma mensagem de erro, ou `null` se a validação for aprovada.
 
-Alternatively, you may leverage the power of Laravel's [validator](/docs/{{version}}/validation). To do so, provide an array containing the name of the attribute and the desired validation rules to the `validate` argument:
+Como alternativa, você pode aproveitar o poder do [validador](/docs/{{version}}/validation) do Laravel. Para isso, forneça um array contendo o nome do atributo e as regras de validação desejadas para o argumento `validate`:
 
 ```php
 $story = textarea(
@@ -196,9 +196,9 @@ $story = textarea(
 ```
 
 <a name="number"></a>
-### Number
+### Número
 
-The `number` function will prompt the user with the given question, accept their numeric input, and then return it. The `number` function allows the user to use the up and down arrow keys to manipulate the number:
+A função `number` exibirá a pergunta ao usuário, aceitará a entrada numérica dele e a retornará. A função `number` permite que o usuário use as teclas de seta para cima e para baixo para manipular o número:
 
 ```php
 use function Laravel\Prompts\number;
@@ -206,7 +206,7 @@ use function Laravel\Prompts\number;
 $number = number('How many copies would you like?');
 ```
 
-You may also include placeholder text, a default value, and an informational hint:
+Você também pode incluir texto de placeholder, um valor padrão e uma dica informativa:
 
 ```php
 $name = number(
@@ -218,9 +218,9 @@ $name = number(
 ```
 
 <a name="number-required"></a>
-#### Required Values
+#### Valores Obrigatórios
 
-If you require a value to be entered, you may pass the `required` argument:
+Se você exigir um valor, poderá passar o argumento `required`:
 
 ```php
 $copies = number(
@@ -229,7 +229,7 @@ $copies = number(
 );
 ```
 
-If you would like to customize the validation message, you may also pass a string:
+Se quiser personalizar a mensagem de validação, você também pode passar uma string:
 
 ```php
 $copies = number(
@@ -239,9 +239,9 @@ $copies = number(
 ```
 
 <a name="number-validation"></a>
-#### Additional Validation
+#### Validação Adicional
 
-Finally, if you would like to perform additional validation logic, you may pass a closure to the `validate` argument:
+Por fim, se quiser executar uma lógica de validação adicional, você pode passar uma closure para o argumento `validate`:
 
 ```php
 $copies = number(
@@ -254,9 +254,9 @@ $copies = number(
 );
 ```
 
-The closure will receive the value that has been entered and may return an error message, or `null` if the validation passes.
+A closure receberá o valor inserido e poderá retornar uma mensagem de erro, ou `null` se a validação for aprovada.
 
-Alternatively, you may leverage the power of Laravel's [validator](/docs/{{version}}/validation). To do so, provide an array containing the name of the attribute and the desired validation rules to the `validate` argument:
+Como alternativa, você pode aproveitar o poder do [validador](/docs/{{version}}/validation) do Laravel. Para isso, forneça um array contendo o nome do atributo e as regras de validação desejadas para o argumento `validate`:
 
 ```php
 $copies = number(
@@ -266,9 +266,9 @@ $copies = number(
 ```
 
 <a name="password"></a>
-### Password
+### Senha
 
-The `password` function is similar to the `text` function, but the user's input will be masked as they type in the console. This is useful when asking for sensitive information such as passwords:
+A função `password` é semelhante à função `text`, mas a entrada do usuário será mascarada conforme ele digita no console. Isso é útil ao solicitar informações confidenciais, como senhas:
 
 ```php
 use function Laravel\Prompts\password;
@@ -276,7 +276,7 @@ use function Laravel\Prompts\password;
 $password = password('What is your password?');
 ```
 
-You may also include placeholder text and an informational hint:
+Você também pode incluir texto de placeholder e uma dica informativa:
 
 ```php
 $password = password(
@@ -287,9 +287,9 @@ $password = password(
 ```
 
 <a name="password-required"></a>
-#### Required Values
+#### Valores Obrigatórios
 
-If you require a value to be entered, you may pass the `required` argument:
+Se você exigir um valor, poderá passar o argumento `required`:
 
 ```php
 $password = password(
@@ -298,7 +298,7 @@ $password = password(
 );
 ```
 
-If you would like to customize the validation message, you may also pass a string:
+Se quiser personalizar a mensagem de validação, você também pode passar uma string:
 
 ```php
 $password = password(
@@ -308,9 +308,9 @@ $password = password(
 ```
 
 <a name="password-validation"></a>
-#### Additional Validation
+#### Validação Adicional
 
-Finally, if you would like to perform additional validation logic, you may pass a closure to the `validate` argument:
+Por fim, se quiser executar uma lógica de validação adicional, você pode passar uma closure para o argumento `validate`:
 
 ```php
 $password = password(
@@ -322,9 +322,9 @@ $password = password(
 );
 ```
 
-The closure will receive the value that has been entered and may return an error message, or `null` if the validation passes.
+A closure receberá o valor inserido e poderá retornar uma mensagem de erro, ou `null` se a validação for aprovada.
 
-Alternatively, you may leverage the power of Laravel's [validator](/docs/{{version}}/validation). To do so, provide an array containing the name of the attribute and the desired validation rules to the `validate` argument:
+Como alternativa, você pode aproveitar o poder do [validador](/docs/{{version}}/validation) do Laravel. Para isso, forneça um array contendo o nome do atributo e as regras de validação desejadas para o argumento `validate`:
 
 ```php
 $password = password(
@@ -334,9 +334,9 @@ $password = password(
 ```
 
 <a name="confirm"></a>
-### Confirm
+### Confirmação
 
-If you need to ask the user for a "yes or no" confirmation, you may use the `confirm` function. Users may use the arrow keys or press `y` or `n` to select their response. This function will return either `true` or `false`.
+Se você precisar pedir ao usuário uma confirmação de "sim ou não", poderá usar a função `confirm`. Os usuários podem usar as teclas de seta ou pressionar `y` ou `n` para selecionar sua resposta. Esta função retornará `true` ou `false`.
 
 ```php
 use function Laravel\Prompts\confirm;
@@ -344,7 +344,7 @@ use function Laravel\Prompts\confirm;
 $confirmed = confirm('Do you accept the terms?');
 ```
 
-You may also include a default value, customized wording for the "Yes" and "No" labels, and an informational hint:
+Você também pode incluir um valor padrão, uma redação personalizada para os rótulos "Sim" e "Não" e uma dica informativa:
 
 ```php
 $confirmed = confirm(
@@ -357,9 +357,9 @@ $confirmed = confirm(
 ```
 
 <a name="confirm-required"></a>
-#### Requiring "Yes"
+#### Exigindo "Sim"
 
-If necessary, you may require your users to select "Yes" by passing the `required` argument:
+Se necessário, você pode exigir que seus usuários selecionem "Sim" passando o argumento `required`:
 
 ```php
 $confirmed = confirm(
@@ -368,7 +368,7 @@ $confirmed = confirm(
 );
 ```
 
-If you would like to customize the validation message, you may also pass a string:
+Se quiser personalizar a mensagem de validação, você também pode passar uma string:
 
 ```php
 $confirmed = confirm(
@@ -378,9 +378,9 @@ $confirmed = confirm(
 ```
 
 <a name="select"></a>
-### Select
+### Seleção
 
-If you need the user to select from a predefined set of choices, you may use the `select` function:
+Se você precisar que o usuário selecione a partir de um conjunto predefinido de opções, poderá usar a função `select`:
 
 ```php
 use function Laravel\Prompts\select;
@@ -391,7 +391,7 @@ $role = select(
 );
 ```
 
-You may also specify the default choice and an informational hint:
+Você também pode especificar a opção padrão e uma dica informativa:
 
 ```php
 $role = select(
@@ -402,7 +402,7 @@ $role = select(
 );
 ```
 
-You may also pass an associative array to the `options` argument to have the selected key returned instead of its value:
+Você também pode passar um array associativo para o argumento `options` para que a chave selecionada seja retornada em vez de seu valor:
 
 ```php
 $role = select(
@@ -416,7 +416,7 @@ $role = select(
 );
 ```
 
-Up to five options will be displayed before the list begins to scroll. You may customize this by passing the `scroll` argument:
+Até cinco opções serão exibidas antes que a lista comece a rolar. Você pode personalizar isso passando o argumento `scroll`:
 
 ```php
 $role = select(
@@ -427,9 +427,9 @@ $role = select(
 ```
 
 <a name="select-info"></a>
-#### Secondary Information
+#### Informações Secundárias
 
-The `info` argument may be used to display additional information about the currently highlighted option. When a closure is provided, it will receive the value of the currently highlighted option and should return a string or `null`:
+O argumento `info` pode ser usado para exibir informações adicionais sobre a opção destacada no momento. Quando uma closure é fornecida, ela receberá o valor da opção destacada no momento e deverá retornar uma string ou `null`:
 
 ```php
 $role = select(
@@ -448,7 +448,7 @@ $role = select(
 );
 ```
 
-You may also pass a static string to the `info` argument if the information does not depend on the highlighted option:
+Você também pode passar uma string estática para o argumento `info` se as informações não dependerem da opção destacada:
 
 ```php
 $role = select(
@@ -459,9 +459,9 @@ $role = select(
 ```
 
 <a name="select-validation"></a>
-#### Additional Validation
+#### Validação Adicional
 
-Unlike other prompt functions, the `select` function doesn't accept the `required` argument because it is not possible to select nothing. However, you may pass a closure to the `validate` argument if you need to present an option but prevent it from being selected:
+Diferentemente de outras funções de prompt, a função `select` não aceita o argumento `required` porque não é possível não selecionar nada. No entanto, você pode passar uma closure para o argumento `validate` se precisar apresentar uma opção, mas impedir que ela seja selecionada:
 
 ```php
 $role = select(
@@ -478,12 +478,12 @@ $role = select(
 );
 ```
 
-If the `options` argument is an associative array, then the closure will receive the selected key, otherwise it will receive the selected value. The closure may return an error message, or `null` if the validation passes.
+Se o argumento `options` for um array associativo, a closure receberá a chave selecionada; caso contrário, receberá o valor selecionado. A closure pode retornar uma mensagem de erro, ou `null` se a validação for aprovada.
 
 <a name="multiselect"></a>
-### Multi-select
+### Seleção Múltipla
 
-If you need the user to be able to select multiple options, you may use the `multiselect` function:
+Se você precisar que o usuário possa selecionar várias opções, poderá usar a função `multiselect`:
 
 ```php
 use function Laravel\Prompts\multiselect;
@@ -494,7 +494,7 @@ $permissions = multiselect(
 );
 ```
 
-You may also specify default choices and an informational hint:
+Você também pode especificar opções padrão e uma dica informativa:
 
 ```php
 use function Laravel\Prompts\multiselect;
@@ -507,7 +507,7 @@ $permissions = multiselect(
 );
 ```
 
-You may also pass an associative array to the `options` argument to return the selected options' keys instead of their values:
+Você também pode passar um array associativo para o argumento `options` para retornar as chaves das opções selecionadas em vez de seus valores:
 
 ```php
 $permissions = multiselect(
@@ -522,7 +522,7 @@ $permissions = multiselect(
 );
 ```
 
-Up to five options will be displayed before the list begins to scroll. You may customize this by passing the `scroll` argument:
+Até cinco opções serão exibidas antes que a lista comece a rolar. Você pode personalizar isso passando o argumento `scroll`:
 
 ```php
 $categories = multiselect(
@@ -533,9 +533,9 @@ $categories = multiselect(
 ```
 
 <a name="multiselect-info"></a>
-#### Secondary Information
+#### Informações Secundárias
 
-The `info` argument may be used to display additional information about the currently highlighted option. When a closure is provided, it will receive the value of the currently highlighted option and should return a string or `null`:
+O argumento `info` pode ser usado para exibir informações adicionais sobre a opção destacada no momento. Quando uma closure é fornecida, ela receberá o valor da opção destacada no momento e deverá retornar uma string ou `null`:
 
 ```php
 $permissions = multiselect(
@@ -557,9 +557,9 @@ $permissions = multiselect(
 ```
 
 <a name="multiselect-required"></a>
-#### Requiring a Value
+#### Exigindo um Valor
 
-By default, the user may select zero or more options. You may pass the `required` argument to enforce one or more options instead:
+Por padrão, o usuário pode selecionar zero ou mais opções. Você pode passar o argumento `required` para exigir uma ou mais opções:
 
 ```php
 $categories = multiselect(
@@ -569,7 +569,7 @@ $categories = multiselect(
 );
 ```
 
-If you would like to customize the validation message, you may provide a string to the `required` argument:
+Se quiser personalizar a mensagem de validação, você também pode fornecer uma string para o argumento `required`:
 
 ```php
 $categories = multiselect(
@@ -580,9 +580,9 @@ $categories = multiselect(
 ```
 
 <a name="multiselect-validation"></a>
-#### Additional Validation
+#### Validação Adicional
 
-You may pass a closure to the `validate` argument if you need to present an option but prevent it from being selected:
+Você pode passar uma closure para o argumento `validate` se precisar apresentar uma opção, mas impedir que ela seja selecionada:
 
 ```php
 $permissions = multiselect(
@@ -599,12 +599,12 @@ $permissions = multiselect(
 );
 ```
 
-If the `options` argument is an associative array then the closure will receive the selected keys, otherwise it will receive the selected values. The closure may return an error message, or `null` if the validation passes.
+Se o argumento `options` for um array associativo, a closure receberá as chaves selecionadas; caso contrário, receberá os valores selecionados. A closure pode retornar uma mensagem de erro, ou `null` se a validação for aprovada.
 
 <a name="suggest"></a>
-### Suggest
+### Sugestão
 
-The `suggest` function can be used to provide auto-completion for possible choices. The user can still provide any answer, regardless of the auto-completion hints:
+A função `suggest` pode ser usada para fornecer preenchimento automático para opções possíveis. O usuário ainda pode fornecer qualquer resposta, independentemente das dicas de preenchimento automático:
 
 ```php
 use function Laravel\Prompts\suggest;
@@ -612,7 +612,7 @@ use function Laravel\Prompts\suggest;
 $name = suggest('What is your name?', ['Taylor', 'Dayle']);
 ```
 
-Alternatively, you may pass a closure as the second argument to the `suggest` function. The closure will be called each time the user types an input character. The closure should accept a string parameter containing the user's input so far and return an array of options for auto-completion:
+Como alternativa, você pode passar uma closure como segundo argumento para a função `suggest`. A closure será chamada cada vez que o usuário digitar um caractere de entrada. A closure deve aceitar um parâmetro de string contendo a entrada do usuário até o momento e retornar um array de opções para preenchimento automático:
 
 ```php
 $name = suggest(
@@ -622,7 +622,7 @@ $name = suggest(
 );
 ```
 
-You may also include placeholder text, a default value, and an informational hint:
+Você também pode incluir texto de placeholder, um valor padrão e uma dica informativa:
 
 ```php
 $name = suggest(
@@ -635,9 +635,9 @@ $name = suggest(
 ```
 
 <a name="suggest-info"></a>
-#### Secondary Information
+#### Informações Secundárias
 
-The `info` argument may be used to display additional information about the currently highlighted option. When a closure is provided, it will receive the value of the currently highlighted option and should return a string or `null`:
+O argumento `info` pode ser usado para exibir informações adicionais sobre a opção destacada no momento. Quando uma closure é fornecida, ela receberá o valor da opção destacada no momento e deverá retornar uma string ou `null`:
 
 ```php
 $name = suggest(
@@ -652,9 +652,9 @@ $name = suggest(
 ```
 
 <a name="suggest-required"></a>
-#### Required Values
+#### Valores Obrigatórios
 
-If you require a value to be entered, you may pass the `required` argument:
+Se você exigir um valor, poderá passar o argumento `required`:
 
 ```php
 $name = suggest(
@@ -664,7 +664,7 @@ $name = suggest(
 );
 ```
 
-If you would like to customize the validation message, you may also pass a string:
+Se quiser personalizar a mensagem de validação, você também pode passar uma string:
 
 ```php
 $name = suggest(
@@ -675,9 +675,9 @@ $name = suggest(
 ```
 
 <a name="suggest-validation"></a>
-#### Additional Validation
+#### Validação Adicional
 
-Finally, if you would like to perform additional validation logic, you may pass a closure to the `validate` argument:
+Por fim, se quiser executar uma lógica de validação adicional, você pode passar uma closure para o argumento `validate`:
 
 ```php
 $name = suggest(
@@ -691,9 +691,9 @@ $name = suggest(
 );
 ```
 
-The closure will receive the value that has been entered and may return an error message, or `null` if the validation passes.
+A closure receberá o valor inserido e poderá retornar uma mensagem de erro, ou `null` se a validação for aprovada.
 
-Alternatively, you may leverage the power of Laravel's [validator](/docs/{{version}}/validation). To do so, provide an array containing the name of the attribute and the desired validation rules to the `validate` argument:
+Como alternativa, você pode aproveitar o poder do [validador](/docs/{{version}}/validation) do Laravel. Para isso, forneça um array contendo o nome do atributo e as regras de validação desejadas para o argumento `validate`:
 
 ```php
 $name = suggest(
@@ -704,9 +704,9 @@ $name = suggest(
 ```
 
 <a name="search"></a>
-### Search
+### Pesquisa
 
-If you have a lot of options for the user to select from, the `search` function allows the user to type a search query to filter the results before using the arrow keys to select an option:
+Se você tiver muitas opções para o usuário selecionar, a função `search` permite que o usuário digite uma consulta de pesquisa para filtrar os resultados antes de usar as teclas de seta para selecionar uma opção:
 
 ```php
 use function Laravel\Prompts\search;
@@ -719,9 +719,9 @@ $id = search(
 );
 ```
 
-The closure will receive the text that has been typed by the user so far and must return an array of options. If you return an associative array then the selected option's key will be returned, otherwise its value will be returned instead.
+A closure receberá o texto que o usuário digitou até o momento e deverá retornar um array de opções. Se você retornar um array associativo, a chave da opção selecionada será retornada; caso contrário, seu valor será retornado:
 
-When filtering an array where you intend to return the value, you should use the `array_values` function or the `values` Collection method to ensure the array doesn't become associative:
+Ao filtrar um array em que você pretende retornar o valor, você deve usar a função `array_values` ou o método `values` da Collection para garantir que o array não se torne associativo:
 
 ```php
 $names = collect(['Taylor', 'Abigail']);
@@ -735,7 +735,7 @@ $selected = search(
 );
 ```
 
-You may also include placeholder text and an informational hint:
+Você também pode incluir texto de placeholder e uma dica informativa:
 
 ```php
 $id = search(
@@ -748,7 +748,7 @@ $id = search(
 );
 ```
 
-Up to five options will be displayed before the list begins to scroll. You may customize this by passing the `scroll` argument:
+Até cinco opções serão exibidas antes que a lista comece a rolar. Você pode personalizar isso passando o argumento `scroll`:
 
 ```php
 $id = search(
@@ -761,9 +761,9 @@ $id = search(
 ```
 
 <a name="search-info"></a>
-#### Secondary Information
+#### Informações Secundárias
 
-The `info` argument may be used to display additional information about the currently highlighted option. When a closure is provided, it will receive the value of the currently highlighted option and should return a string or `null`:
+O argumento `info` pode ser usado para exibir informações adicionais sobre a opção destacada no momento. Quando uma closure é fornecida, ela receberá o valor da opção destacada no momento e deverá retornar uma string ou `null`:
 
 ```php
 $id = search(
@@ -776,9 +776,9 @@ $id = search(
 ```
 
 <a name="search-validation"></a>
-#### Additional Validation
+#### Validação Adicional
 
-If you would like to perform additional validation logic, you may pass a closure to the `validate` argument:
+Se quiser executar uma lógica de validação adicional, você pode passar uma closure para o argumento `validate`:
 
 ```php
 $id = search(
@@ -796,12 +796,12 @@ $id = search(
 );
 ```
 
-If the `options` closure returns an associative array, then the closure will receive the selected key, otherwise, it will receive the selected value. The closure may return an error message, or `null` if the validation passes.
+Se a closure de `options` retornar um array associativo, a closure receberá a chave selecionada; caso contrário, receberá o valor selecionado. A closure pode retornar uma mensagem de erro, ou `null` se a validação for aprovada.
 
 <a name="multisearch"></a>
-### Multi-search
+### Pesquisa Múltipla
 
-If you have a lot of searchable options and need the user to be able to select multiple items, the `multisearch` function allows the user to type a search query to filter the results before using the arrow keys and space-bar to select options:
+Se você tiver muitas opções pesquisáveis e precisar que o usuário possa selecionar vários itens, a função `multisearch` permite que o usuário digite uma consulta de pesquisa para filtrar os resultados antes de usar as teclas de seta e a barra de espaço para selecionar opções:
 
 ```php
 use function Laravel\Prompts\multisearch;
@@ -814,9 +814,9 @@ $ids = multisearch(
 );
 ```
 
-The closure will receive the text that has been typed by the user so far and must return an array of options. If you return an associative array then the selected options' keys will be returned; otherwise, their values will be returned instead.
+A closure receberá o texto que o usuário digitou até o momento e deverá retornar um array de opções. Se você retornar um array associativo, as chaves das opções selecionadas serão retornadas; caso contrário, seus valores serão retornados:
 
-When filtering an array where you intend to return the value, you should use the `array_values` function or the `values` Collection method to ensure the array doesn't become associative:
+Ao filtrar um array em que você pretende retornar o valor, você deve usar a função `array_values` ou o método `values` da Collection para garantir que o array não se torne associativo:
 
 ```php
 $names = collect(['Taylor', 'Abigail']);
@@ -830,7 +830,7 @@ $selected = multisearch(
 );
 ```
 
-You may also include placeholder text and an informational hint:
+Você também pode incluir texto de placeholder e uma dica informativa:
 
 ```php
 $ids = multisearch(
@@ -843,7 +843,7 @@ $ids = multisearch(
 );
 ```
 
-Up to five options will be displayed before the list begins to scroll. You may customize this by providing the `scroll` argument:
+Até cinco opções serão exibidas antes que a lista comece a rolar. Você pode personalizar isso fornecendo o argumento `scroll`:
 
 ```php
 $ids = multisearch(
@@ -856,9 +856,9 @@ $ids = multisearch(
 ```
 
 <a name="multisearch-info"></a>
-#### Secondary Information
+#### Informações Secundárias
 
-The `info` argument may be used to display additional information about the currently highlighted option. When a closure is provided, it will receive the value of the currently highlighted option and should return a string or `null`:
+O argumento `info` pode ser usado para exibir informações adicionais sobre a opção destacada no momento. Quando uma closure é fornecida, ela receberá o valor da opção destacada no momento e deverá retornar uma string ou `null`:
 
 ```php
 $ids = multisearch(
@@ -871,9 +871,9 @@ $ids = multisearch(
 ```
 
 <a name="multisearch-required"></a>
-#### Requiring a Value
+#### Exigindo um Valor
 
-By default, the user may select zero or more options. You may pass the `required` argument to enforce one or more options instead:
+Por padrão, o usuário pode selecionar zero ou mais opções. Você pode passar o argumento `required` para exigir uma ou mais opções:
 
 ```php
 $ids = multisearch(
@@ -885,7 +885,7 @@ $ids = multisearch(
 );
 ```
 
-If you would like to customize the validation message, you may also provide a string to the `required` argument:
+Se quiser personalizar a mensagem de validação, você também pode fornecer uma string para o argumento `required`:
 
 ```php
 $ids = multisearch(
@@ -898,9 +898,9 @@ $ids = multisearch(
 ```
 
 <a name="multisearch-validation"></a>
-#### Additional Validation
+#### Validação Adicional
 
-If you would like to perform additional validation logic, you may pass a closure to the `validate` argument:
+Se quiser executar uma lógica de validação adicional, você pode passar uma closure para o argumento `validate`:
 
 ```php
 $ids = multisearch(
@@ -918,12 +918,12 @@ $ids = multisearch(
 );
 ```
 
-If the `options` closure returns an associative array, then the closure will receive the selected keys; otherwise, it will receive the selected values. The closure may return an error message, or `null` if the validation passes.
+Se a closure de `options` retornar um array associativo, a closure receberá as chaves selecionadas; caso contrário, receberá os valores selecionados. A closure pode retornar uma mensagem de erro, ou `null` se a validação for aprovada.
 
 <a name="pause"></a>
-### Pause
+### Pausa
 
-The `pause` function may be used to display informational text to the user and wait for them to confirm their desire to proceed by pressing the Enter / Return key:
+A função `pause` pode ser usada para exibir um texto informativo ao usuário e aguardar que ele confirme seu desejo de continuar pressionando a tecla Enter / Return:
 
 ```php
 use function Laravel\Prompts\pause;
@@ -932,9 +932,9 @@ pause('Press ENTER to continue.');
 ```
 
 <a name="autocomplete"></a>
-### Autocomplete
+### Preenchimento Automático
 
-The `autocomplete` function can be used to provide inline auto-completion for possible choices. As the user types, suggestions that match their input will appear as ghost text that can be accepted by pressing `Tab` or the right arrow key:
+A função `autocomplete` pode ser usada para fornecer preenchimento automático embutido para opções possíveis. Conforme o usuário digita, sugestões que correspondem à entrada dele aparecerão como texto fantasma, que pode ser aceito pressionando `Tab` ou a tecla de seta para a direita:
 
 ```php
 use function Laravel\Prompts\autocomplete;
@@ -945,7 +945,7 @@ $name = autocomplete(
 );
 ```
 
-You may also include placeholder text, a default value, and an informational hint:
+Você também pode incluir texto de placeholder, um valor padrão e uma dica informativa:
 
 ```php
 $name = autocomplete(
@@ -958,9 +958,9 @@ $name = autocomplete(
 ```
 
 <a name="autocomplete-closure"></a>
-#### Dynamic Options
+#### Opções Dinâmicas
 
-You may also pass a closure to dynamically generate options based on the user's input. The closure will be called each time the user types a character and should return an array of options for auto-completion:
+Você também pode passar uma closure para gerar opções dinamicamente com base na entrada do usuário. A closure será chamada cada vez que o usuário digitar um caractere e deverá retornar um array de opções para preenchimento automático:
 
 ```php
 $file = autocomplete(
@@ -973,9 +973,9 @@ $file = autocomplete(
 ```
 
 <a name="autocomplete-required"></a>
-#### Required Values
+#### Valores Obrigatórios
 
-If you require a value to be entered, you may pass the `required` argument:
+Se você exigir um valor, poderá passar o argumento `required`:
 
 ```php
 $name = autocomplete(
@@ -985,7 +985,7 @@ $name = autocomplete(
 );
 ```
 
-If you would like to customize the validation message, you may also pass a string:
+Se quiser personalizar a mensagem de validação, você também pode passar uma string:
 
 ```php
 $name = autocomplete(
@@ -996,9 +996,9 @@ $name = autocomplete(
 ```
 
 <a name="autocomplete-validation"></a>
-#### Additional Validation
+#### Validação Adicional
 
-Finally, if you would like to perform additional validation logic, you may pass a closure to the `validate` argument:
+Por fim, se quiser executar uma lógica de validação adicional, você pode passar uma closure para o argumento `validate`:
 
 ```php
 $name = autocomplete(
@@ -1012,12 +1012,12 @@ $name = autocomplete(
 );
 ```
 
-The closure will receive the value that has been entered and may return an error message, or `null` if the validation passes.
+A closure receberá o valor inserido e poderá retornar uma mensagem de erro, ou `null` se a validação for aprovada.
 
 <a name="transforming-input-before-validation"></a>
-## Transforming Input Before Validation
+## Transformando a Entrada Antes da Validação
 
-Sometimes you may want to transform the prompt input before validation takes place. For example, you may wish to remove white space from any provided strings. To accomplish this, many of the prompt functions provide a `transform` argument, which accepts a closure:
+Às vezes, você pode querer transformar a entrada do prompt antes que a validação ocorra. Por exemplo, você pode querer remover espaços em branco de qualquer string fornecida. Para isso, muitas das funções de prompt fornecem um argumento `transform`, que aceita uma closure:
 
 ```php
 $name = text(
@@ -1032,9 +1032,9 @@ $name = text(
 ```
 
 <a name="forms"></a>
-## Forms
+## Formulários
 
-Often, you will have multiple prompts that will be displayed in sequence to collect information before performing additional actions. You may use the `form` function to create a grouped set of prompts for the user to complete:
+Frequentemente, você terá vários prompts que serão exibidos em sequência para coletar informações antes de executar ações adicionais. Você pode usar a função `form` para criar um conjunto agrupado de prompts para o usuário preencher:
 
 ```php
 use function Laravel\Prompts\form;
@@ -1046,7 +1046,7 @@ $responses = form()
     ->submit();
 ```
 
-The `submit` method will return a numerically indexed array containing all of the responses from the form's prompts. However, you may provide a name for each prompt via the `name` argument. When a name is provided, the named prompt's response may be accessed via that name:
+O método `submit` retornará um array indexado numericamente contendo todas as respostas dos prompts do formulário. No entanto, você pode fornecer um nome para cada prompt por meio do argumento `name`. Quando um nome é fornecido, a resposta do prompt nomeado pode ser acessada por esse nome:
 
 ```php
 use App\Models\User;
@@ -1068,9 +1068,9 @@ User::create([
 ]);
 ```
 
-The primary benefit of using the `form` function is the ability for the user to return to previous prompts in the form using `CTRL + U`. This allows the user to fix mistakes or alter selections without needing to cancel and restart the entire form.
+O principal benefício de usar a função `form` é a capacidade de o usuário retornar aos prompts anteriores do formulário usando `CTRL + U`. Isso permite que o usuário corrija erros ou altere seleções sem precisar cancelar e reiniciar todo o formulário.
 
-If you need more granular control over a prompt in a form, you may invoke the `add` method instead of calling one of the prompt functions directly. The `add` method is passed all previous responses provided by the user:
+Se você precisar de um controle mais granular sobre um prompt em um formulário, poderá invocar o método `add` em vez de chamar uma das funções de prompt diretamente. O método `add` recebe todas as respostas anteriores fornecidas pelo usuário:
 
 ```php
 use function Laravel\Prompts\form;
@@ -1088,9 +1088,9 @@ outro("Your name is {$responses['name']} and you are {$responses['age']} years o
 ```
 
 <a name="informational-messages"></a>
-## Informational Messages
+## Mensagens Informativas
 
-The `note`, `info`, `warning`, `error`, and `alert` functions may be used to display informational messages:
+As funções `note`, `info`, `warning`, `error` e `alert` podem ser usadas para exibir mensagens informativas:
 
 ```php
 use function Laravel\Prompts\info;
@@ -1101,7 +1101,7 @@ info('Package installed successfully.');
 <a name="callouts"></a>
 ## Callouts
 
-The `callout` function displays a boxed message with a label and content. Callouts are useful for displaying important information that should stand out, such as deployment summaries, error details, or status updates:
+A função `callout` exibe uma mensagem em caixa com um rótulo e um conteúdo. Callouts são úteis para exibir informações importantes que devem se destacar, como resumos de implantação, detalhes de erros ou atualizações de status:
 
 ```php
 use function Laravel\Prompts\callout;
@@ -1112,7 +1112,7 @@ callout(
 );
 ```
 
-You may pass `warning` or `error` as the `type` argument to change the callout's visual style:
+Você pode passar `warning` ou `error` como argumento `type` para alterar o estilo visual do callout:
 
 ```php
 callout(
@@ -1128,7 +1128,7 @@ callout(
 );
 ```
 
-The `info` argument adds a footer line to the callout, which is useful for displaying metadata like IDs or timestamps:
+O argumento `info` adiciona uma linha de rodapé ao callout, o que é útil para exibir metadados como IDs ou timestamps:
 
 ```php
 callout(
@@ -1139,9 +1139,9 @@ callout(
 ```
 
 <a name="callout-rich-content"></a>
-#### Rich Content
+#### Conteúdo Rico
 
-Instead of passing a string, you may pass an array of strings and elements to build rich, structured callouts. The `Element` class provides factory methods for creating headings, bulleted lists, numbered lists, key-value lists, and links:
+Em vez de passar uma string, você pode passar um array de strings e elementos para construir callouts ricos e estruturados. A classe `Element` fornece métodos de fábrica para criar títulos, listas com marcadores, listas numeradas, listas de chave-valor e links:
 
 ```php
 use Laravel\Prompts\Elements\Element;
@@ -1165,7 +1165,7 @@ callout('Deployment Summary', [
 ]);
 ```
 
-You may also use `Element::keyValueList` to display labeled data:
+Você também pode usar `Element::keyValueList` para exibir dados rotulados:
 
 ```php
 callout('Database Connection Failed', [
@@ -1179,7 +1179,7 @@ callout('Database Connection Failed', [
 ], type: 'error');
 ```
 
-The `Element::link` method creates a clickable hyperlink in terminals that support [OSC 8](https://gist.github.com/egmontkob/eb114294efbcd5adb1944c9f3cb5feda). You may provide a URL alone, or a URL with a custom label:
+O método `Element::link` cria um hyperlink clicável em terminais que suportam [OSC 8](https://gist.github.com/egmontkob/eb114294efbcd5adb1944c9f3cb5feda). Você pode fornecer apenas uma URL, ou uma URL com um rótulo personalizado:
 
 ```php
 callout('Server Health Check', [
@@ -1190,12 +1190,12 @@ callout('Server Health Check', [
 ]);
 ```
 
-If no label is provided, the URL itself will be displayed as the link text.
+Se nenhum rótulo for fornecido, a própria URL será exibida como texto do link.
 
 <a name="tables"></a>
-## Tables
+## Tabelas
 
-The `table` function makes it easy to display multiple rows and columns of data. All you need to do is provide the column names and the data for the table:
+A função `table` facilita a exibição de várias linhas e colunas de dados. Tudo o que você precisa fazer é fornecer os nomes das colunas e os dados da tabela:
 
 ```php
 use function Laravel\Prompts\table;
@@ -1209,7 +1209,7 @@ table(
 <a name="spin"></a>
 ## Spin
 
-The `spin` function displays a spinner along with an optional message while executing a specified callback. It serves to indicate ongoing processes and returns the callback's results upon completion:
+A função `spin` exibe um spinner junto com uma mensagem opcional enquanto executa um callback especificado. Ela serve para indicar processos em andamento e retorna os resultados do callback ao ser concluída:
 
 ```php
 use function Laravel\Prompts\spin;
@@ -1221,12 +1221,12 @@ $response = spin(
 ```
 
 > [!WARNING]
-> The `spin` function requires the [PCNTL](https://www.php.net/manual/en/book.pcntl.php) PHP extension to animate the spinner. When this extension is not available, a static version of the spinner will appear instead.
+> A função `spin` requer a extensão PHP [PCNTL](https://www.php.net/manual/en/book.pcntl.php) para animar o spinner. Quando essa extensão não está disponível, uma versão estática do spinner será exibida.
 
 <a name="progress"></a>
-## Progress Bars
+## Barras de Progresso
 
-For long running tasks, it can be helpful to show a progress bar that informs users how complete the task is. Using the `progress` function, Laravel will display a progress bar and advance its progress for each iteration over a given iterable value:
+Para tarefas de execução longa, pode ser útil mostrar uma barra de progresso que informe aos usuários o quanto a tarefa foi concluída. Usando a função `progress`, o Laravel exibirá uma barra de progresso e avançará seu progresso a cada iteração sobre um determinado valor iterável:
 
 ```php
 use function Laravel\Prompts\progress;
@@ -1238,9 +1238,9 @@ $users = progress(
 );
 ```
 
-The `progress` function acts like a map function and will return an array containing the return value of each iteration of your callback.
+A função `progress` age como uma função `map` e retornará um array contendo o valor de retorno de cada iteração do seu callback.
 
-The callback may also accept the `Laravel\Prompts\Progress` instance, allowing you to modify the label and hint on each iteration:
+O callback também pode aceitar a instância `Laravel\Prompts\Progress`, permitindo que você modifique o rótulo e a dica a cada iteração:
 
 ```php
 $users = progress(
@@ -1257,7 +1257,7 @@ $users = progress(
 );
 ```
 
-Sometimes, you may need more manual control over how a progress bar is advanced. First, define the total number of steps the process will iterate through. Then, advance the progress bar via the `advance` method after processing each item:
+Às vezes, você pode precisar de um controle mais manual sobre como uma barra de progresso é avançada. Primeiro, defina o número total de etapas pelas quais o processo iterará. Em seguida, avance a barra de progresso por meio do método `advance` após processar cada item:
 
 ```php
 $progress = progress(label: 'Updating users', steps: 10);
@@ -1276,9 +1276,9 @@ $progress->finish();
 ```
 
 <a name="task"></a>
-## Task
+## Tarefa
 
-The `task` function displays a labeled task with a spinner and a scrolling live output area while a given callback is executing. It is ideal for wrapping long-running processes such as dependency installation or deployment scripts, providing real-time visibility into what is happening:
+A função `task` exibe uma tarefa rotulada com um spinner e uma área de saída ao vivo com rolagem enquanto um determinado callback está sendo executado. É ideal para encapsular processos de execução longa, como instalação de dependências ou scripts de implantação, fornecendo visibilidade em tempo real sobre o que está acontecendo:
 
 ```php
 use function Laravel\Prompts\task;
@@ -1291,15 +1291,15 @@ task(
 );
 ```
 
-The callback receives a `Logger` instance that you may use to display log lines, status messages, and streamed text in the task's output area.
+O callback recebe uma instância de `Logger` que você pode usar para exibir linhas de log, mensagens de status e texto em streaming na área de saída da tarefa.
 
 > [!WARNING]
-> The `task` function requires the [PCNTL](https://www.php.net/manual/en/book.pcntl.php) PHP extension to animate the spinner. When this extension is not available, a static version of the task will appear instead.
+> A função `task` requer a extensão PHP [PCNTL](https://www.php.net/manual/en/book.pcntl.php) para animar o spinner. Quando essa extensão não está disponível, uma versão estática da tarefa será exibida.
 
 <a name="task-logging"></a>
-#### Logging Lines
+#### Linhas de Log
 
-The `line` method writes a single log line to the task's scrolling output area:
+O método `line` escreve uma única linha de log na área de saída rolável da tarefa:
 
 ```php
 task(
@@ -1314,9 +1314,9 @@ task(
 ```
 
 <a name="task-status-messages"></a>
-#### Status Messages
+#### Mensagens de Status
 
-You may use the `success`, `warning`, and `error` methods to display status messages. These appear as stable, highlighted messages above the scrolling log area:
+Você pode usar os métodos `success`, `warning` e `error` para exibir mensagens de status. Elas aparecem como mensagens estáveis e destacadas acima da área de log rolável:
 
 ```php
 task(
@@ -1338,9 +1338,9 @@ task(
 ```
 
 <a name="task-label"></a>
-#### Updating the Label
+#### Atualizando o Rótulo
 
-The `label` method allows you to update the task's label while it is running:
+O método `label` permite que você atualize o rótulo da tarefa enquanto ela está em execução:
 
 ```php
 task(
@@ -1357,9 +1357,9 @@ task(
 ```
 
 <a name="task-sub-label"></a>
-#### Displaying a Sub-Label
+#### Exibindo um Sub-Rótulo
 
-The `subLabel` method displays a dim line beneath the task's main label, which is useful for communicating ephemeral status such as the step currently in progress. Pass an empty string to clear the sub-label:
+O método `subLabel` exibe uma linha discreta abaixo do rótulo principal da tarefa, o que é útil para comunicar um status efêmero, como a etapa em andamento no momento. Passe uma string vazia para limpar o sub-rótulo:
 
 ```php
 task(
@@ -1374,7 +1374,7 @@ task(
 );
 ```
 
-You may also provide an initial sub-label via the `subLabel` argument:
+Você também pode fornecer um sub-rótulo inicial por meio do argumento `subLabel`:
 
 ```php
 task(
@@ -1387,9 +1387,9 @@ task(
 ```
 
 <a name="task-streaming"></a>
-#### Streaming Text
+#### Texto em Streaming
 
-For processes that produce output incrementally, such as AI-generated responses, the `partial` method allows you to stream text word-by-word or chunk-by-chunk. Once the stream is complete, call `commitPartial` to finalize the output:
+Para processos que produzem saída de forma incremental, como respostas geradas por IA, o método `partial` permite transmitir texto palavra por palavra ou bloco por bloco. Quando o streaming estiver concluído, chame `commitPartial` para finalizar a saída:
 
 ```php
 task(
@@ -1405,9 +1405,9 @@ task(
 ```
 
 <a name="task-limit"></a>
-#### Customizing the Output Limit
+#### Personalizando o Limite de Saída
 
-By default, the task displays up to 10 lines of scrolling output. You may customize this via the `limit` argument:
+Por padrão, a tarefa exibe até 10 linhas de saída rolável. Você pode personalizar isso por meio do argumento `limit`:
 
 ```php
 task(
@@ -1420,9 +1420,9 @@ task(
 ```
 
 <a name="task-keep-summary"></a>
-#### Keeping the Summary
+#### Mantendo o Resumo
 
-By default, the task's output is erased once the callback finishes. If you would like to keep the status messages on screen after the task has completed, you may pass the `keepSummary` argument:
+Por padrão, a saída da tarefa é apagada quando o callback termina. Se você quiser manter as mensagens de status na tela após a conclusão da tarefa, poderá passar o argumento `keepSummary`:
 
 ```php
 task(
@@ -1439,7 +1439,7 @@ task(
 <a name="stream"></a>
 ## Stream
 
-The `stream` function displays text that streams into the terminal, ideal for displaying AI-generated content or any text that arrives incrementally:
+A função `stream` exibe texto que flui para o terminal em streaming, ideal para exibir conteúdo gerado por IA ou qualquer texto que chegue de forma incremental:
 
 ```php
 use function Laravel\Prompts\stream;
@@ -1454,12 +1454,12 @@ foreach ($words as $word) {
 $stream->close();
 ```
 
-The `append` method adds text to the stream, rendering it with a gradual fade-in effect. When all content has been streamed, call the `close` method to finalize the output and restore the cursor.
+O método `append` adiciona texto ao stream, renderizando-o com um efeito gradual de fade-in. Quando todo o conteúdo tiver sido transmitido em streaming, chame o método `close` para finalizar a saída e restaurar o cursor.
 
 <a name="terminal-title"></a>
-## Terminal Title
+## Título do Terminal
 
-The `title` function updates the title of the user's terminal window or tab:
+A função `title` atualiza o título da janela ou guia do terminal do usuário:
 
 ```php
 use function Laravel\Prompts\title;
@@ -1467,16 +1467,16 @@ use function Laravel\Prompts\title;
 title('Installing Dependencies');
 ```
 
-To reset the terminal title back to its default, pass an empty string:
+Para redefinir o título do terminal para seu padrão, passe uma string vazia:
 
 ```php
 title('');
 ```
 
 <a name="clear"></a>
-## Clearing the Terminal
+## Limpando o Terminal
 
-The `clear` function may be used to clear the user's terminal:
+A função `clear` pode ser usada para limpar o terminal do usuário:
 
 ```php
 use function Laravel\Prompts\clear;
@@ -1485,32 +1485,32 @@ clear();
 ```
 
 <a name="terminal-considerations"></a>
-## Terminal Considerations
+## Considerações sobre o Terminal
 
 <a name="terminal-width"></a>
-#### Terminal Width
+#### Largura do Terminal
 
-If the length of any label, option, or validation message exceeds the number of "columns" in the user's terminal, it will be automatically truncated to fit. Consider minimizing the length of these strings if your users may be using narrower terminals. A typically safe maximum length is 74 characters to support an 80-character terminal.
+Se o comprimento de qualquer rótulo, opção ou mensagem de validação exceder o número de "colunas" no terminal do usuário, ele será truncado automaticamente para caber. Considere minimizar o comprimento dessas strings se seus usuários puderem estar usando terminais mais estreitos. Um comprimento máximo tipicamente seguro é de 74 caracteres para suportar um terminal de 80 caracteres.
 
 <a name="terminal-height"></a>
-#### Terminal Height
+#### Altura do Terminal
 
-For any prompts that accept the `scroll` argument, the configured value will automatically be reduced to fit the height of the user's terminal, including space for a validation message.
+Para qualquer prompt que aceite o argumento `scroll`, o valor configurado será reduzido automaticamente para caber na altura do terminal do usuário, incluindo espaço para uma mensagem de validação.
 
 <a name="fallbacks"></a>
-## Unsupported Environments and Fallbacks
+## Ambientes Não Suportados e Fallbacks
 
-Laravel Prompts supports macOS, Linux, and Windows with WSL. Due to limitations in the Windows version of PHP, it is not currently possible to use Laravel Prompts on Windows outside of WSL.
+Laravel Prompts é compatível com macOS, Linux e Windows com WSL. Devido às limitações da versão Windows do PHP, atualmente não é possível usar o Laravel Prompts no Windows fora do WSL.
 
-For this reason, Laravel Prompts supports falling back to an alternative implementation such as the [Symfony Console Question Helper](https://symfony.com/doc/current/components/console/helpers/questionhelper.html).
+Por esse motivo, o Laravel Prompts é compatível com o fallback para uma implementação alternativa, como o [Symfony Console Question Helper](https://symfony.com/doc/current/components/console/helpers/questionhelper.html).
 
 > [!NOTE]
-> When using Laravel Prompts with the Laravel framework, fallbacks for each prompt have been configured for you and will be automatically enabled in unsupported environments.
+> Ao usar o Laravel Prompts com o framework Laravel, os fallbacks para cada prompt foram configurados para você e serão ativados automaticamente em ambientes não suportados.
 
 <a name="fallback-conditions"></a>
-#### Fallback Conditions
+#### Condições de Fallback
 
-If you are not using Laravel or need to customize when the fallback behavior is used, you may pass a boolean to the `fallbackWhen` static method on the `Prompt` class:
+Se você não estiver usando o Laravel ou precisar personalizar quando o comportamento de fallback é usado, poderá passar um booleano para o método estático `fallbackWhen` da classe `Prompt`:
 
 ```php
 use Laravel\Prompts\Prompt;
@@ -1521,9 +1521,9 @@ Prompt::fallbackWhen(
 ```
 
 <a name="fallback-behavior"></a>
-#### Fallback Behavior
+#### Comportamento de Fallback
 
-If you are not using Laravel or need to customize the fallback behavior, you may pass a closure to the `fallbackUsing` static method on each prompt class:
+Se você não estiver usando o Laravel ou precisar personalizar o comportamento de fallback, poderá passar uma closure para o método estático `fallbackUsing` de cada classe de prompt:
 
 ```php
 use Laravel\Prompts\TextPrompt;
@@ -1555,12 +1555,12 @@ TextPrompt::fallbackUsing(function (TextPrompt $prompt) use ($input, $output) {
 });
 ```
 
-Fallbacks must be configured individually for each prompt class. The closure will receive an instance of the prompt class and must return an appropriate type for the prompt.
+Os fallbacks devem ser configurados individualmente para cada classe de prompt. A closure receberá uma instância da classe de prompt e deverá retornar um tipo apropriado para o prompt.
 
 <a name="testing"></a>
-## Testing
+## Testes
 
-Laravel provides a variety of methods for testing that your command displays the expected Prompt messages:
+O Laravel fornece uma variedade de métodos para testar se seu comando exibe as mensagens de Prompt esperadas:
 
 ```php tab=Pest
 test('report generation', function () {

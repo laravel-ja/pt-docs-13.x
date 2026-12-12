@@ -1,43 +1,43 @@
 # Service Providers
 
-- [Introduction](#introduction)
-- [Writing Service Providers](#writing-service-providers)
-    - [The Register Method](#the-register-method)
-    - [The Boot Method](#the-boot-method)
-- [Registering Providers](#registering-providers)
-- [Deferred Providers](#deferred-providers)
+- [Introdução](#introduction)
+- [Escrevendo Service Providers](#writing-service-providers)
+    - [O Método Register](#the-register-method)
+    - [O Método Boot](#the-boot-method)
+- [Registrando Providers](#registering-providers)
+- [Providers Diferidos](#deferred-providers)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-Service providers are the central place of all Laravel application bootstrapping. Your own application, as well as all of Laravel's core services, are bootstrapped via service providers.
+Os service providers são o local central de toda a inicialização da aplicação Laravel. Sua própria aplicação, assim como todos os serviços centrais do Laravel, é inicializada por meio de service providers.
 
-But, what do we mean by "bootstrapped"? In general, we mean **registering** things, including registering service container bindings, event listeners, middleware, and even routes. Service providers are the central place to configure your application.
+Mas o que queremos dizer com "inicializada"? Em geral, queremos dizer **registrar** coisas, incluindo registrar bindings do service container, listeners de eventos, middleware e até mesmo rotas. Os service providers são o local central para configurar sua aplicação.
 
-Laravel uses dozens of service providers internally to bootstrap its core services, such as the mailer, queue, cache, and others. Many of these providers are "deferred" providers, meaning they will not be loaded on every request, but only when the services they provide are actually needed.
+O Laravel usa dezenas de service providers internamente para inicializar seus serviços centrais, como o mailer, a fila, o cache e outros. Muitos desses providers são providers "diferidos", ou seja, não serão carregados em todas as requisições, mas apenas quando os serviços que eles fornecem forem realmente necessários.
 
-All user-defined service providers are registered in the `bootstrap/providers.php` file. In the following documentation, you will learn how to write your own service providers and register them with your Laravel application.
+Todos os service providers definidos pelo usuário são registrados no arquivo `bootstrap/providers.php`. Na documentação a seguir, você aprenderá como escrever seus próprios service providers e registrá-los na sua aplicação Laravel.
 
 > [!NOTE]
-> If you would like to learn more about how Laravel handles requests and works internally, check out our documentation on the Laravel [request lifecycle](/docs/{{version}}/lifecycle).
+> Se você quiser saber mais sobre como o Laravel lida com requisições e funciona internamente, confira nossa documentação sobre o [ciclo de vida da requisição](/docs/{{version}}/lifecycle) do Laravel.
 
 <a name="writing-service-providers"></a>
-## Writing Service Providers
+## Escrevendo Service Providers
 
-All service providers extend the `Illuminate\Support\ServiceProvider` class. Most service providers contain a `register` and a `boot` method. Within the `register` method, you should **only bind things into the [service container](/docs/{{version}}/container)**. You should never attempt to register any event listeners, routes, or any other piece of functionality within the `register` method.
+Todos os service providers estendem a classe `Illuminate\Support\ServiceProvider`. A maioria dos service providers contém um método `register` e um método `boot`. Dentro do método `register`, você deve **registrar apenas bindings no [service container](/docs/{{version}}/container)**. Você nunca deve tentar registrar listeners de eventos, rotas ou qualquer outra funcionalidade dentro do método `register`.
 
-The Artisan CLI can generate a new provider via the `make:provider` command. Laravel will automatically register your new provider in your application's `bootstrap/providers.php` file:
+A CLI do Artisan pode gerar um novo provider por meio do comando `make:provider`. O Laravel registrará automaticamente seu novo provider no arquivo `bootstrap/providers.php` da sua aplicação:
 
 ```shell
 php artisan make:provider RiakServiceProvider
 ```
 
 <a name="the-register-method"></a>
-### The Register Method
+### O Método Register
 
-As mentioned previously, within the `register` method, you should only bind things into the [service container](/docs/{{version}}/container). You should never attempt to register any event listeners, routes, or any other piece of functionality within the `register` method. Otherwise, you may accidentally use a service that is provided by a service provider which has not loaded yet.
+Como mencionado anteriormente, dentro do método `register`, você deve registrar apenas bindings no [service container](/docs/{{version}}/container). Você nunca deve tentar registrar listeners de eventos, rotas ou qualquer outra funcionalidade dentro do método `register`. Caso contrário, você pode acabar usando um serviço fornecido por um service provider que ainda não foi carregado.
 
-Let's take a look at a basic service provider. Within any of your service provider methods, you always have access to the `$app` property which provides access to the service container:
+Vamos dar uma olhada em um service provider básico. Dentro de qualquer método do seu service provider, você sempre tem acesso à propriedade `$app`, que fornece acesso ao service container:
 
 ```php
 <?php
@@ -62,12 +62,12 @@ class RiakServiceProvider extends ServiceProvider
 }
 ```
 
-This service provider only defines a `register` method, and uses that method to define an implementation of `App\Services\Riak\Connection` in the service container. If you're not yet familiar with Laravel's service container, check out [its documentation](/docs/{{version}}/container).
+Este service provider define apenas um método `register` e usa esse método para definir uma implementação de `App\Services\Riak\Connection` no service container. Se você ainda não está familiarizado com o service container do Laravel, confira [sua documentação](/docs/{{version}}/container).
 
 <a name="the-bindings-and-singletons-properties"></a>
-#### The `bindings` and `singletons` Properties
+#### As Propriedades `bindings` e `singletons`
 
-If your service provider registers many simple bindings, you may wish to use the `bindings` and `singletons` properties instead of manually registering each container binding. When the service provider is loaded by the framework, it will automatically check for these properties and register their bindings:
+Se o seu service provider registrar muitos bindings simples, você pode optar por usar as propriedades `bindings` e `singletons` em vez de registrar manualmente cada binding do service container. Quando o service provider for carregado pelo framework, ele verificará automaticamente essas propriedades e registrará seus bindings:
 
 ```php
 <?php
@@ -105,9 +105,9 @@ class AppServiceProvider extends ServiceProvider
 ```
 
 <a name="the-boot-method"></a>
-### The Boot Method
+### O Método Boot
 
-So, what if we need to register a [view composer](/docs/{{version}}/views#view-composers) within our service provider? This should be done within the `boot` method. **This method is called after all other service providers have been registered**, meaning you have access to all other services that have been registered by the framework:
+Então, e se precisarmos registrar um [view composer](/docs/{{version}}/views#view-composers) dentro do nosso service provider? Isso deve ser feito dentro do método `boot`. **Este método é chamado depois que todos os outros service providers foram registrados**, o que significa que você tem acesso a todos os outros serviços que foram registrados pelo framework:
 
 ```php
 <?php
@@ -132,9 +132,9 @@ class ComposerServiceProvider extends ServiceProvider
 ```
 
 <a name="boot-method-dependency-injection"></a>
-#### Boot Method Dependency Injection
+#### Injeção de Dependência no Método Boot
 
-You may type-hint dependencies for your service provider's `boot` method. The [service container](/docs/{{version}}/container) will automatically inject any dependencies you need:
+Você pode usar type-hint para as dependências do método `boot` do seu service provider. O [service container](/docs/{{version}}/container) injetará automaticamente todas as dependências de que você precisar:
 
 ```php
 use Illuminate\Contracts\Routing\ResponseFactory;
@@ -151,9 +151,9 @@ public function boot(ResponseFactory $response): void
 ```
 
 <a name="registering-providers"></a>
-## Registering Providers
+## Registrando Providers
 
-All service providers are registered in the `bootstrap/providers.php` configuration file. This file returns an array that contains the class names of your application's service providers:
+Todos os service providers são registrados no arquivo de configuração `bootstrap/providers.php`. Este arquivo retorna um array que contém os nomes das classes dos service providers da sua aplicação:
 
 ```php
 <?php
@@ -163,7 +163,7 @@ return [
 ];
 ```
 
-When you invoke the `make:provider` Artisan command, Laravel will automatically add the generated provider to the `bootstrap/providers.php` file. However, if you have manually created the provider class, you should manually add the provider class to the array:
+Quando você invoca o comando Artisan `make:provider`, o Laravel adiciona automaticamente o provider gerado ao arquivo `bootstrap/providers.php`. No entanto, se você criou a classe do provider manualmente, deve adicionar manualmente a classe do provider ao array:
 
 ```php
 <?php
@@ -175,13 +175,13 @@ return [
 ```
 
 <a name="deferred-providers"></a>
-## Deferred Providers
+## Providers Diferidos
 
-If your provider is **only** registering bindings in the [service container](/docs/{{version}}/container), you may choose to defer its registration until one of the registered bindings is actually needed. Deferring the loading of such a provider will improve the performance of your application, since it is not loaded from the filesystem on every request.
+Se o seu provider estiver registrando **apenas** bindings no [service container](/docs/{{version}}/container), você pode optar por adiar seu registro até que um dos bindings registrados seja realmente necessário. Adiar o carregamento de tal provider melhora o desempenho da sua aplicação, pois ele não é carregado do sistema de arquivos em todas as requisições.
 
-Laravel compiles and stores a list of all of the services supplied by deferred service providers, along with the name of its service provider class. Then, only when you attempt to resolve one of these services does Laravel load the service provider.
+O Laravel compila e armazena uma lista de todos os serviços fornecidos por service providers diferidos, junto com o nome da sua classe de service provider. Então, somente quando você tenta resolver um desses serviços é que o Laravel carrega o service provider.
 
-To defer the loading of a provider, implement the `\Illuminate\Contracts\Support\DeferrableProvider` interface and define a `provides` method. The `provides` method should return the service container bindings registered by the provider:
+Para adiar o carregamento de um provider, implemente a interface `\Illuminate\Contracts\Support\DeferrableProvider` e defina um método `provides`. O método `provides` deve retornar os bindings do service container registrados pelo provider:
 
 ```php
 <?php

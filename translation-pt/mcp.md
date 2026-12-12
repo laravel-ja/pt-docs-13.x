@@ -1,99 +1,99 @@
 # Laravel MCP
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-    - [Publishing Routes](#publishing-routes)
-- [Creating Servers](#creating-servers)
-    - [Server Registration](#server-registration)
-    - [Web Servers](#web-servers)
-    - [Local Servers](#local-servers)
-    - [Cache Hints](#cache-hints)
-- [Tools](#tools)
-    - [Creating Tools](#creating-tools)
-    - [Searchable Tool Catalogs](#searchable-tool-catalogs)
-    - [Tool Input Schemas](#tool-input-schemas)
-    - [Tool Output Schemas](#tool-output-schemas)
-    - [Validating Tool Arguments](#validating-tool-arguments)
-    - [Tool Dependency Injection](#tool-dependency-injection)
-    - [Tool Annotations](#tool-annotations)
-    - [Conditional Tool Registration](#conditional-tool-registration)
-    - [Tool Responses](#tool-responses)
+- [Introdução](#introduction)
+- [Instalação](#installation)
+    - [Publicando Rotas](#publishing-routes)
+- [Criando Servidores](#creating-servers)
+    - [Registro do Servidor](#server-registration)
+    - [Servidores Web](#web-servers)
+    - [Servidores Locais](#local-servers)
+    - [Dicas de Cache](#cache-hints)
+- [Ferramentas](#tools)
+    - [Criando Ferramentas](#creating-tools)
+    - [Catálogos de Ferramentas Pesquisáveis](#searchable-tool-catalogs)
+    - [Esquemas de Entrada das Ferramentas](#tool-input-schemas)
+    - [Esquemas de Saída das Ferramentas](#tool-output-schemas)
+    - [Validando Argumentos das Ferramentas](#validating-tool-arguments)
+    - [Injeção de Dependência das Ferramentas](#tool-dependency-injection)
+    - [Anotações das Ferramentas](#tool-annotations)
+    - [Registro Condicional de Ferramentas](#conditional-tool-registration)
+    - [Respostas das Ferramentas](#tool-responses)
 - [Prompts](#prompts)
-    - [Creating Prompts](#creating-prompts)
-    - [Prompt Arguments](#prompt-arguments)
-    - [Validating Prompt Arguments](#validating-prompt-arguments)
-    - [Prompt Dependency Injection](#prompt-dependency-injection)
-    - [Conditional Prompt Registration](#conditional-prompt-registration)
-    - [Prompt Responses](#prompt-responses)
-- [Resources](#resources)
-    - [Creating Resources](#creating-resources)
-    - [Resource Templates](#resource-templates)
-    - [Resource URI and MIME Type](#resource-uri-and-mime-type)
-    - [Resource Request](#resource-request)
-    - [Resource Dependency Injection](#resource-dependency-injection)
-    - [Resource Annotations](#resource-annotations)
-    - [Conditional Resource Registration](#conditional-resource-registration)
-    - [Resource Responses](#resource-responses)
+    - [Criando Prompts](#creating-prompts)
+    - [Argumentos do Prompt](#prompt-arguments)
+    - [Validando Argumentos do Prompt](#validating-prompt-arguments)
+    - [Injeção de Dependência do Prompt](#prompt-dependency-injection)
+    - [Registro Condicional de Prompts](#conditional-prompt-registration)
+    - [Respostas do Prompt](#prompt-responses)
+- [Recursos](#resources)
+    - [Criando Recursos](#creating-resources)
+    - [Templates de Recursos](#resource-templates)
+    - [URI e Tipo MIME do Recurso](#resource-uri-and-mime-type)
+    - [Requisição do Recurso](#resource-request)
+    - [Injeção de Dependência do Recurso](#resource-dependency-injection)
+    - [Anotações do Recurso](#resource-annotations)
+    - [Registro Condicional de Recursos](#conditional-resource-registration)
+    - [Respostas do Recurso](#resource-responses)
 - [Apps](#apps)
-    - [Creating App Resources](#creating-app-resources)
-    - [Rendering Apps From Tools](#rendering-apps-from-tools)
-    - [App Tool Visibility](#app-tool-visibility)
-    - [App Configuration](#app-configuration)
-    - [Building Apps With Boost](#building-apps-with-boost)
+    - [Criando Recursos de App](#creating-app-resources)
+    - [Renderizando Apps a partir de Ferramentas](#rendering-apps-from-tools)
+    - [Visibilidade das Ferramentas do App](#app-tool-visibility)
+    - [Configuração do App](#app-configuration)
+    - [Criando Apps com o Boost](#building-apps-with-boost)
 - [Skills](#skills)
-- [Metadata](#metadata)
-- [Icons](#icons)
-- [Client Capabilities](#client-capabilities)
-- [Authentication](#authentication)
+- [Metadados](#metadata)
+- [Ícones](#icons)
+- [Capacidades do Cliente](#client-capabilities)
+- [Autenticação](#authentication)
     - [OAuth 2.1](#oauth)
     - [Sanctum](#sanctum)
-- [Authorization](#authorization)
-- [MCP Client](#client)
-    - [Connecting to Servers](#client-connecting)
-    - [Named Clients](#named-clients)
-    - [Client Authentication](#client-authentication)
-    - [Tools](#client-tools)
+- [Autorização](#authorization)
+- [Cliente MCP](#client)
+    - [Conectando-se a Servidores](#client-connecting)
+    - [Clientes Nomeados](#named-clients)
+    - [Autenticação do Cliente](#client-authentication)
+    - [Ferramentas](#client-tools)
     - [Prompts](#client-prompts)
-    - [Resources](#client-resources)
-- [Testing Servers](#testing-servers)
+    - [Recursos](#client-resources)
+- [Testando Servidores](#testing-servers)
     - [MCP Inspector](#mcp-inspector)
-    - [Unit Tests](#unit-tests)
+    - [Testes Unitários](#unit-tests)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-[Laravel MCP](https://github.com/laravel/mcp) provides a simple and elegant way for AI clients to interact with your Laravel application through the [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro). It offers an expressive, fluent interface for defining servers, tools, resources, and prompts that enable AI-powered interactions with your application.
+O [Laravel MCP](https://github.com/laravel/mcp) fornece uma maneira simples e elegante para clientes de IA interagirem com sua aplicação Laravel por meio do [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro). Ele oferece uma interface expressiva e fluente para definir servidores, ferramentas, recursos e prompts que permitem interações potencializadas por IA com sua aplicação.
 
 <a name="installation"></a>
-## Installation
+## Instalação
 
-To get started, install Laravel MCP into your project using the Composer package manager:
+Para começar, instale o Laravel MCP no seu projeto usando o gerenciador de pacotes Composer:
 
 ```shell
 composer require laravel/mcp
 ```
 
 <a name="publishing-routes"></a>
-### Publishing Routes
+### Publicando Rotas
 
-After installing Laravel MCP, execute the `vendor:publish` Artisan command to publish the `routes/ai.php` file where you will define your MCP servers:
+Depois de instalar o Laravel MCP, execute o comando Artisan `vendor:publish` para publicar o arquivo `routes/ai.php`, onde você definirá seus servidores MCP:
 
 ```shell
 php artisan vendor:publish --tag=ai-routes
 ```
 
-This command creates the `routes/ai.php` file in your application's `routes` directory, which you will use to register your MCP servers.
+Este comando cria o arquivo `routes/ai.php` no diretório `routes` da sua aplicação, que você usará para registrar seus servidores MCP.
 
 <a name="creating-servers"></a>
-## Creating Servers
+## Criando Servidores
 
-You can create an MCP server using the `make:mcp-server` Artisan command. Servers act as the central communication point that exposes MCP capabilities like tools, resources, and prompts to AI clients:
+Você pode criar um servidor MCP usando o comando Artisan `make:mcp-server`. Os servidores atuam como o ponto central de comunicação que expõe capacidades do MCP, como ferramentas, recursos e prompts, aos clientes de IA:
 
 ```shell
 php artisan make:mcp-server WeatherServer
 ```
 
-This command will create a new server class in the `app/Mcp/Servers` directory. The generated server class extends Laravel MCP's base `Laravel\Mcp\Server` class and provides attributes and properties for configuring the server and registering tools, resources, and prompts:
+Este comando criará uma nova classe de servidor no diretório `app/Mcp/Servers`. A classe de servidor gerada estende a classe base `Laravel\Mcp\Server` do Laravel MCP e fornece atributos e propriedades para configurar o servidor e registrar ferramentas, recursos e prompts:
 
 ```php
 <?php
@@ -140,14 +140,14 @@ class WeatherServer extends Server
 ```
 
 <a name="server-registration"></a>
-### Server Registration
+### Registro do Servidor
 
-Once you've created a server, you must register it in your `routes/ai.php` file to make it accessible. Laravel MCP provides two methods for registering servers: `web` for HTTP-accessible servers and `local` for command-line servers.
+Depois de criar um servidor, você deve registrá-lo no arquivo `routes/ai.php` para torná-lo acessível. O Laravel MCP fornece dois métodos para registrar servidores: `web` para servidores acessíveis via HTTP e `local` para servidores de linha de comando.
 
 <a name="web-servers"></a>
-### Web Servers
+### Servidores Web
 
-Web servers are the most common types of servers and are accessible via HTTP POST requests, making them ideal for remote AI clients or web-based integrations. Register a web server using the `web` method:
+Servidores web são os tipos de servidor mais comuns e são acessíveis por requisições HTTP POST, o que os torna ideais para clientes de IA remotos ou integrações baseadas na web. Registre um servidor web usando o método `web`:
 
 ```php
 use App\Mcp\Servers\WeatherServer;
@@ -156,7 +156,7 @@ use Laravel\Mcp\Facades\Mcp;
 Mcp::web('/mcp/weather', WeatherServer::class);
 ```
 
-Just like normal routes, you may apply middleware to protect your web servers:
+Assim como nas rotas normais, você pode aplicar middleware para proteger seus servidores web:
 
 ```php
 Mcp::web('/mcp/weather', WeatherServer::class)
@@ -164,9 +164,9 @@ Mcp::web('/mcp/weather', WeatherServer::class)
 ```
 
 <a name="local-servers"></a>
-### Local Servers
+### Servidores Locais
 
-Local servers run as Artisan commands, perfect for building local AI assistant integrations like [Laravel Boost](/docs/{{version}}/installation#installing-laravel-boost). Register a local server using the `local` method:
+Servidores locais são executados como comandos Artisan, perfeitos para criar integrações locais de assistentes de IA como o [Laravel Boost](/docs/{{version}}/installation#installing-laravel-boost). Registre um servidor local usando o método `local`:
 
 ```php
 use App\Mcp\Servers\WeatherServer;
@@ -175,14 +175,14 @@ use Laravel\Mcp\Facades\Mcp;
 Mcp::local('weather', WeatherServer::class);
 ```
 
-Once registered, you should not typically need to manually run the `mcp:start` Artisan command yourself. Instead, configure your MCP client (AI agent) to start the server or use the [MCP Inspector](#mcp-inspector).
+Depois de registrado, você normalmente não precisará executar manualmente o comando Artisan `mcp:start`. Em vez disso, configure seu cliente MCP (agente de IA) para iniciar o servidor ou use o [MCP Inspector](#mcp-inspector).
 
 <a name="cache-hints"></a>
-### Cache Hints
+### Dicas de Cache
 
-Laravel MCP includes cache hints with responses that may be cached, such as server discovery, primitive listings, and resource reads. By default, these responses are marked as private with a time to live of zero milliseconds.
+O Laravel MCP inclui dicas de cache nas respostas que podem ser armazenadas em cache, como a descoberta de servidores, listagens de primitivas e leituras de recursos. Por padrão, essas respostas são marcadas como privadas, com tempo de vida (time to live) de zero milissegundos.
 
-You may customize the default cache hint for a server using the `Cacheable` attribute:
+Você pode personalizar a dica de cache padrão de um servidor usando o atributo `Cacheable`:
 
 ```php
 use Laravel\Mcp\Enums\CacheScope;
@@ -205,9 +205,9 @@ class WeatherServer extends Server
 }
 ```
 
-The `CacheScope::Private` scope limits cached responses to the same authorization context, while `CacheScope::Public` allows responses to be shared between users. Cache hints are advisory; the MCP client or host determines whether a response is actually cached. Method-specific hints returned by `cacheHints` take precedence over the server's `Cacheable` attribute.
+O escopo `CacheScope::Private` limita as respostas armazenadas em cache ao mesmo contexto de autorização, enquanto `CacheScope::Public` permite que as respostas sejam compartilhadas entre usuários. As dicas de cache são consultivas; o cliente MCP ou o host determina se uma resposta é realmente armazenada em cache. As dicas específicas de método retornadas por `cacheHints` têm precedência sobre o atributo `Cacheable` do servidor.
 
-You may override the server's cache hint for an individual resource by applying the `Cacheable` attribute to the resource class:
+Você pode substituir a dica de cache do servidor para um recurso individual aplicando o atributo `Cacheable` à classe do recurso:
 
 ```php
 #[Cacheable(ttlMs: 300_000, scope: CacheScope::Public)]
@@ -217,12 +217,12 @@ class WeatherGuidelinesResource extends Resource
 }
 ```
 
-A resource's `Cacheable` attribute takes precedence over both the method-specific hint and the server's default hint.
+O atributo `Cacheable` de um recurso tem precedência tanto sobre a dica específica de método quanto sobre a dica padrão do servidor.
 
 <a name="tools"></a>
-## Tools
+## Ferramentas
 
-Tools enable your server to expose functionality that AI clients can call. They allow language models to perform actions, run code, or interact with external systems:
+As ferramentas permitem que o seu servidor exponha funcionalidades que os clientes de IA podem chamar. Elas permitem que os modelos de linguagem realizem ações, executem código ou interajam com sistemas externos:
 
 ```php
 <?php
@@ -267,15 +267,15 @@ class CurrentWeatherTool extends Tool
 ```
 
 <a name="creating-tools"></a>
-### Creating Tools
+### Criando Ferramentas
 
-To create a tool, run the `make:mcp-tool` Artisan command:
+Para criar uma ferramenta, execute o comando Artisan `make:mcp-tool`:
 
 ```shell
 php artisan make:mcp-tool CurrentWeatherTool
 ```
 
-After creating a tool, register it in your server's `$tools` property:
+Depois de criar uma ferramenta, registre-a na propriedade `$tools` do seu servidor:
 
 ```php
 <?php
@@ -299,11 +299,11 @@ class WeatherServer extends Server
 ```
 
 <a name="searchable-tool-catalogs"></a>
-### Searchable Tool Catalogs
+### Catálogos de Ferramentas Pesquisáveis
 
-Servers with many tools can place some tools in a searchable catalog instead of advertising every tool to the AI client. A searchable catalog exposes two tools: `search_tools`, which searches the catalog by tool name, description, and input schema; and `execute_tools`, which invokes one or more tools returned by a search.
+Servidores com muitas ferramentas podem colocar algumas ferramentas em um catálogo pesquisável em vez de anunciar todas as ferramentas para o cliente de IA. Um catálogo pesquisável expõe duas ferramentas: `search_tools`, que pesquisa o catálogo por nome da ferramenta, descrição e esquema de entrada; e `execute_tools`, que invoca uma ou mais ferramentas retornadas por uma pesquisa.
 
-To create a searchable catalog, use the `ToolSearch` class as an array key in your server's `$tools` property:
+Para criar um catálogo pesquisável, use a classe `ToolSearch` como chave de array na propriedade `$tools` do seu servidor:
 
 ```php
 <?php
@@ -334,14 +334,14 @@ class WeatherServer extends Server
 }
 ```
 
-In this example, `CurrentWeatherTool` is advertised directly, while the historical weather and weather alert tools are available through the searchable catalog. Conditional tool registration is still respected when catalog tools are searched or executed.
+Neste exemplo, `CurrentWeatherTool` é anunciada diretamente, enquanto as ferramentas de previsão histórica do tempo e de alertas de tempo ficam disponíveis por meio do catálogo pesquisável. O registro condicional de ferramentas continua sendo respeitado quando as ferramentas do catálogo são pesquisadas ou executadas.
 
-The maximum number of tools that may be executed in one `execute_tools` call and the maximum response size are controlled by the `mcp.tool_search.max_tool_calls` and `mcp.tool_search.max_output_bytes` configuration values.
+O número máximo de ferramentas que podem ser executadas em uma chamada `execute_tools` e o tamanho máximo da resposta são controlados pelos valores de configuração `mcp.tool_search.max_tool_calls` e `mcp.tool_search.max_output_bytes`.
 
 <a name="tool-name-title-description"></a>
-#### Tool Name, Title, and Description
+#### Nome, Título e Descrição da Ferramenta
 
-By default, the tool's name and title are derived from the class name. For example, `CurrentWeatherTool` will have a name of `current-weather` and a title of `Current Weather Tool`. You may customize these values using the `Name` and `Title` attributes:
+Por padrão, o nome e o título da ferramenta são derivados do nome da classe. Por exemplo, `CurrentWeatherTool` terá o nome `current-weather` e o título `Current Weather Tool`. Você pode personalizar esses valores usando os atributos `Name` e `Title`:
 
 ```php
 use Laravel\Mcp\Server\Attributes\Name;
@@ -355,7 +355,7 @@ class CurrentWeatherTool extends Tool
 }
 ```
 
-Tool descriptions are not automatically generated. You should always provide a meaningful description using the `Description` attribute:
+As descrições das ferramentas não são geradas automaticamente. Você deve sempre fornecer uma descrição significativa usando o atributo `Description`:
 
 ```php
 use Laravel\Mcp\Server\Attributes\Description;
@@ -368,12 +368,12 @@ class CurrentWeatherTool extends Tool
 ```
 
 > [!NOTE]
-> The description is a critical part of the tool's metadata, as it helps AI models understand when and how to use the tool effectively.
+> A descrição é uma parte crítica dos metadados da ferramenta, pois ajuda os modelos de IA a entender quando e como usar a ferramenta de forma eficaz.
 
 <a name="tool-input-schemas"></a>
-### Tool Input Schemas
+### Esquemas de Entrada das Ferramentas
 
-Tools can define input schemas to specify what arguments they accept from AI clients. Use Laravel's `Illuminate\Contracts\JsonSchema\JsonSchema` builder to define your tool's input requirements:
+As ferramentas podem definir esquemas de entrada para especificar quais argumentos elas aceitam dos clientes de IA. Use o construtor `Illuminate\Contracts\JsonSchema\JsonSchema` do Laravel para definir os requisitos de entrada da sua ferramenta:
 
 ```php
 <?php
@@ -407,9 +407,9 @@ class CurrentWeatherTool extends Tool
 ```
 
 <a name="tool-output-schemas"></a>
-### Tool Output Schemas
+### Esquemas de Saída das Ferramentas
 
-Tools can define [output schemas](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#output-schema) to specify the structure of their responses. This enables better integration with AI clients that need parseable tool results. Use the `outputSchema` method to define your tool's output structure:
+As ferramentas podem definir [esquemas de saída](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#output-schema) para especificar a estrutura de suas respostas. Isso permite uma melhor integração com clientes de IA que precisam de resultados de ferramentas analisáveis. Use o método `outputSchema` para definir a estrutura de saída da sua ferramenta:
 
 ```php
 <?php
@@ -446,11 +446,11 @@ class CurrentWeatherTool extends Tool
 ```
 
 <a name="validating-tool-arguments"></a>
-### Validating Tool Arguments
+### Validando Argumentos das Ferramentas
 
-JSON Schema definitions provide a basic structure for tool arguments, but you may also want to enforce more complex validation rules.
+As definições de JSON Schema fornecem uma estrutura básica para os argumentos das ferramentas, mas você também pode querer impor regras de validação mais complexas.
 
-Laravel MCP integrates seamlessly with Laravel's [validation features](/docs/{{version}}/validation). You may validate incoming tool arguments within your tool's `handle` method:
+O Laravel MCP se integra perfeitamente aos [recursos de validação](/docs/{{version}}/validation) do Laravel. Você pode validar os argumentos recebidos das ferramentas dentro do método `handle` da sua ferramenta:
 
 ```php
 <?php
@@ -478,7 +478,7 @@ class CurrentWeatherTool extends Tool
 }
 ```
 
-On validation failure, AI clients will act based on the error messages you provide. As such, it is critical to provide clear and actionable error messages:
+Em caso de falha na validação, os clientes de IA agirão com base nas mensagens de erro que você fornecer. Portanto, é fundamental fornecer mensagens de erro claras e acionáveis:
 
 ```php
 $validated = $request->validate([
@@ -491,9 +491,9 @@ $validated = $request->validate([
 ```
 
 <a name="tool-dependency-injection"></a>
-#### Tool Dependency Injection
+#### Injeção de Dependência das Ferramentas
 
-The Laravel [service container](/docs/{{version}}/container) is used to resolve all tools. As a result, you are able to type-hint any dependencies your tool may need in its constructor. The declared dependencies will automatically be resolved and injected into the tool instance:
+O [service container](/docs/{{version}}/container) do Laravel é usado para resolver todas as ferramentas. Como resultado, você pode usar type-hint para quaisquer dependências de que a sua ferramenta possa precisar no construtor. As dependências declaradas serão resolvidas e injetadas automaticamente na instância da ferramenta:
 
 ```php
 <?php
@@ -516,7 +516,7 @@ class CurrentWeatherTool extends Tool
 }
 ```
 
-In addition to constructor injection, you may also type-hint dependencies in your tool's `handle()` method. The service container will automatically resolve and inject the dependencies when the method is called:
+Além da injeção por construtor, você também pode usar type-hint para dependências no método `handle()` da sua ferramenta. O service container resolverá e injetará as dependências automaticamente quando o método for chamado:
 
 ```php
 <?php
@@ -545,9 +545,9 @@ class CurrentWeatherTool extends Tool
 ```
 
 <a name="tool-annotations"></a>
-### Tool Annotations
+### Anotações das Ferramentas
 
-You may enhance your tools with [annotations](https://modelcontextprotocol.io/specification/2026-07-28/schema#toolannotations) to provide additional metadata to AI clients. These annotations help AI models understand the tool's behavior and capabilities. Annotations are added to tools via attributes:
+Você pode aprimorar suas ferramentas com [anotações](https://modelcontextprotocol.io/specification/2026-07-28/schema#toolannotations) para fornecer metadados adicionais aos clientes de IA. Essas anotações ajudam os modelos de IA a entender o comportamento e as capacidades da ferramenta. As anotações são adicionadas às ferramentas por meio de atributos:
 
 ```php
 <?php
@@ -566,20 +566,20 @@ class CurrentWeatherTool extends Tool
 }
 ```
 
-Available annotations include:
+As anotações disponíveis incluem:
 
 <div class="overflow-auto">
 
-| Annotation         | Type    | Description                                                                                  |
+| Anotação         | Tipo    | Descrição                                                                                  |
 | ------------------ | ------- | -------------------------------------------------------------------------------------------- |
-| `#[IsReadOnly]`    | boolean | Indicates the tool does not modify its environment.                                          |
-| `#[IsDestructive]` | boolean | Indicates the tool may perform destructive updates (only meaningful when not read-only).     |
-| `#[IsIdempotent]`  | boolean | Indicates repeated calls with same arguments have no additional effect (when not read-only). |
-| `#[IsOpenWorld]`   | boolean | Indicates the tool may interact with external entities.                                      |
+| `#[IsReadOnly]`    | boolean | Indica que a ferramenta não modifica o seu ambiente.                                          |
+| `#[IsDestructive]` | boolean | Indica que a ferramenta pode realizar atualizações destrutivas (só faz sentido quando não é somente leitura).     |
+| `#[IsIdempotent]`  | boolean | Indica que chamadas repetidas com os mesmos argumentos não têm efeito adicional (quando não é somente leitura). |
+| `#[IsOpenWorld]`   | boolean | Indica que a ferramenta pode interagir com entidades externas.                                      |
 
 </div>
 
-Annotation values can be explicitly set using boolean arguments:
+Os valores das anotações podem ser definidos explicitamente usando argumentos booleanos:
 
 ```php
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
@@ -599,9 +599,9 @@ class CurrentWeatherTool extends Tool
 ```
 
 <a name="conditional-tool-registration"></a>
-### Conditional Tool Registration
+### Registro Condicional de Ferramentas
 
-You may conditionally register tools at runtime by implementing the `shouldRegister` method in your tool class. This method allows you to determine whether a tool should be available based on application state, configuration, or request parameters:
+Você pode registrar ferramentas condicionalmente em tempo de execução implementando o método `shouldRegister` na sua classe de ferramenta. Esse método permite determinar se uma ferramenta deve estar disponível com base no estado da aplicação, na configuração ou em parâmetros da requisição:
 
 ```php
 <?php
@@ -623,14 +623,14 @@ class CurrentWeatherTool extends Tool
 }
 ```
 
-When a tool's `shouldRegister` method returns `false`, it will not appear in the list of available tools and cannot be invoked by AI clients.
+Quando o método `shouldRegister` de uma ferramenta retorna `false`, ela não aparecerá na lista de ferramentas disponíveis e não poderá ser invocada por clientes de IA.
 
 <a name="tool-responses"></a>
-### Tool Responses
+### Respostas das Ferramentas
 
-Tools must return an instance of `Laravel\Mcp\Response`. The Response class provides several convenient methods for creating different types of responses:
+As ferramentas devem retornar uma instância de `Laravel\Mcp\Response`. A classe Response fornece vários métodos convenientes para criar diferentes tipos de respostas:
 
-For simple text responses, use the `text` method:
+Para respostas de texto simples, use o método `text`:
 
 ```php
 use Laravel\Mcp\Request;
@@ -647,13 +647,13 @@ public function handle(Request $request): Response
 }
 ```
 
-To indicate an error occurred during tool execution, use the `error` method:
+Para indicar que ocorreu um erro durante a execução da ferramenta, use o método `error`:
 
 ```php
 return Response::error('Unable to fetch weather data. Please try again.');
 ```
 
-To return image or audio content, use the `image` and `audio` methods:
+Para retornar conteúdo de imagem ou áudio, use os métodos `image` e `audio`:
 
 ```php
 return Response::image(file_get_contents(storage_path('weather/radar.png')), 'image/png');
@@ -661,13 +661,13 @@ return Response::image(file_get_contents(storage_path('weather/radar.png')), 'im
 return Response::audio(file_get_contents(storage_path('weather/alert.mp3')), 'audio/mp3');
 ```
 
-You may also load image and audio content directly from a Laravel filesystem disk using the `fromStorage` method. The MIME type will be automatically detected from the file:
+Você também pode carregar conteúdo de imagem e áudio diretamente de um disco de filesystem do Laravel usando o método `fromStorage`. O tipo MIME será detectado automaticamente a partir do arquivo:
 
 ```php
 return Response::fromStorage('weather/radar.png');
 ```
 
-If needed, you may specify a particular disk or override the MIME type:
+Se necessário, você pode especificar um disco específico ou substituir o tipo MIME:
 
 ```php
 return Response::fromStorage('weather/radar.png', disk: 's3');
@@ -676,9 +676,9 @@ return Response::fromStorage('weather/radar.png', mimeType: 'image/webp');
 ```
 
 <a name="multiple-content-responses"></a>
-#### Multiple Content Responses
+#### Respostas com Vários Conteúdos
 
-Tools can return multiple pieces of content by returning an array of `Response` instances:
+As ferramentas podem retornar vários conteúdos retornando um array de instâncias de `Response`:
 
 ```php
 use Laravel\Mcp\Request;
@@ -701,9 +701,9 @@ public function handle(Request $request): array
 ```
 
 <a name="structured-responses"></a>
-#### Structured Responses
+#### Respostas Estruturadas
 
-Tools can return [structured content](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#structured-content) using the `structured` method. This provides parseable data for AI clients while maintaining backward compatibility with a JSON-encoded text representation:
+As ferramentas podem retornar [conteúdo estruturado](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#structured-content) usando o método `structured`. Isso fornece dados analisáveis para clientes de IA ao mesmo tempo em que mantém a compatibilidade com uma representação de texto codificada em JSON:
 
 ```php
 return Response::structured([
@@ -713,7 +713,7 @@ return Response::structured([
 ]);
 ```
 
-If you need to provide custom text alongside structured content, use the `withStructuredContent` method on the response factory:
+Se você precisar fornecer texto personalizado junto com o conteúdo estruturado, use o método `withStructuredContent` na fábrica de respostas:
 
 ```php
 return Response::make(
@@ -725,9 +725,9 @@ return Response::make(
 ```
 
 <a name="streaming-responses"></a>
-#### Streaming Responses
+#### Respostas em Streaming
 
-For long-running operations or real-time data streaming, tools can return a [generator](https://www.php.net/manual/en/language.generators.overview.php) from their `handle` method. This enables sending intermediate updates to the client before the final response:
+Para operações de longa duração ou streaming de dados em tempo real, as ferramentas podem retornar um [gerador](https://www.php.net/manual/en/language.generators.overview.php) a partir do método `handle`. Isso permite enviar atualizações intermediárias ao cliente antes da resposta final:
 
 ```php
 <?php
@@ -763,9 +763,9 @@ class CurrentWeatherTool extends Tool
 }
 ```
 
-When using web-based servers, streaming responses automatically open an SSE (Server-Sent Events) stream, sending each yielded message as an event to the client.
+Ao usar servidores baseados na web, as respostas em streaming abrem automaticamente um stream SSE (Server-Sent Events), enviando cada mensagem produzida como um evento ao cliente.
 
-To emit standard MCP progress notifications (`notifications/progress`), yield `Response::progress` from your generator. You may provide the current progress value along with optional `total` and `message` arguments:
+Para emitir notificações de progresso padrão do MCP (`notifications/progress`), produza `Response::progress` a partir do seu gerador. Você pode fornecer o valor atual do progresso junto com os argumentos opcionais `total` e `message`:
 
 ```php
 <?php
@@ -803,23 +803,23 @@ class ImportFilesTool extends Tool
 }
 ```
 
-The server automatically attaches the request's `_meta.progressToken` to each progress notification. If the client did not include a `progressToken` with the request, progress notifications are omitted.
+O servidor anexa automaticamente o `_meta.progressToken` da requisição a cada notificação de progresso. Se o cliente não tiver incluído um `progressToken` na requisição, as notificações de progresso são omitidas.
 
 <a name="prompts"></a>
 ## Prompts
 
-[Prompts](https://modelcontextprotocol.io/specification/2026-07-28/server/prompts) enable your server to share reusable prompt templates that AI clients can use to interact with language models. They provide a standardized way to structure common queries and interactions.
+Os [Prompts](https://modelcontextprotocol.io/specification/2026-07-28/server/prompts) permitem que o seu servidor compartilhe templates de prompt reutilizáveis que os clientes de IA podem usar para interagir com modelos de linguagem. Eles fornecem uma maneira padronizada de estruturar consultas e interações comuns.
 
 <a name="creating-prompts"></a>
-### Creating Prompts
+### Criando Prompts
 
-To create a prompt, run the `make:mcp-prompt` Artisan command:
+Para criar um prompt, execute o comando Artisan `make:mcp-prompt`:
 
 ```shell
 php artisan make:mcp-prompt DescribeWeatherPrompt
 ```
 
-After creating a prompt, register it in your server's `$prompts` property:
+Depois de criar um prompt, registre-o na propriedade `$prompts` do seu servidor:
 
 ```php
 <?php
@@ -843,9 +843,9 @@ class WeatherServer extends Server
 ```
 
 <a name="prompt-name-title-and-description"></a>
-#### Prompt Name, Title, and Description
+#### Nome, Título e Descrição do Prompt
 
-By default, the prompt's name and title are derived from the class name. For example, `DescribeWeatherPrompt` will have a name of `describe-weather` and a title of `Describe Weather Prompt`. You may customize these values using the `Name` and `Title` attributes:
+Por padrão, o nome e o título do prompt são derivados do nome da classe. Por exemplo, `DescribeWeatherPrompt` terá o nome `describe-weather` e o título `Describe Weather Prompt`. Você pode personalizar esses valores usando os atributos `Name` e `Title`:
 
 ```php
 use Laravel\Mcp\Server\Attributes\Name;
@@ -859,7 +859,7 @@ class DescribeWeatherPrompt extends Prompt
 }
 ```
 
-Prompt descriptions are not automatically generated. You should always provide a meaningful description using the `Description` attribute:
+As descrições dos prompts não são geradas automaticamente. Você deve sempre fornecer uma descrição significativa usando o atributo `Description`:
 
 ```php
 use Laravel\Mcp\Server\Attributes\Description;
@@ -872,12 +872,12 @@ class DescribeWeatherPrompt extends Prompt
 ```
 
 > [!NOTE]
-> The description is a critical part of the prompt's metadata, as it helps AI models understand when and how to get the best use out of the prompt.
+> A descrição é uma parte crítica dos metadados do prompt, pois ajuda os modelos de IA a entender quando e como aproveitar melhor o prompt.
 
 <a name="prompt-arguments"></a>
-### Prompt Arguments
+### Argumentos do Prompt
 
-Prompts can define arguments that allow AI clients to customize the prompt template with specific values. Use the `arguments` method to define what arguments your prompt accepts:
+Os prompts podem definir argumentos que permitem aos clientes de IA personalizar o template do prompt com valores específicos. Use o método `arguments` para definir quais argumentos o seu prompt aceita:
 
 ```php
 <?php
@@ -908,11 +908,11 @@ class DescribeWeatherPrompt extends Prompt
 ```
 
 <a name="validating-prompt-arguments"></a>
-### Validating Prompt Arguments
+### Validando Argumentos do Prompt
 
-Prompt arguments are automatically validated based on their definition, but you may also want to enforce more complex validation rules.
+Os argumentos do prompt são validados automaticamente com base na sua definição, mas você também pode querer impor regras de validação mais complexas.
 
-Laravel MCP integrates seamlessly with Laravel's [validation features](/docs/{{version}}/validation). You may validate incoming prompt arguments within your prompt's `handle` method:
+O Laravel MCP se integra perfeitamente aos [recursos de validação](/docs/{{version}}/validation) do Laravel. Você pode validar os argumentos recebidos do prompt dentro do método `handle` do seu prompt:
 
 ```php
 <?php
@@ -941,7 +941,7 @@ class DescribeWeatherPrompt extends Prompt
 }
 ```
 
-On validation failure, AI clients will act based on the error messages you provide. As such, it is critical to provide clear and actionable error messages:
+Em caso de falha na validação, os clientes de IA agirão com base nas mensagens de erro que você fornecer. Portanto, é fundamental fornecer mensagens de erro claras e acionáveis:
 
 ```php
 $validated = $request->validate([
@@ -952,9 +952,9 @@ $validated = $request->validate([
 ```
 
 <a name="prompt-dependency-injection"></a>
-### Prompt Dependency Injection
+### Injeção de Dependência do Prompt
 
-The Laravel [service container](/docs/{{version}}/container) is used to resolve all prompts. As a result, you are able to type-hint any dependencies your prompt may need in its constructor. The declared dependencies will automatically be resolved and injected into the prompt instance:
+O [service container](/docs/{{version}}/container) do Laravel é usado para resolver todos os prompts. Como resultado, você pode usar type-hint para quaisquer dependências de que o seu prompt possa precisar no construtor. As dependências declaradas serão resolvidas e injetadas automaticamente na instância do prompt:
 
 ```php
 <?php
@@ -977,7 +977,7 @@ class DescribeWeatherPrompt extends Prompt
 }
 ```
 
-In addition to constructor injection, you may also type-hint dependencies in your prompt's `handle` method. The service container will automatically resolve and inject the dependencies when the method is called:
+Além da injeção por construtor, você também pode usar type-hint para dependências no método `handle` do seu prompt. O service container resolverá e injetará as dependências automaticamente quando o método for chamado:
 
 ```php
 <?php
@@ -1004,9 +1004,9 @@ class DescribeWeatherPrompt extends Prompt
 ```
 
 <a name="conditional-prompt-registration"></a>
-### Conditional Prompt Registration
+### Registro Condicional de Prompts
 
-You may conditionally register prompts at runtime by implementing the `shouldRegister` method in your prompt class. This method allows you to determine whether a prompt should be available based on application state, configuration, or request parameters:
+Você pode registrar prompts condicionalmente em tempo de execução implementando o método `shouldRegister` na sua classe de prompt. Esse método permite determinar se um prompt deve estar disponível com base no estado da aplicação, na configuração ou em parâmetros da requisição:
 
 ```php
 <?php
@@ -1028,12 +1028,12 @@ class CurrentWeatherPrompt extends Prompt
 }
 ```
 
-When a prompt's `shouldRegister` method returns `false`, it will not appear in the list of available prompts and cannot be invoked by AI clients.
+Quando o método `shouldRegister` de um prompt retorna `false`, ele não aparecerá na lista de prompts disponíveis e não poderá ser invocado por clientes de IA.
 
 <a name="prompt-responses"></a>
-### Prompt Responses
+### Respostas do Prompt
 
-Prompts may return a single `Laravel\Mcp\Response` or an iterable of `Laravel\Mcp\Response` instances. These responses encapsulate the content that will be sent to the AI client:
+Os prompts podem retornar uma única instância de `Laravel\Mcp\Response` ou um iterável de instâncias de `Laravel\Mcp\Response`. Essas respostas encapsulam o conteúdo que será enviado ao cliente de IA:
 
 ```php
 <?php
@@ -1067,23 +1067,23 @@ class DescribeWeatherPrompt extends Prompt
 }
 ```
 
-You can use the `asAssistant()` method to indicate that a response message should be treated as coming from the AI assistant, while regular messages are treated as user input.
+Você pode usar o método `asAssistant()` para indicar que uma mensagem de resposta deve ser tratada como vinda do assistente de IA, enquanto as mensagens comuns são tratadas como entrada do usuário.
 
 <a name="resources"></a>
-## Resources
+## Recursos
 
-[Resources](https://modelcontextprotocol.io/specification/2026-07-28/server/resources) enable your server to expose data and content that AI clients can read and use as context when interacting with language models. They provide a way to share static or dynamic information like documentation, configuration, or any data that helps inform AI responses.
+Os [Recursos](https://modelcontextprotocol.io/specification/2026-07-28/server/resources) permitem que o seu servidor exponha dados e conteúdo que os clientes de IA podem ler e usar como contexto ao interagir com modelos de linguagem. Eles fornecem uma maneira de compartilhar informações estáticas ou dinâmicas, como documentação, configuração ou quaisquer dados que ajudem a informar as respostas de IA.
 
 <a name="creating-resources"></a>
-## Creating Resources
+## Criando Recursos
 
-To create a resource, run the `make:mcp-resource` Artisan command:
+Para criar um recurso, execute o comando Artisan `make:mcp-resource`:
 
 ```shell
 php artisan make:mcp-resource WeatherGuidelinesResource
 ```
 
-After creating a resource, register it in your server's `$resources` property:
+Depois de criar um recurso, registre-o na propriedade `$resources` do seu servidor:
 
 ```php
 <?php
@@ -1107,9 +1107,9 @@ class WeatherServer extends Server
 ```
 
 <a name="resource-name-title-and-description"></a>
-#### Resource Name, Title, and Description
+#### Nome, Título e Descrição do Recurso
 
-By default, the resource's name and title are derived from the class name. For example, `WeatherGuidelinesResource` will have a name of `weather-guidelines` and a title of `Weather Guidelines Resource`. You may customize these values using the `Name` and `Title` attributes:
+Por padrão, o nome e o título do recurso são derivados do nome da classe. Por exemplo, `WeatherGuidelinesResource` terá o nome `weather-guidelines` e o título `Weather Guidelines Resource`. Você pode personalizar esses valores usando os atributos `Name` e `Title`:
 
 ```php
 use Laravel\Mcp\Server\Attributes\Name;
@@ -1123,7 +1123,7 @@ class WeatherGuidelinesResource extends Resource
 }
 ```
 
-Resource descriptions are not automatically generated. You should always provide a meaningful description using the `Description` attribute:
+As descrições dos recursos não são geradas automaticamente. Você deve sempre fornecer uma descrição significativa usando o atributo `Description`:
 
 ```php
 use Laravel\Mcp\Server\Attributes\Description;
@@ -1136,17 +1136,17 @@ class WeatherGuidelinesResource extends Resource
 ```
 
 > [!NOTE]
-> The description is a critical part of the resource's metadata, as it helps AI models understand when and how to use the resource effectively.
+> A descrição é uma parte crítica dos metadados do recurso, pois ajuda os modelos de IA a entender quando e como usar o recurso de forma eficaz.
 
 <a name="resource-templates"></a>
-### Resource Templates
+### Templates de Recursos
 
-[Resource templates](https://modelcontextprotocol.io/specification/2026-07-28/server/resources#resource-templates) enable your server to expose dynamic resources that match URI patterns with variables. Instead of defining a static URI for each resource, you can create a single resource that handles multiple URIs based on a template pattern.
+Os [templates de recursos](https://modelcontextprotocol.io/specification/2026-07-28/server/resources#resource-templates) permitem que o seu servidor exponha recursos dinâmicos que correspondem a padrões de URI com variáveis. Em vez de definir uma URI estática para cada recurso, você pode criar um único recurso que lida com várias URIs com base em um padrão de template.
 
 <a name="creating-resource-templates"></a>
-#### Creating Resource Templates
+#### Criando Templates de Recursos
 
-To create a resource template, implement the `HasUriTemplate` interface on your resource class and define a `uriTemplate` method that returns a `UriTemplate` instance:
+Para criar um template de recurso, implemente a interface `HasUriTemplate` na sua classe de recurso e defina um método `uriTemplate` que retorne uma instância de `UriTemplate`:
 
 ```php
 <?php
@@ -1188,12 +1188,12 @@ class UserFileResource extends Resource implements HasUriTemplate
 }
 ```
 
-When a resource implements the `HasUriTemplate` interface, it will be registered as a resource template rather than a static resource. AI clients can then request resources using URIs that match the template pattern, and the variables from the URI will be automatically extracted and made available in your resource's `handle` method.
+Quando um recurso implementa a interface `HasUriTemplate`, ele é registrado como um template de recurso em vez de um recurso estático. Os clientes de IA podem então solicitar recursos usando URIs que correspondem ao padrão do template, e as variáveis da URI serão extraídas automaticamente e disponibilizadas no método `handle` do seu recurso.
 
 <a name="uri-template-syntax"></a>
-#### URI Template Syntax
+#### Sintaxe do Template de URI
 
-URI templates use placeholders enclosed in curly braces to define variable segments in the URI:
+Os templates de URI usam placeholders entre chaves para definir segmentos variáveis na URI:
 
 ```php
 new UriTemplate('file://users/{userId}');
@@ -1202,9 +1202,9 @@ new UriTemplate('https://api.example.com/{version}/{resource}/{id}');
 ```
 
 <a name="accessing-template-variables"></a>
-#### Accessing Template Variables
+#### Acessando Variáveis do Template
 
-When a URI matches your resource template, the extracted variables are automatically merged into the request and can be accessed using the `get` method:
+Quando uma URI corresponde ao seu template de recurso, as variáveis extraídas são mescladas automaticamente à requisição e podem ser acessadas usando o método `get`:
 
 ```php
 <?php
@@ -1239,16 +1239,16 @@ class UserProfileResource extends Resource implements HasUriTemplate
 }
 ```
 
-The `Request` object provides both the extracted variables and the original URI that was requested, giving you full context for processing the resource request.
+O objeto `Request` fornece tanto as variáveis extraídas quanto a URI original que foi solicitada, oferecendo contexto completo para processar a requisição do recurso.
 
 <a name="resource-uri-and-mime-type"></a>
-### Resource URI and MIME Type
+### URI e Tipo MIME do Recurso
 
-Each resource is identified by a unique URI and has an associated MIME type that helps AI clients understand the resource's format.
+Cada recurso é identificado por uma URI única e tem um tipo MIME associado que ajuda os clientes de IA a entender o formato do recurso.
 
-By default, the resource's URI is generated based on the resource's name, so `WeatherGuidelinesResource` will have a URI of `weather://resources/weather-guidelines`. The default MIME type is `text/plain`.
+Por padrão, a URI do recurso é gerada com base no nome do recurso, então `WeatherGuidelinesResource` terá uma URI de `weather://resources/weather-guidelines`. O tipo MIME padrão é `text/plain`.
 
-You may customize these values using the `Uri` and `MimeType` attributes:
+Você pode personalizar esses valores usando os atributos `Uri` e `MimeType`:
 
 ```php
 <?php
@@ -1266,12 +1266,12 @@ class WeatherGuidelinesResource extends Resource
 }
 ```
 
-The URI and MIME type help AI clients determine how to process and interpret the resource content appropriately.
+A URI e o tipo MIME ajudam os clientes de IA a determinar como processar e interpretar o conteúdo do recurso de forma adequada.
 
 <a name="resource-request"></a>
-### Resource Request
+### Requisição do Recurso
 
-Unlike tools and prompts, resources cannot define input schemas or arguments. However, you can still interact with the request object within your resource's `handle` method:
+Ao contrário das ferramentas e dos prompts, os recursos não podem definir esquemas de entrada nem argumentos. No entanto, você ainda pode interagir com o objeto de requisição dentro do método `handle` do seu recurso:
 
 ```php
 <?php
@@ -1295,9 +1295,9 @@ class WeatherGuidelinesResource extends Resource
 ```
 
 <a name="resource-dependency-injection"></a>
-### Resource Dependency Injection
+### Injeção de Dependência do Recurso
 
-The Laravel [service container](/docs/{{version}}/container) is used to resolve all resources. As a result, you are able to type-hint any dependencies your resource may need in its constructor. The declared dependencies will automatically be resolved and injected into the resource instance:
+O [service container](/docs/{{version}}/container) do Laravel é usado para resolver todos os recursos. Como resultado, você pode usar type-hint para quaisquer dependências de que o seu recurso possa precisar no construtor. As dependências declaradas serão resolvidas e injetadas automaticamente na instância do recurso:
 
 ```php
 <?php
@@ -1320,7 +1320,7 @@ class WeatherGuidelinesResource extends Resource
 }
 ```
 
-In addition to constructor injection, you may also type-hint dependencies in your resource's `handle` method. The service container will automatically resolve and inject the dependencies when the method is called:
+Além da injeção por construtor, você também pode usar type-hint para dependências no método `handle` do seu recurso. O service container resolverá e injetará as dependências automaticamente quando o método for chamado:
 
 ```php
 <?php
@@ -1347,9 +1347,9 @@ class WeatherGuidelinesResource extends Resource
 ```
 
 <a name="resource-annotations"></a>
-### Resource Annotations
+### Anotações do Recurso
 
-You may enhance your resources with [annotations](https://modelcontextprotocol.io/specification/2026-07-28/schema#annotations) to provide additional metadata to AI clients. Annotations are added to resources via attributes:
+Você pode aprimorar seus recursos com [anotações](https://modelcontextprotocol.io/specification/2026-07-28/schema#annotations) para fornecer metadados adicionais aos clientes de IA. As anotações são adicionadas aos recursos por meio de atributos:
 
 ```php
 <?php
@@ -1371,22 +1371,22 @@ class UserDashboardResource extends Resource
 }
 ```
 
-Available annotations include:
+As anotações disponíveis incluem:
 
 <div class="overflow-auto">
 
-| Annotation        | Type          | Description                                                                 |
+| Anotação        | Tipo          | Descrição                                                                 |
 | ----------------- | ------------- | --------------------------------------------------------------------------- |
-| `#[Audience]`     | Role or array | Specifies the intended audience (`Role::User`, `Role::Assistant`, or both). |
-| `#[Priority]`     | float         | A numerical score between 0.0 and 1.0 indicating resource importance.       |
-| `#[LastModified]` | string        | An ISO 8601 timestamp showing when the resource was last updated.           |
+| `#[Audience]`     | Role or array | Especifica o público pretendido (`Role::User`, `Role::Assistant` ou ambos). |
+| `#[Priority]`     | float         | Uma pontuação numérica entre 0.0 e 1.0 que indica a importância do recurso.       |
+| `#[LastModified]` | string        | Um timestamp ISO 8601 que mostra quando o recurso foi atualizado pela última vez.           |
 
 </div>
 
 <a name="conditional-resource-registration"></a>
-### Conditional Resource Registration
+### Registro Condicional de Recursos
 
-You may conditionally register resources at runtime by implementing the `shouldRegister` method in your resource class. This method allows you to determine whether a resource should be available based on application state, configuration, or request parameters:
+Você pode registrar recursos condicionalmente em tempo de execução implementando o método `shouldRegister` na sua classe de recurso. Esse método permite determinar se um recurso deve estar disponível com base no estado da aplicação, na configuração ou em parâmetros da requisição:
 
 ```php
 <?php
@@ -1408,14 +1408,14 @@ class WeatherGuidelinesResource extends Resource
 }
 ```
 
-When a resource's `shouldRegister` method returns `false`, it will not appear in the list of available resources and cannot be accessed by AI clients.
+Quando o método `shouldRegister` de um recurso retorna `false`, ele não aparecerá na lista de recursos disponíveis e não poderá ser acessado por clientes de IA.
 
 <a name="resource-responses"></a>
-### Resource Responses
+### Respostas do Recurso
 
-Resources must return an instance of `Laravel\Mcp\Response`. The Response class provides several convenient methods for creating different types of responses:
+Os recursos devem retornar uma instância de `Laravel\Mcp\Response`. A classe Response fornece vários métodos convenientes para criar diferentes tipos de respostas:
 
-For simple text content, use the `text` method:
+Para conteúdo de texto simples, use o método `text`:
 
 ```php
 use Laravel\Mcp\Request;
@@ -1433,9 +1433,9 @@ public function handle(Request $request): Response
 ```
 
 <a name="resource-link-responses"></a>
-#### Resource Link Responses
+#### Respostas com Link de Recurso
 
-To return a resource link, use the `resourceLink` method, providing the URI and name. Unlike an embedded resource, a resource link returns a URI pointer that the AI client fetches independently:
+Para retornar um link de recurso, use o método `resourceLink`, fornecendo a URI e o nome. Ao contrário de um recurso incorporado, um link de recurso retorna um ponteiro de URI que o cliente de IA busca independentemente:
 
 ```php
 return Response::resourceLink(
@@ -1445,22 +1445,22 @@ return Response::resourceLink(
 );
 ```
 
-You may also pass a registered resource class or instance, which will automatically inherit the resource's URI, name, title, description, and MIME type:
+Você também pode passar uma classe ou instância de recurso registrada, que herdará automaticamente a URI, o nome, o título, a descrição e o tipo MIME do recurso:
 
 ```php
 return Response::resourceLink(new WeatherForecastResource);
 ```
 
 <a name="resource-blob-responses"></a>
-#### Blob Responses
+#### Respostas Blob
 
-To return blob content, use the `blob` method, providing the blob content:
+Para retornar conteúdo blob, use o método `blob`, fornecendo o conteúdo blob:
 
 ```php
 return Response::blob(file_get_contents(storage_path('weather/radar.png')));
 ```
 
-When returning blob content, the MIME type will be determined by your resource's configured MIME type:
+Ao retornar conteúdo blob, o tipo MIME será determinado pelo tipo MIME configurado do seu recurso:
 
 ```php
 <?php
@@ -1478,9 +1478,9 @@ class WeatherGuidelinesResource extends Resource
 ```
 
 <a name="resource-error-responses"></a>
-#### Error Responses
+#### Respostas de Erro
 
-To indicate an error occurred during resource retrieval, use the `error()` method:
+Para indicar que ocorreu um erro durante a obtenção do recurso, use o método `error()`:
 
 ```php
 return Response::error('Unable to fetch weather data for the specified location.');
@@ -1489,23 +1489,23 @@ return Response::error('Unable to fetch weather data for the specified location.
 <a name="apps"></a>
 ## Apps
 
-Laravel MCP supports [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview), an extension of the Model Context Protocol that allows tools to render interactive HTML applications within sandboxed iframes in supported hosts. This allows you to build dashboards, forms, visualizations, and other rich experiences that go beyond plain text responses.
+O Laravel MCP suporta [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview), uma extensão do Model Context Protocol que permite às ferramentas renderizar aplicações HTML interativas dentro de iframes em sandbox em hosts compatíveis. Isso permite criar painéis, formulários, visualizações e outras experiências ricas que vão além de respostas em texto simples.
 
-An MCP app consists of two parts working together:
+Um app MCP consiste em duas partes que trabalham juntas:
 
-- An **app resource** that returns the self-contained HTML for your application.
-- A **tool** that is linked to the app resource using the `#[RendersApp]` attribute. When the tool is called, the host fetches and renders the linked resource.
+- Um **recurso de app** que retorna o HTML autossuficiente da sua aplicação.
+- Uma **ferramenta** vinculada ao recurso de app usando o atributo `#[RendersApp]`. Quando a ferramenta é chamada, o host busca e renderiza o recurso vinculado.
 
 <a name="creating-app-resources"></a>
-### Creating App Resources
+### Criando Recursos de App
 
-You may create an app resource using the `make:mcp-app-resource` Artisan command:
+Você pode criar um recurso de app usando o comando Artisan `make:mcp-app-resource`:
 
 ```shell
 php artisan make:mcp-app-resource WeatherDashboardApp
 ```
 
-This command creates two files: a PHP class in `app/Mcp/Resources` and a Blade view in `resources/views/mcp`. The view name is automatically inferred from the class name. For example, `WeatherDashboardApp` maps to `mcp.weather-dashboard-app`:
+Este comando cria dois arquivos: uma classe PHP em `app/Mcp/Resources` e uma view Blade em `resources/views/mcp`. O nome da view é inferido automaticamente a partir do nome da classe. Por exemplo, `WeatherDashboardApp` corresponde a `mcp.weather-dashboard-app`:
 
 ```php
 <?php
@@ -1534,9 +1534,9 @@ class WeatherDashboardApp extends AppResource
 }
 ```
 
-`AppResource` extends the base `Resource` class and automatically configures the `ui://` URI scheme and the `text/html;profile=mcp-app` MIME type required by the MCP Apps specification. Like any other resource, you must register it in your server's `$resources` array.
+`AppResource` estende a classe base `Resource` e configura automaticamente o esquema de URI `ui://` e o tipo MIME `text/html;profile=mcp-app` exigidos pela especificação de MCP Apps. Como qualquer outro recurso, você deve registrá-lo no array `$resources` do seu servidor.
 
-The generated Blade view uses the `<x-mcp::app>` component, which renders a complete HTML document with the client-side MCP SDK bundled and ready to use:
+A view Blade gerada usa o componente `<x-mcp::app>`, que renderiza um documento HTML completo com o SDK MCP do lado do cliente incluído e pronto para uso:
 
 ```blade
 <x-mcp::app :title="$title">
@@ -1558,12 +1558,12 @@ The generated Blade view uses the `<x-mcp::app>` component, which renders a comp
 </x-mcp::app>
 ```
 
-The `createMcpApp` global is provided by the bundled SDK and handles connecting the iframe to the server, applying host theming, and exposing helpers such as `callServerTool`, `sendMessage`, `openLink`, and event callbacks. For the full client-side API, refer to the [MCP Apps specification](https://modelcontextprotocol.io/extensions/apps/overview).
+O global `createMcpApp` é fornecido pelo SDK incluído e lida com a conexão do iframe ao servidor, a aplicação do tema do host e a exposição de auxiliares como `callServerTool`, `sendMessage`, `openLink` e callbacks de eventos. Para a API completa do lado do cliente, consulte a [especificação de MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview).
 
 <a name="rendering-apps-from-tools"></a>
-### Rendering Apps From Tools
+### Renderizando Apps a partir de Ferramentas
 
-To display an app resource, link a tool to it using the `#[RendersApp]` attribute. When the tool is called, Laravel MCP includes the resource's URI in the tool metadata so the host can render the app in a sandboxed iframe:
+Para exibir um recurso de app, vincule uma ferramenta a ele usando o atributo `#[RendersApp]`. Quando a ferramenta é chamada, o Laravel MCP inclui a URI do recurso nos metadados da ferramenta para que o host possa renderizar o app em um iframe em sandbox:
 
 ```php
 <?php
@@ -1589,12 +1589,12 @@ class ShowWeatherDashboard extends Tool
 }
 ```
 
-Laravel MCP automatically advertises the `io.modelcontextprotocol/ui` extension within the server's `extensions` capability whenever any `AppResource` is registered, so no additional server configuration is required.
+O Laravel MCP anuncia automaticamente a extensão `io.modelcontextprotocol/ui` dentro da capacidade `extensions` do servidor sempre que qualquer `AppResource` é registrado, portanto nenhuma configuração adicional do servidor é necessária.
 
 <a name="app-tool-visibility"></a>
-### App Tool Visibility
+### Visibilidade das Ferramentas do App
 
-Each `#[RendersApp]` tool can limit who may invoke it via the `visibility` argument. This is useful for exposing private, app-only tools that the UI calls to load or refresh data without making those tools visible to the model:
+Cada ferramenta `#[RendersApp]` pode limitar quem pode invocá-la por meio do argumento `visibility`. Isso é útil para expor ferramentas privadas, exclusivas do app, que a UI chama para carregar ou atualizar dados sem tornar essas ferramentas visíveis para o modelo:
 
 ```php
 use Laravel\Mcp\Server\Attributes\RendersApp;
@@ -1607,12 +1607,12 @@ class GetWeatherData extends Tool
 }
 ```
 
-The `Visibility` enum has two cases, `Model` and `App`, and defaults to both. Use `[Visibility::App]` for backend actions the UI calls directly, or `[Visibility::Model]` to make a tool unavailable to the UI.
+O enum `Visibility` tem dois casos, `Model` e `App`, e o padrão é ambos. Use `[Visibility::App]` para ações de backend que a UI chama diretamente, ou `[Visibility::Model]` para tornar uma ferramenta indisponível para a UI.
 
 <a name="app-configuration"></a>
-### App Configuration
+### Configuração do App
 
-The `#[AppMeta]` attribute on your app resource configures the iframe's Content Security Policy, browser permissions, and any library scripts that should be included in the view's `<head>`:
+O atributo `#[AppMeta]` no seu recurso de app configura a Content Security Policy do iframe, as permissões do navegador e quaisquer scripts de biblioteca que devem ser incluídos no `<head>` da view:
 
 ```php
 use Laravel\Mcp\Server\Attributes\AppMeta;
@@ -1630,23 +1630,23 @@ class WeatherDashboardApp extends AppResource
 }
 ```
 
-The `Library` enum includes pre-configured CDN scripts for common front-end libraries, such as `Library::Tailwind` and `Library::Alpine`, and their CDN origins are automatically merged into the CSP. The `Permission` enum covers browser permissions such as `Camera`, `Microphone`, `Geolocation`, and `ClipboardWrite`.
+O enum `Library` inclui scripts CDN pré-configurados para bibliotecas frontend comuns, como `Library::Tailwind` e `Library::Alpine`, e suas origens CDN são mescladas automaticamente ao CSP. O enum `Permission` abrange permissões do navegador como `Camera`, `Microphone`, `Geolocation` e `ClipboardWrite`.
 
-For computed or dynamic configuration, override the `appMeta` method on your resource using the fluent `AppMeta`, `Csp`, and `Permissions` builders from the `Laravel\Mcp\Server\Ui` namespace.
+Para configuração calculada ou dinâmica, substitua o método `appMeta` no seu recurso usando os construtores fluentes `AppMeta`, `Csp` e `Permissions` do namespace `Laravel\Mcp\Server\Ui`.
 
 <a name="building-apps-with-boost"></a>
-### Building Apps With Boost
+### Criando Apps com o Boost
 
-Laravel MCP includes a dedicated [Boost](/docs/{{version}}/boost) skill reference for building MCP Apps. If you have [Laravel Boost](/docs/{{version}}/boost) installed, your AI coding agent can invoke the `mcp-development` skill and ask it to scaffold an app resource, Blade view, and linked tool for you.
+O Laravel MCP inclui uma referência de skill dedicada do [Boost](/docs/{{version}}/boost) para criar MCP Apps. Se você tiver o [Laravel Boost](/docs/{{version}}/boost) instalado, o seu agente de codificação com IA pode invocar a skill `mcp-development` e pedir para ele criar a estrutura de um recurso de app, uma view Blade e uma ferramenta vinculada para você.
 
-For the complete protocol reference, including the full client-side API and schema details, see the official [MCP Apps documentation](https://modelcontextprotocol.io/extensions/apps/overview).
+Para a referência completa do protocolo, incluindo a API completa do lado do cliente e os detalhes do esquema, consulte a [documentação oficial de MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview).
 
 <a name="skills"></a>
 ## Skills
 
-Laravel MCP supports serving [Agent Skills](https://agentskills.io/specification) through the [MCP Skills extension](https://skills.extensions.modelcontextprotocol.io/specification/beta/skills) (`io.modelcontextprotocol/skills`). Clients discover skills via `skills/list` and `skills/get` and read their files through `resources/read`.
+O Laravel MCP suporta servir [Agent Skills](https://agentskills.io/specification) por meio da [extensão MCP Skills](https://skills.extensions.modelcontextprotocol.io/specification/beta/skills) (`io.modelcontextprotocol/skills`). Os clientes descobrem skills via `skills/list` e `skills/get` e leem seus arquivos por meio de `resources/read`.
 
-Each skill lives in a directory containing a `SKILL.md` file with YAML frontmatter (`name` matching the directory name, and `description`) along with any supporting files:
+Cada skill fica em um diretório que contém um arquivo `SKILL.md` com frontmatter YAML (`name` correspondente ao nome do diretório e `description`), além de quaisquer arquivos de suporte:
 
 ```markdown
 ---
@@ -1659,7 +1659,7 @@ description: Prepare a release using the bundled checklist.
 Read [the checklist](references/checklist.md) before preparing a release.
 ```
 
-You may register skill directories directly on your server using the `$skills` property. Relative paths resolve from `resource_path()`, and defining `$skills` automatically advertises the skills extension and `resources` capability:
+Você pode registrar diretórios de skill diretamente no seu servidor usando a propriedade `$skills`. Os caminhos relativos são resolvidos a partir de `resource_path()`, e definir `$skills` anuncia automaticamente a extensão de skills e a capacidade `resources`:
 
 ```php
 use App\Mcp\Skills\ReleaseChecklist;
@@ -1674,13 +1674,13 @@ class ProjectServer extends Server
 }
 ```
 
-When a skill needs conditional registration or a custom URI, scaffold a `Skill` class and `SKILL.md` file using the `make:mcp-skill` Artisan command:
+Quando uma skill precisa de registro condicional ou de uma URI personalizada, crie a estrutura de uma classe `Skill` e de um arquivo `SKILL.md` usando o comando Artisan `make:mcp-skill`:
 
 ```shell
 php artisan make:mcp-skill ReleaseChecklist
 ```
 
-You may define a `shouldRegister` method (resolved through the container) to hide the skill from all skill and resource endpoints when it returns `false`, and use the `#[Uri]` attribute to customize its URI (defaulting to `skill://{name}/SKILL.md`):
+Você pode definir um método `shouldRegister` (resolvido por meio do container) para ocultar a skill de todos os endpoints de skill e de recursos quando ele retornar `false`, e usar o atributo `#[Uri]` para personalizar sua URI (padrão: `skill://{name}/SKILL.md`):
 
 ```php
 <?php
@@ -1706,14 +1706,14 @@ class ReleaseChecklist extends Skill
 }
 ```
 
-Only `SKILL.md` appears in `resources/list`, while all supporting files in the directory are readable through `resources/read`. Dotfiles and symbolic links are skipped, and each skill is limited to 512 files and 16 MiB.
+Somente `SKILL.md` aparece em `resources/list`, enquanto todos os arquivos de suporte no diretório são legíveis por meio de `resources/read`. Dotfiles e links simbólicos são ignorados, e cada skill é limitada a 512 arquivos e 16 MiB.
 
 <a name="metadata"></a>
-## Metadata
+## Metadados
 
-Laravel MCP also supports the `_meta` field as defined in the [MCP specification](https://modelcontextprotocol.io/specification/2026-07-28/basic#_meta), which is required by certain MCP clients or integrations. Metadata can be applied to all MCP primitives, including tools, resources, and prompts, as well as their responses.
+O Laravel MCP também suporta o campo `_meta` conforme definido na [especificação MCP](https://modelcontextprotocol.io/specification/2026-07-28/basic#_meta), que é exigido por determinados clientes ou integrações MCP. Os metadados podem ser aplicados a todas as primitivas MCP, incluindo ferramentas, recursos e prompts, bem como às suas respostas.
 
-You can attach metadata to individual response content using the `withMeta` method:
+Você pode anexar metadados a conteúdos individuais de resposta usando o método `withMeta`:
 
 ```php
 use Laravel\Mcp\Request;
@@ -1729,7 +1729,7 @@ public function handle(Request $request): Response
 }
 ```
 
-For result-level metadata that applies to the entire response envelope, wrap your responses with `Response::make` and call `withMeta` on the returned response factory instance:
+Para metadados no nível do resultado que se aplicam a todo o envelope da resposta, encapsule suas respostas com `Response::make` e chame `withMeta` na instância da fábrica de respostas retornada:
 
 ```php
 use Laravel\Mcp\Request;
@@ -1747,7 +1747,7 @@ public function handle(Request $request): ResponseFactory
 }
 ```
 
-To attach metadata to a tool, resource, or prompt itself, define a `$meta` property on the class:
+Para anexar metadados a uma própria ferramenta, recurso ou prompt, defina uma propriedade `$meta` na classe:
 
 ```php
 use Laravel\Mcp\Server\Attributes\Description;
@@ -1766,9 +1766,9 @@ class CurrentWeatherTool extends Tool
 ```
 
 <a name="icons"></a>
-## Icons
+## Ícones
 
-MCP clients can display icons for your server and its primitives. You may declare icons on a server, tool, resource, or prompt using the `Icon` attribute:
+Os clientes MCP podem exibir ícones para o seu servidor e suas primitivas. Você pode declarar ícones em um servidor, ferramenta, recurso ou prompt usando o atributo `Icon`:
 
 ```php
 use Laravel\Mcp\Enums\IconTheme;
@@ -1782,9 +1782,9 @@ class WeatherServer extends Server
 }
 ```
 
-The `Icon` attribute is repeatable, so you may declare multiple icons to provide different sizes or light and dark theme variants.
+O atributo `Icon` pode ser repetido, portanto você pode declarar vários ícones para fornecer tamanhos diferentes ou variantes de tema claro e escuro.
 
-Alternatively, you may define icons programmatically by overriding the `icons` method, which is useful when an icon depends on runtime conditions:
+Alternativamente, você pode definir ícones programaticamente substituindo o método `icons`, o que é útil quando um ícone depende de condições em tempo de execução:
 
 ```php
 use Laravel\Mcp\Schema\Icon;
@@ -1805,19 +1805,19 @@ class CurrentWeatherTool extends Tool
 }
 ```
 
-Icons defined via the attribute and the `icons` method are combined automatically. Icon paths are resolved as follows:
+Os ícones definidos por meio do atributo e do método `icons` são combinados automaticamente. Os caminhos dos ícones são resolvidos da seguinte forma:
 
 <div class="content-list" markdown="1">
 
-- Paths with a URI scheme, such as `https:` or `data:`, are used as-is.
-- Relative paths are resolved to a URL using Laravel's `asset` helper.
+- Caminhos com um esquema de URI, como `https:` ou `data:`, são usados como estão.
+- Caminhos relativos são resolvidos para uma URL usando o auxiliar `asset` do Laravel.
 
 </div>
 
 <a name="client-capabilities"></a>
-## Client Capabilities
+## Capacidades do Cliente
 
-MCP clients advertise their capabilities during initialization and include them on requests. Inside any tool, prompt, or resource handler, you may inspect whether the connected client declared a capability using the `clientSupports` method on the `Laravel\Mcp\Request` instance, using "dot" notation for nested capabilities:
+Os clientes MCP anunciam suas capacidades durante a inicialização e as incluem nas requisições. Dentro de qualquer manipulador de ferramenta, prompt ou recurso, você pode verificar se o cliente conectado declarou uma capacidade usando o método `clientSupports` na instância de `Laravel\Mcp\Request`, usando a notação "dot" para capacidades aninhadas:
 
 ```php
 use Laravel\Mcp\Request;
@@ -1836,23 +1836,23 @@ public function handle(Request $request): Response
 }
 ```
 
-Capability objects declared as arrays (including empty objects such as `['sampling' => ['tools' => []]]`) evaluate to `true`. Boolean capability flags are returned as declared, so `['roots' => ['listChanged' => true]]` returns `true` for `roots.listChanged` while `['sampling' => ['enabled' => false]]` returns `false` for `sampling.enabled`.
+Objetos de capacidade declarados como arrays (incluindo objetos vazios como `['sampling' => ['tools' => []]]`) são avaliados como `true`. Flags booleanas de capacidade são retornadas como declaradas, então `['roots' => ['listChanged' => true]]` retorna `true` para `roots.listChanged`, enquanto `['sampling' => ['enabled' => false]]` retorna `false` para `sampling.enabled`.
 
 <a name="authentication"></a>
-## Authentication
+## Autenticação
 
-Just like routes, you can authenticate web MCP servers with middleware. Adding authentication to your MCP server will require a user to authenticate before using any capability of the server.
+Assim como nas rotas, você pode autenticar servidores MCP web com middleware. Adicionar autenticação ao seu servidor MCP exigirá que um usuário se autentique antes de usar qualquer capacidade do servidor.
 
-This section covers external AI clients accessing **your application's MCP servers**. To connect your application to another service's MCP server using a user's credentials, see [client authentication](#client-authentication) instead.
+Esta seção abrange clientes de IA externos acessando **os servidores MCP da sua aplicação**. Para conectar sua aplicação ao servidor MCP de outro serviço usando as credenciais de um usuário, consulte [autenticação do cliente](#client-authentication) em vez disso.
 
-There are two ways to authenticate access to your MCP server: simple, token based authentication via [Laravel Sanctum](/docs/{{version}}/sanctum) or any token which is passed via the `Authorization` HTTP header. Or, you may authenticate via OAuth using [Laravel Passport](/docs/{{version}}/passport).
+Há duas maneiras de autenticar o acesso ao seu servidor MCP: autenticação simples baseada em token via [Laravel Sanctum](/docs/{{version}}/sanctum) ou qualquer token passado pelo cabeçalho HTTP `Authorization`. Ou você pode se autenticar via OAuth usando o [Laravel Passport](/docs/{{version}}/passport).
 
 <a name="oauth"></a>
 ### OAuth 2.1
 
-The most robust way to protect your web-based MCP servers is with OAuth using [Laravel Passport](/docs/{{version}}/passport).
+A maneira mais robusta de proteger seus servidores MCP baseados na web é com OAuth usando o [Laravel Passport](/docs/{{version}}/passport).
 
-When authenticating your MCP server via OAuth, invoke the `Mcp::oauthRoutes` method in your `routes/ai.php` file to register the required OAuth2 discovery and client registration routes. Then, apply Passport's `auth:api` middleware to your `Mcp::web` route in your `routes/ai.php` file:
+Ao autenticar seu servidor MCP via OAuth, invoque o método `Mcp::oauthRoutes` no arquivo `routes/ai.php` para registrar as rotas necessárias de descoberta OAuth2 e de registro de clientes. Em seguida, aplique o middleware `auth:api` do Passport à sua rota `Mcp::web` no arquivo `routes/ai.php`:
 
 ```php
 use App\Mcp\Servers\WeatherExample;
@@ -1865,17 +1865,17 @@ Mcp::web('/mcp/weather', WeatherExample::class)
 ```
 
 <a name="new-passport-installation"></a>
-#### New Passport Installation
+#### Nova Instalação do Passport
 
-If your application is not already using Laravel Passport, follow Passport's [installation and deployment guide](/docs/{{version}}/passport#installation) to add Passport to your application. You should have an `OAuthenticatable` model, new authentication guard, and passport keys before moving on.
+Se a sua aplicação ainda não estiver usando o Laravel Passport, siga o [guia de instalação e implantação do Passport](/docs/{{version}}/passport#installation) para adicionar o Passport à sua aplicação. Você deve ter um model `OAuthenticatable`, um novo guard de autenticação e as chaves do passport antes de continuar.
 
-Next, you should publish Laravel MCP's provided Passport authorization view:
+Em seguida, você deve publicar a view de autorização do Passport fornecida pelo Laravel MCP:
 
 ```shell
 php artisan vendor:publish --tag=mcp-views
 ```
 
-Then, instruct Passport to use this view using the `Passport::authorizationView` method. Typically, this method should be invoked in the `boot` method of your application's `AppServiceProvider`:
+Depois, instrua o Passport a usar essa view usando o método `Passport::authorizationView`. Normalmente, esse método deve ser invocado no método `boot` do `AppServiceProvider` da sua aplicação:
 
 ```php
 use Laravel\Passport\Passport;
@@ -1891,29 +1891,29 @@ public function boot(): void
 }
 ```
 
-This view will be displayed to the end-user during authentication to reject or approve the AI agent's authentication attempt.
+Esta view será exibida ao usuário final durante a autenticação para rejeitar ou aprovar a tentativa de autenticação do agente de IA.
 
-![Authorization screen example](data:image/png;base64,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)
+![Exemplo de tela de autorização](data:image/png;base64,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)
 
 > [!NOTE]
-> In this scenario, we're simply using OAuth as a translation layer to the underlying authenticatable model. We are ignoring many aspects of OAuth, such as scopes.
+> Neste cenário, estamos simplesmente usando o OAuth como uma camada de tradução para o model autenticável subjacente. Estamos ignorando muitos aspectos do OAuth, como os escopos.
 
-#### Using an Existing Passport Installation
+#### Usando uma Instalação Existente do Passport
 
-If your application is already using Laravel Passport, Laravel MCP should work seamlessly within your existing Passport installation, but custom scopes aren't currently supported as OAuth is primarily used as a translation layer to the underlying authenticatable model.
+Se a sua aplicação já estiver usando o Laravel Passport, o Laravel MCP deve funcionar perfeitamente dentro da sua instalação existente do Passport, mas escopos personalizados ainda não são suportados, pois o OAuth é usado principalmente como uma camada de tradução para o model autenticável subjacente.
 
-Laravel MCP, via the `Mcp::oauthRoutes` method discussed above, adds, advertises, and uses a single `mcp:use` scope.
+O Laravel MCP, por meio do método `Mcp::oauthRoutes` discutido acima, adiciona, anuncia e usa um único escopo `mcp:use`.
 
 #### Passport vs. Sanctum
 
-OAuth2.1 is the documented authentication mechanism in the Model Context Protocol specification, and is the most widely supported among MCP clients. For that reason, we recommend using Passport when possible.
+O OAuth2.1 é o mecanismo de autenticação documentado na especificação do Model Context Protocol e é o mais amplamente suportado entre os clientes MCP. Por esse motivo, recomendamos usar o Passport quando possível.
 
-If your application is already using [Sanctum](/docs/{{version}}/sanctum) then adding Passport may be cumbersome. In this instance, we recommend using Sanctum without Passport until you have a clear, necessary requirement to use an MCP client that only supports OAuth.
+Se a sua aplicação já estiver usando o [Sanctum](/docs/{{version}}/sanctum), adicionar o Passport pode ser trabalhoso. Nesse caso, recomendamos usar o Sanctum sem o Passport até você ter um requisito claro e necessário de usar um cliente MCP que suporte apenas OAuth.
 
 <a name="rate-limiting-oauth-routes"></a>
-#### Rate Limiting OAuth Routes
+#### Limitação de Taxa das Rotas OAuth
 
-As expected by the MCP specification and RFC 7591, the dynamic client registration route registered by `Mcp::oauthRoutes` is publicly accessible, allowing any MCP client to register itself without authentication. Since each registration creates a new OAuth client in your database, you should protect these routes using rate limiting that fits your application's traffic. You may do so by registering the routes within a route group that applies Laravel's `throttle` middleware:
+Como esperado pela especificação MCP e pela RFC 7591, a rota de registro dinâmico de clientes registrada por `Mcp::oauthRoutes` é publicamente acessível, permitindo que qualquer cliente MCP se registre sem autenticação. Como cada registro cria um novo cliente OAuth no seu banco de dados, você deve proteger essas rotas usando limitação de taxa adequada ao tráfego da sua aplicação. Você pode fazer isso registrando as rotas dentro de um grupo de rotas que aplica o middleware `throttle` do Laravel:
 
 ```php
 use Illuminate\Support\Facades\Route;
@@ -1924,7 +1924,7 @@ Route::middleware('throttle:10,1')->group(function () {
 });
 ```
 
-If your MCP clients do not need to register themselves dynamically, you may disable the client registration route entirely by passing `false` to the `registration` argument:
+Se os seus clientes MCP não precisarem se registrar dinamicamente, você pode desativar completamente a rota de registro de clientes passando `false` para o argumento `registration`:
 
 ```php
 Mcp::oauthRoutes(registration: false);
@@ -1933,7 +1933,7 @@ Mcp::oauthRoutes(registration: false);
 <a name="sanctum"></a>
 ### Sanctum
 
-If you would like to protect your MCP server using [Sanctum](/docs/{{version}}/sanctum), simply add Sanctum's authentication middleware to your server in your `routes/ai.php` file. Then, ensure your MCP clients provide an `Authorization: Bearer <token>` header to ensure successful authentication:
+Se você quiser proteger seu servidor MCP usando o [Sanctum](/docs/{{version}}/sanctum), basta adicionar o middleware de autenticação do Sanctum ao seu servidor no arquivo `routes/ai.php`. Em seguida, certifique-se de que seus clientes MCP forneçam um cabeçalho `Authorization: Bearer <token>` para garantir uma autenticação bem-sucedida:
 
 ```php
 use App\Mcp\Servers\WeatherExample;
@@ -1944,14 +1944,14 @@ Mcp::web('/mcp/demo', WeatherExample::class)
 ```
 
 <a name="custom-mcp-authentication"></a>
-#### Custom MCP Authentication
+#### Autenticação MCP Personalizada
 
-If your application issues its own custom API tokens, you may authenticate your MCP server by assigning any middleware you wish to your `Mcp::web` routes. Your custom middleware can inspect the `Authorization` header manually to authenticate the incoming MCP request.
+Se a sua aplicação emite seus próprios tokens de API personalizados, você pode autenticar seu servidor MCP atribuindo qualquer middleware que desejar às suas rotas `Mcp::web`. O seu middleware personalizado pode inspecionar o cabeçalho `Authorization` manualmente para autenticar a requisição MCP recebida.
 
 <a name="authorization"></a>
-## Authorization
+## Autorização
 
-You may access the currently authenticated user via the `$request->user()` method, allowing you to perform [authorization checks](/docs/{{version}}/authorization) within your MCP tools and resources:
+Você pode acessar o usuário atualmente autenticado por meio do método `$request->user()`, permitindo realizar [verificações de autorização](/docs/{{version}}/authorization) dentro das suas ferramentas e recursos MCP:
 
 ```php
 use Laravel\Mcp\Request;
@@ -1970,19 +1970,19 @@ public function handle(Request $request): Response
 }
 ```
 
-For guidance on securing MCP clients and servers, see the MCP [Security Best Practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices).
+Para orientações sobre como proteger clientes e servidores MCP, consulte as [Melhores Práticas de Segurança](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices) do MCP.
 
 <a name="client"></a>
-## MCP Client
+## Cliente MCP
 
-In addition to building servers, Laravel MCP includes a client for connecting to other MCP servers, whether first-party or third-party. The client lets your application discover and call the tools exposed by an MCP server, which is especially useful for giving your [AI agents](/docs/{{version}}/ai-sdk#mcp-tools) access to capabilities provided by external MCP servers.
+Além de criar servidores, o Laravel MCP inclui um cliente para se conectar a outros servidores MCP, sejam first-party ou de terceiros. O cliente permite que sua aplicação descubra e chame as ferramentas expostas por um servidor MCP, o que é especialmente útil para dar aos seus [agentes de IA](/docs/{{version}}/ai-sdk#mcp-tools) acesso a capacidades fornecidas por servidores MCP externos.
 
-For example, a chat application may connect to GitHub's MCP server using each user's GitHub token, allowing its agent to answer questions about that user's repositories. In this scenario, your application is the MCP client; you do not need to create an MCP server or register `Mcp::web` routes.
+Por exemplo, uma aplicação de chat pode se conectar ao servidor MCP do GitHub usando o token do GitHub de cada usuário, permitindo que o seu agente responda a perguntas sobre os repositórios desse usuário. Nesse cenário, sua aplicação é o cliente MCP; você não precisa criar um servidor MCP nem registrar rotas `Mcp::web`.
 
 <a name="client-connecting"></a>
-### Connecting to Servers
+### Conectando-se a Servidores
 
-You may connect to an HTTP-accessible MCP server using the `Client::web` method, passing the server's URL:
+Você pode se conectar a um servidor MCP acessível via HTTP usando o método `Client::web`, passando a URL do servidor:
 
 ```php
 use Laravel\Mcp\Client;
@@ -1990,7 +1990,7 @@ use Laravel\Mcp\Client;
 $client = Client::web('https://api.githubcopilot.com/mcp/');
 ```
 
-To connect to a local MCP server that runs as a command, use the `Client::local` method, providing the command and any arguments needed to start the server:
+Para se conectar a um servidor MCP local que roda como um comando, use o método `Client::local`, fornecendo o comando e quaisquer argumentos necessários para iniciar o servidor:
 
 ```php
 use Laravel\Mcp\Client;
@@ -1998,7 +1998,7 @@ use Laravel\Mcp\Client;
 $client = Client::local('php', ['artisan', 'mcp:start']);
 ```
 
-The client connects lazily, automatically establishing the connection the first time you list or call tools. If you need to manage the connection manually, you may use the `connect`, `connected`, and `disconnect` methods:
+O cliente se conecta de forma preguiçosa (lazy), estabelecendo a conexão automaticamente na primeira vez que você listar ou chamar ferramentas. Se precisar gerenciar a conexão manualmente, você pode usar os métodos `connect`, `connected` e `disconnect`:
 
 ```php
 $client->connect();
@@ -2011,16 +2011,16 @@ if ($client->connected()) {
 $client->disconnect();
 ```
 
-You may customize the request timeout using the `withTimeout` method:
+Você pode personalizar o timeout da requisição usando o método `withTimeout`:
 
 ```php
 $client = Client::web('https://api.githubcopilot.com/mcp/')->withTimeout(30);
 ```
 
 <a name="named-clients"></a>
-### Named Clients
+### Clientes Nomeados
 
-Instead of constructing a client each time you need it, you may optionally register reusable, named clients. The `registerClient` method names an outgoing connection; it does not expose an MCP server or authorize a user. Registration is typically done in the `boot` method of a service provider using the `Mcp` facade:
+Em vez de construir um cliente a cada vez que você precisa dele, você pode opcionalmente registrar clientes nomeados reutilizáveis. O método `registerClient` nomeia uma conexão de saída; ele não expõe um servidor MCP nem autoriza um usuário. O registro normalmente é feito no método `boot` de um service provider usando a facade `Mcp`:
 
 ```php
 use Laravel\Mcp\Client;
@@ -2029,7 +2029,7 @@ use Laravel\Mcp\Facades\Mcp;
 Mcp::registerClient('github', fn () => Client::web('https://api.githubcopilot.com/mcp/'));
 ```
 
-Once registered, you may resolve the client anywhere in your application by name:
+Depois de registrado, você pode resolver o cliente em qualquer lugar da sua aplicação pelo nome:
 
 ```php
 use Laravel\Mcp\Facades\Mcp;
@@ -2037,15 +2037,15 @@ use Laravel\Mcp\Facades\Mcp;
 $client = Mcp::client('github');
 ```
 
-Named clients are resolved once per request and automatically disconnect at the end of the request lifecycle.
+Os clientes nomeados são resolvidos uma vez por requisição e se desconectam automaticamente ao final do ciclo de vida da requisição.
 
 <a name="client-authentication"></a>
-### Client Authentication
+### Autenticação do Cliente
 
 <a name="client-bearer-tokens"></a>
-#### Bearer Tokens
+#### Tokens Bearer
 
-To connect to a web MCP server that is protected by a bearer token, use the `withToken` method. You may pass a token string or a closure that lazily resolves the token:
+Para se conectar a um servidor MCP web protegido por um token bearer, use o método `withToken`. Você pode passar uma string de token ou uma closure que resolve o token de forma preguiçosa:
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -2060,14 +2060,14 @@ $client = Client::web('https://api.githubcopilot.com/mcp/')->withToken(
 );
 ```
 
-If you already obtained a suitable token through [Socialite](/docs/{{version}}/socialite) or another account-linking flow, pass that token to `withToken`; you do not need to register MCP OAuth routes.
+Se você já obteve um token adequado por meio do [Socialite](/docs/{{version}}/socialite) ou de outro fluxo de vinculação de contas, passe esse token para `withToken`; você não precisa registrar rotas OAuth do MCP.
 
 <a name="client-oauth"></a>
-#### Linking User Accounts With OAuth
+#### Vinculando Contas de Usuário com OAuth
 
-Imagine a chat application where users connect a project management service, then ask an agent questions such as "Which of my tasks are overdue?" The external project management service exposes an OAuth-protected MCP server. Your application must redirect each user to the service's consent screen, exchange their approval for a token, and store that token for future tool calls.
+Imagine uma aplicação de chat em que os usuários conectam um serviço de gerenciamento de projetos e depois fazem perguntas a um agente como "Quais das minhas tarefas estão atrasadas?". O serviço externo de gerenciamento de projetos expõe um servidor MCP protegido por OAuth. Sua aplicação deve redirecionar cada usuário para a tela de consentimento do serviço, trocar a aprovação dele por um token e armazenar esse token para chamadas futuras de ferramentas.
 
-Laravel MCP handles this account-linking flow using `withOAuth` and `Mcp::oAuthRoutesFor`. First, register a named client in a service provider. The OAuth client credentials identify your application to the service, while `withToken` supplies the connected user's saved access token when calling tools:
+O Laravel MCP lida com esse fluxo de vinculação de contas usando `withOAuth` e `Mcp::oAuthRoutesFor`. Primeiro, registre um cliente nomeado em um service provider. As credenciais do cliente OAuth identificam sua aplicação perante o serviço, enquanto `withToken` fornece o token de acesso salvo do usuário conectado ao chamar ferramentas:
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -2083,11 +2083,11 @@ Mcp::registerClient('projects', fn () => Client::web('https://projects.example.c
 ```
 
 > [!NOTE]
-> The `clientId` and `clientSecret` arguments may be omitted. Laravel will use a [Client ID Metadata Document](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/client-registration#client-id-metadata-documents) when the authorization server supports them, falling back to [dynamic client registration](https://datatracker.ietf.org/doc/html/rfc7591) for legacy servers.
+> Os argumentos `clientId` e `clientSecret` podem ser omitidos. O Laravel usará um [Documento de Metadados do Client ID](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/client-registration#client-id-metadata-documents) quando o servidor de autorização os suportar, recorrendo ao [registro dinâmico de clientes](https://datatracker.ietf.org/doc/html/rfc7591) para servidores legados.
 
-The authorization server must advertise support for the `S256` PKCE code challenge method in its authorization server metadata. Laravel will reject the authorization attempt if PKCE support is not advertised.
+O servidor de autorização deve anunciar suporte ao método de desafio de código PKCE `S256` em seus metadados de servidor de autorização. O Laravel rejeitará a tentativa de autorização se o suporte ao PKCE não for anunciado.
 
-Next, register the account-linking routes in your `routes/ai.php` file. The callback receives the client name and resulting `TokenSet`, allowing you to save the token for the signed-in user:
+Em seguida, registre as rotas de vinculação de contas no arquivo `routes/ai.php`. O callback recebe o nome do cliente e o `TokenSet` resultante, permitindo que você salve o token para o usuário conectado:
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -2103,17 +2103,17 @@ Mcp::oAuthRoutesFor('projects', function (string $client, TokenSet $token) {
 }, middleware: ['web', 'auth']);
 ```
 
-The `oAuthRoutesFor` method registers three named routes: a connect route (`mcp.oauth.{client}.connect`) that redirects the user to the authorization server, a callback route (`mcp.oauth.{client}.callback`) that exchanges the authorization code and invokes your handler, and a public Client ID Metadata Document route (`mcp.oauth.{client}.client-metadata`).
+O método `oAuthRoutesFor` registra três rotas nomeadas: uma rota de conexão (`mcp.oauth.{client}.connect`) que redireciona o usuário para o servidor de autorização, uma rota de callback (`mcp.oauth.{client}.callback`) que troca o código de autorização e invoca o seu manipulador, e uma rota pública de Documento de Metadados do Client ID (`mcp.oauth.{client}.client-metadata`).
 
-The connect and callback routes use the `web` middleware group by default; the account-linking example above adds `auth` to require a signed-in user. The metadata route does not use this middleware because the authorization server must be able to retrieve it.
+As rotas de conexão e de callback usam o grupo de middleware `web` por padrão; o exemplo de vinculação de contas acima adiciona `auth` para exigir um usuário conectado. A rota de metadados não usa esse middleware porque o servidor de autorização precisa poder obtê-la.
 
-Your "Connect Project Service" button should send the user to the connect route:
+O seu botão "Connect Project Service" deve enviar o usuário para a rota de conexão:
 
 ```php
 return redirect()->route('mcp.oauth.projects.connect');
 ```
 
-Laravel redirects the user to the service to approve access, exchanges the authorization code on their return, and invokes your callback. On subsequent chat requests, the named client uses the saved token. For example, an [AI SDK agent](/docs/{{version}}/ai-sdk#mcp-tools) may expose the service's tools:
+O Laravel redireciona o usuário para o serviço para aprovar o acesso, troca o código de autorização no retorno dele e invoca o seu callback. Em requisições subsequentes de chat, o cliente nomeado usa o token salvo. Por exemplo, um [agente do AI SDK](/docs/{{version}}/ai-sdk#mcp-tools) pode expor as ferramentas do serviço:
 
 ```php
 public function tools(): iterable
@@ -2124,15 +2124,15 @@ public function tools(): iterable
 }
 ```
 
-Store tokens using [encrypted casts](/docs/{{version}}/eloquent-mutators#encrypted-casting) and hide them from model serialization. If the service issues expiring tokens, also persist the refresh token and expiry information from the `TokenSet` and handle renewal before making tool calls. For queued agents, resolve credentials from an explicitly provided user instead of `Auth::user()`.
+Armazene tokens usando [conversões criptografadas](/docs/{{version}}/eloquent-mutators#encrypted-casting) e oculte-os da serialização do model. Se o serviço emitir tokens com expiração, persista também o token de atualização (refresh token) e as informações de expiração do `TokenSet` e cuide da renovação antes de fazer chamadas de ferramentas. Para agentes enfileirados, resolva as credenciais a partir de um usuário fornecido explicitamente em vez de `Auth::user()`.
 
 > [!NOTE]
-> `Mcp::oAuthRoutesFor` connects your users to an external service. In contrast, `Mcp::oauthRoutes` allows external AI clients to authenticate to your own MCP servers using Passport. You do not need Passport or `Mcp::oauthRoutes` for the account-linking flow above.
+> `Mcp::oAuthRoutesFor` conecta seus usuários a um serviço externo. Em contraste, `Mcp::oauthRoutes` permite que clientes externos de IA se autentiquem nos seus próprios servidores MCP usando o Passport. Você não precisa do Passport nem de `Mcp::oauthRoutes` para o fluxo de vinculação de contas acima.
 
 <a name="client-metadata"></a>
-#### Client Metadata
+#### Metadados do Cliente
 
-The metadata document describes your application as a public OAuth client and uses your application's `APP_URL` to generate the client ID and callback URL. Therefore, you should ensure the `APP_URL` environment variable is set correctly in production. You may customize the metadata route and provide additional metadata using the `clientMetadataUri` and `clientMetadata` arguments:
+O documento de metadados descreve sua aplicação como um cliente OAuth público e usa o `APP_URL` da sua aplicação para gerar o client ID e a URL de callback. Portanto, você deve garantir que a variável de ambiente `APP_URL` esteja definida corretamente em produção. Você pode personalizar a rota de metadados e fornecer metadados adicionais usando os argumentos `clientMetadataUri` e `clientMetadata`:
 
 ```php
 use Laravel\Mcp\Client\OAuth\TokenSet;
@@ -2154,9 +2154,9 @@ Mcp::oAuthRoutesFor(
 ```
 
 <a name="client-tools"></a>
-### Tools
+### Ferramentas
 
-You may retrieve the tools exposed by an MCP server using the `tools` method, which returns a collection of tools keyed by name:
+Você pode obter as ferramentas expostas por um servidor MCP usando o método `tools`, que retorna uma coleção de ferramentas indexada por nome:
 
 ```php
 use Laravel\Mcp\Facades\Mcp;
@@ -2171,13 +2171,13 @@ foreach ($tools as $tool) {
 }
 ```
 
-The client automatically paginates through all available tools. You may limit the number of tools returned using the `limit` argument:
+O cliente pagina automaticamente por todas as ferramentas disponíveis. Você pode limitar o número de ferramentas retornadas usando o argumento `limit`:
 
 ```php
 $tools = Mcp::client('github')->tools(limit: 10);
 ```
 
-To invoke a tool, use the `callTool` method, passing the tool name and an array of arguments. The returned `ToolResult` instance exposes the tool response:
+Para invocar uma ferramenta, use o método `callTool`, passando o nome da ferramenta e um array de argumentos. A instância de `ToolResult` retornada expõe a resposta da ferramenta:
 
 ```php
 use Laravel\Mcp\Facades\Mcp;
@@ -2193,7 +2193,7 @@ $result->isError; // Whether the tool reported an error...
 $result->structuredContent;  // Structured content, if any...
 ```
 
-Alternatively, you may call a tool directly from a listed tool instance:
+Alternativamente, você pode chamar uma ferramenta diretamente a partir de uma instância de ferramenta listada:
 
 ```php
 $tools = Mcp::client('github')->tools();
@@ -2204,12 +2204,12 @@ $result = $tools['list_issues']->call([
 ]);
 ```
 
-If you are building agents with the [Laravel AI SDK](/docs/{{version}}/ai-sdk), you may also provide tools from an MCP client directly to an agent, allowing the model to call them while responding to a prompt. See the [MCP Tools](/docs/{{version}}/ai-sdk#mcp-tools) section of the AI SDK documentation for more information.
+Se você estiver criando agentes com o [Laravel AI SDK](/docs/{{version}}/ai-sdk), também pode fornecer ferramentas de um cliente MCP diretamente a um agente, permitindo que o modelo as chame ao responder a um prompt. Consulte a seção [Ferramentas MCP](/docs/{{version}}/ai-sdk#mcp-tools) da documentação do AI SDK para obter mais informações.
 
 <a name="client-prompts"></a>
 ### Prompts
 
-You may retrieve the prompts exposed by an MCP server using the `prompts` method, which returns a collection of prompts keyed by name:
+Você pode obter os prompts expostos por um servidor MCP usando o método `prompts`, que retorna uma coleção de prompts indexada por nome:
 
 ```php
 use Laravel\Mcp\Facades\Mcp;
@@ -2224,13 +2224,13 @@ foreach ($prompts as $prompt) {
 }
 ```
 
-The client automatically paginates through all available prompts. You may limit the number of prompts returned using the `limit` argument:
+O cliente pagina automaticamente por todos os prompts disponíveis. Você pode limitar o número de prompts retornados usando o argumento `limit`:
 
 ```php
 $prompts = Mcp::client('github')->prompts(limit: 10);
 ```
 
-To retrieve a prompt, use the `getPrompt` method, passing the prompt name and an array of arguments. The returned `PromptResult` instance exposes the generated messages:
+Para obter um prompt, use o método `getPrompt`, passando o nome do prompt e um array de argumentos. A instância de `PromptResult` retornada expõe as mensagens geradas:
 
 ```php
 use Laravel\Mcp\Facades\Mcp;
@@ -2249,9 +2249,9 @@ $result->description; // The prompt description, if any...
 ```
 
 <a name="client-resources"></a>
-### Resources
+### Recursos
 
-You may retrieve the resources exposed by an MCP server using the `resources` method, which returns a collection of resources keyed by URI:
+Você pode obter os recursos expostos por um servidor MCP usando o método `resources`, que retorna uma coleção de recursos indexada por URI:
 
 ```php
 use Laravel\Mcp\Facades\Mcp;
@@ -2268,13 +2268,13 @@ foreach ($resources as $resource) {
 }
 ```
 
-The client automatically paginates through all available resources. You may limit the number of resources returned using the `limit` argument:
+O cliente pagina automaticamente por todos os recursos disponíveis. Você pode limitar o número de recursos retornados usando o argumento `limit`:
 
 ```php
 $resources = Mcp::client('github')->resources(limit: 10);
 ```
 
-To read a resource, use the `readResource` method, passing the resource URI. The returned `ResourceReadResult` instance exposes the resource content:
+Para ler um recurso, use o método `readResource`, passando a URI do recurso. A instância de `ResourceReadResult` retornada expõe o conteúdo do recurso:
 
 ```php
 use Laravel\Mcp\Facades\Mcp;
@@ -2288,16 +2288,16 @@ $result->contents; // The raw contents returned by the resource...
 ```
 
 <a name="testing-servers"></a>
-## Testing Servers
+## Testando Servidores
 
-You may test your MCP servers using the built-in MCP Inspector or by writing unit tests.
+Você pode testar seus servidores MCP usando o MCP Inspector integrado ou escrevendo testes unitários.
 
 <a name="mcp-inspector"></a>
 ### MCP Inspector
 
-The [MCP Inspector](https://modelcontextprotocol.io/docs/tools/inspector) is an interactive tool for testing and debugging your MCP servers. Use it to connect to your server, verify authentication, and try out tools, resources, and prompts.
+O [MCP Inspector](https://modelcontextprotocol.io/docs/tools/inspector) é uma ferramenta interativa para testar e depurar seus servidores MCP. Use-o para se conectar ao seu servidor, verificar a autenticação e experimentar ferramentas, recursos e prompts.
 
-You may run the inspector for any registered server:
+Você pode executar o inspector para qualquer servidor registrado:
 
 ```shell
 # Web server...
@@ -2307,14 +2307,14 @@ php artisan mcp:inspector mcp/weather
 php artisan mcp:inspector weather
 ```
 
-This command launches the MCP Inspector and provides the client settings that you may copy into your MCP client to ensure everything is configured correctly. If your web server is protected by an authentication middleware, make sure to include the required headers, such as an `Authorization` bearer token, when connecting.
+Este comando inicia o MCP Inspector e fornece as configurações do cliente que você pode copiar para o seu cliente MCP para garantir que tudo esteja configurado corretamente. Se o seu servidor web estiver protegido por um middleware de autenticação, certifique-se de incluir os cabeçalhos necessários, como um token bearer `Authorization`, ao se conectar.
 
 <a name="unit-tests"></a>
-### Unit Tests
+### Testes Unitários
 
-You may write unit tests for your MCP servers, tools, resources, and prompts.
+Você pode escrever testes unitários para seus servidores, ferramentas, recursos e prompts MCP.
 
-To get started, create a new test case and invoke the desired primitive on the server that registers it. For example, to test a tool on the `WeatherServer`:
+Para começar, crie um novo caso de teste e invoque a primitiva desejada no servidor que a registra. Por exemplo, para testar uma ferramenta no `WeatherServer`:
 
 ```php tab=Pest
 test('tool', function () {
@@ -2346,20 +2346,20 @@ public function test_tool(): void
 }
 ```
 
-Similarly, you may test prompts and resources:
+Da mesma forma, você pode testar prompts e recursos:
 
 ```php
 $response = WeatherServer::prompt(...);
 $response = WeatherServer::resource(...);
 ```
 
-You may also act as an authenticated user by chaining the `actingAs` method before invoking the primitive:
+Você também pode atuar como um usuário autenticado encadeando o método `actingAs` antes de invocar a primitiva:
 
 ```php
 $response = WeatherServer::actingAs($user)->tool(...);
 ```
 
-To simulate a client that advertises specific [client capabilities](#client-capabilities), chain the `withClientCapabilities` method before invoking a tool, prompt, resource, or completion. By default, the test client declares no capabilities:
+Para simular um cliente que anuncia [capacidades específicas do cliente](#client-capabilities), encadeie o método `withClientCapabilities` antes de invocar uma ferramenta, prompt, recurso ou conclusão. Por padrão, o cliente de teste não declara nenhuma capacidade:
 
 ```php
 $response = WeatherServer::withClientCapabilities([
@@ -2367,21 +2367,21 @@ $response = WeatherServer::withClientCapabilities([
 ])->tool(CurrentWeatherTool::class);
 ```
 
-Once you receive the response, you may use various assertion methods to verify the content and status of the response.
+Depois de receber a resposta, você pode usar vários métodos de asserção para verificar o conteúdo e o status da resposta.
 
-You may assert that a response is successful using the `assertOk` method. This checks that the response does not have any errors:
+Você pode afirmar que uma resposta foi bem-sucedida usando o método `assertOk`. Isso verifica que a resposta não tem erros:
 
 ```php
 $response->assertOk();
 ```
 
-You may assert that a response contains specific text using the `assertSee` method:
+Você pode afirmar que uma resposta contém um texto específico usando o método `assertSee`:
 
 ```php
 $response->assertSee('The current weather in New York City is 72°F and sunny.');
 ```
 
-For tools that return [structured content](#structured-responses), you may assert counts, values at specific paths, and the structure of the response:
+Para ferramentas que retornam [conteúdo estruturado](#structured-responses), você pode afirmar contagens, valores em caminhos específicos e a estrutura da resposta:
 
 ```php
 $response
@@ -2398,35 +2398,35 @@ $response
     ]);
 ```
 
-Paths support "dot" notation. The `assertStructuredContentPath` method also accepts a closure to determine if the value passes a given truth test:
+Os caminhos suportam a notação "dot". O método `assertStructuredContentPath` também aceita uma closure para determinar se o valor passa em um determinado teste de veracidade:
 
 ```php
 $response->assertStructuredContentPath('data.0.temperature', fn (int $temperature): bool => $temperature > 70);
 ```
 
-The following structured content assertions are available:
+As seguintes asserções de conteúdo estruturado estão disponíveis:
 
-| Method | Description |
+| Método | Descrição |
 | --- | --- |
-| `assertExactStructuredContent($data)` | Assert that the structured content matches the given array exactly. |
-| `assertSimilarStructuredContent($data)` | Assert that the structured content matches the given array, ignoring order. |
-| `assertStructuredContentCount($count, $key = null)` | Assert the number of items, optionally at a given key. |
-| `assertStructuredContentPath($path, $expect)` | Assert the value at a given path. |
-| `assertStructuredContentPaths($paths)` | Assert multiple path / value pairs. |
-| `assertStructuredContentPathCanonicalizing($path, $expect)` | Assert the values at a given path, ignoring order. |
-| `assertStructuredContentPathsCanonicalizing($paths)` | Assert multiple path / value pairs, ignoring order. |
-| `assertStructuredContentFragment($data)` | Assert that a fragment appears anywhere in the structured content. |
-| `assertStructuredContentFragments($data)` | Assert that each given fragment appears in the structured content. |
-| `assertStructuredContentMissing($data)` | Assert that a fragment does not appear in the structured content. |
-| `assertStructuredContentMissingExact($data)` | Assert that an exact fragment does not appear in the structured content. |
-| `assertStructuredContentMissingPath($path)` | Assert that a path does not exist. |
-| `assertStructuredContentMissingPaths($paths)` | Assert that multiple paths do not exist. |
-| `assertStructuredContentStructure($structure)` | Assert that the given keys exist, allowing additional keys. |
-| `assertExactStructuredContentStructure($structure)` | Assert that only the given keys exist. |
-| `assertStructuredContentIsArray($key = null)` | Assert that the structured content, optionally at a given key, is a JSON array. |
-| `assertStructuredContentIsObject($key = null)` | Assert that the structured content, optionally at a given key, is a JSON object. |
+| `assertExactStructuredContent($data)` | Afirme que o conteúdo estruturado corresponde exatamente ao array fornecido. |
+| `assertSimilarStructuredContent($data)` | Afirme que o conteúdo estruturado corresponde ao array fornecido, ignorando a ordem. |
+| `assertStructuredContentCount($count, $key = null)` | Afirme o número de itens, opcionalmente em uma determinada chave. |
+| `assertStructuredContentPath($path, $expect)` | Afirme o valor em um determinado caminho. |
+| `assertStructuredContentPaths($paths)` | Afirme vários pares caminho / valor. |
+| `assertStructuredContentPathCanonicalizing($path, $expect)` | Afirme os valores em um determinado caminho, ignorando a ordem. |
+| `assertStructuredContentPathsCanonicalizing($paths)` | Afirme vários pares caminho / valor, ignorando a ordem. |
+| `assertStructuredContentFragment($data)` | Afirme que um fragmento aparece em qualquer lugar do conteúdo estruturado. |
+| `assertStructuredContentFragments($data)` | Afirme que cada fragmento fornecido aparece no conteúdo estruturado. |
+| `assertStructuredContentMissing($data)` | Afirme que um fragmento não aparece no conteúdo estruturado. |
+| `assertStructuredContentMissingExact($data)` | Afirme que um fragmento exato não aparece no conteúdo estruturado. |
+| `assertStructuredContentMissingPath($path)` | Afirme que um caminho não existe. |
+| `assertStructuredContentMissingPaths($paths)` | Afirme que vários caminhos não existem. |
+| `assertStructuredContentStructure($structure)` | Afirme que as chaves fornecidas existem, permitindo chaves adicionais. |
+| `assertExactStructuredContentStructure($structure)` | Afirme que existem apenas as chaves fornecidas. |
+| `assertStructuredContentIsArray($key = null)` | Afirme que o conteúdo estruturado, opcionalmente em uma determinada chave, é um array JSON. |
+| `assertStructuredContentIsObject($key = null)` | Afirme que o conteúdo estruturado, opcionalmente em uma determinada chave, é um objeto JSON. |
 
-You may assert that a response contains an error using the `assertHasErrors` method:
+Você pode afirmar que uma resposta contém um erro usando o método `assertHasErrors`:
 
 ```php
 $response->assertHasErrors();
@@ -2436,13 +2436,13 @@ $response->assertHasErrors([
 ]);
 ```
 
-You may assert that a response does not contain an error using the `assertHasNoErrors` method:
+Você pode afirmar que uma resposta não contém um erro usando o método `assertHasNoErrors`:
 
 ```php
 $response->assertHasNoErrors();
 ```
 
-To assert that a JSON-RPC error response carries a specific error code and, optionally, error `data`, use the `assertErrorCode` method:
+Para afirmar que uma resposta de erro JSON-RPC carrega um código de erro específico e, opcionalmente, dados de erro (`data`), use o método `assertErrorCode`:
 
 ```php
 $response->assertErrorCode(-32602);
@@ -2452,7 +2452,7 @@ $response->assertErrorCode(-32021, [
 ]);
 ```
 
-You may assert that a response contains specific metadata using the `assertName()`, `assertTitle()`, and `assertDescription()` methods:
+Você pode afirmar que uma resposta contém metadados específicos usando os métodos `assertName()`, `assertTitle()` e `assertDescription()`:
 
 ```php
 $response->assertName('current-weather');
@@ -2460,7 +2460,7 @@ $response->assertTitle('Current Weather Tool');
 $response->assertDescription('Fetches the current weather forecast for a specified location.');
 ```
 
-You may assert that notifications were sent using the `assertSentNotification` and `assertNotificationCount` methods:
+Você pode afirmar que notificações foram enviadas usando os métodos `assertSentNotification` e `assertNotificationCount`:
 
 ```php
 $response->assertSentNotification('processing/progress', [
@@ -2476,7 +2476,7 @@ $response->assertSentNotification('processing/progress', [
 $response->assertNotificationCount(5);
 ```
 
-For streaming tools that yield `Response::progress`, you may assert the emitted progress notifications using the `assertSentProgress` method:
+Para ferramentas em streaming que produzem `Response::progress`, você pode afirmar as notificações de progresso emitidas usando o método `assertSentProgress`:
 
 ```php
 $response
@@ -2484,7 +2484,7 @@ $response
     ->assertSentProgress(2, total: 2);
 ```
 
-Finally, if you wish to inspect the raw response content, you may use the `dd` or `dump` methods to output the response for debugging purposes:
+Por fim, se desejar inspecionar o conteúdo bruto da resposta, você pode usar os métodos `dd` ou `dump` para gerar a saída da resposta para fins de depuração:
 
 ```php
 $response->dd();

@@ -1,15 +1,15 @@
 # Strings
 
-- [Introduction](#introduction)
-- [Available Methods](#available-methods)
+- [Introdução](#introduction)
+- [Métodos Disponíveis](#available-methods)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-Laravel includes a variety of functions for manipulating string values. Many of these functions are used by the framework itself; however, you are free to use them in your own applications if you find them convenient.
+O Laravel inclui uma variedade de funções para manipular valores de string. Muitas dessas funções são utilizadas pelo próprio framework; no entanto, você pode utilizá-las livremente em suas próprias aplicações, se considerá-las convenientes.
 
 <a name="available-methods"></a>
-## Available Methods
+## Métodos Disponíveis
 
 <style>
     .collection-method-list > p {
@@ -131,7 +131,7 @@ Laravel includes a variety of functions for manipulating string values. Many of 
 </div>
 
 <a name="fluent-strings-method-list"></a>
-### Fluent Strings
+### Strings Fluentes
 
 <div class="collection-method-list" markdown="1">
 
@@ -264,7 +264,7 @@ Laravel includes a variety of functions for manipulating string values. Many of 
 <a name="method-__"></a>
 #### `__()` {.collection-method}
 
-The `__` function translates the given translation string or translation key using your [language files](/docs/{{version}}/localization):
+A função `__` traduz a string de tradução ou a chave de tradução fornecida usando seus [arquivos de idioma](/docs/{{version}}/localization):
 
 ```php
 echo __('Welcome to our application');
@@ -272,12 +272,12 @@ echo __('Welcome to our application');
 echo __('messages.welcome');
 ```
 
-If the specified translation string or key does not exist, the `__` function will return the given value. So, using the example above, the `__` function would return `messages.welcome` if that translation key does not exist.
+Se a string de tradução ou a chave especificada não existir, a função `__` retornará o valor fornecido. Portanto, usando o exemplo acima, a função `__` retornaria `messages.welcome` se aquela chave de tradução não existisse.
 
 <a name="method-class-basename"></a>
 #### `class_basename()` {.collection-method}
 
-The `class_basename` function returns the class name of the given class with the class's namespace removed:
+A função `class_basename` retorna o nome da classe fornecida sem o namespace da classe:
 
 ```php
 $class = class_basename('Foo\Bar\Baz');
@@ -288,7 +288,7 @@ $class = class_basename('Foo\Bar\Baz');
 <a name="method-e"></a>
 #### `e()` {.collection-method}
 
-The `e` function runs PHP's `htmlspecialchars` function with the `double_encode` option set to `true` by default:
+A função `e` executa a função `htmlspecialchars` do PHP com a opção `double_encode` definida como `true` por padrão:
 
 ```php
 echo e('<html>foo</html>');
@@ -299,7 +299,7 @@ echo e('<html>foo</html>');
 <a name="method-preg-replace-array"></a>
 #### `preg_replace_array()` {.collection-method}
 
-The `preg_replace_array` function replaces a given pattern in the string sequentially using an array:
+A função `preg_replace_array` substitui um padrão fornecido na string sequencialmente usando um array:
 
 ```php
 $string = 'The event will take place between :start and :end';
@@ -312,7 +312,7 @@ $replaced = preg_replace_array('/:[a-z_]+/', ['8:30', '9:00'], $string);
 <a name="method-str-after"></a>
 #### `Str::after()` {.collection-method}
 
-The `Str::after` method returns everything after the given value in a string. The entire string will be returned if the value does not exist within the string:
+O método `Str::after` retorna tudo o que vem depois do valor fornecido em uma string. A string inteira será retornada se o valor não existir dentro da string:
 
 ```php
 use Illuminate\Support\Str;
@@ -325,7 +325,7 @@ $slice = Str::after('This is my name', 'This is');
 <a name="method-str-after-last"></a>
 #### `Str::afterLast()` {.collection-method}
 
-The `Str::afterLast` method returns everything after the last occurrence of the given value in a string. The entire string will be returned if the value does not exist within the string:
+O método `Str::afterLast` retorna tudo o que vem depois da última ocorrência do valor fornecido em uma string. A string inteira será retornada se o valor não existir dentro da string:
 
 ```php
 use Illuminate\Support\Str;
@@ -338,7 +338,7 @@ $slice = Str::afterLast('App\Http\Controllers\Controller', '\\');
 <a name="method-str-apa"></a>
 #### `Str::apa()` {.collection-method}
 
-The `Str::apa` method converts the given string to title case following the [APA guidelines](https://apastyle.apa.org/style-grammar-guidelines/capitalization/title-case):
+O método `Str::apa` converte a string fornecida para caixa de título seguindo as [diretrizes da APA](https://apastyle.apa.org/style-grammar-guidelines/capitalization/title-case):
 
 ```php
 use Illuminate\Support\Str;
@@ -351,7 +351,7 @@ $title = Str::apa('Creating A Project');
 <a name="method-str-ascii"></a>
 #### `Str::ascii()` {.collection-method}
 
-The `Str::ascii` method will attempt to transliterate the string into an ASCII value:
+O método `Str::ascii` tentará transliterar a string para um valor ASCII:
 
 ```php
 use Illuminate\Support\Str;
@@ -364,7 +364,7 @@ $slice = Str::ascii('û');
 <a name="method-str-before"></a>
 #### `Str::before()` {.collection-method}
 
-The `Str::before` method returns everything before the given value in a string:
+O método `Str::before` retorna tudo o que vem antes do valor fornecido em uma string:
 
 ```php
 use Illuminate\Support\Str;
@@ -377,7 +377,7 @@ $slice = Str::before('This is my name', 'my name');
 <a name="method-str-before-last"></a>
 #### `Str::beforeLast()` {.collection-method}
 
-The `Str::beforeLast` method returns everything before the last occurrence of the given value in a string:
+O método `Str::beforeLast` retorna tudo o que vem antes da última ocorrência do valor fornecido em uma string:
 
 ```php
 use Illuminate\Support\Str;
@@ -390,7 +390,7 @@ $slice = Str::beforeLast('This is my name', 'is');
 <a name="method-str-between"></a>
 #### `Str::between()` {.collection-method}
 
-The `Str::between` method returns the portion of a string between two values:
+O método `Str::between` retorna a parte de uma string que está entre dois valores:
 
 ```php
 use Illuminate\Support\Str;
@@ -403,7 +403,7 @@ $slice = Str::between('This is my name', 'This', 'name');
 <a name="method-str-between-first"></a>
 #### `Str::betweenFirst()` {.collection-method}
 
-The `Str::betweenFirst` method returns the smallest possible portion of a string between two values:
+O método `Str::betweenFirst` retorna a menor parte possível de uma string entre dois valores:
 
 ```php
 use Illuminate\Support\Str;
@@ -416,7 +416,7 @@ $slice = Str::betweenFirst('[a] bc [d]', '[', ']');
 <a name="method-camel-case"></a>
 #### `Str::camel()` {.collection-method}
 
-The `Str::camel` method converts the given string to `camelCase`:
+O método `Str::camel` converte a string fornecida para `camelCase`:
 
 ```php
 use Illuminate\Support\Str;
@@ -429,7 +429,7 @@ $converted = Str::camel('foo_bar');
 <a name="method-char-at"></a>
 #### `Str::charAt()` {.collection-method}
 
-The `Str::charAt` method returns the character at the specified index. If the index is out of bounds, `false` is returned:
+O método `Str::charAt` retorna o caractere no índice especificado. Se o índice estiver fora dos limites, `false` será retornado:
 
 ```php
 use Illuminate\Support\Str;
@@ -442,7 +442,7 @@ $character = Str::charAt('This is my name.', 6);
 <a name="method-str-chop-start"></a>
 #### `Str::chopStart()` {.collection-method}
 
-The `Str::chopStart` method removes the first occurrence of the given value only if the value appears at the start of the string:
+O método `Str::chopStart` remove a primeira ocorrência do valor fornecido somente se o valor aparecer no início da string:
 
 ```php
 use Illuminate\Support\Str;
@@ -452,7 +452,7 @@ $url = Str::chopStart('https://laravel.com', 'https://');
 // 'laravel.com'
 ```
 
-You may also pass an array as the second argument. If the string starts with any of the values in the array then that value will be removed from string:
+Você também pode passar um array como segundo argumento. Se a string começar com qualquer um dos valores do array, esse valor será removido da string:
 
 ```php
 use Illuminate\Support\Str;
@@ -465,7 +465,7 @@ $url = Str::chopStart('http://laravel.com', ['https://', 'http://']);
 <a name="method-str-chop-end"></a>
 #### `Str::chopEnd()` {.collection-method}
 
-The `Str::chopEnd` method removes the last occurrence of the given value only if the value appears at the end of the string:
+O método `Str::chopEnd` remove a última ocorrência do valor fornecido somente se o valor aparecer no final da string:
 
 ```php
 use Illuminate\Support\Str;
@@ -475,7 +475,7 @@ $url = Str::chopEnd('app/Models/Photograph.php', '.php');
 // 'app/Models/Photograph'
 ```
 
-You may also pass an array as the second argument. If the string ends with any of the values in the array then that value will be removed from string:
+Você também pode passar um array como segundo argumento. Se a string terminar com qualquer um dos valores do array, esse valor será removido da string:
 
 ```php
 use Illuminate\Support\Str;
@@ -488,7 +488,7 @@ $url = Str::chopEnd('laravel.com/index.php', ['/index.html', '/index.php']);
 <a name="method-str-contains"></a>
 #### `Str::contains()` {.collection-method}
 
-The `Str::contains` method determines if the given string contains the given value. By default, this method is case sensitive:
+O método `Str::contains` determina se a string fornecida contém o valor fornecido. Por padrão, este método é sensível a maiúsculas e minúsculas:
 
 ```php
 use Illuminate\Support\Str;
@@ -498,7 +498,7 @@ $contains = Str::contains('This is my name', 'my');
 // true
 ```
 
-You may also pass an array of values to determine if the given string contains any of the values in the array:
+Você também pode passar um array de valores para determinar se a string fornecida contém qualquer um dos valores do array:
 
 ```php
 use Illuminate\Support\Str;
@@ -508,7 +508,7 @@ $contains = Str::contains('This is my name', ['my', 'foo']);
 // true
 ```
 
-You may disable case sensitivity by setting the `ignoreCase` argument to `true`:
+Você pode desativar a sensibilidade a maiúsculas e minúsculas definindo o argumento `ignoreCase` como `true`:
 
 ```php
 use Illuminate\Support\Str;
@@ -521,7 +521,7 @@ $contains = Str::contains('This is my name', 'MY', ignoreCase: true);
 <a name="method-str-contains-all"></a>
 #### `Str::containsAll()` {.collection-method}
 
-The `Str::containsAll` method determines if the given string contains all of the values in a given array:
+O método `Str::containsAll` determina se a string fornecida contém todos os valores de um array fornecido:
 
 ```php
 use Illuminate\Support\Str;
@@ -531,7 +531,7 @@ $containsAll = Str::containsAll('This is my name', ['my', 'name']);
 // true
 ```
 
-You may disable case sensitivity by setting the `ignoreCase` argument to `true`:
+Você pode desativar a sensibilidade a maiúsculas e minúsculas definindo o argumento `ignoreCase` como `true`:
 
 ```php
 use Illuminate\Support\Str;
@@ -544,7 +544,7 @@ $containsAll = Str::containsAll('This is my name', ['MY', 'NAME'], ignoreCase: t
 <a name="method-str-doesnt-contain"></a>
 #### `Str::doesntContain()` {.collection-method}
 
-The `Str::doesntContain` method determines if the given string doesn't contain the given value. By default, this method is case sensitive:
+O método `Str::doesntContain` determina se a string fornecida não contém o valor fornecido. Por padrão, este método é sensível a maiúsculas e minúsculas:
 
 ```php
 use Illuminate\Support\Str;
@@ -554,7 +554,7 @@ $doesntContain = Str::doesntContain('This is name', 'my');
 // true
 ```
 
-You may also pass an array of values to determine if the given string doesn't contain any of the values in the array:
+Você também pode passar um array de valores para determinar se a string fornecida não contém nenhum dos valores do array:
 
 ```php
 use Illuminate\Support\Str;
@@ -564,7 +564,7 @@ $doesntContain = Str::doesntContain('This is name', ['my', 'framework']);
 // true
 ```
 
-You may disable case sensitivity by setting the `ignoreCase` argument to `true`:
+Você pode desativar a sensibilidade a maiúsculas e minúsculas definindo o argumento `ignoreCase` como `true`:
 
 ```php
 use Illuminate\Support\Str;
@@ -577,7 +577,7 @@ $doesntContain = Str::doesntContain('This is name', 'MY', ignoreCase: true);
 <a name="method-deduplicate"></a>
 #### `Str::deduplicate()` {.collection-method}
 
-The `Str::deduplicate` method replaces consecutive instances of a character with a single instance of that character in the given string. By default, the method deduplicates spaces:
+O método `Str::deduplicate` substitui ocorrências consecutivas de um caractere por uma única ocorrência desse caractere na string fornecida. Por padrão, o método deduplica espaços:
 
 ```php
 use Illuminate\Support\Str;
@@ -587,7 +587,7 @@ $result = Str::deduplicate('The   Laravel   Framework');
 // The Laravel Framework
 ```
 
-You may specify a different character to deduplicate by passing it in as the second argument to the method:
+Você pode especificar um caractere diferente para deduplicar passando-o como segundo argumento do método:
 
 ```php
 use Illuminate\Support\Str;
@@ -600,7 +600,7 @@ $result = Str::deduplicate('The---Laravel---Framework', '-');
 <a name="method-str-doesnt-end-with"></a>
 #### `Str::doesntEndWith()` {.collection-method}
 
-The `Str::doesntEndWith` method determines if the given string doesn't end with the given value:
+O método `Str::doesntEndWith` determina se a string fornecida não termina com o valor fornecido:
 
 ```php
 use Illuminate\Support\Str;
@@ -610,7 +610,7 @@ $result = Str::doesntEndWith('This is my name', 'dog');
 // true
 ```
 
-You may also pass an array of values to determine if the given string doesn't end with any of the values in the array:
+Você também pode passar um array de valores para determinar se a string fornecida não termina com nenhum dos valores do array:
 
 ```php
 use Illuminate\Support\Str;
@@ -627,7 +627,7 @@ $result = Str::doesntEndWith('This is my name', ['name', 'foo']);
 <a name="method-str-doesnt-start-with"></a>
 #### `Str::doesntStartWith()` {.collection-method}
 
-The `Str::doesntStartWith` method determines if the given string doesn't begin with the given value:
+O método `Str::doesntStartWith` determina se a string fornecida não começa com o valor fornecido:
 
 ```php
 use Illuminate\Support\Str;
@@ -637,7 +637,7 @@ $result = Str::doesntStartWith('This is my name', 'That');
 // true
 ```
 
-If an array of possible values is passed, the `doesntStartWith` method will return `true` if the string doesn't begin with any of the given values:
+Se um array de valores possíveis for passado, o método `doesntStartWith` retornará `true` se a string não começar com nenhum dos valores fornecidos:
 
 ```php
 $result = Str::doesntStartWith('This is my name', ['What', 'That', 'There']);
@@ -648,7 +648,7 @@ $result = Str::doesntStartWith('This is my name', ['What', 'That', 'There']);
 <a name="method-ends-with"></a>
 #### `Str::endsWith()` {.collection-method}
 
-The `Str::endsWith` method determines if the given string ends with the given value:
+O método `Str::endsWith` determina se a string fornecida termina com o valor fornecido:
 
 ```php
 use Illuminate\Support\Str;
@@ -658,7 +658,7 @@ $result = Str::endsWith('This is my name', 'name');
 // true
 ```
 
-You may also pass an array of values to determine if the given string ends with any of the values in the array:
+Você também pode passar um array de valores para determinar se a string fornecida termina com qualquer um dos valores do array:
 
 ```php
 use Illuminate\Support\Str;
@@ -675,7 +675,7 @@ $result = Str::endsWith('This is my name', ['this', 'foo']);
 <a name="method-excerpt"></a>
 #### `Str::excerpt()` {.collection-method}
 
-The `Str::excerpt` method extracts an excerpt from a given string that matches the first instance of a phrase within that string:
+O método `Str::excerpt` extrai um excerto de uma string fornecida que corresponde à primeira ocorrência de uma frase dentro dessa string:
 
 ```php
 use Illuminate\Support\Str;
@@ -687,9 +687,9 @@ $excerpt = Str::excerpt('This is my name', 'my', [
 // '...is my na...'
 ```
 
-The `radius` option, which defaults to `100`, allows you to define the number of characters that should appear on each side of the truncated string.
+A opção `radius`, cujo padrão é `100`, permite definir o número de caracteres que devem aparecer em cada lado da string truncada.
 
-In addition, you may use the `omission` option to define the string that will be prepended and appended to the truncated string:
+Além disso, você pode usar a opção `omission` para definir a string que será adicionada no início e no final da string truncada:
 
 ```php
 use Illuminate\Support\Str;
@@ -705,7 +705,7 @@ $excerpt = Str::excerpt('This is my name', 'name', [
 <a name="method-str-finish"></a>
 #### `Str::finish()` {.collection-method}
 
-The `Str::finish` method adds a single instance of the given value to a string if it does not already end with that value:
+O método `Str::finish` adiciona uma única ocorrência do valor fornecido a uma string se ela ainda não terminar com esse valor:
 
 ```php
 use Illuminate\Support\Str;
@@ -722,7 +722,7 @@ $adjusted = Str::finish('this/string/', '/');
 <a name="method-str-from-base64"></a>
 #### `Str::fromBase64()` {.collection-method}
 
-The `Str::fromBase64` method decodes the given Base64 string:
+O método `Str::fromBase64` decodifica a string Base64 fornecida:
 
 ```php
 use Illuminate\Support\Str;
@@ -735,7 +735,7 @@ $decoded = Str::fromBase64('TGFyYXZlbA==');
 <a name="method-str-headline"></a>
 #### `Str::headline()` {.collection-method}
 
-The `Str::headline` method will convert strings delimited by casing, hyphens, or underscores into a space delimited string with each word's first letter capitalized:
+O método `Str::headline` converte strings delimitadas por diferenças de maiúsculas e minúsculas, hífens ou underscores em uma string delimitada por espaços, com a primeira letra de cada palavra em maiúscula:
 
 ```php
 use Illuminate\Support\Str;
@@ -752,7 +752,7 @@ $headline = Str::headline('EmailNotificationSent');
 <a name="method-str-initials"></a>
 #### `Str::initials()` {.collection-method}
 
-The `Str::initials` method will return the initials of a given string, optionally capitalizing them:
+O método `Str::initials` retorna as iniciais de uma string fornecida, opcionalmente colocando-as em maiúscula:
 
 ```php
 use Illuminate\Support\Str;
@@ -769,7 +769,7 @@ $initials = Str::initials('taylor otwell', capitalize: true);
 <a name="method-str-inline-markdown"></a>
 #### `Str::inlineMarkdown()` {.collection-method}
 
-The `Str::inlineMarkdown` method converts GitHub flavored Markdown into inline HTML using [CommonMark](https://commonmark.thephpleague.com/). However, unlike the `markdown` method, it does not wrap all generated HTML in a block-level element:
+O método `Str::inlineMarkdown` converte Markdown no estilo do GitHub em HTML inline usando [CommonMark](https://commonmark.thephpleague.com/). No entanto, diferentemente do método `markdown`, ele não envolve todo o HTML gerado em um elemento de nível de bloco:
 
 ```php
 use Illuminate\Support\Str;
@@ -779,9 +779,9 @@ $html = Str::inlineMarkdown('**Laravel**');
 // <strong>Laravel</strong>
 ```
 
-#### Markdown Security
+#### Segurança do Markdown
 
-By default, Markdown supports raw HTML, which will expose Cross-Site Scripting (XSS) vulnerabilities when used with raw user input. As per the [CommonMark Security documentation](https://commonmark.thephpleague.com/security/), you may use the `html_input` option to either escape or strip raw HTML, and the `allow_unsafe_links` option to specify whether to allow unsafe links. If you need to allow some raw HTML, you should pass your compiled Markdown through an HTML Purifier:
+Por padrão, o Markdown suporta HTML bruto, o que exporá vulnerabilidades de Cross-Site Scripting (XSS) quando usado com entrada bruta do usuário. Conforme a [documentação de Segurança do CommonMark](https://commonmark.thephpleague.com/security/), você pode usar a opção `html_input` para escapar ou remover o HTML bruto, e a opção `allow_unsafe_links` para especificar se links não seguros devem ser permitidos. Se você precisar permitir algum HTML bruto, deve passar o seu Markdown compilado por um HTML Purifier:
 
 ```php
 use Illuminate\Support\Str;
@@ -797,7 +797,7 @@ Str::inlineMarkdown('Inject: <script>alert("Hello XSS!");</script>', [
 <a name="method-str-is"></a>
 #### `Str::is()` {.collection-method}
 
-The `Str::is` method determines if a given string matches a given pattern. Asterisks may be used as wildcard values:
+O método `Str::is` determina se uma string fornecida corresponde a um padrão fornecido. Asteriscos podem ser usados como curingas:
 
 ```php
 use Illuminate\Support\Str;
@@ -811,7 +811,7 @@ $matches = Str::is('baz*', 'foobar');
 // false
 ```
 
-You may disable case sensitivity by setting the `ignoreCase` argument to `true`:
+Você pode desativar a sensibilidade a maiúsculas e minúsculas definindo o argumento `ignoreCase` como `true`:
 
 ```php
 use Illuminate\Support\Str;
@@ -824,7 +824,7 @@ $matches = Str::is('*.jpg', 'photo.JPG', ignoreCase: true);
 <a name="method-str-is-ascii"></a>
 #### `Str::isAscii()` {.collection-method}
 
-The `Str::isAscii` method determines if a given string is 7-bit ASCII:
+O método `Str::isAscii` determina se uma string fornecida é ASCII de 7 bits:
 
 ```php
 use Illuminate\Support\Str;
@@ -841,7 +841,7 @@ $isAscii = Str::isAscii('ü');
 <a name="method-str-is-json"></a>
 #### `Str::isJson()` {.collection-method}
 
-The `Str::isJson` method determines if the given string is valid JSON:
+O método `Str::isJson` determina se a string fornecida é um JSON válido:
 
 ```php
 use Illuminate\Support\Str;
@@ -862,7 +862,7 @@ $result = Str::isJson('{first: "John", last: "Doe"}');
 <a name="method-str-is-url"></a>
 #### `Str::isUrl()` {.collection-method}
 
-The `Str::isUrl` method determines if the given string is a valid URL:
+O método `Str::isUrl` determina se a string fornecida é uma URL válida:
 
 ```php
 use Illuminate\Support\Str;
@@ -876,7 +876,7 @@ $isUrl = Str::isUrl('laravel');
 // false
 ```
 
-The `isUrl` method considers a wide range of protocols as valid. However, you may specify the protocols that should be considered valid by providing them to the `isUrl` method:
+O método `isUrl` considera uma ampla gama de protocolos como válidos. No entanto, você pode especificar os protocolos que devem ser considerados válidos fornecendo-os ao método `isUrl`:
 
 ```php
 $isUrl = Str::isUrl('http://example.com', ['http', 'https']);
@@ -885,7 +885,7 @@ $isUrl = Str::isUrl('http://example.com', ['http', 'https']);
 <a name="method-str-is-ulid"></a>
 #### `Str::isUlid()` {.collection-method}
 
-The `Str::isUlid` method determines if the given string is a valid ULID:
+O método `Str::isUlid` determina se a string fornecida é um ULID válido:
 
 ```php
 use Illuminate\Support\Str;
@@ -902,7 +902,7 @@ $isUlid = Str::isUlid('laravel');
 <a name="method-str-is-uuid"></a>
 #### `Str::isUuid()` {.collection-method}
 
-The `Str::isUuid` method determines if the given string is a valid UUID:
+O método `Str::isUuid` determina se a string fornecida é um UUID válido:
 
 ```php
 use Illuminate\Support\Str;
@@ -916,7 +916,7 @@ $isUuid = Str::isUuid('laravel');
 // false
 ```
 
-You may also validate that the given UUID matches a UUID specification by version (1, 3, 4, 5, 6, 7, or 8):
+Você também pode validar se o UUID fornecido corresponde a uma especificação de UUID por versão (1, 3, 4, 5, 6, 7 ou 8):
 
 ```php
 use Illuminate\Support\Str;
@@ -933,7 +933,7 @@ $isUuid = Str::isUuid('a0a2a2d2-0b87-4a18-83f2-2529882be2de', version: 1);
 <a name="method-kebab-case"></a>
 #### `Str::kebab()` {.collection-method}
 
-The `Str::kebab` method converts the given string to `kebab-case`:
+O método `Str::kebab` converte a string fornecida para `kebab-case`:
 
 ```php
 use Illuminate\Support\Str;
@@ -946,7 +946,7 @@ $converted = Str::kebab('fooBar');
 <a name="method-str-lcfirst"></a>
 #### `Str::lcfirst()` {.collection-method}
 
-The `Str::lcfirst` method returns the given string with the first character lowercased:
+O método `Str::lcfirst` retorna a string fornecida com o primeiro caractere em minúscula:
 
 ```php
 use Illuminate\Support\Str;
@@ -959,7 +959,7 @@ $string = Str::lcfirst('Foo Bar');
 <a name="method-str-length"></a>
 #### `Str::length()` {.collection-method}
 
-The `Str::length` method returns the length of the given string:
+O método `Str::length` retorna o comprimento da string fornecida:
 
 ```php
 use Illuminate\Support\Str;
@@ -972,7 +972,7 @@ $length = Str::length('Laravel');
 <a name="method-str-limit"></a>
 #### `Str::limit()` {.collection-method}
 
-The `Str::limit` method truncates the given string to the specified length:
+O método `Str::limit` trunca a string fornecida para o comprimento especificado:
 
 ```php
 use Illuminate\Support\Str;
@@ -982,7 +982,7 @@ $truncated = Str::limit('The quick brown fox jumps over the lazy dog', 20);
 // The quick brown fox...
 ```
 
-You may pass a third argument to the method to change the string that will be appended to the end of the truncated string:
+Você pode passar um terceiro argumento ao método para alterar a string que será adicionada ao final da string truncada:
 
 ```php
 $truncated = Str::limit('The quick brown fox jumps over the lazy dog', 20, ' (...)');
@@ -990,7 +990,7 @@ $truncated = Str::limit('The quick brown fox jumps over the lazy dog', 20, ' (..
 // The quick brown fox (...)
 ```
 
-If you would like to preserve complete words when truncating the string, you may utilize the `preserveWords` argument. When this argument is `true`, the string will be truncated to the nearest complete word boundary:
+Se você quiser preservar palavras completas ao truncar a string, pode utilizar o argumento `preserveWords`. Quando esse argumento é `true`, a string será truncada até o limite de palavra completa mais próximo:
 
 ```php
 $truncated = Str::limit('The quick brown fox', 12, preserveWords: true);
@@ -1001,7 +1001,7 @@ $truncated = Str::limit('The quick brown fox', 12, preserveWords: true);
 <a name="method-str-lower"></a>
 #### `Str::lower()` {.collection-method}
 
-The `Str::lower` method converts the given string to lowercase:
+O método `Str::lower` converte a string fornecida para minúsculas:
 
 ```php
 use Illuminate\Support\Str;
@@ -1014,7 +1014,7 @@ $converted = Str::lower('LARAVEL');
 <a name="method-str-markdown"></a>
 #### `Str::markdown()` {.collection-method}
 
-The `Str::markdown` method converts GitHub flavored Markdown into HTML using [CommonMark](https://commonmark.thephpleague.com/):
+O método `Str::markdown` converte Markdown no estilo do GitHub em HTML usando [CommonMark](https://commonmark.thephpleague.com/):
 
 ```php
 use Illuminate\Support\Str;
@@ -1030,9 +1030,9 @@ $html = Str::markdown('# Taylor <b>Otwell</b>', [
 // <h1>Taylor Otwell</h1>
 ```
 
-#### Markdown Security
+#### Segurança do Markdown
 
-By default, Markdown supports raw HTML, which will expose Cross-Site Scripting (XSS) vulnerabilities when used with raw user input. As per the [CommonMark Security documentation](https://commonmark.thephpleague.com/security/), you may use the `html_input` option to either escape or strip raw HTML, and the `allow_unsafe_links` option to specify whether to allow unsafe links. If you need to allow some raw HTML, you should pass your compiled Markdown through an HTML Purifier:
+Por padrão, o Markdown suporta HTML bruto, o que exporá vulnerabilidades de Cross-Site Scripting (XSS) quando usado com entrada bruta do usuário. Conforme a [documentação de Segurança do CommonMark](https://commonmark.thephpleague.com/security/), você pode usar a opção `html_input` para escapar ou remover o HTML bruto, e a opção `allow_unsafe_links` para especificar se links não seguros devem ser permitidos. Se você precisar permitir algum HTML bruto, deve passar o seu Markdown compilado por um HTML Purifier:
 
 ```php
 use Illuminate\Support\Str;
@@ -1048,7 +1048,7 @@ Str::markdown('Inject: <script>alert("Hello XSS!");</script>', [
 <a name="method-str-mask"></a>
 #### `Str::mask()` {.collection-method}
 
-The `Str::mask` method masks a portion of a string with a repeated character, and may be used to obfuscate segments of strings such as email addresses and phone numbers:
+O método `Str::mask` mascara uma parte de uma string com um caractere repetido e pode ser usado para ofuscar segmentos de strings, como endereços de e-mail e números de telefone:
 
 ```php
 use Illuminate\Support\Str;
@@ -1058,7 +1058,7 @@ $string = Str::mask('taylor@example.com', '*', 3);
 // tay***************
 ```
 
-If needed, you may provide a negative number as the third argument to the `mask` method, which will instruct the method to begin masking at the given distance from the end of the string:
+Se necessário, você pode fornecer um número negativo como terceiro argumento ao método `mask`, o que instruirá o método a começar a mascarar a partir da distância fornecida em relação ao final da string:
 
 ```php
 $string = Str::mask('taylor@example.com', '*', -15, 3);
@@ -1069,7 +1069,7 @@ $string = Str::mask('taylor@example.com', '*', -15, 3);
 <a name="method-str-match"></a>
 #### `Str::match()` {.collection-method}
 
-The `Str::match` method will return the portion of a string that matches a given regular expression pattern:
+O método `Str::match` retorna a parte de uma string que corresponde a um padrão de expressão regular fornecido:
 
 ```php
 use Illuminate\Support\Str;
@@ -1086,7 +1086,7 @@ $result = Str::match('/foo (.*)/', 'foo bar');
 <a name="method-str-match-all"></a>
 #### `Str::matchAll()` {.collection-method}
 
-The `Str::matchAll` method will return a collection containing the portions of a string that match a given regular expression pattern:
+O método `Str::matchAll` retorna uma coleção contendo as partes de uma string que correspondem a um padrão de expressão regular fornecido:
 
 ```php
 use Illuminate\Support\Str;
@@ -1096,7 +1096,7 @@ $result = Str::matchAll('/bar/', 'bar foo bar');
 // collect(['bar', 'bar'])
 ```
 
-If you specify a matching group within the expression, Laravel will return a collection of the first matching group's matches:
+Se você especificar um grupo de correspondência dentro da expressão, o Laravel retornará uma coleção das correspondências do primeiro grupo correspondente:
 
 ```php
 use Illuminate\Support\Str;
@@ -1106,12 +1106,12 @@ $result = Str::matchAll('/f(\w*)/', 'bar fun bar fly');
 // collect(['un', 'ly']);
 ```
 
-If no matches are found, an empty collection will be returned.
+Se nenhuma correspondência for encontrada, uma coleção vazia será retornada.
 
 <a name="method-str-is-match"></a>
 #### `Str::isMatch()` {.collection-method}
 
-The `Str::isMatch` method will return `true` if the string matches a given regular expression:
+O método `Str::isMatch` retorna `true` se a string corresponder a uma expressão regular fornecida:
 
 ```php
 use Illuminate\Support\Str;
@@ -1128,7 +1128,7 @@ $result = Str::isMatch('/foo (.*)/', 'laravel');
 <a name="method-str-ordered-uuid"></a>
 #### `Str::orderedUuid()` {.collection-method}
 
-The `Str::orderedUuid` method generates a "timestamp first" UUID that may be efficiently stored in an indexed database column. Each UUID that is generated using this method will be sorted after UUIDs previously generated using the method:
+O método `Str::orderedUuid` gera um UUID em que o timestamp vem primeiro ("timestamp first"), que pode ser armazenado eficientemente em uma coluna de banco de dados indexada. Cada UUID gerado usando este método será ordenado após os UUIDs gerados anteriormente com o método:
 
 ```php
 use Illuminate\Support\Str;
@@ -1139,7 +1139,7 @@ return (string) Str::orderedUuid();
 <a name="method-str-padboth"></a>
 #### `Str::padBoth()` {.collection-method}
 
-The `Str::padBoth` method wraps PHP's `str_pad` function, padding both sides of a string with another string until the final string reaches a desired length:
+O método `Str::padBoth` envolve a função `str_pad` do PHP, preenchendo os dois lados de uma string com outra string até que a string final atinja o comprimento desejado:
 
 ```php
 use Illuminate\Support\Str;
@@ -1156,7 +1156,7 @@ $padded = Str::padBoth('James', 10);
 <a name="method-str-padleft"></a>
 #### `Str::padLeft()` {.collection-method}
 
-The `Str::padLeft` method wraps PHP's `str_pad` function, padding the left side of a string with another string until the final string reaches a desired length:
+O método `Str::padLeft` envolve a função `str_pad` do PHP, preenchendo o lado esquerdo de uma string com outra string até que a string final atinja o comprimento desejado:
 
 ```php
 use Illuminate\Support\Str;
@@ -1173,7 +1173,7 @@ $padded = Str::padLeft('James', 10);
 <a name="method-str-padright"></a>
 #### `Str::padRight()` {.collection-method}
 
-The `Str::padRight` method wraps PHP's `str_pad` function, padding the right side of a string with another string until the final string reaches a desired length:
+O método `Str::padRight` envolve a função `str_pad` do PHP, preenchendo o lado direito de uma string com outra string até que a string final atinja o comprimento desejado:
 
 ```php
 use Illuminate\Support\Str;
@@ -1190,7 +1190,7 @@ $padded = Str::padRight('James', 10);
 <a name="method-str-password"></a>
 #### `Str::password()` {.collection-method}
 
-The `Str::password` method may be used to generate a secure, random password of a given length. The password will consist of a combination of letters, numbers, and symbols. By default, passwords are 32 characters long:
+O método `Str::password` pode ser usado para gerar uma senha aleatória e segura de um comprimento fornecido. A senha consistirá em uma combinação de letras, números e símbolos. Por padrão, as senhas têm 32 caracteres:
 
 ```php
 use Illuminate\Support\Str;
@@ -1207,7 +1207,7 @@ $password = Str::password(12);
 <a name="method-str-counted"></a>
 #### `Str::counted()` {.collection-method}
 
-The `Str::counted` method converts a singular word string to its singular or plural form based on the given count and prefixes the result with the formatted count:
+O método `Str::counted` converte uma string de palavra no singular para sua forma no singular ou plural com base na contagem fornecida e prefixa o resultado com a contagem formatada:
 
 ```php
 use Illuminate\Support\Str;
@@ -1224,7 +1224,7 @@ $label = Str::counted('order', 1000);
 <a name="method-str-plural"></a>
 #### `Str::plural()` {.collection-method}
 
-The `Str::plural` method converts a singular word string to its plural form. This function supports [any of the languages supported by Laravel's pluralizer](/docs/{{version}}/localization#pluralization-language):
+O método `Str::plural` converte uma string de palavra no singular para sua forma plural. Esta função suporta [qualquer um dos idiomas suportados pelo pluralizador do Laravel](/docs/{{version}}/localization#pluralization-language):
 
 ```php
 use Illuminate\Support\Str;
@@ -1238,7 +1238,7 @@ $plural = Str::plural('child');
 // children
 ```
 
-You may provide an integer as a second argument to the function to retrieve the singular or plural form of the string:
+Você pode fornecer um inteiro como segundo argumento da função para obter a forma no singular ou plural da string:
 
 ```php
 use Illuminate\Support\Str;
@@ -1252,7 +1252,7 @@ $singular = Str::plural('child', 1);
 // child
 ```
 
-The `prependCount` argument may be provided to prefix the pluralized string with the formatted `$count`:
+O argumento `prependCount` pode ser fornecido para prefixar a string pluralizada com o `$count` formatado:
 
 ```php
 use Illuminate\Support\Str;
@@ -1265,7 +1265,7 @@ $label = Str::plural('car', 1000, prependCount: true);
 <a name="method-str-plural-studly"></a>
 #### `Str::pluralStudly()` {.collection-method}
 
-The `Str::pluralStudly` method converts a singular word string formatted in studly caps case to its plural form. This function supports [any of the languages supported by Laravel's pluralizer](/docs/{{version}}/localization#pluralization-language):
+O método `Str::pluralStudly` converte uma string de palavra no singular formatada em caixa studly para sua forma plural. Esta função suporta [qualquer um dos idiomas suportados pelo pluralizador do Laravel](/docs/{{version}}/localization#pluralization-language):
 
 ```php
 use Illuminate\Support\Str;
@@ -1279,7 +1279,7 @@ $plural = Str::pluralStudly('UserFeedback');
 // UserFeedback
 ```
 
-You may provide an integer as a second argument to the function to retrieve the singular or plural form of the string:
+Você pode fornecer um inteiro como segundo argumento da função para obter a forma no singular ou plural da string:
 
 ```php
 use Illuminate\Support\Str;
@@ -1296,7 +1296,7 @@ $singular = Str::pluralStudly('VerifiedHuman', 1);
 <a name="method-str-position"></a>
 #### `Str::position()` {.collection-method}
 
-The `Str::position` method returns the position of the first occurrence of a substring in a string. If the substring does not exist in the given string, `false` is returned:
+O método `Str::position` retorna a posição da primeira ocorrência de uma substring em uma string. Se a substring não existir na string fornecida, `false` será retornado:
 
 ```php
 use Illuminate\Support\Str;
@@ -1313,7 +1313,7 @@ $position = Str::position('Hello, World!', 'W');
 <a name="method-str-random"></a>
 #### `Str::random()` {.collection-method}
 
-The `Str::random` method generates a random string of the specified length. This function uses PHP's `random_bytes` function:
+O método `Str::random` gera uma string aleatória do comprimento especificado. Esta função usa a função `random_bytes` do PHP:
 
 ```php
 use Illuminate\Support\Str;
@@ -1321,7 +1321,7 @@ use Illuminate\Support\Str;
 $random = Str::random(40);
 ```
 
-During testing, it may be useful to "fake" the value that is returned by the `Str::random` method. To accomplish this, you may use the `createRandomStringsUsing` method:
+Durante os testes, pode ser útil "simular" o valor retornado pelo método `Str::random`. Para isso, você pode usar o método `createRandomStringsUsing`:
 
 ```php
 Str::createRandomStringsUsing(function () {
@@ -1329,7 +1329,7 @@ Str::createRandomStringsUsing(function () {
 });
 ```
 
-To instruct the `random` method to return to generating random strings normally, you may invoke the `createRandomStringsNormally` method:
+Para instruir o método `random` a voltar a gerar strings aleatórias normalmente, você pode invocar o método `createRandomStringsNormally`:
 
 ```php
 Str::createRandomStringsNormally();
@@ -1338,7 +1338,7 @@ Str::createRandomStringsNormally();
 <a name="method-str-remove"></a>
 #### `Str::remove()` {.collection-method}
 
-The `Str::remove` method removes the given value or array of values from the string:
+O método `Str::remove` remove o valor fornecido ou um array de valores da string:
 
 ```php
 use Illuminate\Support\Str;
@@ -1350,12 +1350,12 @@ $removed = Str::remove('e', $string);
 // Ptr Pipr pickd a pck of pickld ppprs.
 ```
 
-You may also pass `false` as a third argument to the `remove` method to ignore case when removing strings.
+Você também pode passar `false` como terceiro argumento ao método `remove` para ignorar maiúsculas e minúsculas ao remover strings.
 
 <a name="method-str-repeat"></a>
 #### `Str::repeat()` {.collection-method}
 
-The `Str::repeat` method repeats the given string:
+O método `Str::repeat` repete a string fornecida:
 
 ```php
 use Illuminate\Support\Str;
@@ -1370,7 +1370,7 @@ $repeat = Str::repeat($string, 5);
 <a name="method-str-replace"></a>
 #### `Str::replace()` {.collection-method}
 
-The `Str::replace` method replaces a given string within the string:
+O método `Str::replace` substitui uma string fornecida dentro da string:
 
 ```php
 use Illuminate\Support\Str;
@@ -1382,7 +1382,7 @@ $replaced = Str::replace('11.x', '12.x', $string);
 // Laravel 12.x
 ```
 
-The `replace` method also accepts a `caseSensitive` argument. By default, the `replace` method is case sensitive:
+O método `replace` também aceita um argumento `caseSensitive`. Por padrão, o método `replace` é sensível a maiúsculas e minúsculas:
 
 ```php
 $replaced = Str::replace(
@@ -1398,7 +1398,7 @@ $replaced = Str::replace(
 <a name="method-str-replace-array"></a>
 #### `Str::replaceArray()` {.collection-method}
 
-The `Str::replaceArray` method replaces a given value in the string sequentially using an array:
+O método `Str::replaceArray` substitui um valor fornecido na string sequencialmente usando um array:
 
 ```php
 use Illuminate\Support\Str;
@@ -1413,7 +1413,7 @@ $replaced = Str::replaceArray('?', ['8:30', '9:00'], $string);
 <a name="method-str-replace-first"></a>
 #### `Str::replaceFirst()` {.collection-method}
 
-The `Str::replaceFirst` method replaces the first occurrence of a given value in a string:
+O método `Str::replaceFirst` substitui a primeira ocorrência de um valor fornecido em uma string:
 
 ```php
 use Illuminate\Support\Str;
@@ -1426,7 +1426,7 @@ $replaced = Str::replaceFirst('the', 'a', 'the quick brown fox jumps over the la
 <a name="method-str-replace-last"></a>
 #### `Str::replaceLast()` {.collection-method}
 
-The `Str::replaceLast` method replaces the last occurrence of a given value in a string:
+O método `Str::replaceLast` substitui a última ocorrência de um valor fornecido em uma string:
 
 ```php
 use Illuminate\Support\Str;
@@ -1439,7 +1439,7 @@ $replaced = Str::replaceLast('the', 'a', 'the quick brown fox jumps over the laz
 <a name="method-str-replace-matches"></a>
 #### `Str::replaceMatches()` {.collection-method}
 
-The `Str::replaceMatches` method replaces all portions of a string matching a pattern with the given replacement string:
+O método `Str::replaceMatches` substitui todas as partes de uma string que correspondem a um padrão pela string de substituição fornecida:
 
 ```php
 use Illuminate\Support\Str;
@@ -1453,7 +1453,7 @@ $replaced = Str::replaceMatches(
 // '15015551000'
 ```
 
-The `replaceMatches` method also accepts a closure that will be invoked with each portion of the string matching the given pattern, allowing you to perform the replacement logic within the closure and return the replaced value:
+O método `replaceMatches` também aceita uma closure que será invocada com cada parte da string que corresponder ao padrão fornecido, permitindo que você execute a lógica de substituição dentro da closure e retorne o valor substituído:
 
 ```php
 use Illuminate\Support\Str;
@@ -1468,7 +1468,7 @@ $replaced = Str::replaceMatches('/\d/', function (array $matches) {
 <a name="method-str-replace-start"></a>
 #### `Str::replaceStart()` {.collection-method}
 
-The `Str::replaceStart` method replaces the first occurrence of the given value only if the value appears at the start of the string:
+O método `Str::replaceStart` substitui a primeira ocorrência do valor fornecido somente se o valor aparecer no início da string:
 
 ```php
 use Illuminate\Support\Str;
@@ -1485,7 +1485,7 @@ $replaced = Str::replaceStart('World', 'Laravel', 'Hello World');
 <a name="method-str-replace-end"></a>
 #### `Str::replaceEnd()` {.collection-method}
 
-The `Str::replaceEnd` method replaces the last occurrence of the given value only if the value appears at the end of the string:
+O método `Str::replaceEnd` substitui a última ocorrência do valor fornecido somente se o valor aparecer no final da string:
 
 ```php
 use Illuminate\Support\Str;
@@ -1502,7 +1502,7 @@ $replaced = Str::replaceEnd('Hello', 'Laravel', 'Hello World');
 <a name="method-str-reverse"></a>
 #### `Str::reverse()` {.collection-method}
 
-The `Str::reverse` method reverses the given string:
+O método `Str::reverse` inverte a string fornecida:
 
 ```php
 use Illuminate\Support\Str;
@@ -1515,7 +1515,7 @@ $reversed = Str::reverse('Hello World');
 <a name="method-str-singular"></a>
 #### `Str::singular()` {.collection-method}
 
-The `Str::singular` method converts a string to its singular form. This function supports [any of the languages supported by Laravel's pluralizer](/docs/{{version}}/localization#pluralization-language):
+O método `Str::singular` converte uma string para sua forma no singular. Esta função suporta [qualquer um dos idiomas suportados pelo pluralizador do Laravel](/docs/{{version}}/localization#pluralization-language):
 
 ```php
 use Illuminate\Support\Str;
@@ -1532,7 +1532,7 @@ $singular = Str::singular('children');
 <a name="method-str-slug"></a>
 #### `Str::slug()` {.collection-method}
 
-The `Str::slug` method generates a URL-friendly "slug" from the given string:
+O método `Str::slug` gera um "slug" adequado para URL a partir da string fornecida:
 
 ```php
 use Illuminate\Support\Str;
@@ -1545,7 +1545,7 @@ $slug = Str::slug('Laravel 5 Framework', '-');
 <a name="method-snake-case"></a>
 #### `Str::snake()` {.collection-method}
 
-The `Str::snake` method converts the given string to `snake_case`:
+O método `Str::snake` converte a string fornecida para `snake_case`:
 
 ```php
 use Illuminate\Support\Str;
@@ -1562,7 +1562,7 @@ $converted = Str::snake('fooBar', '-');
 <a name="method-str-squish"></a>
 #### `Str::squish()` {.collection-method}
 
-The `Str::squish` method removes all extraneous white space from a string, including extraneous white space between words:
+O método `Str::squish` remove todos os espaços em branco excedentes de uma string, incluindo espaços em branco excedentes entre palavras:
 
 ```php
 use Illuminate\Support\Str;
@@ -1575,7 +1575,7 @@ $string = Str::squish('    laravel    framework    ');
 <a name="method-str-start"></a>
 #### `Str::start()` {.collection-method}
 
-The `Str::start` method adds a single instance of the given value to a string if it does not already start with that value:
+O método `Str::start` adiciona uma única ocorrência do valor fornecido a uma string se ela ainda não começar com esse valor:
 
 ```php
 use Illuminate\Support\Str;
@@ -1592,7 +1592,7 @@ $adjusted = Str::start('/this/string', '/');
 <a name="method-starts-with"></a>
 #### `Str::startsWith()` {.collection-method}
 
-The `Str::startsWith` method determines if the given string begins with the given value:
+O método `Str::startsWith` determina se a string fornecida começa com o valor fornecido:
 
 ```php
 use Illuminate\Support\Str;
@@ -1602,7 +1602,7 @@ $result = Str::startsWith('This is my name', 'This');
 // true
 ```
 
-If an array of possible values is passed, the `startsWith` method will return `true` if the string begins with any of the given values:
+Se um array de valores possíveis for passado, o método `startsWith` retornará `true` se a string começar com qualquer um dos valores fornecidos:
 
 ```php
 $result = Str::startsWith('This is my name', ['This', 'That', 'There']);
@@ -1613,7 +1613,7 @@ $result = Str::startsWith('This is my name', ['This', 'That', 'There']);
 <a name="method-studly-case"></a>
 #### `Str::studly()` {.collection-method}
 
-The `Str::studly` method converts the given string to `StudlyCase`:
+O método `Str::studly` converte a string fornecida para `StudlyCase`:
 
 ```php
 use Illuminate\Support\Str;
@@ -1626,7 +1626,7 @@ $converted = Str::studly('foo_bar');
 <a name="method-str-substr"></a>
 #### `Str::substr()` {.collection-method}
 
-The `Str::substr` method returns the portion of string specified by the start and length parameters:
+O método `Str::substr` retorna a parte da string especificada pelos parâmetros de início e comprimento:
 
 ```php
 use Illuminate\Support\Str;
@@ -1639,7 +1639,7 @@ $converted = Str::substr('The Laravel Framework', 4, 7);
 <a name="method-str-substrcount"></a>
 #### `Str::substrCount()` {.collection-method}
 
-The `Str::substrCount` method returns the number of occurrences of a given value in the given string:
+O método `Str::substrCount` retorna o número de ocorrências de um valor fornecido na string fornecida:
 
 ```php
 use Illuminate\Support\Str;
@@ -1652,7 +1652,7 @@ $count = Str::substrCount('If you like ice cream, you will like snow cones.', 'l
 <a name="method-str-substrreplace"></a>
 #### `Str::substrReplace()` {.collection-method}
 
-The `Str::substrReplace` method replaces text within a portion of a string, starting at the position specified by the third argument and replacing the number of characters specified by the fourth argument. Passing `0` to the method's fourth argument will insert the string at the specified position without replacing any of the existing characters in the string:
+O método `Str::substrReplace` substitui texto dentro de uma parte de uma string, começando na posição especificada pelo terceiro argumento e substituindo o número de caracteres especificado pelo quarto argumento. Passar `0` para o quarto argumento do método inserirá a string na posição especificada, sem substituir nenhum dos caracteres existentes na string:
 
 ```php
 use Illuminate\Support\Str;
@@ -1667,7 +1667,7 @@ $result = Str::substrReplace('1300', ':', 2, 0);
 <a name="method-str-swap"></a>
 #### `Str::swap()` {.collection-method}
 
-The `Str::swap` method replaces multiple values in the given string using PHP's `strtr` function:
+O método `Str::swap` substitui vários valores na string fornecida usando a função `strtr` do PHP:
 
 ```php
 use Illuminate\Support\Str;
@@ -1683,7 +1683,7 @@ $string = Str::swap([
 <a name="method-take"></a>
 #### `Str::take()` {.collection-method}
 
-The `Str::take` method returns a specified number of characters from the beginning of a string:
+O método `Str::take` retorna um número especificado de caracteres a partir do início de uma string:
 
 ```php
 use Illuminate\Support\Str;
@@ -1696,7 +1696,7 @@ $taken = Str::take('Build something amazing!', 5);
 <a name="method-title-case"></a>
 #### `Str::title()` {.collection-method}
 
-The `Str::title` method converts the given string to `Title Case`:
+O método `Str::title` converte a string fornecida para `Title Case`:
 
 ```php
 use Illuminate\Support\Str;
@@ -1709,7 +1709,7 @@ $converted = Str::title('a nice title uses the correct case');
 <a name="method-str-to-base64"></a>
 #### `Str::toBase64()` {.collection-method}
 
-The `Str::toBase64` method converts the given string to Base64:
+O método `Str::toBase64` converte a string fornecida para Base64:
 
 ```php
 use Illuminate\Support\Str;
@@ -1722,7 +1722,7 @@ $base64 = Str::toBase64('Laravel');
 <a name="method-str-transliterate"></a>
 #### `Str::transliterate()` {.collection-method}
 
-The `Str::transliterate` method will attempt to convert a given string into its closest ASCII representation:
+O método `Str::transliterate` tenta converter uma string fornecida para sua representação ASCII mais próxima:
 
 ```php
 use Illuminate\Support\Str;
@@ -1735,7 +1735,7 @@ $email = Str::transliterate('ⓣⓔⓢⓣ@ⓛⓐⓡⓐⓥⓔⓛ.ⓒⓞⓜ');
 <a name="method-str-trim"></a>
 #### `Str::trim()` {.collection-method}
 
-The `Str::trim` method strips whitespace (or other characters) from the beginning and end of the given string. Unlike PHP's native `trim` function, the `Str::trim` method also removes unicode whitespace characters:
+O método `Str::trim` remove espaços em branco (ou outros caracteres) do início e do final da string fornecida. Diferentemente da função nativa `trim` do PHP, o método `Str::trim` também remove caracteres de espaço em branco Unicode:
 
 ```php
 use Illuminate\Support\Str;
@@ -1748,7 +1748,7 @@ $string = Str::trim(' foo bar ');
 <a name="method-str-ltrim"></a>
 #### `Str::ltrim()` {.collection-method}
 
-The `Str::ltrim` method strips whitespace (or other characters) from the beginning of the given string. Unlike PHP's native `ltrim` function, the `Str::ltrim` method also removes unicode whitespace characters:
+O método `Str::ltrim` remove espaços em branco (ou outros caracteres) do início da string fornecida. Diferentemente da função nativa `ltrim` do PHP, o método `Str::ltrim` também remove caracteres de espaço em branco Unicode:
 
 ```php
 use Illuminate\Support\Str;
@@ -1761,7 +1761,7 @@ $string = Str::ltrim('  foo bar  ');
 <a name="method-str-rtrim"></a>
 #### `Str::rtrim()` {.collection-method}
 
-The `Str::rtrim` method strips whitespace (or other characters) from the end of the given string. Unlike PHP's native `rtrim` function, the `Str::rtrim` method also removes unicode whitespace characters:
+O método `Str::rtrim` remove espaços em branco (ou outros caracteres) do final da string fornecida. Diferentemente da função nativa `rtrim` do PHP, o método `Str::rtrim` também remove caracteres de espaço em branco Unicode:
 
 ```php
 use Illuminate\Support\Str;
@@ -1774,7 +1774,7 @@ $string = Str::rtrim('  foo bar  ');
 <a name="method-str-ucfirst"></a>
 #### `Str::ucfirst()` {.collection-method}
 
-The `Str::ucfirst` method returns the given string with the first character capitalized:
+O método `Str::ucfirst` retorna a string fornecida com o primeiro caractere em maiúscula:
 
 ```php
 use Illuminate\Support\Str;
@@ -1787,7 +1787,7 @@ $string = Str::ucfirst('foo bar');
 <a name="method-str-ucsplit"></a>
 #### `Str::ucsplit()` {.collection-method}
 
-The `Str::ucsplit` method splits the given string into an array by uppercase characters:
+O método `Str::ucsplit` divide a string fornecida em um array por caracteres em maiúscula:
 
 ```php
 use Illuminate\Support\Str;
@@ -1800,7 +1800,7 @@ $segments = Str::ucsplit('FooBar');
 <a name="method-str-ucwords"></a>
 #### `Str::ucwords()` {.collection-method}
 
-The `Str::ucwords` method converts the first character of each word in the given string to uppercase:
+O método `Str::ucwords` converte o primeiro caractere de cada palavra na string fornecida para maiúscula:
 
 ```php
 use Illuminate\Support\Str;
@@ -1813,7 +1813,7 @@ $string = Str::ucwords('laravel framework');
 <a name="method-str-upper"></a>
 #### `Str::upper()` {.collection-method}
 
-The `Str::upper` method converts the given string to uppercase:
+O método `Str::upper` converte a string fornecida para maiúsculas:
 
 ```php
 use Illuminate\Support\Str;
@@ -1826,7 +1826,7 @@ $string = Str::upper('laravel');
 <a name="method-str-ulid"></a>
 #### `Str::ulid()` {.collection-method}
 
-The `Str::ulid` method generates a ULID, which is a compact, time-ordered unique identifier:
+O método `Str::ulid` gera um ULID, que é um identificador único compacto e ordenado por tempo:
 
 ```php
 use Illuminate\Support\Str;
@@ -1836,7 +1836,7 @@ return (string) Str::ulid();
 // 01gd6r360bp37zj17nxb55yv40
 ```
 
-If you would like to retrieve a `Illuminate\Support\Carbon` date instance representing the date and time that a given ULID was created, you may use the `createFromId` method provided by Laravel's Carbon integration:
+Se você quiser obter uma instância de data `Illuminate\Support\Carbon` que represente a data e a hora em que um ULID fornecido foi criado, pode usar o método `createFromId` fornecido pela integração do Carbon do Laravel:
 
 ```php
 use Illuminate\Support\Carbon;
@@ -1845,7 +1845,7 @@ use Illuminate\Support\Str;
 $date = Carbon::createFromId((string) Str::ulid());
 ```
 
-During testing, it may be useful to "fake" the value that is returned by the `Str::ulid` method. To accomplish this, you may use the `createUlidsUsing` method:
+Durante os testes, pode ser útil "simular" o valor retornado pelo método `Str::ulid`. Para isso, você pode usar o método `createUlidsUsing`:
 
 ```php
 use Symfony\Component\Uid\Ulid;
@@ -1855,7 +1855,7 @@ Str::createUlidsUsing(function () {
 });
 ```
 
-To instruct the `ulid` method to return to generating ULIDs normally, you may invoke the `createUlidsNormally` method:
+Para instruir o método `ulid` a voltar a gerar ULIDs normalmente, você pode invocar o método `createUlidsNormally`:
 
 ```php
 Str::createUlidsNormally();
@@ -1864,7 +1864,7 @@ Str::createUlidsNormally();
 <a name="method-str-unwrap"></a>
 #### `Str::unwrap()` {.collection-method}
 
-The `Str::unwrap` method removes the specified strings from the beginning and end of a given string:
+O método `Str::unwrap` remove as strings especificadas do início e do final de uma string fornecida:
 
 ```php
 use Illuminate\Support\Str;
@@ -1881,7 +1881,7 @@ Str::unwrap('{framework: "Laravel"}', '{', '}');
 <a name="method-str-uuid"></a>
 #### `Str::uuid()` {.collection-method}
 
-The `Str::uuid` method generates a UUID (version 4):
+O método `Str::uuid` gera um UUID (versão 4):
 
 ```php
 use Illuminate\Support\Str;
@@ -1889,7 +1889,7 @@ use Illuminate\Support\Str;
 return (string) Str::uuid();
 ```
 
-During testing, it may be useful to "fake" the value that is returned by the `Str::uuid` method. To accomplish this, you may use the `createUuidsUsing` method:
+Durante os testes, pode ser útil "simular" o valor retornado pelo método `Str::uuid`. Para isso, você pode usar o método `createUuidsUsing`:
 
 ```php
 use Ramsey\Uuid\Uuid;
@@ -1899,7 +1899,7 @@ Str::createUuidsUsing(function () {
 });
 ```
 
-To instruct the `uuid` method to return to generating UUIDs normally, you may invoke the `createUuidsNormally` method:
+Para instruir o método `uuid` a voltar a gerar UUIDs normalmente, você pode invocar o método `createUuidsNormally`:
 
 ```php
 Str::createUuidsNormally();
@@ -1908,7 +1908,7 @@ Str::createUuidsNormally();
 <a name="method-str-uuid7"></a>
 #### `Str::uuid7()` {.collection-method}
 
-The `Str::uuid7` method generates a UUID (version 7):
+O método `Str::uuid7` gera um UUID (versão 7):
 
 ```php
 use Illuminate\Support\Str;
@@ -1916,7 +1916,7 @@ use Illuminate\Support\Str;
 return (string) Str::uuid7();
 ```
 
-A `DateTimeInterface` may be passed as an optional parameter which will be used to generate the ordered UUID:
+Um `DateTimeInterface` pode ser passado como parâmetro opcional, que será usado para gerar o UUID ordenado:
 
 ```php
 return (string) Str::uuid7(time: now());
@@ -1925,7 +1925,7 @@ return (string) Str::uuid7(time: now());
 <a name="method-str-word-count"></a>
 #### `Str::wordCount()` {.collection-method}
 
-The `Str::wordCount` method returns the number of words that a string contains:
+O método `Str::wordCount` retorna o número de palavras que uma string contém:
 
 ```php
 use Illuminate\Support\Str;
@@ -1936,7 +1936,7 @@ Str::wordCount('Hello, world!'); // 2
 <a name="method-str-word-wrap"></a>
 #### `Str::wordWrap()` {.collection-method}
 
-The `Str::wordWrap` method wraps a string to a given number of characters:
+O método `Str::wordWrap` envolve uma string até um número fornecido de caracteres:
 
 ```php
 use Illuminate\Support\Str;
@@ -1955,7 +1955,7 @@ dog.
 <a name="method-str-words"></a>
 #### `Str::words()` {.collection-method}
 
-The `Str::words` method limits the number of words in a string. An additional string may be passed to this method via its third argument to specify which string should be appended to the end of the truncated string:
+O método `Str::words` limita o número de palavras em uma string. Uma string adicional pode ser passada a este método por meio do seu terceiro argumento para especificar qual string deve ser adicionada ao final da string truncada:
 
 ```php
 use Illuminate\Support\Str;
@@ -1968,7 +1968,7 @@ return Str::words('Perfectly balanced, as all things should be.', 3, ' >>>');
 <a name="method-str-wrap"></a>
 #### `Str::wrap()` {.collection-method}
 
-The `Str::wrap` method wraps the given string with an additional string or pair of strings:
+O método `Str::wrap` envolve a string fornecida com uma string adicional ou um par de strings:
 
 ```php
 use Illuminate\Support\Str;
@@ -1985,7 +1985,7 @@ Str::wrap('is', before: 'This ', after: ' Laravel!');
 <a name="method-str"></a>
 #### `str()` {.collection-method}
 
-The `str` function returns a new `Illuminate\Support\Stringable` instance of the given string. This function is equivalent to the `Str::of` method:
+A função `str` retorna uma nova instância de `Illuminate\Support\Stringable` da string fornecida. Esta função é equivalente ao método `Str::of`:
 
 ```php
 $string = str('Taylor')->append(' Otwell');
@@ -1993,7 +1993,7 @@ $string = str('Taylor')->append(' Otwell');
 // 'Taylor Otwell'
 ```
 
-If no argument is provided to the `str` function, the function returns an object that proxies method calls to `Illuminate\Support\Str`:
+Se nenhum argumento for fornecido à função `str`, a função retornará um objeto que faz proxy das chamadas de método para `Illuminate\Support\Str`:
 
 ```php
 $snake = str()->snake('FooBar');
@@ -2004,34 +2004,34 @@ $snake = str()->snake('FooBar');
 <a name="method-trans"></a>
 #### `trans()` {.collection-method}
 
-The `trans` function translates the given translation key using your [language files](/docs/{{version}}/localization):
+A função `trans` traduz a chave de tradução fornecida usando seus [arquivos de idioma](/docs/{{version}}/localization):
 
 ```php
 echo trans('messages.welcome');
 ```
 
-If the specified translation key does not exist, the `trans` function will return the given key. So, using the example above, the `trans` function would return `messages.welcome` if the translation key does not exist.
+Se a chave de tradução especificada não existir, a função `trans` retornará a chave fornecida. Portanto, usando o exemplo acima, a função `trans` retornaria `messages.welcome` se a chave de tradução não existisse.
 
 <a name="method-trans-choice"></a>
 #### `trans_choice()` {.collection-method}
 
-The `trans_choice` function translates the given translation key with inflection:
+A função `trans_choice` traduz a chave de tradução fornecida com flexão:
 
 ```php
 echo trans_choice('messages.notifications', $unreadCount);
 ```
 
-If the specified translation key does not exist, the `trans_choice` function will return the given key. So, using the example above, the `trans_choice` function would return `messages.notifications` if the translation key does not exist.
+Se a chave de tradução especificada não existir, a função `trans_choice` retornará a chave fornecida. Portanto, usando o exemplo acima, a função `trans_choice` retornaria `messages.notifications` se a chave de tradução não existisse.
 
 <a name="fluent-strings"></a>
-## Fluent Strings
+## Strings Fluentes
 
-Fluent strings provide a more fluent, object-oriented interface for working with string values, allowing you to chain multiple string operations together using a more readable syntax compared to traditional string operations.
+Strings fluentes fornecem uma interface mais fluente e orientada a objetos para trabalhar com valores de string, permitindo encadear várias operações de string usando uma sintaxe mais legível em comparação com as operações tradicionais de string.
 
 <a name="method-fluent-str-after"></a>
 #### `after` {.collection-method}
 
-The `after` method returns everything after the given value in a string. The entire string will be returned if the value does not exist within the string:
+O método `after` retorna tudo o que vem depois do valor fornecido em uma string. A string inteira será retornada se o valor não existir dentro da string:
 
 ```php
 use Illuminate\Support\Str;
@@ -2044,7 +2044,7 @@ $slice = Str::of('This is my name')->after('This is');
 <a name="method-fluent-str-after-last"></a>
 #### `afterLast` {.collection-method}
 
-The `afterLast` method returns everything after the last occurrence of the given value in a string. The entire string will be returned if the value does not exist within the string:
+O método `afterLast` retorna tudo o que vem depois da última ocorrência do valor fornecido em uma string. A string inteira será retornada se o valor não existir dentro da string:
 
 ```php
 use Illuminate\Support\Str;
@@ -2057,7 +2057,7 @@ $slice = Str::of('App\Http\Controllers\Controller')->afterLast('\\');
 <a name="method-fluent-str-apa"></a>
 #### `apa` {.collection-method}
 
-The `apa` method converts the given string to title case following the [APA guidelines](https://apastyle.apa.org/style-grammar-guidelines/capitalization/title-case):
+O método `apa` converte a string fornecida para caixa de título seguindo as [diretrizes da APA](https://apastyle.apa.org/style-grammar-guidelines/capitalization/title-case):
 
 ```php
 use Illuminate\Support\Str;
@@ -2070,7 +2070,7 @@ $converted = Str::of('a nice title uses the correct case')->apa();
 <a name="method-fluent-str-append"></a>
 #### `append` {.collection-method}
 
-The `append` method appends the given values to the string:
+O método `append` acrescenta os valores fornecidos à string:
 
 ```php
 use Illuminate\Support\Str;
@@ -2083,7 +2083,7 @@ $string = Str::of('Taylor')->append(' Otwell');
 <a name="method-fluent-str-ascii"></a>
 #### `ascii` {.collection-method}
 
-The `ascii` method will attempt to transliterate the string into an ASCII value:
+O método `ascii` tentará transliterar a string para um valor ASCII:
 
 ```php
 use Illuminate\Support\Str;
@@ -2096,7 +2096,7 @@ $string = Str::of('ü')->ascii();
 <a name="method-fluent-str-basename"></a>
 #### `basename` {.collection-method}
 
-The `basename` method will return the trailing name component of the given string:
+O método `basename` retorna o componente de nome final da string fornecida:
 
 ```php
 use Illuminate\Support\Str;
@@ -2106,7 +2106,7 @@ $string = Str::of('/foo/bar/baz')->basename();
 // 'baz'
 ```
 
-If needed, you may provide an "extension" that will be removed from the trailing component:
+Se necessário, você pode fornecer uma "extensão" que será removida do componente final:
 
 ```php
 use Illuminate\Support\Str;
@@ -2119,7 +2119,7 @@ $string = Str::of('/foo/bar/baz.jpg')->basename('.jpg');
 <a name="method-fluent-str-before"></a>
 #### `before` {.collection-method}
 
-The `before` method returns everything before the given value in a string:
+O método `before` retorna tudo o que vem antes do valor fornecido em uma string:
 
 ```php
 use Illuminate\Support\Str;
@@ -2132,7 +2132,7 @@ $slice = Str::of('This is my name')->before('my name');
 <a name="method-fluent-str-before-last"></a>
 #### `beforeLast` {.collection-method}
 
-The `beforeLast` method returns everything before the last occurrence of the given value in a string:
+O método `beforeLast` retorna tudo o que vem antes da última ocorrência do valor fornecido em uma string:
 
 ```php
 use Illuminate\Support\Str;
@@ -2145,7 +2145,7 @@ $slice = Str::of('This is my name')->beforeLast('is');
 <a name="method-fluent-str-between"></a>
 #### `between` {.collection-method}
 
-The `between` method returns the portion of a string between two values:
+O método `between` retorna a parte de uma string que está entre dois valores:
 
 ```php
 use Illuminate\Support\Str;
@@ -2158,7 +2158,7 @@ $converted = Str::of('This is my name')->between('This', 'name');
 <a name="method-fluent-str-between-first"></a>
 #### `betweenFirst` {.collection-method}
 
-The `betweenFirst` method returns the smallest possible portion of a string between two values:
+O método `betweenFirst` retorna a menor parte possível de uma string entre dois valores:
 
 ```php
 use Illuminate\Support\Str;
@@ -2171,7 +2171,7 @@ $converted = Str::of('[a] bc [d]')->betweenFirst('[', ']');
 <a name="method-fluent-str-camel"></a>
 #### `camel` {.collection-method}
 
-The `camel` method converts the given string to `camelCase`:
+O método `camel` converte a string fornecida para `camelCase`:
 
 ```php
 use Illuminate\Support\Str;
@@ -2184,7 +2184,7 @@ $converted = Str::of('foo_bar')->camel();
 <a name="method-fluent-str-char-at"></a>
 #### `charAt` {.collection-method}
 
-The `charAt` method returns the character at the specified index. If the index is out of bounds, `false` is returned:
+O método `charAt` retorna o caractere no índice especificado. Se o índice estiver fora dos limites, `false` será retornado:
 
 ```php
 use Illuminate\Support\Str;
@@ -2197,7 +2197,7 @@ $character = Str::of('This is my name.')->charAt(6);
 <a name="method-fluent-str-class-basename"></a>
 #### `classBasename` {.collection-method}
 
-The `classBasename` method returns the class name of the given class with the class's namespace removed:
+O método `classBasename` retorna o nome da classe fornecida sem o namespace da classe:
 
 ```php
 use Illuminate\Support\Str;
@@ -2210,7 +2210,7 @@ $class = Str::of('Foo\Bar\Baz')->classBasename();
 <a name="method-fluent-str-chop-start"></a>
 #### `chopStart` {.collection-method}
 
-The `chopStart` method removes the first occurrence of the given value only if the value appears at the start of the string:
+O método `chopStart` remove a primeira ocorrência do valor fornecido somente se o valor aparecer no início da string:
 
 ```php
 use Illuminate\Support\Str;
@@ -2220,7 +2220,7 @@ $url = Str::of('https://laravel.com')->chopStart('https://');
 // 'laravel.com'
 ```
 
-You may also pass an array. If the string starts with any of the values in the array then that value will be removed from string:
+Você também pode passar um array. Se a string começar com qualquer um dos valores do array, esse valor será removido da string:
 
 ```php
 use Illuminate\Support\Str;
@@ -2233,7 +2233,7 @@ $url = Str::of('http://laravel.com')->chopStart(['https://', 'http://']);
 <a name="method-fluent-str-chop-end"></a>
 #### `chopEnd` {.collection-method}
 
-The `chopEnd` method removes the last occurrence of the given value only if the value appears at the end of the string:
+O método `chopEnd` remove a última ocorrência do valor fornecido somente se o valor aparecer no final da string:
 
 ```php
 use Illuminate\Support\Str;
@@ -2243,7 +2243,7 @@ $url = Str::of('https://laravel.com')->chopEnd('.com');
 // 'https://laravel'
 ```
 
-You may also pass an array. If the string ends with any of the values in the array then that value will be removed from string:
+Você também pode passar um array. Se a string terminar com qualquer um dos valores do array, esse valor será removido da string:
 
 ```php
 use Illuminate\Support\Str;
@@ -2256,7 +2256,7 @@ $url = Str::of('http://laravel.com')->chopEnd(['.com', '.io']);
 <a name="method-fluent-str-contains"></a>
 #### `contains` {.collection-method}
 
-The `contains` method determines if the given string contains the given value. By default, this method is case sensitive:
+O método `contains` determina se a string fornecida contém o valor fornecido. Por padrão, este método é sensível a maiúsculas e minúsculas:
 
 ```php
 use Illuminate\Support\Str;
@@ -2266,7 +2266,7 @@ $contains = Str::of('This is my name')->contains('my');
 // true
 ```
 
-You may also pass an array of values to determine if the given string contains any of the values in the array:
+Você também pode passar um array de valores para determinar se a string fornecida contém qualquer um dos valores do array:
 
 ```php
 use Illuminate\Support\Str;
@@ -2276,7 +2276,7 @@ $contains = Str::of('This is my name')->contains(['my', 'foo']);
 // true
 ```
 
-You can disable case sensitivity by setting the `ignoreCase` argument to `true`:
+Você pode desativar a sensibilidade a maiúsculas e minúsculas definindo o argumento `ignoreCase` como `true`:
 
 ```php
 use Illuminate\Support\Str;
@@ -2289,7 +2289,7 @@ $contains = Str::of('This is my name')->contains('MY', ignoreCase: true);
 <a name="method-fluent-str-contains-all"></a>
 #### `containsAll` {.collection-method}
 
-The `containsAll` method determines if the given string contains all of the values in the given array:
+O método `containsAll` determina se a string fornecida contém todos os valores do array fornecido:
 
 ```php
 use Illuminate\Support\Str;
@@ -2299,7 +2299,7 @@ $containsAll = Str::of('This is my name')->containsAll(['my', 'name']);
 // true
 ```
 
-You can disable case sensitivity by setting the `ignoreCase` argument to `true`:
+Você pode desativar a sensibilidade a maiúsculas e minúsculas definindo o argumento `ignoreCase` como `true`:
 
 ```php
 use Illuminate\Support\Str;
@@ -2312,7 +2312,7 @@ $containsAll = Str::of('This is my name')->containsAll(['MY', 'NAME'], ignoreCas
 <a name="method-fluent-str-decrypt"></a>
 #### `decrypt` {.collection-method}
 
-The `decrypt` method [decrypts](/docs/{{version}}/encryption) the encrypted string:
+O método `decrypt` [descriptografa](/docs/{{version}}/encryption) a string criptografada:
 
 ```php
 use Illuminate\Support\Str;
@@ -2322,12 +2322,12 @@ $decrypted = $encrypted->decrypt();
 // 'secret'
 ```
 
-For the inverse of `decrypt`, see the [encrypt](#method-fluent-str-encrypt) method.
+Para o inverso de `decrypt`, consulte o método [encrypt](#method-fluent-str-encrypt).
 
 <a name="method-fluent-str-deduplicate"></a>
 #### `deduplicate` {.collection-method}
 
-The `deduplicate` method replaces consecutive instances of a character with a single instance of that character in the given string. By default, the method deduplicates spaces:
+O método `deduplicate` substitui ocorrências consecutivas de um caractere por uma única ocorrência desse caractere na string fornecida. Por padrão, o método deduplica espaços:
 
 ```php
 use Illuminate\Support\Str;
@@ -2337,7 +2337,7 @@ $result = Str::of('The   Laravel   Framework')->deduplicate();
 // The Laravel Framework
 ```
 
-You may specify a different character to deduplicate by passing it in as the first argument to the method:
+Você pode especificar um caractere diferente para deduplicar passando-o como primeiro argumento do método:
 
 ```php
 use Illuminate\Support\Str;
@@ -2350,7 +2350,7 @@ $result = Str::of('The---Laravel---Framework')->deduplicate('-');
 <a name="method-fluent-str-dirname"></a>
 #### `dirname` {.collection-method}
 
-The `dirname` method returns the parent directory portion of the given string:
+O método `dirname` retorna a parte correspondente ao diretório pai da string fornecida:
 
 ```php
 use Illuminate\Support\Str;
@@ -2360,7 +2360,7 @@ $string = Str::of('/foo/bar/baz')->dirname();
 // '/foo/bar'
 ```
 
-If necessary, you may specify how many directory levels you wish to trim from the string:
+Se necessário, você pode especificar quantos níveis de diretório você deseja remover da string:
 
 ```php
 use Illuminate\Support\Str;
@@ -2373,7 +2373,7 @@ $string = Str::of('/foo/bar/baz')->dirname(2);
 <a name="method-fluent-str-doesnt-contain"></a>
 #### `doesntContain()` {.collection-method}
 
-The `doesntContain` method determines if the given string does not contain the given value. This method is the inverse of the [contains](#method-fluent-str-contains) method. By default, this method is case sensitive:
+O método `doesntContain` determina se a string fornecida não contém o valor fornecido. Este método é o inverso do método [contains](#method-fluent-str-contains). Por padrão, este método é sensível a maiúsculas e minúsculas:
 
 ```php
 use Illuminate\Support\Str;
@@ -2383,7 +2383,7 @@ $doesntContain = Str::of('This is name')->doesntContain('my');
 // true
 ```
 
-You may also pass an array of values to determine if the given string does not contain any of the values in the array:
+Você também pode passar um array de valores para determinar se a string fornecida não contém nenhum dos valores do array:
 
 ```php
 use Illuminate\Support\Str;
@@ -2393,7 +2393,7 @@ $doesntContain = Str::of('This is name')->doesntContain(['my', 'framework']);
 // true
 ```
 
-You may disable case sensitivity by setting the `ignoreCase` argument to `true`:
+Você pode desativar a sensibilidade a maiúsculas e minúsculas definindo o argumento `ignoreCase` como `true`:
 
 ```php
 use Illuminate\Support\Str;
@@ -2406,7 +2406,7 @@ $doesntContain = Str::of('This is my name')->doesntContain('MY', ignoreCase: tru
 <a name="method-fluent-str-doesnt-end-with"></a>
 #### `doesntEndWith` {.collection-method}
 
-The `doesntEndWith` method determines if the given string doesn't end with the given value:
+O método `doesntEndWith` determina se a string fornecida não termina com o valor fornecido:
 
 ```php
 use Illuminate\Support\Str;
@@ -2416,7 +2416,7 @@ $result = Str::of('This is my name')->doesntEndWith('dog');
 // true
 ```
 
-You may also pass an array of values to determine if the given string doesn't end with any of the values in the array:
+Você também pode passar um array de valores para determinar se a string fornecida não termina com nenhum dos valores do array:
 
 ```php
 use Illuminate\Support\Str;
@@ -2433,7 +2433,7 @@ $result = Str::of('This is my name')->doesntEndWith(['name', 'foo']);
 <a name="method-fluent-str-doesnt-start-with"></a>
 #### `doesntStartWith` {.collection-method}
 
-The `doesntStartWith` method determines if the given string doesn't begin with the given value:
+O método `doesntStartWith` determina se a string fornecida não começa com o valor fornecido:
 
 ```php
 use Illuminate\Support\Str;
@@ -2443,7 +2443,7 @@ $result = Str::of('This is my name')->doesntStartWith('That');
 // true
 ```
 
-You may also pass an array of values to determine if the given string doesn't start with any of the values in the array:
+Você também pode passar um array de valores para determinar se a string fornecida não começa com nenhum dos valores do array:
 
 ```php
 use Illuminate\Support\Str;
@@ -2456,7 +2456,7 @@ $result = Str::of('This is my name')->doesntStartWith(['What', 'That', 'There'])
 <a name="method-fluent-str-encrypt"></a>
 #### `encrypt` {.collection-method}
 
-The `encrypt` method [encrypts](/docs/{{version}}/encryption) the string:
+O método `encrypt` [criptografa](/docs/{{version}}/encryption) a string:
 
 ```php
 use Illuminate\Support\Str;
@@ -2464,12 +2464,12 @@ use Illuminate\Support\Str;
 $encrypted = Str::of('secret')->encrypt();
 ```
 
-For the inverse of `encrypt`, see the [decrypt](#method-fluent-str-decrypt) method.
+Para o inverso de `encrypt`, consulte o método [decrypt](#method-fluent-str-decrypt).
 
 <a name="method-fluent-str-ends-with"></a>
 #### `endsWith` {.collection-method}
 
-The `endsWith` method determines if the given string ends with the given value:
+O método `endsWith` determina se a string fornecida termina com o valor fornecido:
 
 ```php
 use Illuminate\Support\Str;
@@ -2479,7 +2479,7 @@ $result = Str::of('This is my name')->endsWith('name');
 // true
 ```
 
-You may also pass an array of values to determine if the given string ends with any of the values in the array:
+Você também pode passar um array de valores para determinar se a string fornecida termina com qualquer um dos valores do array:
 
 ```php
 use Illuminate\Support\Str;
@@ -2496,7 +2496,7 @@ $result = Str::of('This is my name')->endsWith(['this', 'foo']);
 <a name="method-fluent-str-exactly"></a>
 #### `exactly` {.collection-method}
 
-The `exactly` method determines if the given string is an exact match with another string:
+O método `exactly` determina se a string fornecida é uma correspondência exata com outra string:
 
 ```php
 use Illuminate\Support\Str;
@@ -2509,7 +2509,7 @@ $result = Str::of('Laravel')->exactly('Laravel');
 <a name="method-fluent-str-excerpt"></a>
 #### `excerpt` {.collection-method}
 
-The `excerpt` method extracts an excerpt from the string that matches the first instance of a phrase within that string:
+O método `excerpt` extrai um excerto da string que corresponde à primeira ocorrência de uma frase dentro dessa string:
 
 ```php
 use Illuminate\Support\Str;
@@ -2521,9 +2521,9 @@ $excerpt = Str::of('This is my name')->excerpt('my', [
 // '...is my na...'
 ```
 
-The `radius` option, which defaults to `100`, allows you to define the number of characters that should appear on each side of the truncated string.
+A opção `radius`, cujo padrão é `100`, permite definir o número de caracteres que devem aparecer em cada lado da string truncada.
 
-In addition, you may use the `omission` option to change the string that will be prepended and appended to the truncated string:
+Além disso, você pode usar a opção `omission` para alterar a string que será adicionada no início e no final da string truncada:
 
 ```php
 use Illuminate\Support\Str;
@@ -2539,7 +2539,7 @@ $excerpt = Str::of('This is my name')->excerpt('name', [
 <a name="method-fluent-str-explode"></a>
 #### `explode` {.collection-method}
 
-The `explode` method splits the string by the given delimiter and returns a collection containing each section of the split string:
+O método `explode` divide a string pelo delimitador fornecido e retorna uma coleção contendo cada seção da string dividida:
 
 ```php
 use Illuminate\Support\Str;
@@ -2552,7 +2552,7 @@ $collection = Str::of('foo bar baz')->explode(' ');
 <a name="method-fluent-str-finish"></a>
 #### `finish` {.collection-method}
 
-The `finish` method adds a single instance of the given value to a string if it does not already end with that value:
+O método `finish` adiciona uma única ocorrência do valor fornecido a uma string se ela ainda não terminar com esse valor:
 
 ```php
 use Illuminate\Support\Str;
@@ -2569,7 +2569,7 @@ $adjusted = Str::of('this/string/')->finish('/');
 <a name="method-fluent-str-from-base64"></a>
 #### `fromBase64` {.collection-method}
 
-The `fromBase64` method decodes the given Base64 string:
+O método `fromBase64` decodifica a string Base64 fornecida:
 
 ```php
 use Illuminate\Support\Str;
@@ -2582,7 +2582,7 @@ $decoded = Str::of('TGFyYXZlbA==')->fromBase64();
 <a name="method-fluent-str-hash"></a>
 #### `hash` {.collection-method}
 
-The `hash` method hashes the string using the given [algorithm](https://www.php.net/manual/en/function.hash-algos.php):
+O método `hash` aplica hash na string usando o [algoritmo](https://www.php.net/manual/en/function.hash-algos.php) fornecido:
 
 ```php
 use Illuminate\Support\Str;
@@ -2595,7 +2595,7 @@ $hashed = Str::of('secret')->hash(algorithm: 'sha256');
 <a name="method-fluent-str-headline"></a>
 #### `headline` {.collection-method}
 
-The `headline` method will convert strings delimited by casing, hyphens, or underscores into a space delimited string with each word's first letter capitalized:
+O método `headline` converte strings delimitadas por diferenças de maiúsculas e minúsculas, hífens ou underscores em uma string delimitada por espaços, com a primeira letra de cada palavra em maiúscula:
 
 ```php
 use Illuminate\Support\Str;
@@ -2612,7 +2612,7 @@ $headline = Str::of('EmailNotificationSent')->headline();
 <a name="method-fluent-str-initials"></a>
 #### `initials` {.collection-method}
 
-The `initials` method will convert the string to its initials:
+O método `initials` converte a string em suas iniciais:
 
 ```php
 use Illuminate\Support\Str;
@@ -2625,7 +2625,7 @@ $initials = Str::of('Taylor Otwell')->initials()->upper();
 <a name="method-fluent-str-inline-markdown"></a>
 #### `inlineMarkdown` {.collection-method}
 
-The `inlineMarkdown` method converts GitHub flavored Markdown into inline HTML using [CommonMark](https://commonmark.thephpleague.com/). However, unlike the `markdown` method, it does not wrap all generated HTML in a block-level element:
+O método `inlineMarkdown` converte Markdown no estilo do GitHub em HTML inline usando [CommonMark](https://commonmark.thephpleague.com/). No entanto, diferentemente do método `markdown`, ele não envolve todo o HTML gerado em um elemento de nível de bloco:
 
 ```php
 use Illuminate\Support\Str;
@@ -2635,9 +2635,9 @@ $html = Str::of('**Laravel**')->inlineMarkdown();
 // <strong>Laravel</strong>
 ```
 
-#### Markdown Security
+#### Segurança do Markdown
 
-By default, Markdown supports raw HTML, which will expose Cross-Site Scripting (XSS) vulnerabilities when used with raw user input. As per the [CommonMark Security documentation](https://commonmark.thephpleague.com/security/), you may use the `html_input` option to either escape or strip raw HTML, and the `allow_unsafe_links` option to specify whether to allow unsafe links. If you need to allow some raw HTML, you should pass your compiled Markdown through an HTML Purifier:
+Por padrão, o Markdown suporta HTML bruto, o que exporá vulnerabilidades de Cross-Site Scripting (XSS) quando usado com entrada bruta do usuário. Conforme a [documentação de Segurança do CommonMark](https://commonmark.thephpleague.com/security/), você pode usar a opção `html_input` para escapar ou remover o HTML bruto, e a opção `allow_unsafe_links` para especificar se links não seguros devem ser permitidos. Se você precisar permitir algum HTML bruto, deve passar o seu Markdown compilado por um HTML Purifier:
 
 ```php
 use Illuminate\Support\Str;
@@ -2653,7 +2653,7 @@ Str::of('Inject: <script>alert("Hello XSS!");</script>')->inlineMarkdown([
 <a name="method-fluent-str-is"></a>
 #### `is` {.collection-method}
 
-The `is` method determines if a given string matches a given pattern. Asterisks may be used as wildcard values
+O método `is` determina se uma string fornecida corresponde a um padrão fornecido. Asteriscos podem ser usados como curingas
 
 ```php
 use Illuminate\Support\Str;
@@ -2670,7 +2670,7 @@ $matches = Str::of('foobar')->is('baz*');
 <a name="method-fluent-str-is-ascii"></a>
 #### `isAscii` {.collection-method}
 
-The `isAscii` method determines if a given string is an ASCII string:
+O método `isAscii` determina se uma string fornecida é uma string ASCII:
 
 ```php
 use Illuminate\Support\Str;
@@ -2687,7 +2687,7 @@ $result = Str::of('ü')->isAscii();
 <a name="method-fluent-str-is-blank"></a>
 #### `isBlank` {.collection-method}
 
-The `isBlank` method determines if the given string is blank. A string is considered blank if it is empty or only contains whitespace:
+O método `isBlank` determina se a string fornecida está em branco. Uma string é considerada em branco se estiver vazia ou contiver apenas espaços em branco:
 
 ```php
 use Illuminate\Support\Str;
@@ -2708,7 +2708,7 @@ $result = Str::of('0')->isBlank();
 <a name="method-fluent-str-is-not-blank"></a>
 #### `isNotBlank` {.collection-method}
 
-The `isNotBlank` method determines if the given string is not blank:
+O método `isNotBlank` determina se a string fornecida não está em branco:
 
 ```php
 use Illuminate\Support\Str;
@@ -2725,7 +2725,7 @@ $result = Str::of('Laravel')->isNotBlank();
 <a name="method-fluent-str-is-empty"></a>
 #### `isEmpty` {.collection-method}
 
-The `isEmpty` method determines if the given string is empty:
+O método `isEmpty` determina se a string fornecida está vazia:
 
 ```php
 use Illuminate\Support\Str;
@@ -2742,7 +2742,7 @@ $result = Str::of('Laravel')->trim()->isEmpty();
 <a name="method-fluent-str-is-not-empty"></a>
 #### `isNotEmpty` {.collection-method}
 
-The `isNotEmpty` method determines if the given string is not empty:
+O método `isNotEmpty` determina se a string fornecida não está vazia:
 
 ```php
 use Illuminate\Support\Str;
@@ -2759,7 +2759,7 @@ $result = Str::of('Laravel')->trim()->isNotEmpty();
 <a name="method-fluent-str-is-json"></a>
 #### `isJson` {.collection-method}
 
-The `isJson` method determines if a given string is valid JSON:
+O método `isJson` determina se uma string fornecida é um JSON válido:
 
 ```php
 use Illuminate\Support\Str;
@@ -2780,7 +2780,7 @@ $result = Str::of('{first: "John", last: "Doe"}')->isJson();
 <a name="method-fluent-str-is-ulid"></a>
 #### `isUlid` {.collection-method}
 
-The `isUlid` method determines if a given string is a ULID:
+O método `isUlid` determina se uma string fornecida é um ULID:
 
 ```php
 use Illuminate\Support\Str;
@@ -2797,7 +2797,7 @@ $result = Str::of('Taylor')->isUlid();
 <a name="method-fluent-str-is-url"></a>
 #### `isUrl` {.collection-method}
 
-The `isUrl` method determines if a given string is a URL:
+O método `isUrl` determina se uma string fornecida é uma URL:
 
 ```php
 use Illuminate\Support\Str;
@@ -2811,7 +2811,7 @@ $result = Str::of('Taylor')->isUrl();
 // false
 ```
 
-The `isUrl` method considers a wide range of protocols as valid. However, you may specify the protocols that should be considered valid by providing them to the `isUrl` method:
+O método `isUrl` considera uma ampla gama de protocolos como válidos. No entanto, você pode especificar os protocolos que devem ser considerados válidos fornecendo-os ao método `isUrl`:
 
 ```php
 $result = Str::of('http://example.com')->isUrl(['http', 'https']);
@@ -2820,7 +2820,7 @@ $result = Str::of('http://example.com')->isUrl(['http', 'https']);
 <a name="method-fluent-str-is-uuid"></a>
 #### `isUuid` {.collection-method}
 
-The `isUuid` method determines if a given string is a UUID:
+O método `isUuid` determina se uma string fornecida é um UUID:
 
 ```php
 use Illuminate\Support\Str;
@@ -2834,7 +2834,7 @@ $result = Str::of('Taylor')->isUuid();
 // false
 ```
 
-You may also validate that the given UUID matches a UUID specification by version (1, 3, 4, 5, 6, 7, or 8):
+Você também pode validar se o UUID fornecido corresponde a uma especificação de UUID por versão (1, 3, 4, 5, 6, 7 ou 8):
 
 ```php
 use Illuminate\Support\Str;
@@ -2851,7 +2851,7 @@ $isUuid = Str::of('a0a2a2d2-0b87-4a18-83f2-2529882be2de')->isUuid(version: 1);
 <a name="method-fluent-str-kebab"></a>
 #### `kebab` {.collection-method}
 
-The `kebab` method converts the given string to `kebab-case`:
+O método `kebab` converte a string fornecida para `kebab-case`:
 
 ```php
 use Illuminate\Support\Str;
@@ -2864,7 +2864,7 @@ $converted = Str::of('fooBar')->kebab();
 <a name="method-fluent-str-lcfirst"></a>
 #### `lcfirst` {.collection-method}
 
-The `lcfirst` method returns the given string with the first character lowercased:
+O método `lcfirst` retorna a string fornecida com o primeiro caractere em minúscula:
 
 ```php
 use Illuminate\Support\Str;
@@ -2877,7 +2877,7 @@ $string = Str::of('Foo Bar')->lcfirst();
 <a name="method-fluent-str-length"></a>
 #### `length` {.collection-method}
 
-The `length` method returns the length of the given string:
+O método `length` retorna o comprimento da string fornecida:
 
 ```php
 use Illuminate\Support\Str;
@@ -2890,7 +2890,7 @@ $length = Str::of('Laravel')->length();
 <a name="method-fluent-str-limit"></a>
 #### `limit` {.collection-method}
 
-The `limit` method truncates the given string to the specified length:
+O método `limit` trunca a string fornecida para o comprimento especificado:
 
 ```php
 use Illuminate\Support\Str;
@@ -2900,7 +2900,7 @@ $truncated = Str::of('The quick brown fox jumps over the lazy dog')->limit(20);
 // The quick brown fox...
 ```
 
-You may also pass a second argument to change the string that will be appended to the end of the truncated string:
+Você também pode passar um segundo argumento para alterar a string que será adicionada ao final da string truncada:
 
 ```php
 $truncated = Str::of('The quick brown fox jumps over the lazy dog')->limit(20, ' (...)');
@@ -2908,7 +2908,7 @@ $truncated = Str::of('The quick brown fox jumps over the lazy dog')->limit(20, '
 // The quick brown fox (...)
 ```
 
-If you would like to preserve complete words when truncating the string, you may utilize the `preserveWords` argument. When this argument is `true`, the string will be truncated to the nearest complete word boundary:
+Se você quiser preservar palavras completas ao truncar a string, pode utilizar o argumento `preserveWords`. Quando esse argumento é `true`, a string será truncada até o limite de palavra completa mais próximo:
 
 ```php
 $truncated = Str::of('The quick brown fox')->limit(12, preserveWords: true);
@@ -2919,7 +2919,7 @@ $truncated = Str::of('The quick brown fox')->limit(12, preserveWords: true);
 <a name="method-fluent-str-lower"></a>
 #### `lower` {.collection-method}
 
-The `lower` method converts the given string to lowercase:
+O método `lower` converte a string fornecida para minúsculas:
 
 ```php
 use Illuminate\Support\Str;
@@ -2932,7 +2932,7 @@ $result = Str::of('LARAVEL')->lower();
 <a name="method-fluent-str-markdown"></a>
 #### `markdown` {.collection-method}
 
-The `markdown` method converts GitHub flavored Markdown into HTML:
+O método `markdown` converte Markdown no estilo do GitHub em HTML:
 
 ```php
 use Illuminate\Support\Str;
@@ -2948,9 +2948,9 @@ $html = Str::of('# Taylor <b>Otwell</b>')->markdown([
 // <h1>Taylor Otwell</h1>
 ```
 
-#### Markdown Security
+#### Segurança do Markdown
 
-By default, Markdown supports raw HTML, which will expose Cross-Site Scripting (XSS) vulnerabilities when used with raw user input. As per the [CommonMark Security documentation](https://commonmark.thephpleague.com/security/), you may use the `html_input` option to either escape or strip raw HTML, and the `allow_unsafe_links` option to specify whether to allow unsafe links. If you need to allow some raw HTML, you should pass your compiled Markdown through an HTML Purifier:
+Por padrão, o Markdown suporta HTML bruto, o que exporá vulnerabilidades de Cross-Site Scripting (XSS) quando usado com entrada bruta do usuário. Conforme a [documentação de Segurança do CommonMark](https://commonmark.thephpleague.com/security/), você pode usar a opção `html_input` para escapar ou remover o HTML bruto, e a opção `allow_unsafe_links` para especificar se links não seguros devem ser permitidos. Se você precisar permitir algum HTML bruto, deve passar o seu Markdown compilado por um HTML Purifier:
 
 ```php
 use Illuminate\Support\Str;
@@ -2966,7 +2966,7 @@ Str::of('Inject: <script>alert("Hello XSS!");</script>')->markdown([
 <a name="method-fluent-str-mask"></a>
 #### `mask` {.collection-method}
 
-The `mask` method masks a portion of a string with a repeated character, and may be used to obfuscate segments of strings such as email addresses and phone numbers:
+O método `mask` mascara uma parte de uma string com um caractere repetido e pode ser usado para ofuscar segmentos de strings, como endereços de e-mail e números de telefone:
 
 ```php
 use Illuminate\Support\Str;
@@ -2976,7 +2976,7 @@ $string = Str::of('taylor@example.com')->mask('*', 3);
 // tay***************
 ```
 
-If needed, you may provide negative numbers as the second or third argument to the `mask` method, which will instruct the method to begin masking at the given distance from the end of the string:
+Se necessário, você pode fornecer números negativos como segundo ou terceiro argumento ao método `mask`, o que instruirá o método a começar a mascarar a partir da distância fornecida em relação ao final da string:
 
 ```php
 $string = Str::of('taylor@example.com')->mask('*', -15, 3);
@@ -2991,7 +2991,7 @@ $string = Str::of('taylor@example.com')->mask('*', 4, -4);
 <a name="method-fluent-str-match"></a>
 #### `match` {.collection-method}
 
-The `match` method will return the portion of a string that matches a given regular expression pattern:
+O método `match` retorna a parte de uma string que corresponde a um padrão de expressão regular fornecido:
 
 ```php
 use Illuminate\Support\Str;
@@ -3008,7 +3008,7 @@ $result = Str::of('foo bar')->match('/foo (.*)/');
 <a name="method-fluent-str-match-all"></a>
 #### `matchAll` {.collection-method}
 
-The `matchAll` method will return a collection containing the portions of a string that match a given regular expression pattern:
+O método `matchAll` retorna uma coleção contendo as partes de uma string que correspondem a um padrão de expressão regular fornecido:
 
 ```php
 use Illuminate\Support\Str;
@@ -3018,7 +3018,7 @@ $result = Str::of('bar foo bar')->matchAll('/bar/');
 // collect(['bar', 'bar'])
 ```
 
-If you specify a matching group within the expression, Laravel will return a collection of the first matching group's matches:
+Se você especificar um grupo de correspondência dentro da expressão, o Laravel retornará uma coleção das correspondências do primeiro grupo correspondente:
 
 ```php
 use Illuminate\Support\Str;
@@ -3028,12 +3028,12 @@ $result = Str::of('bar fun bar fly')->matchAll('/f(\w*)/');
 // collect(['un', 'ly']);
 ```
 
-If no matches are found, an empty collection will be returned.
+Se nenhuma correspondência for encontrada, uma coleção vazia será retornada.
 
 <a name="method-fluent-str-is-match"></a>
 #### `isMatch` {.collection-method}
 
-The `isMatch` method will return `true` if the string matches a given regular expression:
+O método `isMatch` retorna `true` se a string corresponder a uma expressão regular fornecida:
 
 ```php
 use Illuminate\Support\Str;
@@ -3050,7 +3050,7 @@ $result = Str::of('laravel')->isMatch('/foo (.*)/');
 <a name="method-fluent-str-new-line"></a>
 #### `newLine` {.collection-method}
 
-The `newLine` method appends an "end of line" character to a string:
+O método `newLine` acrescenta um caractere de "fim de linha" a uma string:
 
 ```php
 use Illuminate\Support\Str;
@@ -3064,7 +3064,7 @@ $padded = Str::of('Laravel')->newLine()->append('Framework');
 <a name="method-fluent-str-padboth"></a>
 #### `padBoth` {.collection-method}
 
-The `padBoth` method wraps PHP's `str_pad` function, padding both sides of a string with another string until the final string reaches the desired length:
+O método `padBoth` envolve a função `str_pad` do PHP, preenchendo os dois lados de uma string com outra string até que a string final atinja o comprimento desejado:
 
 ```php
 use Illuminate\Support\Str;
@@ -3081,7 +3081,7 @@ $padded = Str::of('James')->padBoth(10);
 <a name="method-fluent-str-padleft"></a>
 #### `padLeft` {.collection-method}
 
-The `padLeft` method wraps PHP's `str_pad` function, padding the left side of a string with another string until the final string reaches the desired length:
+O método `padLeft` envolve a função `str_pad` do PHP, preenchendo o lado esquerdo de uma string com outra string até que a string final atinja o comprimento desejado:
 
 ```php
 use Illuminate\Support\Str;
@@ -3098,7 +3098,7 @@ $padded = Str::of('James')->padLeft(10);
 <a name="method-fluent-str-padright"></a>
 #### `padRight` {.collection-method}
 
-The `padRight` method wraps PHP's `str_pad` function, padding the right side of a string with another string until the final string reaches the desired length:
+O método `padRight` envolve a função `str_pad` do PHP, preenchendo o lado direito de uma string com outra string até que a string final atinja o comprimento desejado:
 
 ```php
 use Illuminate\Support\Str;
@@ -3115,7 +3115,7 @@ $padded = Str::of('James')->padRight(10);
 <a name="method-fluent-str-pipe"></a>
 #### `pipe` {.collection-method}
 
-The `pipe` method allows you to transform the string by passing its current value to the given callable:
+O método `pipe` permite transformar a string passando seu valor atual para a callable fornecida:
 
 ```php
 use Illuminate\Support\Str;
@@ -3135,7 +3135,7 @@ $closure = Str::of('foo')->pipe(function (Stringable $str) {
 <a name="method-fluent-str-counted"></a>
 #### `counted` {.collection-method}
 
-The `counted` method converts a singular word string to its singular or plural form based on the given count and prefixes the result with the formatted count:
+O método `counted` converte uma string de palavra no singular para sua forma no singular ou plural com base na contagem fornecida e prefixa o resultado com a contagem formatada:
 
 ```php
 use Illuminate\Support\Str;
@@ -3152,7 +3152,7 @@ $label = Str::of('order')->counted(1000);
 <a name="method-fluent-str-plural"></a>
 #### `plural` {.collection-method}
 
-The `plural` method converts a singular word string to its plural form. This function supports [any of the languages supported by Laravel's pluralizer](/docs/{{version}}/localization#pluralization-language):
+O método `plural` converte uma string de palavra no singular para sua forma plural. Esta função suporta [qualquer um dos idiomas suportados pelo pluralizador do Laravel](/docs/{{version}}/localization#pluralization-language):
 
 ```php
 use Illuminate\Support\Str;
@@ -3166,7 +3166,7 @@ $plural = Str::of('child')->plural();
 // children
 ```
 
-You may provide an integer argument to the function to retrieve the singular or plural form of the string:
+Você pode fornecer um argumento inteiro à função para obter a forma no singular ou plural da string:
 
 ```php
 use Illuminate\Support\Str;
@@ -3180,7 +3180,7 @@ $plural = Str::of('child')->plural(1);
 // child
 ```
 
-You may provide the `prependCount` argument to prefix the pluralized string with the formatted `$count`:
+Você pode fornecer o argumento `prependCount` para prefixar a string pluralizada com o `$count` formatado:
 
 ```php
 use Illuminate\Support\Str;
@@ -3193,7 +3193,7 @@ $label = Str::of('car')->plural(1000, prependCount: true);
 <a name="method-fluent-str-position"></a>
 #### `position` {.collection-method}
 
-The `position` method returns the position of the first occurrence of a substring in a string. If the substring does not exist within the string, `false` is returned:
+O método `position` retorna a posição da primeira ocorrência de uma substring em uma string. Se a substring não existir dentro da string, `false` será retornado:
 
 ```php
 use Illuminate\Support\Str;
@@ -3210,7 +3210,7 @@ $position = Str::of('Hello, World!')->position('W');
 <a name="method-fluent-str-prepend"></a>
 #### `prepend` {.collection-method}
 
-The `prepend` method prepends the given values onto the string:
+O método `prepend` acrescenta os valores fornecidos no início da string:
 
 ```php
 use Illuminate\Support\Str;
@@ -3223,7 +3223,7 @@ $string = Str::of('Framework')->prepend('Laravel ');
 <a name="method-fluent-str-remove"></a>
 #### `remove` {.collection-method}
 
-The `remove` method removes the given value or array of values from the string:
+O método `remove` remove o valor fornecido ou um array de valores da string:
 
 ```php
 use Illuminate\Support\Str;
@@ -3233,12 +3233,12 @@ $string = Str::of('Arkansas is quite beautiful!')->remove('quite ');
 // Arkansas is beautiful!
 ```
 
-You may also pass `false` as a second parameter to ignore case when removing strings.
+Você também pode passar `false` como segundo parâmetro para ignorar maiúsculas e minúsculas ao remover strings.
 
 <a name="method-fluent-str-repeat"></a>
 #### `repeat` {.collection-method}
 
-The `repeat` method repeats the given string:
+O método `repeat` repete a string fornecida:
 
 ```php
 use Illuminate\Support\Str;
@@ -3251,7 +3251,7 @@ $repeated = Str::of('a')->repeat(5);
 <a name="method-fluent-str-replace"></a>
 #### `replace` {.collection-method}
 
-The `replace` method replaces a given string within the string:
+O método `replace` substitui uma string fornecida dentro da string:
 
 ```php
 use Illuminate\Support\Str;
@@ -3261,7 +3261,7 @@ $replaced = Str::of('Laravel 6.x')->replace('6.x', '7.x');
 // Laravel 7.x
 ```
 
-The `replace` method also accepts a `caseSensitive` argument. By default, the `replace` method is case sensitive:
+O método `replace` também aceita um argumento `caseSensitive`. Por padrão, o método `replace` é sensível a maiúsculas e minúsculas:
 
 ```php
 $replaced = Str::of('macOS 13.x')->replace(
@@ -3272,7 +3272,7 @@ $replaced = Str::of('macOS 13.x')->replace(
 <a name="method-fluent-str-replace-array"></a>
 #### `replaceArray` {.collection-method}
 
-The `replaceArray` method replaces a given value in the string sequentially using an array:
+O método `replaceArray` substitui um valor fornecido na string sequencialmente usando um array:
 
 ```php
 use Illuminate\Support\Str;
@@ -3287,7 +3287,7 @@ $replaced = Str::of($string)->replaceArray('?', ['8:30', '9:00']);
 <a name="method-fluent-str-replace-first"></a>
 #### `replaceFirst` {.collection-method}
 
-The `replaceFirst` method replaces the first occurrence of a given value in a string:
+O método `replaceFirst` substitui a primeira ocorrência de um valor fornecido em uma string:
 
 ```php
 use Illuminate\Support\Str;
@@ -3300,7 +3300,7 @@ $replaced = Str::of('the quick brown fox jumps over the lazy dog')->replaceFirst
 <a name="method-fluent-str-replace-last"></a>
 #### `replaceLast` {.collection-method}
 
-The `replaceLast` method replaces the last occurrence of a given value in a string:
+O método `replaceLast` substitui a última ocorrência de um valor fornecido em uma string:
 
 ```php
 use Illuminate\Support\Str;
@@ -3313,7 +3313,7 @@ $replaced = Str::of('the quick brown fox jumps over the lazy dog')->replaceLast(
 <a name="method-fluent-str-replace-matches"></a>
 #### `replaceMatches` {.collection-method}
 
-The `replaceMatches` method replaces all portions of a string matching a pattern with the given replacement string:
+O método `replaceMatches` substitui todas as partes de uma string que correspondem a um padrão pela string de substituição fornecida:
 
 ```php
 use Illuminate\Support\Str;
@@ -3323,7 +3323,7 @@ $replaced = Str::of('(+1) 501-555-1000')->replaceMatches('/[^A-Za-z0-9]++/', '')
 // '15015551000'
 ```
 
-The `replaceMatches` method also accepts a closure that will be invoked with each portion of the string matching the given pattern, allowing you to perform the replacement logic within the closure and return the replaced value:
+O método `replaceMatches` também aceita uma closure que será invocada com cada parte da string que corresponder ao padrão fornecido, permitindo que você execute a lógica de substituição dentro da closure e retorne o valor substituído:
 
 ```php
 use Illuminate\Support\Str;
@@ -3338,7 +3338,7 @@ $replaced = Str::of('123')->replaceMatches('/\d/', function (array $matches) {
 <a name="method-fluent-str-replace-start"></a>
 #### `replaceStart` {.collection-method}
 
-The `replaceStart` method replaces the first occurrence of the given value only if the value appears at the start of the string:
+O método `replaceStart` substitui a primeira ocorrência do valor fornecido somente se o valor aparecer no início da string:
 
 ```php
 use Illuminate\Support\Str;
@@ -3355,7 +3355,7 @@ $replaced = Str::of('Hello World')->replaceStart('World', 'Laravel');
 <a name="method-fluent-str-replace-end"></a>
 #### `replaceEnd` {.collection-method}
 
-The `replaceEnd` method replaces the last occurrence of the given value only if the value appears at the end of the string:
+O método `replaceEnd` substitui a última ocorrência do valor fornecido somente se o valor aparecer no final da string:
 
 ```php
 use Illuminate\Support\Str;
@@ -3372,7 +3372,7 @@ $replaced = Str::of('Hello World')->replaceEnd('Hello', 'Laravel');
 <a name="method-fluent-str-scan"></a>
 #### `scan` {.collection-method}
 
-The `scan` method parses input from a string into a collection according to a format supported by the [`sscanf` PHP function](https://www.php.net/manual/en/function.sscanf.php):
+O método `scan` analisa a entrada de uma string em uma coleção de acordo com um formato suportado pela [`sscanf` PHP function](https://www.php.net/manual/en/function.sscanf.php):
 
 ```php
 use Illuminate\Support\Str;
@@ -3385,7 +3385,7 @@ $collection = Str::of('filename.jpg')->scan('%[^.].%s');
 <a name="method-fluent-str-singular"></a>
 #### `singular` {.collection-method}
 
-The `singular` method converts a string to its singular form. This function supports [any of the languages supported by Laravel's pluralizer](/docs/{{version}}/localization#pluralization-language):
+O método `singular` converte uma string para sua forma no singular. Esta função suporta [qualquer um dos idiomas suportados pelo pluralizador do Laravel](/docs/{{version}}/localization#pluralization-language):
 
 ```php
 use Illuminate\Support\Str;
@@ -3402,7 +3402,7 @@ $singular = Str::of('children')->singular();
 <a name="method-fluent-str-slug"></a>
 #### `slug` {.collection-method}
 
-The `slug` method generates a URL-friendly "slug" from the given string:
+O método `slug` gera um "slug" adequado para URL a partir da string fornecida:
 
 ```php
 use Illuminate\Support\Str;
@@ -3415,7 +3415,7 @@ $slug = Str::of('Laravel Framework')->slug('-');
 <a name="method-fluent-str-snake"></a>
 #### `snake` {.collection-method}
 
-The `snake` method converts the given string to `snake_case`:
+O método `snake` converte a string fornecida para `snake_case`:
 
 ```php
 use Illuminate\Support\Str;
@@ -3428,7 +3428,7 @@ $converted = Str::of('fooBar')->snake();
 <a name="method-fluent-str-split"></a>
 #### `split` {.collection-method}
 
-The `split` method splits a string into a collection using a regular expression:
+O método `split` divide uma string em uma coleção usando uma expressão regular:
 
 ```php
 use Illuminate\Support\Str;
@@ -3441,7 +3441,7 @@ $segments = Str::of('one, two, three')->split('/[\s,]+/');
 <a name="method-fluent-str-squish"></a>
 #### `squish` {.collection-method}
 
-The `squish` method removes all extraneous white space from a string, including extraneous white space between words:
+O método `squish` remove todos os espaços em branco excedentes de uma string, incluindo espaços em branco excedentes entre palavras:
 
 ```php
 use Illuminate\Support\Str;
@@ -3454,7 +3454,7 @@ $string = Str::of('    laravel    framework    ')->squish();
 <a name="method-fluent-str-start"></a>
 #### `start` {.collection-method}
 
-The `start` method adds a single instance of the given value to a string if it does not already start with that value:
+O método `start` adiciona uma única ocorrência do valor fornecido a uma string se ela ainda não começar com esse valor:
 
 ```php
 use Illuminate\Support\Str;
@@ -3471,7 +3471,7 @@ $adjusted = Str::of('/this/string')->start('/');
 <a name="method-fluent-str-starts-with"></a>
 #### `startsWith` {.collection-method}
 
-The `startsWith` method determines if the given string begins with the given value:
+O método `startsWith` determina se a string fornecida começa com o valor fornecido:
 
 ```php
 use Illuminate\Support\Str;
@@ -3481,7 +3481,7 @@ $result = Str::of('This is my name')->startsWith('This');
 // true
 ```
 
-You may also pass an array of values to determine if the given string starts with any of the values in the array:
+Você também pode passar um array de valores para determinar se a string fornecida começa com qualquer um dos valores do array:
 
 ```php
 use Illuminate\Support\Str;
@@ -3494,7 +3494,7 @@ $result = Str::of('This is my name')->startsWith(['This', 'That']);
 <a name="method-fluent-str-strip-tags"></a>
 #### `stripTags` {.collection-method}
 
-The `stripTags` method removes all HTML and PHP tags from a string:
+O método `stripTags` remove todas as tags HTML e PHP de uma string:
 
 ```php
 use Illuminate\Support\Str;
@@ -3511,7 +3511,7 @@ $result = Str::of('<a href="https://laravel.com">Taylor <b>Otwell</b></a>')->str
 <a name="method-fluent-str-studly"></a>
 #### `studly` {.collection-method}
 
-The `studly` method converts the given string to `StudlyCase`:
+O método `studly` converte a string fornecida para `StudlyCase`:
 
 ```php
 use Illuminate\Support\Str;
@@ -3524,7 +3524,7 @@ $converted = Str::of('foo_bar')->studly();
 <a name="method-fluent-str-substr"></a>
 #### `substr` {.collection-method}
 
-The `substr` method returns the portion of the string specified by the given start and length parameters:
+O método `substr` retorna a parte da string especificada pelos parâmetros de início e comprimento fornecidos:
 
 ```php
 use Illuminate\Support\Str;
@@ -3541,7 +3541,7 @@ $string = Str::of('Laravel Framework')->substr(8, 5);
 <a name="method-fluent-str-substrreplace"></a>
 #### `substrReplace` {.collection-method}
 
-The `substrReplace` method replaces text within a portion of a string, starting at the position specified by the second argument and replacing the number of characters specified by the third argument. Passing `0` to the method's third argument will insert the string at the specified position without replacing any of the existing characters in the string:
+O método `substrReplace` substitui texto dentro de uma parte de uma string, começando na posição especificada pelo segundo argumento e substituindo o número de caracteres especificado pelo terceiro argumento. Passar `0` para o terceiro argumento do método inserirá a string na posição especificada, sem substituir nenhum dos caracteres existentes na string:
 
 ```php
 use Illuminate\Support\Str;
@@ -3558,7 +3558,7 @@ $string = Str::of('The Framework')->substrReplace(' Laravel', 3, 0);
 <a name="method-fluent-str-swap"></a>
 #### `swap` {.collection-method}
 
-The `swap` method replaces multiple values in the string using PHP's `strtr` function:
+O método `swap` substitui vários valores na string usando a função `strtr` do PHP:
 
 ```php
 use Illuminate\Support\Str;
@@ -3575,7 +3575,7 @@ $string = Str::of('Tacos are great!')
 <a name="method-fluent-str-take"></a>
 #### `take` {.collection-method}
 
-The `take` method returns a specified number of characters from the beginning of the string:
+O método `take` retorna um número especificado de caracteres do início da string:
 
 ```php
 use Illuminate\Support\Str;
@@ -3588,7 +3588,7 @@ $taken = Str::of('Build something amazing!')->take(5);
 <a name="method-fluent-str-tap"></a>
 #### `tap` {.collection-method}
 
-The `tap` method passes the string to the given closure, allowing you to examine and interact with the string while not affecting the string itself. The original string is returned by the `tap` method regardless of what is returned by the closure:
+O método `tap` passa a string para a closure fornecida, permitindo que você examine e interaja com a string sem afetar a própria string. A string original é retornada pelo método `tap`, independentemente do que a closure retornar:
 
 ```php
 use Illuminate\Support\Str;
@@ -3607,7 +3607,7 @@ $string = Str::of('Laravel')
 <a name="method-fluent-str-test"></a>
 #### `test` {.collection-method}
 
-The `test` method determines if a string matches the given regular expression pattern:
+O método `test` determina se uma string corresponde ao padrão de expressão regular fornecido:
 
 ```php
 use Illuminate\Support\Str;
@@ -3620,7 +3620,7 @@ $result = Str::of('Laravel Framework')->test('/Laravel/');
 <a name="method-fluent-str-title"></a>
 #### `title` {.collection-method}
 
-The `title` method converts the given string to `Title Case`:
+O método `title` converte a string fornecida para `Title Case`:
 
 ```php
 use Illuminate\Support\Str;
@@ -3633,7 +3633,7 @@ $converted = Str::of('a nice title uses the correct case')->title();
 <a name="method-fluent-str-to-base64"></a>
 #### `toBase64` {.collection-method}
 
-The `toBase64` method converts the given string to Base64:
+O método `toBase64` converte a string fornecida para Base64:
 
 ```php
 use Illuminate\Support\Str;
@@ -3646,7 +3646,7 @@ $base64 = Str::of('Laravel')->toBase64();
 <a name="method-fluent-str-to-html-string"></a>
 #### `toHtmlString` {.collection-method}
 
-The `toHtmlString` method converts the given string to an instance of `Illuminate\Support\HtmlString`, which will not be escaped when rendered in Blade templates:
+O método `toHtmlString` converte a string fornecida em uma instância de `Illuminate\Support\HtmlString`, que não será escapada quando renderizada em templates Blade:
 
 ```php
 use Illuminate\Support\Str;
@@ -3657,7 +3657,7 @@ $htmlString = Str::of('Nuno Maduro')->toHtmlString();
 <a name="method-fluent-str-to-uri"></a>
 #### `toUri` {.collection-method}
 
-The `toUri` method converts the given string to an instance of [Illuminate\Support\Uri](/docs/{{version}}/helpers#uri):
+O método `toUri` converte a string fornecida em uma instância de [Illuminate\Support\Uri](/docs/{{version}}/helpers#uri):
 
 ```php
 use Illuminate\Support\Str;
@@ -3668,7 +3668,7 @@ $uri = Str::of('https://example.com')->toUri();
 <a name="method-fluent-str-transliterate"></a>
 #### `transliterate` {.collection-method}
 
-The `transliterate` method will attempt to convert a given string into its closest ASCII representation:
+O método `transliterate` tenta converter uma string fornecida para sua representação ASCII mais próxima:
 
 ```php
 use Illuminate\Support\Str;
@@ -3681,7 +3681,7 @@ $email = Str::of('ⓣⓔⓢⓣ@ⓛⓐⓡⓐⓥⓔⓛ.ⓒⓞⓜ')->transliterate(
 <a name="method-fluent-str-trim"></a>
 #### `trim` {.collection-method}
 
-The `trim` method trims the given string. Unlike PHP's native `trim` function, Laravel's `trim` method also removes unicode whitespace characters:
+O método `trim` remove os espaços em branco da string fornecida. Diferentemente da função nativa `trim` do PHP, o método `trim` do Laravel também remove caracteres de espaço em branco Unicode:
 
 ```php
 use Illuminate\Support\Str;
@@ -3698,7 +3698,7 @@ $string = Str::of('/Laravel/')->trim('/');
 <a name="method-fluent-str-ltrim"></a>
 #### `ltrim` {.collection-method}
 
-The `ltrim` method trims the left side of the string. Unlike PHP's native `ltrim` function, Laravel's `ltrim` method also removes unicode whitespace characters:
+O método `ltrim` remove os espaços em branco do lado esquerdo da string. Diferentemente da função nativa `ltrim` do PHP, o método `ltrim` do Laravel também remove caracteres de espaço em branco Unicode:
 
 ```php
 use Illuminate\Support\Str;
@@ -3715,7 +3715,7 @@ $string = Str::of('/Laravel/')->ltrim('/');
 <a name="method-fluent-str-rtrim"></a>
 #### `rtrim` {.collection-method}
 
-The `rtrim` method trims the right side of the given string. Unlike PHP's native `rtrim` function, Laravel's `rtrim` method also removes unicode whitespace characters:
+O método `rtrim` remove os espaços em branco do lado direito da string fornecida. Diferentemente da função nativa `rtrim` do PHP, o método `rtrim` do Laravel também remove caracteres de espaço em branco Unicode:
 
 ```php
 use Illuminate\Support\Str;
@@ -3732,7 +3732,7 @@ $string = Str::of('/Laravel/')->rtrim('/');
 <a name="method-fluent-str-ucfirst"></a>
 #### `ucfirst` {.collection-method}
 
-The `ucfirst` method returns the given string with the first character capitalized:
+O método `ucfirst` retorna a string fornecida com o primeiro caractere em maiúscula:
 
 ```php
 use Illuminate\Support\Str;
@@ -3745,7 +3745,7 @@ $string = Str::of('foo bar')->ucfirst();
 <a name="method-fluent-str-ucsplit"></a>
 #### `ucsplit` {.collection-method}
 
-The `ucsplit` method splits the given string into a collection by uppercase characters:
+O método `ucsplit` divide a string fornecida em uma coleção por caracteres em maiúscula:
 
 ```php
 use Illuminate\Support\Str;
@@ -3758,7 +3758,7 @@ $string = Str::of('Foo Bar')->ucsplit();
 <a name="method-fluent-str-ucwords"></a>
 #### `ucwords` {.collection-method}
 
-The `ucwords` method converts the first character of each word in the given string to uppercase:
+O método `ucwords` converte o primeiro caractere de cada palavra na string fornecida para maiúscula:
 
 ```php
 use Illuminate\Support\Str;
@@ -3771,7 +3771,7 @@ $string = Str::of('laravel framework')->ucwords();
 <a name="method-fluent-str-unwrap"></a>
 #### `unwrap` {.collection-method}
 
-The `unwrap` method removes the specified strings from the beginning and end of a given string:
+O método `unwrap` remove as strings especificadas do início e do final de uma string fornecida:
 
 ```php
 use Illuminate\Support\Str;
@@ -3788,7 +3788,7 @@ Str::of('{framework: "Laravel"}')->unwrap('{', '}');
 <a name="method-fluent-str-upper"></a>
 #### `upper` {.collection-method}
 
-The `upper` method converts the given string to uppercase:
+O método `upper` converte a string fornecida para maiúsculas:
 
 ```php
 use Illuminate\Support\Str;
@@ -3801,7 +3801,7 @@ $adjusted = Str::of('laravel')->upper();
 <a name="method-fluent-str-when"></a>
 #### `when` {.collection-method}
 
-The `when` method invokes the given closure if a given condition is `true`. The closure will receive the fluent string instance:
+O método `when` invoca a closure fornecida se uma determinada condição for `true`. A closure receberá a instância de string fluente:
 
 ```php
 use Illuminate\Support\Str;
@@ -3815,12 +3815,12 @@ $string = Str::of('Taylor')
 // 'Taylor Otwell'
 ```
 
-If necessary, you may pass another closure as the third parameter to the `when` method. This closure will execute if the condition parameter evaluates to `false`.
+Se necessário, você pode passar outra closure como terceiro parâmetro ao método `when`. Esta closure será executada se o parâmetro de condição for avaliado como `false`.
 
 <a name="method-fluent-str-when-contains"></a>
 #### `whenContains` {.collection-method}
 
-The `whenContains` method invokes the given closure if the string contains the given value. The closure will receive the fluent string instance:
+O método `whenContains` invoca a closure fornecida se a string contiver o valor fornecido. A closure receberá a instância de string fluente:
 
 ```php
 use Illuminate\Support\Str;
@@ -3834,9 +3834,9 @@ $string = Str::of('tony stark')
 // 'Tony Stark'
 ```
 
-If necessary, you may pass another closure as the third parameter. The closure will be invoked if the string does not contain the given value.
+Se necessário, você pode passar outra closure como terceiro parâmetro. A closure será invocada se a string não contiver o valor fornecido.
 
-You may also pass an array of values to determine if the given string contains any of the values in the array:
+Você também pode passar um array de valores para determinar se a string fornecida contém qualquer um dos valores do array:
 
 ```php
 use Illuminate\Support\Str;
@@ -3853,7 +3853,7 @@ $string = Str::of('tony stark')
 <a name="method-fluent-str-when-contains-all"></a>
 #### `whenContainsAll` {.collection-method}
 
-The `whenContainsAll` method invokes the given closure if the string contains all of the given sub-strings. The closure will receive the fluent string instance:
+O método `whenContainsAll` invoca a closure fornecida se a string contiver todas as substrings fornecidas. A closure receberá a instância de string fluente:
 
 ```php
 use Illuminate\Support\Str;
@@ -3867,12 +3867,12 @@ $string = Str::of('tony stark')
 // 'Tony Stark'
 ```
 
-If necessary, you may pass another closure as the third parameter. The closure will be invoked if the condition parameter evaluates to `false`.
+Se necessário, você pode passar outra closure como terceiro parâmetro. A closure será invocada se o parâmetro de condição for avaliado como `false`.
 
 <a name="method-fluent-str-when-doesnt-end-with"></a>
 #### `whenDoesntEndWith` {.collection-method}
 
-The `whenDoesntEndWith` method invokes the given closure if the string doesn't end with the given sub-string. The closure will receive the fluent string instance:
+O método `whenDoesntEndWith` invoca a closure fornecida se a string não terminar com a substring fornecida. A closure receberá a instância de string fluente:
 
 ```php
 use Illuminate\Support\Str;
@@ -3888,7 +3888,7 @@ $string = Str::of('disney world')->whenDoesntEndWith('land', function (Stringabl
 <a name="method-fluent-str-when-doesnt-start-with"></a>
 #### `whenDoesntStartWith` {.collection-method}
 
-The `whenDoesntStartWith` method invokes the given closure if the string doesn't start with the given sub-string. The closure will receive the fluent string instance:
+O método `whenDoesntStartWith` invoca a closure fornecida se a string não começar com a substring fornecida. A closure receberá a instância de string fluente:
 
 ```php
 use Illuminate\Support\Str;
@@ -3904,7 +3904,7 @@ $string = Str::of('disney world')->whenDoesntStartWith('sea', function (Stringab
 <a name="method-fluent-str-when-empty"></a>
 #### `whenEmpty` {.collection-method}
 
-The `whenEmpty` method invokes the given closure if the string is empty. If the closure returns a value, that value will also be returned by the `whenEmpty` method. If the closure does not return a value, the fluent string instance will be returned:
+O método `whenEmpty` invoca a closure fornecida se a string estiver vazia. Se a closure retornar um valor, esse valor também será retornado pelo método `whenEmpty`. Se a closure não retornar um valor, a instância de string fluente será retornada:
 
 ```php
 use Illuminate\Support\Str;
@@ -3920,7 +3920,7 @@ $string = Str::of('  ')->trim()->whenEmpty(function (Stringable $string) {
 <a name="method-fluent-str-when-not-empty"></a>
 #### `whenNotEmpty` {.collection-method}
 
-The `whenNotEmpty` method invokes the given closure if the string is not empty. If the closure returns a value, that value will also be returned by the `whenNotEmpty` method. If the closure does not return a value, the fluent string instance will be returned:
+O método `whenNotEmpty` invoca a closure fornecida se a string não estiver vazia. Se a closure retornar um valor, esse valor também será retornado pelo método `whenNotEmpty`. Se a closure não retornar um valor, a instância de string fluente será retornada:
 
 ```php
 use Illuminate\Support\Str;
@@ -3936,7 +3936,7 @@ $string = Str::of('Framework')->whenNotEmpty(function (Stringable $string) {
 <a name="method-fluent-str-when-starts-with"></a>
 #### `whenStartsWith` {.collection-method}
 
-The `whenStartsWith` method invokes the given closure if the string starts with the given sub-string. The closure will receive the fluent string instance:
+O método `whenStartsWith` invoca a closure fornecida se a string começar com a substring fornecida. A closure receberá a instância de string fluente:
 
 ```php
 use Illuminate\Support\Str;
@@ -3952,7 +3952,7 @@ $string = Str::of('disney world')->whenStartsWith('disney', function (Stringable
 <a name="method-fluent-str-when-ends-with"></a>
 #### `whenEndsWith` {.collection-method}
 
-The `whenEndsWith` method invokes the given closure if the string ends with the given sub-string. The closure will receive the fluent string instance:
+O método `whenEndsWith` invoca a closure fornecida se a string terminar com a substring fornecida. A closure receberá a instância de string fluente:
 
 ```php
 use Illuminate\Support\Str;
@@ -3968,7 +3968,7 @@ $string = Str::of('disney world')->whenEndsWith('world', function (Stringable $s
 <a name="method-fluent-str-when-exactly"></a>
 #### `whenExactly` {.collection-method}
 
-The `whenExactly` method invokes the given closure if the string exactly matches the given string. The closure will receive the fluent string instance:
+O método `whenExactly` invoca a closure fornecida se a string corresponder exatamente à string fornecida. A closure receberá a instância de string fluente:
 
 ```php
 use Illuminate\Support\Str;
@@ -3984,7 +3984,7 @@ $string = Str::of('laravel')->whenExactly('laravel', function (Stringable $strin
 <a name="method-fluent-str-when-not-exactly"></a>
 #### `whenNotExactly` {.collection-method}
 
-The `whenNotExactly` method invokes the given closure if the string does not exactly match the given string. The closure will receive the fluent string instance:
+O método `whenNotExactly` invoca a closure fornecida se a string não corresponder exatamente à string fornecida. A closure receberá a instância de string fluente:
 
 ```php
 use Illuminate\Support\Str;
@@ -4000,7 +4000,7 @@ $string = Str::of('framework')->whenNotExactly('laravel', function (Stringable $
 <a name="method-fluent-str-when-is"></a>
 #### `whenIs` {.collection-method}
 
-The `whenIs` method invokes the given closure if the string matches a given pattern. Asterisks may be used as wildcard values. The closure will receive the fluent string instance:
+O método `whenIs` invoca a closure fornecida se a string corresponder a um padrão fornecido. Asteriscos podem ser usados como curingas. A closure receberá a instância de string fluente:
 
 ```php
 use Illuminate\Support\Str;
@@ -4016,7 +4016,7 @@ $string = Str::of('foo/bar')->whenIs('foo/*', function (Stringable $string) {
 <a name="method-fluent-str-when-is-ascii"></a>
 #### `whenIsAscii` {.collection-method}
 
-The `whenIsAscii` method invokes the given closure if the string is 7-bit ASCII. The closure will receive the fluent string instance:
+O método `whenIsAscii` invoca a closure fornecida se a string for ASCII de 7 bits. A closure receberá a instância de string fluente:
 
 ```php
 use Illuminate\Support\Str;
@@ -4032,7 +4032,7 @@ $string = Str::of('laravel')->whenIsAscii(function (Stringable $string) {
 <a name="method-fluent-str-when-is-ulid"></a>
 #### `whenIsUlid` {.collection-method}
 
-The `whenIsUlid` method invokes the given closure if the string is a valid ULID. The closure will receive the fluent string instance:
+O método `whenIsUlid` invoca a closure fornecida se a string for um ULID válido. A closure receberá a instância de string fluente:
 
 ```php
 use Illuminate\Support\Str;
@@ -4047,7 +4047,7 @@ $string = Str::of('01gd6r360bp37zj17nxb55yv40')->whenIsUlid(function (Stringable
 <a name="method-fluent-str-when-is-uuid"></a>
 #### `whenIsUuid` {.collection-method}
 
-The `whenIsUuid` method invokes the given closure if the string is a valid UUID. The closure will receive the fluent string instance:
+O método `whenIsUuid` invoca a closure fornecida se a string for um UUID válido. A closure receberá a instância de string fluente:
 
 ```php
 use Illuminate\Support\Str;
@@ -4063,7 +4063,7 @@ $string = Str::of('a0a2a2d2-0b87-4a18-83f2-2529882be2de')->whenIsUuid(function (
 <a name="method-fluent-str-when-test"></a>
 #### `whenTest` {.collection-method}
 
-The `whenTest` method invokes the given closure if the string matches the given regular expression. The closure will receive the fluent string instance:
+O método `whenTest` invoca a closure fornecida se a string corresponder à expressão regular fornecida. A closure receberá a instância de string fluente:
 
 ```php
 use Illuminate\Support\Str;
@@ -4079,7 +4079,7 @@ $string = Str::of('laravel framework')->whenTest('/laravel/', function (Stringab
 <a name="method-fluent-str-word-count"></a>
 #### `wordCount` {.collection-method}
 
-The `wordCount` method returns the number of words that a string contains:
+O método `wordCount` retorna o número de palavras que uma string contém:
 
 ```php
 use Illuminate\Support\Str;
@@ -4090,7 +4090,7 @@ Str::of('Hello, world!')->wordCount(); // 2
 <a name="method-fluent-str-words"></a>
 #### `words` {.collection-method}
 
-The `words` method limits the number of words in a string. If necessary, you may specify an additional string that will be appended to the truncated string:
+O método `words` limita o número de palavras em uma string. Se necessário, você pode especificar uma string adicional que será adicionada ao final da string truncada:
 
 ```php
 use Illuminate\Support\Str;
@@ -4103,7 +4103,7 @@ $string = Str::of('Perfectly balanced, as all things should be.')->words(3, ' >>
 <a name="method-fluent-str-wrap"></a>
 #### `wrap` {.collection-method}
 
-The `wrap` method wraps the given string with an additional string or pair of strings:
+O método `wrap` envolve a string fornecida com uma string adicional ou um par de strings:
 
 ```php
 use Illuminate\Support\Str;

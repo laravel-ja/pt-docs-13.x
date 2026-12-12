@@ -1,23 +1,23 @@
-# CSRF Protection
+# Proteção CSRF
 
-- [Introduction](#csrf-introduction)
-- [Preventing CSRF Requests](#preventing-csrf-requests)
-    - [Origin Verification](#origin-verification)
-    - [Excluding URIs](#csrf-excluding-uris)
+- [Introdução](#csrf-introduction)
+- [Prevenindo Requisições CSRF](#preventing-csrf-requests)
+    - [Verificação de Origem](#origin-verification)
+    - [Excluindo URIs](#csrf-excluding-uris)
 - [X-CSRF-Token](#csrf-x-csrf-token)
 - [X-XSRF-Token](#csrf-x-xsrf-token)
 
 <a name="csrf-introduction"></a>
-## Introduction
+## Introdução
 
-Cross-site request forgeries are a type of malicious exploit whereby unauthorized commands are performed on behalf of an authenticated user. Thankfully, Laravel makes it easy to protect your application from [cross-site request forgery](https://en.wikipedia.org/wiki/Cross-site_request_forgery) (CSRF) attacks.
+Falsificações de requisição cross-site são um tipo de exploração maliciosa em que comandos não autorizados são executados em nome de um usuário autenticado. Felizmente, o Laravel facilita a proteção da sua aplicação contra ataques de [falsificação de requisição cross-site](https://en.wikipedia.org/wiki/Cross-site_request_forgery) (CSRF).
 
 <a name="csrf-explanation"></a>
-#### An Explanation of the Vulnerability
+#### Uma Explicação da Vulnerabilidade
 
-In case you're not familiar with cross-site request forgeries, let's discuss an example of how this vulnerability can be exploited. Imagine your application has a `/user/email` route that accepts a `POST` request to change the authenticated user's email address. Most likely, this route expects an `email` input field to contain the email address the user would like to begin using.
+Se você não estiver familiarizado com falsificações de requisição cross-site, vamos discutir um exemplo de como essa vulnerabilidade pode ser explorada. Imagine que sua aplicação tenha uma rota `/user/email` que aceita uma requisição `POST` para alterar o endereço de e-mail do usuário autenticado. Provavelmente, essa rota espera que um campo de entrada `email` contenha o endereço de e-mail que o usuário gostaria de começar a usar.
 
-Without CSRF protection, a malicious website could create an HTML form that points to your application's `/user/email` route and submits the malicious user's own email address:
+Sem a proteção CSRF, um site malicioso poderia criar um formulário HTML que aponta para a rota `/user/email` da sua aplicação e envia o próprio endereço de e-mail do usuário malicioso:
 
 ```blade
 <form action="https://your-application.com/user/email" method="POST">
@@ -29,22 +29,22 @@ Without CSRF protection, a malicious website could create an HTML form that poin
 </script>
 ```
 
-If the malicious website automatically submits the form when the page is loaded, the malicious user only needs to lure an unsuspecting user of your application to visit their website and their email address will be changed in your application.
+Se o site malicioso enviar automaticamente o formulário quando a página for carregada, o usuário malicioso só precisa atrair um usuário desavisado da sua aplicação para visitar o site dele e o endereço de e-mail dele será alterado na sua aplicação.
 
-To prevent this vulnerability, we need to inspect every incoming `POST`, `PUT`, `PATCH`, `DELETE`, or `QUERY` request for a secret session value that the malicious application is unable to access.
+Para evitar essa vulnerabilidade, precisamos inspecionar toda requisição `POST`, `PUT`, `PATCH`, `DELETE` ou `QUERY` recebida em busca de um valor secreto de sessão ao qual a aplicação maliciosa não consegue acessar.
 
 <a name="preventing-csrf-requests"></a>
-## Preventing CSRF Requests
+## Prevenindo Requisições CSRF
 
-The `Illuminate\Foundation\Http\Middleware\PreventRequestForgery` [middleware](/docs/{{version}}/middleware), which is included in the `web` middleware group by default, protects your application from cross-site request forgeries using a two-layer approach.
+O [middleware](/docs/{{version}}/middleware) `Illuminate\Foundation\Http\Middleware\PreventRequestForgery`, incluído no grupo de middleware `web` por padrão, protege sua aplicação contra falsificações de requisição cross-site usando uma abordagem em duas camadas.
 
-First, the middleware checks the browser's `Sec-Fetch-Site` header. Modern browsers automatically set this header on every request, indicating whether it originated from the same origin, the same site, or a cross-site source. If the header indicates the request came from the same origin, the request is allowed immediately without any token verification.
+Primeiro, o middleware verifica o cabeçalho `Sec-Fetch-Site` do navegador. Navegadores modernos definem automaticamente esse cabeçalho em toda requisição, indicando se ela se originou da mesma origem, do mesmo site ou de uma fonte cross-site. Se o cabeçalho indicar que a requisição veio da mesma origem, a requisição é permitida imediatamente, sem qualquer verificação de token.
 
-If origin verification does not pass — for example, because the request comes from an older browser that doesn't send the `Sec-Fetch-Site` header or because the connection is not secure — the middleware falls back to traditional CSRF token validation.
+Se a verificação de origem não for aprovada — por exemplo, porque a requisição vem de um navegador mais antigo que não envia o cabeçalho `Sec-Fetch-Site` ou porque a conexão não é segura — o middleware recorre à validação tradicional de token CSRF.
 
-Laravel automatically generates a CSRF "token" for each active [user session](/docs/{{version}}/session) managed by the application. This token is used to verify that the authenticated user is the person actually making the requests to the application. Since this token is stored in the user's session and changes each time the session is regenerated, a malicious application is unable to access it.
+O Laravel gera automaticamente um "token" CSRF para cada [sessão de usuário](/docs/{{version}}/session) ativa gerenciada pela aplicação. Esse token é usado para verificar que o usuário autenticado é realmente a pessoa que está fazendo as requisições à aplicação. Como esse token é armazenado na sessão do usuário e muda a cada vez que a sessão é regenerada, uma aplicação maliciosa não consegue acessá-lo.
 
-The current session's CSRF token can be accessed via the request's session or via the `csrf_token` helper function:
+O token CSRF da sessão atual pode ser acessado pela sessão da requisição ou pela função auxiliar `csrf_token`:
 
 ```php
 use Illuminate\Http\Request;
@@ -58,7 +58,7 @@ Route::get('/token', function (Request $request) {
 });
 ```
 
-Anytime you define a "POST", "PUT", "PATCH", or "DELETE" HTML form in your application, you should include a hidden CSRF `_token` field in the form so that the CSRF protection middleware can validate the request. For convenience, you may use the `@csrf` Blade directive to generate the hidden token input field:
+Sempre que você definir um formulário HTML "POST", "PUT", "PATCH" ou "DELETE" na sua aplicação, você deve incluir um campo oculto `_token` CSRF no formulário para que o middleware de proteção CSRF possa validar a requisição. Para sua conveniência, você pode usar a diretiva Blade `@csrf` para gerar o campo de entrada oculto do token:
 
 ```blade
 <form method="POST" action="/profile">
@@ -70,16 +70,16 @@ Anytime you define a "POST", "PUT", "PATCH", or "DELETE" HTML form in your appli
 ```
 
 <a name="csrf-tokens-and-spas"></a>
-#### CSRF Tokens & SPAs
+#### Tokens CSRF e SPAs
 
-If you are building an SPA that is utilizing Laravel as an API backend, you should consult the [Laravel Sanctum documentation](/docs/{{version}}/sanctum) for information on authenticating with your API and protecting against CSRF vulnerabilities.
+Se você estiver criando um SPA que utiliza o Laravel como backend de API, consulte a [documentação do Laravel Sanctum](/docs/{{version}}/sanctum) para obter informações sobre como autenticar na sua API e se proteger contra vulnerabilidades CSRF.
 
 <a name="origin-verification"></a>
-### Origin Verification
+### Verificação de Origem
 
-As discussed above, Laravel's request forgery middleware first checks the `Sec-Fetch-Site` header to determine if the request is from the same origin. By default, if this check does not pass, the middleware falls back to CSRF token validation.
+Como discutido acima, o middleware de falsificação de requisição do Laravel primeiro verifica o cabeçalho `Sec-Fetch-Site` para determinar se a requisição é da mesma origem. Por padrão, se essa verificação não for aprovada, o middleware recorre à validação de token CSRF.
 
-However, if you would like to rely solely on origin verification and disable the CSRF token fallback entirely, you may do so using the `preventRequestForgery` method in your application's `bootstrap/app.php` file:
+No entanto, se você quiser depender apenas da verificação de origem e desativar completamente o fallback do token CSRF, você pode fazer isso usando o método `preventRequestForgery` no arquivo `bootstrap/app.php` da sua aplicação:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -87,12 +87,12 @@ However, if you would like to rely solely on origin verification and disable the
 })
 ```
 
-When using origin-only mode, requests that fail origin verification will receive a `403` HTTP response instead of the `419` response typically associated with CSRF token mismatches.
+Ao usar o modo somente origem, as requisições que falharem na verificação de origem receberão uma resposta HTTP `403` em vez da resposta `419` tipicamente associada a incompatibilidades de token CSRF.
 
 > [!WARNING]
-> The `Sec-Fetch-Site` header is only sent by browsers over secure (HTTPS) connections. If your application is not served over HTTPS, origin verification will not be available and the middleware will fall back to CSRF token validation.
+> O cabeçalho `Sec-Fetch-Site` só é enviado por navegadores em conexões seguras (HTTPS). Se sua aplicação não for servida por HTTPS, a verificação de origem não estará disponível e o middleware recorrerá à validação de token CSRF.
 
-If your application needs to accept requests from subdomains (for example, `dashboard.example.com` accepting requests from `example.com`), you may allow same-site requests in addition to same-origin requests:
+Se sua aplicação precisar aceitar requisições de subdomínios (por exemplo, `dashboard.example.com` aceitando requisições de `example.com`), você pode permitir requisições do mesmo site além das requisições da mesma origem:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -101,11 +101,11 @@ If your application needs to accept requests from subdomains (for example, `dash
 ```
 
 <a name="csrf-excluding-uris"></a>
-### Excluding URIs From CSRF Protection
+### Excluindo URIs da Proteção CSRF
 
-Sometimes you may wish to exclude a set of URIs from CSRF protection. For example, if you are using [Stripe](https://stripe.com) to process payments and are utilizing their webhook system, you will need to exclude your Stripe webhook handler route from CSRF protection since Stripe will not know what CSRF token to send to your routes.
+Às vezes você pode querer excluir um conjunto de URIs da proteção CSRF. Por exemplo, se você estiver usando o [Stripe](https://stripe.com) para processar pagamentos e utilizando o sistema de webhooks deles, será necessário excluir a rota do manipulador de webhook do Stripe da proteção CSRF, já que o Stripe não saberá qual token CSRF enviar às suas rotas.
 
-Typically, you should place these kinds of routes outside of the `web` middleware group that Laravel applies to all routes in the `routes/web.php` file. However, you may also exclude specific routes by providing their URIs to the `preventRequestForgery` method in your application's `bootstrap/app.php` file:
+Normalmente, você deve colocar esse tipo de rota fora do grupo de middleware `web` que o Laravel aplica a todas as rotas no arquivo `routes/web.php`. No entanto, você também pode excluir rotas específicas fornecendo seus URIs ao método `preventRequestForgery` no arquivo `bootstrap/app.php` da sua aplicação:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -118,18 +118,18 @@ Typically, you should place these kinds of routes outside of the `web` middlewar
 ```
 
 > [!NOTE]
-> For convenience, the CSRF middleware is automatically disabled for all routes when [running tests](/docs/{{version}}/testing).
+> Para sua conveniência, o middleware CSRF é desativado automaticamente para todas as rotas ao [executar testes](/docs/{{version}}/testing).
 
 <a name="csrf-x-csrf-token"></a>
 ## X-CSRF-TOKEN
 
-In addition to checking for the CSRF token as a POST parameter, the `PreventRequestForgery` middleware will also check for the `X-CSRF-TOKEN` request header. You could, for example, store the token in an HTML `meta` tag:
+Além de verificar o token CSRF como parâmetro POST, o middleware `PreventRequestForgery` também verificará o cabeçalho de requisição `X-CSRF-TOKEN`. Você poderia, por exemplo, armazenar o token em uma tag `meta` HTML:
 
 ```blade
 <meta name="csrf-token" content="{{ csrf_token() }}">
 ```
 
-Then, you can instruct a library like jQuery to automatically add the token to all request headers. This provides simple, convenient CSRF protection for your AJAX based applications using legacy JavaScript technology:
+Depois, você pode instruir uma biblioteca como o jQuery a adicionar automaticamente o token a todos os cabeçalhos de requisição. Isso oferece proteção CSRF simples e conveniente para suas aplicações baseadas em AJAX usando tecnologia JavaScript legada:
 
 ```js
 $.ajaxSetup({
@@ -142,6 +142,6 @@ $.ajaxSetup({
 <a name="csrf-x-xsrf-token"></a>
 ## X-XSRF-TOKEN
 
-Laravel stores the current CSRF token in an encrypted `XSRF-TOKEN` cookie that is included with each response generated by the framework. You can use the cookie value to set the `X-XSRF-TOKEN` request header.
+O Laravel armazena o token CSRF atual em um cookie `XSRF-TOKEN` criptografado que é incluído em cada resposta gerada pelo framework. Você pode usar o valor do cookie para definir o cabeçalho de requisição `X-XSRF-TOKEN`.
 
-This cookie is primarily sent as a developer convenience since some JavaScript frameworks and libraries, like Angular and Axios, automatically place its value in the `X-XSRF-TOKEN` header on same-origin requests.
+Esse cookie é enviado principalmente como uma conveniência para o desenvolvedor, já que alguns frameworks e bibliotecas JavaScript, como Angular e Axios, colocam automaticamente seu valor no cabeçalho `X-XSRF-TOKEN` em requisições da mesma origem.

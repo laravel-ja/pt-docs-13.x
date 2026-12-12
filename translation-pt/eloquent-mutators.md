@@ -1,39 +1,39 @@
-# Eloquent: Mutators & Casting
+# Eloquent: Mutadores e Conversão de Atributos
 
-- [Introduction](#introduction)
-- [Accessors and Mutators](#accessors-and-mutators)
-    - [Defining an Accessor](#defining-an-accessor)
-    - [Defining a Mutator](#defining-a-mutator)
-- [Attribute Casting](#attribute-casting)
-    - [Array and JSON Casting](#array-and-json-casting)
-    - [Vector Casting](#vector-casting)
-    - [Binary Casting](#binary-casting)
-    - [Date Casting](#date-casting)
-    - [Enum Casting](#enum-casting)
-    - [Encrypted Casting](#encrypted-casting)
-    - [Query Time Casting](#query-time-casting)
-- [Custom Casts](#custom-casts)
-    - [Value Object Casting](#value-object-casting)
-    - [Array / JSON Serialization](#array-json-serialization)
-    - [Inbound Casting](#inbound-casting)
-    - [Cast Parameters](#cast-parameters)
-    - [Comparing Cast Values](#comparing-cast-values)
+- [Introdução](#introduction)
+- [Acessores e Mutadores](#accessors-and-mutators)
+    - [Definindo um Acessor](#defining-an-accessor)
+    - [Definindo um Mutador](#defining-a-mutator)
+- [Conversão de Atributos](#attribute-casting)
+    - [Conversão para Array e JSON](#array-and-json-casting)
+    - [Conversão de Vetores](#vector-casting)
+    - [Conversão Binária](#binary-casting)
+    - [Conversão de Datas](#date-casting)
+    - [Conversão de Enums](#enum-casting)
+    - [Conversão Criptografada](#encrypted-casting)
+    - [Conversão no Momento da Consulta](#query-time-casting)
+- [Conversões Personalizadas](#custom-casts)
+    - [Conversão de Objetos de Valor](#value-object-casting)
+    - [Serialização de Array / JSON](#array-json-serialization)
+    - [Conversão de Entrada](#inbound-casting)
+    - [Parâmetros de Conversão](#cast-parameters)
+    - [Comparando Valores Convertidos](#comparing-cast-values)
     - [Castables](#castables)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-Accessors, mutators, and attribute casting allow you to transform Eloquent attribute values when you retrieve or set them on model instances. For example, you may want to use the [Laravel encrypter](/docs/{{version}}/encryption) to encrypt a value while it is stored in the database, and then automatically decrypt the attribute when you access it on an Eloquent model. Or, you may want to convert a JSON string that is stored in your database to an array when it is accessed via your Eloquent model.
+Acessores, mutadores e a conversão de atributos permitem transformar os valores de atributos do Eloquent ao recuperá-los ou defini-los em instâncias de modelo. Por exemplo, você pode usar o [encrypter do Laravel](/docs/{{version}}/encryption) para criptografar um valor enquanto ele é armazenado no banco de dados e, em seguida, descriptografar automaticamente o atributo ao acessá-lo em um modelo Eloquent. Ou você pode converter uma string JSON armazenada no seu banco de dados em um array quando ela é acessada por meio do seu modelo Eloquent.
 
 <a name="accessors-and-mutators"></a>
-## Accessors and Mutators
+## Acessores e Mutadores
 
 <a name="defining-an-accessor"></a>
-### Defining an Accessor
+### Definindo um Acessor
 
-An accessor transforms an Eloquent attribute value when it is accessed. To define an accessor, create a protected method on your model to represent the accessible attribute. This method name should correspond to the "camel case" representation of the true underlying model attribute / database column when applicable.
+Um acessor transforma o valor de um atributo do Eloquent quando ele é acessado. Para definir um acessor, crie um método protegido no seu modelo para representar o atributo acessível. Quando aplicável, o nome desse método deve corresponder à representação em "camel case" do atributo do modelo subjacente verdadeiro / da coluna do banco de dados.
 
-In this example, we'll define an accessor for the `first_name` attribute. The accessor will automatically be called by Eloquent when attempting to retrieve the value of the `first_name` attribute. All attribute accessor / mutator methods must declare a return type-hint of `Illuminate\Database\Eloquent\Casts\Attribute`:
+Neste exemplo, definiremos um acessor para o atributo `first_name`. O acessor será chamado automaticamente pelo Eloquent ao tentar recuperar o valor do atributo `first_name`. Todos os métodos de acessor / mutador de atributos devem declarar um type-hint de retorno de `Illuminate\Database\Eloquent\Casts\Attribute`:
 
 ```php
 <?php
@@ -57,9 +57,9 @@ class User extends Model
 }
 ```
 
-All accessor methods return an `Attribute` instance which defines how the attribute will be accessed and, optionally, mutated. In this example, we are only defining how the attribute will be accessed. To do so, we supply the `get` argument to the `Attribute` class constructor.
+Todos os métodos de acessor retornam uma instância de `Attribute`, que define como o atributo será acessado e, opcionalmente, mutado. Neste exemplo, estamos definindo apenas como o atributo será acessado. Para isso, fornecemos o argumento `get` ao construtor da classe `Attribute`.
 
-As you can see, the original value of the column is passed to the accessor, allowing you to manipulate and return the value. To access the value of the accessor, you may simply access the `first_name` attribute on a model instance:
+Como você pode ver, o valor original da coluna é passado ao acessor, permitindo que você manipule e retorne esse valor. Para acessar o valor do acessor, basta acessar o atributo `first_name` em uma instância de modelo:
 
 ```php
 use App\Models\User;
@@ -70,12 +70,12 @@ $firstName = $user->first_name;
 ```
 
 > [!NOTE]
-> If you would like these computed values to be added to the array / JSON representations of your model, [you will need to append them](/docs/{{version}}/eloquent-serialization#appending-values-to-json).
+> Se você quiser que esses valores calculados sejam adicionados às representações em array / JSON do seu modelo, [você precisará anexá-los](/docs/{{version}}/eloquent-serialization#appending-values-to-json).
 
 <a name="building-value-objects-from-multiple-attributes"></a>
-#### Building Value Objects From Multiple Attributes
+#### Construindo Objetos de Valor a Partir de Vários Atributos
 
-Sometimes your accessor may need to transform multiple model attributes into a single "value object". To do so, your `get` closure may accept a second argument of `$attributes`, which will be automatically supplied to the closure and will contain an array of all of the model's current attributes:
+Às vezes, o seu acessor pode precisar transformar vários atributos do modelo em um único "objeto de valor". Para isso, o seu closure `get` pode aceitar um segundo argumento `$attributes`, que será fornecido automaticamente ao closure e conterá um array com todos os atributos atuais do modelo:
 
 ```php
 use App\Support\Address;
@@ -96,9 +96,9 @@ protected function address(): Attribute
 ```
 
 <a name="accessor-caching"></a>
-#### Accessor Caching
+#### Cache de Acessores
 
-When returning value objects from accessors, any changes made to the value object will automatically be synced back to the model before the model is saved. This is possible because Eloquent retains instances returned by accessors so it can return the same instance each time the accessor is invoked:
+Ao retornar objetos de valor a partir de acessores, quaisquer alterações feitas no objeto de valor serão sincronizadas automaticamente de volta para o modelo antes que o modelo seja salvo. Isso é possível porque o Eloquent retém as instâncias retornadas pelos acessores, de modo que pode retornar a mesma instância toda vez que o acessor é invocado:
 
 ```php
 use App\Models\User;
@@ -111,7 +111,7 @@ $user->address->lineTwo = 'Updated Address Line 2 Value';
 $user->save();
 ```
 
-However, you may sometimes wish to enable caching for primitive values like strings and booleans, particularly if they are computationally intensive. To accomplish this, you may invoke the `shouldCache` method when defining your accessor:
+No entanto, às vezes você pode querer ativar o cache para valores primitivos como strings e booleanos, principalmente se eles forem intensivos em termos de computação. Para isso, você pode invocar o método `shouldCache` ao definir o seu acessor:
 
 ```php
 protected function hash(): Attribute
@@ -122,7 +122,7 @@ protected function hash(): Attribute
 }
 ```
 
-If you would like to disable the object caching behavior of attributes, you may invoke the `withoutObjectCaching` method when defining the attribute:
+Se você quiser desativar o comportamento de cache de objetos dos atributos, você pode invocar o método `withoutObjectCaching` ao definir o atributo:
 
 ```php
 /**
@@ -140,9 +140,9 @@ protected function address(): Attribute
 ```
 
 <a name="defining-a-mutator"></a>
-### Defining a Mutator
+### Definindo um Mutador
 
-A mutator transforms an Eloquent attribute value when it is set. To define a mutator, you may provide the `set` argument when defining your attribute. Let's define a mutator for the `first_name` attribute. This mutator will be automatically called when we attempt to set the value of the `first_name` attribute on the model:
+Um mutador transforma o valor de um atributo do Eloquent quando ele é definido. Para definir um mutador, você pode fornecer o argumento `set` ao definir o seu atributo. Vamos definir um mutador para o atributo `first_name`. Esse mutador será chamado automaticamente quando tentarmos definir o valor do atributo `first_name` no modelo:
 
 ```php
 <?php
@@ -167,7 +167,7 @@ class User extends Model
 }
 ```
 
-The mutator closure will receive the value that is being set on the attribute, allowing you to manipulate the value and return the manipulated value. To use our mutator, we only need to set the `first_name` attribute on an Eloquent model:
+O closure do mutador receberá o valor que está sendo definido no atributo, permitindo que você manipule esse valor e retorne o valor manipulado. Para usar o nosso mutador, basta definir o atributo `first_name` em um modelo Eloquent:
 
 ```php
 use App\Models\User;
@@ -177,12 +177,12 @@ $user = User::find(1);
 $user->first_name = 'Sally';
 ```
 
-In this example, the `set` callback will be called with the value `Sally`. The mutator will then apply the `strtolower` function to the name and set its resulting value in the model's internal `$attributes` array.
+Neste exemplo, o callback `set` será chamado com o valor `Sally`. O mutador aplicará então a função `strtolower` ao nome e definirá o valor resultante no array interno `$attributes` do modelo.
 
 <a name="mutating-multiple-attributes"></a>
-#### Mutating Multiple Attributes
+#### Mutando Vários Atributos
 
-Sometimes your mutator may need to set multiple attributes on the underlying model. To do so, you may return an array from the `set` closure. Each key in the array should correspond with an underlying attribute / database column associated with the model:
+Às vezes, o seu mutador pode precisar definir vários atributos no modelo subjacente. Para isso, você pode retornar um array a partir do closure `set`. Cada chave no array deve corresponder a um atributo subjacente / coluna do banco de dados associada ao modelo:
 
 ```php
 use App\Support\Address;
@@ -207,11 +207,11 @@ protected function address(): Attribute
 ```
 
 <a name="attribute-casting"></a>
-## Attribute Casting
+## Conversão de Atributos
 
-Attribute casting provides functionality similar to accessors and mutators without requiring you to define any additional methods on your model. Instead, your model's `casts` method provides a convenient way of converting attributes to common data types.
+A conversão de atributos fornece funcionalidades semelhantes às dos acessores e mutadores sem exigir que você defina métodos adicionais no seu modelo. Em vez disso, o método `casts` do seu modelo oferece uma maneira conveniente de converter atributos para tipos de dados comuns.
 
-The `casts` method should return an array where the key is the name of the attribute being cast and the value is the type you wish to cast the column to. The supported cast types are:
+O método `casts` deve retornar um array em que a chave é o nome do atributo que está sendo convertido e o valor é o tipo para o qual você deseja converter a coluna. Os tipos de conversão suportados são:
 
 <div class="content-list" markdown="1">
 
@@ -242,7 +242,7 @@ The `casts` method should return an array where the key is the name of the attri
 
 </div>
 
-To demonstrate attribute casting, let's cast the `is_admin` attribute, which is stored in our database as an integer (`0` or `1`) to a boolean value:
+Para demonstrar a conversão de atributos, vamos converter o atributo `is_admin`, que é armazenado no nosso banco de dados como um inteiro (`0` ou `1`), em um valor booleano:
 
 ```php
 <?php
@@ -267,7 +267,7 @@ class User extends Model
 }
 ```
 
-After defining the cast, the `is_admin` attribute will always be cast to a boolean when you access it, even if the underlying value is stored in the database as an integer:
+Após definir a conversão, o atributo `is_admin` sempre será convertido para um booleano quando você acessá-lo, mesmo que o valor subjacente seja armazenado no banco de dados como um inteiro:
 
 ```php
 $user = App\Models\User::find(1);
@@ -277,7 +277,7 @@ if ($user->is_admin) {
 }
 ```
 
-If you need to add a new, temporary cast at runtime, you may use the `mergeCasts` method. These cast definitions will be added to any of the casts already defined on the model:
+Se você precisar adicionar uma nova conversão temporária em tempo de execução, você pode usar o método `mergeCasts`. Essas definições de conversão serão adicionadas a quaisquer conversões já definidas no modelo:
 
 ```php
 $user->mergeCasts([
@@ -287,12 +287,12 @@ $user->mergeCasts([
 ```
 
 > [!WARNING]
-> Attributes that are `null` will not be cast. In addition, you should never define a cast (or an attribute) that has the same name as a relationship or assign a cast to the model's primary key.
+> Atributos que são `null` não serão convertidos. Além disso, você nunca deve definir uma conversão (ou um atributo) com o mesmo nome de um relacionamento, nem atribuir uma conversão à chave primária do modelo.
 
 <a name="stringable-casting"></a>
-#### Stringable Casting
+#### Conversão para Stringable
 
-You may use the `Illuminate\Database\Eloquent\Casts\AsStringable` cast class to cast a model attribute to a [fluent Illuminate\Support\Stringable object](/docs/{{version}}/strings#fluent-strings-method-list):
+Você pode usar a classe de conversão `Illuminate\Database\Eloquent\Casts\AsStringable` para converter um atributo do modelo em um [objeto fluente Illuminate\Support\Stringable](/docs/{{version}}/strings#fluent-strings-method-list):
 
 ```php
 <?php
@@ -319,9 +319,9 @@ class User extends Model
 ```
 
 <a name="array-and-json-casting"></a>
-### Array and JSON Casting
+### Conversão para Array e JSON
 
-The `array` cast is particularly useful when working with columns that are stored as serialized JSON. For example, if your database has a `JSON` or `TEXT` field type that contains serialized JSON, adding the `array` cast to that attribute will automatically deserialize the attribute to a PHP array when you access it on your Eloquent model:
+A conversão `array` é especialmente útil ao trabalhar com colunas armazenadas como JSON serializado. Por exemplo, se o seu banco de dados tiver um tipo de campo `JSON` ou `TEXT` que contenha JSON serializado, adicionar a conversão `array` a esse atributo desserializará automaticamente o atributo em um array PHP quando você acessá-lo no seu modelo Eloquent:
 
 ```php
 <?php
@@ -346,7 +346,7 @@ class User extends Model
 }
 ```
 
-Once the cast is defined, you may access the `options` attribute and it will automatically be deserialized from JSON into a PHP array. When you set the value of the `options` attribute, the given array will automatically be serialized back into JSON for storage:
+Uma vez definida a conversão, você pode acessar o atributo `options` e ele será desserializado automaticamente do JSON em um array PHP. Quando você definir o valor do atributo `options`, o array fornecido será serializado automaticamente de volta em JSON para armazenamento:
 
 ```php
 use App\Models\User;
@@ -362,7 +362,7 @@ $user->options = $options;
 $user->save();
 ```
 
-To update a single field of a JSON attribute with a more terse syntax, you may [make the attribute mass assignable](/docs/{{version}}/eloquent#mass-assignment-json-columns) and use the `->` operator when calling the `update` method:
+Para atualizar um único campo de um atributo JSON com uma sintaxe mais enxuta, você pode [tornar o atributo passível de atribuição em massa](/docs/{{version}}/eloquent#mass-assignment-json-columns) e usar o operador `->` ao chamar o método `update`:
 
 ```php
 $user = User::find(1);
@@ -371,9 +371,9 @@ $user->update(['options->key' => 'value']);
 ```
 
 <a name="json-and-unicode"></a>
-#### JSON and Unicode
+#### JSON e Unicode
 
-If you would like to store an array attribute as JSON with unescaped Unicode characters, you may use the `json:unicode` cast:
+Se você quiser armazenar um atributo de array como JSON com caracteres Unicode não escapados, você pode usar a conversão `json:unicode`:
 
 ```php
 /**
@@ -390,9 +390,9 @@ protected function casts(): array
 ```
 
 <a name="array-object-and-collection-casting"></a>
-#### Array Object and Collection Casting
+#### Conversão para ArrayObject e Collection
 
-Although the standard `array` cast is sufficient for many applications, it does have some disadvantages. Since the `array` cast returns a primitive type, it is not possible to mutate an offset of the array directly. For example, the following code will trigger a PHP error:
+Embora a conversão `array` padrão seja suficiente para muitas aplicações, ela tem algumas desvantagens. Como a conversão `array` retorna um tipo primitivo, não é possível mutar um offset do array diretamente. Por exemplo, o código a seguir acionará um erro do PHP:
 
 ```php
 $user = User::find(1);
@@ -400,7 +400,7 @@ $user = User::find(1);
 $user->options['key'] = $value;
 ```
 
-To solve this, Laravel offers an `AsArrayObject` cast that casts your JSON attribute to an [ArrayObject](https://www.php.net/manual/en/class.arrayobject.php) class. This feature is implemented using Laravel's [custom cast](#custom-casts) implementation, which allows Laravel to intelligently cache and transform the mutated object such that individual offsets may be modified without triggering a PHP error. To use the `AsArrayObject` cast, simply assign it to an attribute:
+Para resolver isso, o Laravel oferece uma conversão `AsArrayObject` que converte o seu atributo JSON em uma classe [ArrayObject](https://www.php.net/manual/en/class.arrayobject.php). Esse recurso é implementado usando a implementação de [conversão personalizada](#custom-casts) do Laravel, que permite ao Laravel armazenar em cache e transformar inteligentemente o objeto mutado, de modo que offsets individuais possam ser modificados sem acionar um erro do PHP. Para usar a conversão `AsArrayObject`, basta atribuí-la a um atributo:
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
@@ -418,7 +418,7 @@ protected function casts(): array
 }
 ```
 
-Similarly, Laravel offers an `AsCollection` cast that casts your JSON attribute to a Laravel [Collection](/docs/{{version}}/collections) instance:
+Da mesma forma, o Laravel oferece uma conversão `AsCollection` que converte o seu atributo JSON em uma instância de [Collection](/docs/{{version}}/collections) do Laravel:
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsCollection;
@@ -436,7 +436,7 @@ protected function casts(): array
 }
 ```
 
-By default, assigning `null` to an attribute cast with `AsArrayObject` or `AsCollection` will store the JSON `null` value in the database. If you would like `null` values to be stored as native SQL `NULL` values instead, you may invoke the `nullable` method when defining the cast:
+Por padrão, atribuir `null` a um atributo convertido com `AsArrayObject` ou `AsCollection` armazenará o valor JSON `null` no banco de dados. Se você quiser que valores `null` sejam armazenados como valores `NULL` nativos do SQL, você pode invocar o método `nullable` ao definir a conversão:
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsCollection;
@@ -454,15 +454,15 @@ protected function casts(): array
 }
 ```
 
-The `nullable` method may also be combined with a custom collection class:
+O método `nullable` também pode ser combinado com uma classe de coleção personalizada:
 
 ```php
 'options' => AsCollection::nullable(OptionCollection::class),
 ```
 
-The `AsArrayObject` cast also provides a `nullable` method with the same behavior.
+A conversão `AsArrayObject` também fornece um método `nullable` com o mesmo comportamento.
 
-If you would like the `AsCollection` cast to instantiate a custom collection class instead of Laravel's base collection class, you may provide the collection class name as a cast argument:
+Se você quiser que a conversão `AsCollection` instancie uma classe de coleção personalizada em vez da classe de coleção base do Laravel, você pode fornecer o nome da classe da coleção como argumento de conversão:
 
 ```php
 use App\Collections\OptionCollection;
@@ -481,7 +481,7 @@ protected function casts(): array
 }
 ```
 
-The `of` method may be used to indicate collection items should be mapped into a given class via the collection's [mapInto method](/docs/{{version}}/collections#method-mapinto):
+O método `of` pode ser usado para indicar que os itens da coleção devem ser mapeados para uma determinada classe por meio do método [mapInto da coleção](/docs/{{version}}/collections#method-mapinto):
 
 ```php
 use App\ValueObjects\Option;
@@ -500,7 +500,7 @@ protected function casts(): array
 }
 ```
 
-When mapping collections to objects, the object should implement the `Illuminate\Contracts\Support\Arrayable` and `JsonSerializable` interfaces to define how their instances should be serialized into the database as JSON:
+Ao mapear coleções para objetos, o objeto deve implementar as interfaces `Illuminate\Contracts\Support\Arrayable` e `JsonSerializable` para definir como suas instâncias devem ser serializadas no banco de dados como JSON:
 
 ```php
 <?php
@@ -553,9 +553,9 @@ class Option implements Arrayable, JsonSerializable
 ```
 
 <a name="vector-casting"></a>
-### Vector Casting
+### Conversão de Vetores
 
-You may use the `Illuminate\Database\Eloquent\Casts\AsVector` cast class to cast a database vector column to and from a PHP array:
+Você pode usar a classe de conversão `Illuminate\Database\Eloquent\Casts\AsVector` para converter uma coluna de vetor do banco de dados de e para um array PHP:
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsVector;
@@ -573,12 +573,12 @@ protected function casts(): array
 }
 ```
 
-When setting the attribute, the cast accepts a PHP array or an `Arrayable` instance, such as a Laravel collection. When retrieving the attribute, the cast returns an array of floats.
+Ao definir o atributo, a conversão aceita um array PHP ou uma instância `Arrayable`, como uma coleção do Laravel. Ao recuperar o atributo, a conversão retorna um array de floats.
 
 <a name="binary-casting"></a>
-### Binary Casting
+### Conversão Binária
 
-If your Eloquent model has a [binary type](/docs/{{version}}/migrations#column-method-binary) `uuid` or `ulid` column in addition to your model's auto-incrementing ID column, you may use the `AsBinary` cast to automatically cast the value to and from its binary representation:
+Se o seu modelo Eloquent tiver uma coluna `uuid` ou `ulid` do tipo [binário](/docs/{{version}}/migrations#column-method-binary), além da coluna de ID com incremento automático do seu modelo, você pode usar a conversão `AsBinary` para converter automaticamente o valor de e para sua representação binária:
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsBinary;
@@ -597,7 +597,7 @@ protected function casts(): array
 }
 ```
 
-Once the cast has been defined on the model, you may set the UUID / ULID attribute value to an object instance or a string. Eloquent will automatically cast the value to its binary representation. When retrieving the attribute's value, you will always receive a plain-text string value:
+Uma vez definida a conversão no modelo, você pode definir o valor do atributo UUID / ULID como uma instância de objeto ou uma string. O Eloquent converterá automaticamente o valor para sua representação binária. Ao recuperar o valor do atributo, você sempre receberá um valor de string de texto simples:
 
 ```php
 use Illuminate\Support\Str;
@@ -610,11 +610,11 @@ return $user->uuid;
 ```
 
 <a name="date-casting"></a>
-### Date Casting
+### Conversão de Datas
 
-By default, Eloquent will cast the `created_at` and `updated_at` columns to instances of [Carbon](https://github.com/briannesbitt/Carbon), which extends the PHP `DateTime` class and provides an assortment of helpful methods. You may cast additional date attributes by defining additional date casts within your model's `casts` method. Typically, dates should be cast using the `datetime` or `immutable_datetime` cast types.
+Por padrão, o Eloquent converterá as colunas `created_at` e `updated_at` em instâncias de [Carbon](https://github.com/briannesbitt/Carbon), que estende a classe `DateTime` do PHP e fornece uma variedade de métodos úteis. Você pode converter atributos de data adicionais definindo conversões de data adicionais dentro do método `casts` do seu modelo. Normalmente, as datas devem ser convertidas usando os tipos de conversão `datetime` ou `immutable_datetime`.
 
-When defining a `date` or `datetime` cast, you may also specify the date's format. This format will be used when the [model is serialized to an array or JSON](/docs/{{version}}/eloquent-serialization):
+Ao definir uma conversão `date` ou `datetime`, você também pode especificar o formato da data. Esse formato será usado quando o [modelo for serializado em um array ou JSON](/docs/{{version}}/eloquent-serialization):
 
 ```php
 /**
@@ -630,9 +630,9 @@ protected function casts(): array
 }
 ```
 
-When a column is cast as a date, you may set the corresponding model attribute value to a UNIX timestamp, date string (`Y-m-d`), date-time string, or a `DateTime` / `Carbon` instance. The date's value will be correctly converted and stored in your database.
+Quando uma coluna é convertida como data, você pode definir o valor do atributo correspondente do modelo como um timestamp UNIX, uma string de data (`Y-m-d`), uma string de data e hora ou uma instância de `DateTime` / `Carbon`. O valor da data será convertido corretamente e armazenado no seu banco de dados.
 
-You may customize the default serialization format for all of your model's dates by defining a `serializeDate` method on your model. This method does not affect how your dates are formatted for storage in the database:
+Você pode personalizar o formato de serialização padrão de todas as datas do seu modelo definindo um método `serializeDate` no seu modelo. Esse método não afeta como as suas datas são formatadas para armazenamento no banco de dados:
 
 ```php
 /**
@@ -644,7 +644,7 @@ protected function serializeDate(DateTimeInterface $date): string
 }
 ```
 
-To specify the format that should be used when actually storing a model's dates within your database, you should use the `dateFormat` argument on your model's `Table` attribute:
+Para especificar o formato que deve ser usado ao armazenar as datas de um modelo no seu banco de dados, você deve usar o argumento `dateFormat` no atributo `Table` do seu modelo:
 
 ```php
 use Illuminate\Database\Eloquent\Attributes\Table;
@@ -657,16 +657,16 @@ class Flight extends Model
 ```
 
 <a name="date-casting-and-timezones"></a>
-#### Date Casting, Serialization, and Timezones
+#### Conversão de Datas, Serialização e Fusos Horários
 
-By default, the `date` and `datetime` casts will serialize dates to a UTC ISO-8601 date string (`YYYY-MM-DDTHH:MM:SS.uuuuuuZ`), regardless of the timezone specified in your application's `timezone` configuration option. You are strongly encouraged to always use this serialization format, as well as to store your application's dates in the UTC timezone by not changing your application's `timezone` configuration option from its default `UTC` value. Consistently using the UTC timezone throughout your application will provide the maximum level of interoperability with other date manipulation libraries written in PHP and JavaScript.
+Por padrão, as conversões `date` e `datetime` serializarão as datas em uma string de data ISO-8601 UTC (`YYYY-MM-DDTHH:MM:SS.uuuuuuZ`), independentemente do fuso horário especificado na opção de configuração `timezone` da sua aplicação. Recomendamos fortemente que você sempre use esse formato de serialização, bem como que armazene as datas da sua aplicação no fuso horário UTC, não alterando a opção de configuração `timezone` da sua aplicação do seu valor padrão `UTC`. Usar consistentemente o fuso horário UTC em toda a sua aplicação fornecerá o máximo nível de interoperabilidade com outras bibliotecas de manipulação de datas escritas em PHP e JavaScript.
 
-If a custom format is applied to the `date` or `datetime` cast, such as `datetime:Y-m-d H:i:s`, the inner timezone of the Carbon instance will be used during date serialization. Typically, this will be the timezone specified in your application's `timezone` configuration option. However, it's important to note that `timestamp` columns such as `created_at` and `updated_at` are exempt from this behavior and are always formatted in UTC, regardless of the application's timezone setting.
+Se um formato personalizado for aplicado à conversão `date` ou `datetime`, como `datetime:Y-m-d H:i:s`, o fuso horário interno da instância Carbon será usado durante a serialização da data. Normalmente, esse será o fuso horário especificado na opção de configuração `timezone` da sua aplicação. No entanto, é importante observar que colunas `timestamp`, como `created_at` e `updated_at`, estão isentas desse comportamento e são sempre formatadas em UTC, independentemente da configuração de fuso horário da aplicação.
 
 <a name="enum-casting"></a>
-### Enum Casting
+### Conversão de Enums
 
-Eloquent also allows you to cast your attribute values to PHP [Enums](https://www.php.net/manual/en/language.enumerations.backed.php). To accomplish this, you may specify the attribute and enum you wish to cast in your model's `casts` method:
+O Eloquent também permite converter os valores dos seus atributos em [Enums](https://www.php.net/manual/en/language.enumerations.backed.php) do PHP. Para isso, você pode especificar o atributo e o enum que deseja converter no método `casts` do seu modelo:
 
 ```php
 use App\Enums\ServerStatus;
@@ -684,7 +684,7 @@ protected function casts(): array
 }
 ```
 
-Once you have defined the cast on your model, the specified attribute will be automatically cast to and from an enum when you interact with the attribute:
+Uma vez definida a conversão no seu modelo, o atributo especificado será convertido automaticamente de e para um enum quando você interagir com o atributo:
 
 ```php
 if ($server->status == ServerStatus::Provisioned) {
@@ -695,9 +695,9 @@ if ($server->status == ServerStatus::Provisioned) {
 ```
 
 <a name="casting-arrays-of-enums"></a>
-#### Casting Arrays of Enums
+#### Convertendo Arrays de Enums
 
-Sometimes you may need your model to store an array of enum values within a single column. To accomplish this, you may utilize the `AsEnumArrayObject` or `AsEnumCollection` casts provided by Laravel:
+Às vezes, você pode precisar que o seu modelo armazene um array de valores de enum em uma única coluna. Para isso, você pode utilizar as conversões `AsEnumArrayObject` ou `AsEnumCollection` fornecidas pelo Laravel:
 
 ```php
 use App\Enums\ServerStatus;
@@ -717,21 +717,21 @@ protected function casts(): array
 ```
 
 <a name="encrypted-casting"></a>
-### Encrypted Casting
+### Conversão Criptografada
 
-The `encrypted` cast will encrypt a model's attribute value using Laravel's built-in [encryption](/docs/{{version}}/encryption) features. In addition, the `encrypted:array`, `encrypted:collection`, `encrypted:object`, `AsEncryptedArrayObject`, and `AsEncryptedCollection` casts work like their unencrypted counterparts; however, as you might expect, the underlying value is encrypted when stored in your database.
+A conversão `encrypted` criptografará o valor de um atributo do modelo usando os recursos de [criptografia](/docs/{{version}}/encryption) integrados do Laravel. Além disso, as conversões `encrypted:array`, `encrypted:collection`, `encrypted:object`, `AsEncryptedArrayObject` e `AsEncryptedCollection` funcionam como suas contrapartes não criptografadas; no entanto, como você pode esperar, o valor subjacente é criptografado quando armazenado no seu banco de dados.
 
-As the final length of the encrypted text is not predictable and is longer than its plain text counterpart, make sure the associated database column is of `TEXT` type or larger. In addition, since the values are encrypted in the database, you will not be able to query or search encrypted attribute values.
+Como o comprimento final do texto criptografado não é previsível e é mais longo do que seu equivalente em texto simples, certifique-se de que a coluna associada do banco de dados seja do tipo `TEXT` ou maior. Além disso, como os valores são criptografados no banco de dados, você não poderá consultar nem pesquisar valores de atributos criptografados.
 
 <a name="key-rotation"></a>
-#### Key Rotation
+#### Rotação de Chaves
 
-As you may know, Laravel encrypts strings using the `key` configuration value specified in your application's `app` configuration file. Typically, this value corresponds to the value of the `APP_KEY` environment variable. If you need to rotate your application's encryption key, you may [gracefully do so](/docs/{{version}}/encryption#gracefully-rotating-encryption-keys).
+Como você pode saber, o Laravel criptografa strings usando o valor de configuração `key` especificado no arquivo de configuração `app` da sua aplicação. Normalmente, esse valor corresponde ao valor da variável de ambiente `APP_KEY`. Se você precisar rotacionar a chave de criptografia da sua aplicação, você pode [fazê-lo de forma gradual](/docs/{{version}}/encryption#gracefully-rotating-encryption-keys).
 
 <a name="query-time-casting"></a>
-### Query Time Casting
+### Conversão no Momento da Consulta
 
-Sometimes you may need to apply casts while executing a query, such as when selecting a raw value from a table. For example, consider the following query:
+Às vezes, você pode precisar aplicar conversões ao executar uma consulta, como ao selecionar um valor bruto de uma tabela. Por exemplo, considere a seguinte consulta:
 
 ```php
 use App\Models\Post;
@@ -744,7 +744,7 @@ $users = User::select([
 ])->get();
 ```
 
-The `last_posted_at` attribute on the results of this query will be a simple string. It would be wonderful if we could apply a `datetime` cast to this attribute when executing the query. Thankfully, we may accomplish this using the `withCasts` method:
+O atributo `last_posted_at` nos resultados dessa consulta será uma string simples. Seria maravilhoso se pudéssemos aplicar uma conversão `datetime` a esse atributo ao executar a consulta. Felizmente, podemos fazer isso usando o método `withCasts`:
 
 ```php
 $users = User::select([
@@ -757,15 +757,15 @@ $users = User::select([
 ```
 
 <a name="custom-casts"></a>
-## Custom Casts
+## Conversões Personalizadas
 
-Laravel has a variety of built-in, helpful cast types; however, you may occasionally need to define your own cast types. To create a cast, execute the `make:cast` Artisan command. The new cast class will be placed in your `app/Casts` directory:
+O Laravel tem uma variedade de tipos de conversão integrados e úteis; no entanto, ocasionalmente você pode precisar definir seus próprios tipos de conversão. Para criar uma conversão, execute o comando Artisan `make:cast`. A nova classe de conversão será colocada no seu diretório `app/Casts`:
 
 ```shell
 php artisan make:cast AsJson
 ```
 
-All custom cast classes implement the `CastsAttributes` interface. Classes that implement this interface must define a `get` and `set` method. The `get` method is responsible for transforming a raw value from the database into a cast value, while the `set` method should transform a cast value into a raw value that can be stored in the database. As an example, we will re-implement the built-in `json` cast type as a custom cast type:
+Todas as classes de conversão personalizada implementam a interface `CastsAttributes`. As classes que implementam essa interface devem definir um método `get` e um método `set`. O método `get` é responsável por transformar um valor bruto do banco de dados em um valor convertido, enquanto o método `set` deve transformar um valor convertido em um valor bruto que possa ser armazenado no banco de dados. Como exemplo, reimplementaremos o tipo de conversão `json` integrado como um tipo de conversão personalizado:
 
 ```php
 <?php
@@ -808,7 +808,7 @@ class AsJson implements CastsAttributes
 }
 ```
 
-Once you have defined a custom cast type, you may attach it to a model attribute using its class name:
+Uma vez definido um tipo de conversão personalizado, você pode anexá-lo a um atributo do modelo usando o nome da sua classe:
 
 ```php
 <?php
@@ -835,11 +835,11 @@ class User extends Model
 ```
 
 <a name="value-object-casting"></a>
-### Value Object Casting
+### Conversão de Objetos de Valor
 
-You are not limited to casting values to primitive types. You may also cast values to objects. Defining custom casts that cast values to objects is very similar to casting to primitive types; however, if your value object encompasses more than one database column, the `set` method must return an array of key / value pairs that will be used to set raw, storable values on the model. If your value object only affects a single column, you should simply return the storable value.
+Você não está limitado a converter valores para tipos primitivos. Você também pode converter valores para objetos. Definir conversões personalizadas que convertem valores para objetos é muito semelhante à conversão para tipos primitivos; no entanto, se o seu objeto de valor abranger mais de uma coluna do banco de dados, o método `set` deve retornar um array de pares chave / valor que serão usados para definir valores brutos e armazenáveis no modelo. Se o seu objeto de valor afetar apenas uma única coluna, você deve simplesmente retornar o valor armazenável.
 
-As an example, we will define a custom cast class that casts multiple model values into a single `Address` value object. We will assume the `Address` value object has two public properties: `lineOne` and `lineTwo`:
+Como exemplo, definiremos uma classe de conversão personalizada que converte vários valores do modelo em um único objeto de valor `Address`. Assumiremos que o objeto de valor `Address` tem duas propriedades públicas: `lineOne` e `lineTwo`:
 
 ```php
 <?php
@@ -894,7 +894,7 @@ class AsAddress implements CastsAttributes
 }
 ```
 
-When casting to value objects, any changes made to the value object will automatically be synced back to the model before the model is saved:
+Ao converter para objetos de valor, quaisquer alterações feitas no objeto de valor serão sincronizadas automaticamente de volta para o modelo antes que o modelo seja salvo:
 
 ```php
 use App\Models\User;
@@ -907,14 +907,14 @@ $user->save();
 ```
 
 > [!NOTE]
-> If you plan to serialize your Eloquent models containing value objects to JSON or arrays, you should implement the `Illuminate\Contracts\Support\Arrayable` and `JsonSerializable` interfaces on the value object.
+> Se você planeja serializar seus modelos Eloquent contendo objetos de valor em JSON ou arrays, você deve implementar as interfaces `Illuminate\Contracts\Support\Arrayable` e `JsonSerializable` no objeto de valor.
 
 <a name="value-object-caching"></a>
-#### Value Object Caching
+#### Cache de Objetos de Valor
 
-When attributes that are cast to value objects are resolved, they are cached by Eloquent. Therefore, the same object instance will be returned if the attribute is accessed again.
+Quando atributos que são convertidos para objetos de valor são resolvidos, eles são armazenados em cache pelo Eloquent. Portanto, a mesma instância de objeto será retornada se o atributo for acessado novamente.
 
-If you would like to disable the object caching behavior of custom cast classes, you may declare a public `withoutObjectCaching` property on your custom cast class:
+Se você quiser desativar o comportamento de cache de objetos das classes de conversão personalizada, você pode declarar uma propriedade pública `withoutObjectCaching` na sua classe de conversão personalizada:
 
 ```php
 class AsAddress implements CastsAttributes
@@ -926,11 +926,11 @@ class AsAddress implements CastsAttributes
 ```
 
 <a name="array-json-serialization"></a>
-### Array / JSON Serialization
+### Serialização de Array / JSON
 
-When an Eloquent model is converted to an array or JSON using the `toArray` and `toJson` methods, your custom cast value objects will typically be serialized as well as long as they implement the `Illuminate\Contracts\Support\Arrayable` and `JsonSerializable` interfaces. However, when using value objects provided by third-party libraries, you may not have the ability to add these interfaces to the object.
+Ao converter um modelo Eloquent em um array ou JSON usando os métodos `toArray` e `toJson`, seus objetos de valor de conversão personalizada normalmente também serão serializados, desde que implementem as interfaces `Illuminate\Contracts\Support\Arrayable` e `JsonSerializable`. No entanto, ao usar objetos de valor fornecidos por bibliotecas de terceiros, você pode não ter a capacidade de adicionar essas interfaces ao objeto.
 
-Therefore, you may specify that your custom cast class will be responsible for serializing the value object. To do so, your custom cast class should implement the `Illuminate\Contracts\Database\Eloquent\SerializesCastableAttributes` interface. This interface states that your class should contain a `serialize` method which should return the serialized form of your value object:
+Portanto, você pode especificar que sua classe de conversão personalizada será responsável por serializar o objeto de valor. Para isso, sua classe de conversão personalizada deve implementar a interface `Illuminate\Contracts\Database\Eloquent\SerializesCastableAttributes`. Essa interface afirma que sua classe deve conter um método `serialize` que deve retornar a forma serializada do seu objeto de valor:
 
 ```php
 /**
@@ -949,17 +949,17 @@ public function serialize(
 ```
 
 <a name="inbound-casting"></a>
-### Inbound Casting
+### Conversão de Entrada
 
-Occasionally, you may need to write a custom cast class that only transforms values that are being set on the model and does not perform any operations when attributes are being retrieved from the model.
+Ocasionalmente, você pode precisar escrever uma classe de conversão personalizada que transforme apenas os valores que estão sendo definidos no modelo e não execute nenhuma operação quando os atributos são recuperados do modelo.
 
-Inbound only custom casts should implement the `CastsInboundAttributes` interface, which only requires a `set` method to be defined. The `make:cast` Artisan command may be invoked with the `--inbound` option to generate an inbound only cast class:
+Conversões personalizadas somente de entrada devem implementar a interface `CastsInboundAttributes`, que exige apenas a definição de um método `set`. O comando Artisan `make:cast` pode ser invocado com a opção `--inbound` para gerar uma classe de conversão somente de entrada:
 
 ```shell
 php artisan make:cast AsHash --inbound
 ```
 
-A classic example of an inbound only cast is a "hashing" cast. For example, we may define a cast that hashes inbound values via a given algorithm:
+Um exemplo clássico de conversão somente de entrada é uma conversão de "hashing". Por exemplo, podemos definir uma conversão que aplica hash a valores de entrada por meio de um determinado algoritmo:
 
 ```php
 <?php
@@ -997,9 +997,9 @@ class AsHash implements CastsInboundAttributes
 ```
 
 <a name="cast-parameters"></a>
-### Cast Parameters
+### Parâmetros de Conversão
 
-When attaching a custom cast to a model, cast parameters may be specified by separating them from the class name using a `:` character and comma-delimiting multiple parameters. The parameters will be passed to the constructor of the cast class:
+Ao anexar uma conversão personalizada a um modelo, os parâmetros de conversão podem ser especificados separando-os do nome da classe usando um caractere `:` e delimitando vários parâmetros por vírgulas. Os parâmetros serão passados ao construtor da classe de conversão:
 
 ```php
 /**
@@ -1016,11 +1016,11 @@ protected function casts(): array
 ```
 
 <a name="comparing-cast-values"></a>
-### Comparing Cast Values
+### Comparando Valores Convertidos
 
-If you would like to define how two given cast values should be compared to determine if they have been changed, your custom cast class may implement the `Illuminate\Contracts\Database\Eloquent\ComparesCastableAttributes` interface. This allows you to have fine-grained control over which values Eloquent considers changed and thus saves to the database when a model is updated.
+Se você quiser definir como dois valores convertidos devem ser comparados para determinar se foram alterados, sua classe de conversão personalizada pode implementar a interface `Illuminate\Contracts\Database\Eloquent\ComparesCastableAttributes`. Isso permite que você tenha controle granular sobre quais valores o Eloquent considera alterados e, portanto, salva no banco de dados quando um modelo é atualizado.
 
-This interface states that your class should contain a `compare` method which should return `true` if the given values are considered equal:
+Essa interface afirma que sua classe deve conter um método `compare` que deve retornar `true` se os valores fornecidos forem considerados iguais:
 
 ```php
 /**
@@ -1045,7 +1045,7 @@ public function compare(
 <a name="castables"></a>
 ### Castables
 
-You may want to allow your application's value objects to define their own custom cast classes. Instead of attaching the custom cast class to your model, you may alternatively attach a value object class that implements the `Illuminate\Contracts\Database\Eloquent\Castable` interface:
+Você pode querer permitir que os objetos de valor da sua aplicação definam suas próprias classes de conversão personalizada. Em vez de anexar a classe de conversão personalizada ao seu modelo, você pode, alternativamente, anexar uma classe de objeto de valor que implementa a interface `Illuminate\Contracts\Database\Eloquent\Castable`:
 
 ```php
 use App\ValueObjects\Address;
@@ -1058,7 +1058,7 @@ protected function casts(): array
 }
 ```
 
-Objects that implement the `Castable` interface must define a `castUsing` method that returns the class name of the custom caster class that is responsible for casting to and from the `Castable` class:
+Objetos que implementam a interface `Castable` devem definir um método `castUsing` que retorna o nome da classe do conversor personalizado responsável por converter de e para a classe `Castable`:
 
 ```php
 <?php
@@ -1082,7 +1082,7 @@ class Address implements Castable
 }
 ```
 
-When using `Castable` classes, you may still provide arguments in the `casts` method definition. The arguments will be passed to the `castUsing` method:
+Ao usar classes `Castable`, você ainda pode fornecer argumentos na definição do método `casts`. Os argumentos serão passados ao método `castUsing`:
 
 ```php
 use App\ValueObjects\Address;
@@ -1096,9 +1096,9 @@ protected function casts(): array
 ```
 
 <a name="anonymous-cast-classes"></a>
-#### Castables & Anonymous Cast Classes
+#### Castables e Classes de Conversão Anônimas
 
-By combining "castables" with PHP's [anonymous classes](https://www.php.net/manual/en/language.oop5.anonymous.php), you may define a value object and its casting logic as a single castable object. To accomplish this, return an anonymous class from your value object's `castUsing` method. The anonymous class should implement the `CastsAttributes` interface:
+Ao combinar "castables" com as [classes anônimas](https://www.php.net/manual/en/language.oop5.anonymous.php) do PHP, você pode definir um objeto de valor e sua lógica de conversão como um único objeto castable. Para isso, retorne uma classe anônima a partir do método `castUsing` do seu objeto de valor. A classe anônima deve implementar a interface `CastsAttributes`:
 
 ```php
 <?php

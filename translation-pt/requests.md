@@ -1,38 +1,38 @@
-# HTTP Requests
+# Requisições HTTP
 
-- [Introduction](#introduction)
-- [Interacting With The Request](#interacting-with-the-request)
-    - [Accessing the Request](#accessing-the-request)
-    - [Request Path, Host, and Method](#request-path-and-method)
-    - [Request Headers](#request-headers)
-    - [Request IP Address](#request-ip-address)
-    - [Content Negotiation](#content-negotiation)
-    - [PSR-7 Requests](#psr7-requests)
-- [Input](#input)
-    - [Retrieving Input](#retrieving-input)
-    - [Input Presence](#input-presence)
-    - [Merging Additional Input](#merging-additional-input)
-    - [Old Input](#old-input)
+- [Introdução](#introduction)
+- [Interagindo com a Requisição](#interacting-with-the-request)
+    - [Acessando a Requisição](#accessing-the-request)
+    - [Caminho, Host e Método da Requisição](#request-path-and-method)
+    - [Cabeçalhos da Requisição](#request-headers)
+    - [Endereço IP da Requisição](#request-ip-address)
+    - [Negociação de Conteúdo](#content-negotiation)
+    - [Requisições PSR-7](#psr7-requests)
+- [Entrada](#input)
+    - [Obtendo a Entrada](#retrieving-input)
+    - [Presença da Entrada](#input-presence)
+    - [Mesclando Entrada Adicional](#merging-additional-input)
+    - [Entrada Antiga](#old-input)
     - [Cookies](#cookies)
-    - [Input Trimming and Normalization](#input-trimming-and-normalization)
-- [Files](#files)
-    - [Retrieving Uploaded Files](#retrieving-uploaded-files)
-    - [Storing Uploaded Files](#storing-uploaded-files)
-- [Configuring Trusted Proxies](#configuring-trusted-proxies)
-- [Configuring Trusted Hosts](#configuring-trusted-hosts)
+    - [Aparagem e Normalização da Entrada](#input-trimming-and-normalization)
+- [Arquivos](#files)
+    - [Obtendo Arquivos Enviados](#retrieving-uploaded-files)
+    - [Armazenando Arquivos Enviados](#storing-uploaded-files)
+- [Configurando Proxies Confiáveis](#configuring-trusted-proxies)
+- [Configurando Hosts Confiáveis](#configuring-trusted-hosts)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-Laravel's `Illuminate\Http\Request` class provides an object-oriented way to interact with the current HTTP request being handled by your application as well as retrieve the input, cookies, and files that were submitted with the request.
+A classe `Illuminate\Http\Request` do Laravel fornece uma forma orientada a objetos de interagir com a requisição HTTP atual que está sendo tratada pela sua aplicação, bem como de recuperar a entrada, os cookies e os arquivos enviados com a requisição.
 
 <a name="interacting-with-the-request"></a>
-## Interacting With The Request
+## Interagindo com a Requisição
 
 <a name="accessing-the-request"></a>
-### Accessing the Request
+### Acessando a Requisição
 
-To obtain an instance of the current HTTP request via dependency injection, you should type-hint the `Illuminate\Http\Request` class on your route closure or controller method. The incoming request instance will automatically be injected by the Laravel [service container](/docs/{{version}}/container):
+Para obter uma instância da requisição HTTP atual por meio da injeção de dependência, você deve usar a type-hint da classe `Illuminate\Http\Request` na closure da rota ou no método do controlador. A instância da requisição recebida será injetada automaticamente pelo [service container](/docs/{{version}}/container) do Laravel:
 
 ```php
 <?php
@@ -58,7 +58,7 @@ class UserController extends Controller
 }
 ```
 
-As mentioned, you may also type-hint the `Illuminate\Http\Request` class on a route closure. The service container will automatically inject the incoming request into the closure when it is executed:
+Como mencionado, você também pode usar a type-hint da classe `Illuminate\Http\Request` em uma closure de rota. O service container injetará automaticamente a requisição recebida na closure quando ela for executada:
 
 ```php
 use Illuminate\Http\Request;
@@ -69,9 +69,9 @@ Route::get('/', function (Request $request) {
 ```
 
 <a name="dependency-injection-route-parameters"></a>
-#### Dependency Injection and Route Parameters
+#### Injeção de Dependência e Parâmetros de Rota
 
-If your controller method is also expecting input from a route parameter you should list your route parameters after your other dependencies. For example, if your route is defined like so:
+Se o método do seu controlador também espera a entrada de um parâmetro de rota, você deve listar seus parâmetros de rota depois das outras dependências. Por exemplo, se sua rota for definida assim:
 
 ```php
 use App\Http\Controllers\UserController;
@@ -79,7 +79,7 @@ use App\Http\Controllers\UserController;
 Route::put('/user/{id}', [UserController::class, 'update']);
 ```
 
-You may still type-hint the `Illuminate\Http\Request` and access your `id` route parameter by defining your controller method as follows:
+Você ainda pode usar a type-hint de `Illuminate\Http\Request` e acessar seu parâmetro de rota `id` definindo o método do controlador da seguinte forma:
 
 ```php
 <?php
@@ -104,23 +104,23 @@ class UserController extends Controller
 ```
 
 <a name="request-path-and-method"></a>
-### Request Path, Host, and Method
+### Caminho, Host e Método da Requisição
 
-The `Illuminate\Http\Request` instance provides a variety of methods for examining the incoming HTTP request and extends the `Symfony\Component\HttpFoundation\Request` class. We will discuss a few of the most important methods below.
+A instância de `Illuminate\Http\Request` fornece vários métodos para examinar a requisição HTTP recebida e estende a classe `Symfony\Component\HttpFoundation\Request`. Discutiremos alguns dos métodos mais importantes abaixo.
 
 <a name="retrieving-the-request-path"></a>
-#### Retrieving the Request Path
+#### Obtendo o Caminho da Requisição
 
-The `path` method returns the request's path information. So, if the incoming request is targeted at `http://example.com/foo/bar`, the `path` method will return `foo/bar`:
+O método `path` retorna as informações do caminho da requisição. Assim, se a requisição recebida for direcionada a `http://example.com/foo/bar`, o método `path` retornará `foo/bar`:
 
 ```php
 $uri = $request->path();
 ```
 
 <a name="inspecting-the-request-path"></a>
-#### Inspecting the Request Path / Route
+#### Inspecionando o Caminho / a Rota da Requisição
 
-The `is` method allows you to verify that the incoming request path matches a given pattern. You may use the `*` character as a wildcard when utilizing this method:
+O método `is` permite verificar se o caminho da requisição recebida corresponde a um padrão informado. Você pode usar o caractere `*` como curinga ao utilizar este método:
 
 ```php
 if ($request->is('admin/*')) {
@@ -128,7 +128,7 @@ if ($request->is('admin/*')) {
 }
 ```
 
-Using the `routeIs` method, you may determine if the incoming request has matched a [named route](/docs/{{version}}/routing#named-routes):
+Usando o método `routeIs`, você pode determinar se a requisição recebida correspondeu a uma [rota nomeada](/docs/{{version}}/routing#named-routes):
 
 ```php
 if ($request->routeIs('admin.*')) {
@@ -137,9 +137,9 @@ if ($request->routeIs('admin.*')) {
 ```
 
 <a name="retrieving-the-request-url"></a>
-#### Retrieving the Request URL
+#### Obtendo a URL da Requisição
 
-To retrieve the full URL for the incoming request you may use the `url` or `fullUrl` methods. The `url` method will return the URL without the query string, while the `fullUrl` method includes the query string:
+Para recuperar a URL completa da requisição recebida, você pode usar os métodos `url` ou `fullUrl`. O método `url` retornará a URL sem a query string, enquanto o método `fullUrl` inclui a query string:
 
 ```php
 $url = $request->url();
@@ -147,22 +147,22 @@ $url = $request->url();
 $urlWithQueryString = $request->fullUrl();
 ```
 
-If you would like to append query string data to the current URL, you may call the `fullUrlWithQuery` method. This method merges the given array of query string variables with the current query string:
+Se quiser acrescentar dados à query string na URL atual, você pode chamar o método `fullUrlWithQuery`. Este método mescla o array informado de variáveis da query string com a query string atual:
 
 ```php
 $request->fullUrlWithQuery(['type' => 'phone']);
 ```
 
-If you would like to get the current URL without a given query string parameter, you may utilize the `fullUrlWithoutQuery` method:
+Se quiser obter a URL atual sem um determinado parâmetro da query string, você pode utilizar o método `fullUrlWithoutQuery`:
 
 ```php
 $request->fullUrlWithoutQuery(['type']);
 ```
 
 <a name="retrieving-the-request-host"></a>
-#### Retrieving the Request Host
+#### Obtendo o Host da Requisição
 
-You may retrieve the "host" of the incoming request via the `host`, `httpHost`, and `schemeAndHttpHost` methods:
+Você pode recuperar o "host" da requisição recebida por meio dos métodos `host`, `httpHost` e `schemeAndHttpHost`:
 
 ```php
 // http://localhost:8000
@@ -172,9 +172,9 @@ $request->schemeAndHttpHost(); // http://localhost:8000
 ```
 
 <a name="retrieving-the-request-method"></a>
-#### Retrieving the Request Method
+#### Obtendo o Método da Requisição
 
-The `method` method will return the HTTP verb for the request. You may use the `isMethod` method to verify that the HTTP verb matches a given string:
+O método `method` retornará o verbo HTTP da requisição. Você pode usar o método `isMethod` para verificar se o verbo HTTP corresponde a uma string informada:
 
 ```php
 $method = $request->method();
@@ -185,9 +185,9 @@ if ($request->isMethod('post')) {
 ```
 
 <a name="request-headers"></a>
-### Request Headers
+### Cabeçalhos da Requisição
 
-You may retrieve a request header from the `Illuminate\Http\Request` instance using the `header` method. If the header is not present on the request, `null` will be returned. However, the `header` method accepts an optional second argument that will be returned if the header is not present on the request:
+Você pode recuperar um cabeçalho da requisição a partir da instância de `Illuminate\Http\Request` usando o método `header`. Se o cabeçalho não estiver presente na requisição, `null` será retornado. No entanto, o método `header` aceita um segundo argumento opcional que será retornado se o cabeçalho não estiver presente na requisição:
 
 ```php
 $value = $request->header('X-Header-Name');
@@ -195,7 +195,7 @@ $value = $request->header('X-Header-Name');
 $value = $request->header('X-Header-Name', 'default');
 ```
 
-The `hasHeader` method may be used to determine if the request contains a given header:
+O método `hasHeader` pode ser usado para determinar se a requisição contém um determinado cabeçalho:
 
 ```php
 if ($request->hasHeader('X-Header-Name')) {
@@ -203,39 +203,39 @@ if ($request->hasHeader('X-Header-Name')) {
 }
 ```
 
-For convenience, the `bearerToken` method may be used to retrieve a bearer token from the `Authorization` header. If no token is present, `null` will be returned:
+Por conveniência, o método `bearerToken` pode ser usado para recuperar um token bearer do cabeçalho `Authorization`. Se nenhum token estiver presente, `null` será retornado:
 
 ```php
 $token = $request->bearerToken();
 ```
 
 <a name="request-ip-address"></a>
-### Request IP Address
+### Endereço IP da Requisição
 
-The `ip` method may be used to retrieve the IP address of the client that made the request to your application:
+O método `ip` pode ser usado para recuperar o endereço IP do cliente que fez a requisição à sua aplicação:
 
 ```php
 $ipAddress = $request->ip();
 ```
 
-If you would like to retrieve an array of IP addresses, including all of the client IP addresses that were forwarded by proxies, you may use the `ips` method. The "original" client IP address will be at the end of the array:
+Se quiser recuperar um array de endereços IP, incluindo todos os endereços IP do cliente que foram encaminhados por proxies, você pode usar o método `ips`. O endereço IP "original" do cliente estará no final do array:
 
 ```php
 $ipAddresses = $request->ips();
 ```
 
-In general, IP addresses should be considered untrusted, user-controlled input and be used for informational purposes only.
+Em geral, os endereços IP devem ser considerados entrada não confiável e controlada pelo usuário e devem ser usados apenas para fins informativos.
 
 <a name="content-negotiation"></a>
-### Content Negotiation
+### Negociação de Conteúdo
 
-Laravel provides several methods for inspecting the incoming request's requested content types via the `Accept` header. First, the `getAcceptableContentTypes` method will return an array containing all of the content types accepted by the request:
+O Laravel fornece vários métodos para inspecionar os tipos de conteúdo solicitados da requisição recebida por meio do cabeçalho `Accept`. Primeiro, o método `getAcceptableContentTypes` retornará um array contendo todos os tipos de conteúdo aceitos pela requisição:
 
 ```php
 $contentTypes = $request->getAcceptableContentTypes();
 ```
 
-The `accepts` method accepts an array of content types and returns `true` if any of the content types are accepted by the request. Otherwise, `false` will be returned:
+O método `accepts` aceita um array de tipos de conteúdo e retorna `true` se algum dos tipos de conteúdo for aceito pela requisição. Caso contrário, `false` será retornado:
 
 ```php
 if ($request->accepts(['text/html', 'application/json'])) {
@@ -243,13 +243,13 @@ if ($request->accepts(['text/html', 'application/json'])) {
 }
 ```
 
-You may use the `prefers` method to determine which content type out of a given array of content types is most preferred by the request. If none of the provided content types are accepted by the request, `null` will be returned:
+Você pode usar o método `prefers` para determinar qual tipo de conteúdo, dentre um determinado array de tipos de conteúdo, é mais preferido pela requisição. Se nenhum dos tipos de conteúdo informados for aceito pela requisição, `null` será retornado:
 
 ```php
 $preferred = $request->prefers(['text/html', 'application/json']);
 ```
 
-Since many applications only serve HTML or JSON, you may use the `expectsJson` method to quickly determine if the incoming request expects a JSON response:
+Como muitas aplicações servem apenas HTML ou JSON, você pode usar o método `expectsJson` para determinar rapidamente se a requisição recebida espera uma resposta JSON:
 
 ```php
 if ($request->expectsJson()) {
@@ -257,7 +257,7 @@ if ($request->expectsJson()) {
 }
 ```
 
-If you need to determine whether the request specifically prefers Markdown or will accept Markdown among other content types, such as when serving AI agents or other clients that consume Markdown responses, you may use the `wantsMarkdown` and `acceptsMarkdown` methods:
+Se você precisar determinar se a requisição prefere especificamente Markdown ou se aceita Markdown entre outros tipos de conteúdo, como ao servir agentes de IA ou outros clientes que consomem respostas em Markdown, você pode usar os métodos `wantsMarkdown` e `acceptsMarkdown`:
 
 ```php
 if ($request->wantsMarkdown()) {
@@ -270,16 +270,16 @@ if ($request->acceptsMarkdown()) {
 ```
 
 <a name="psr7-requests"></a>
-### PSR-7 Requests
+### Requisições PSR-7
 
-The [PSR-7 standard](https://www.php-fig.org/psr/psr-7/) specifies interfaces for HTTP messages, including requests and responses. If you would like to obtain an instance of a PSR-7 request instead of a Laravel request, you will first need to install a few libraries. Laravel uses the *Symfony HTTP Message Bridge* component to convert typical Laravel requests and responses into PSR-7 compatible implementations:
+O [padrão PSR-7](https://www.php-fig.org/psr/psr-7/) especifica interfaces para mensagens HTTP, incluindo requisições e respostas. Se quiser obter uma instância de uma requisição PSR-7 em vez de uma requisição do Laravel, será preciso primeiro instalar algumas bibliotecas. O Laravel usa o componente *Symfony HTTP Message Bridge* para converter requisições e respostas típicas do Laravel em implementações compatíveis com PSR-7:
 
 ```shell
 composer require symfony/psr-http-message-bridge
 composer require nyholm/psr7
 ```
 
-Once you have installed these libraries, you may obtain a PSR-7 request by type-hinting the request interface on your route closure or controller method:
+Depois de instalar essas bibliotecas, você pode obter uma requisição PSR-7 usando a type-hint da interface da requisição na closure da sua rota ou no método do controlador:
 
 ```php
 use Psr\Http\Message\ServerRequestInterface;
@@ -290,30 +290,30 @@ Route::get('/', function (ServerRequestInterface $request) {
 ```
 
 > [!NOTE]
-> If you return a PSR-7 response instance from a route or controller, it will automatically be converted back to a Laravel response instance and be displayed by the framework.
+> Se você retornar uma instância de resposta PSR-7 de uma rota ou controlador, ela será convertida automaticamente de volta para uma instância de resposta do Laravel e será exibida pelo framework.
 
 <a name="input"></a>
-## Input
+## Entrada
 
 <a name="retrieving-input"></a>
-### Retrieving Input
+### Obtendo a Entrada
 
 <a name="retrieving-all-input-data"></a>
-#### Retrieving All Input Data
+#### Obtendo Todos os Dados de Entrada
 
-You may retrieve all of the incoming request's input data as an `array` using the `all` method. This method may be used regardless of whether the incoming request is from an HTML form or is an XHR request:
+Você pode recuperar todos os dados de entrada da requisição recebida como um `array` usando o método `all`. Este método pode ser usado independentemente de a requisição recebida ser de um formulário HTML ou ser uma requisição XHR:
 
 ```php
 $input = $request->all();
 ```
 
-Using the `collect` method, you may retrieve all of the incoming request's input data as a [collection](/docs/{{version}}/collections):
+Usando o método `collect`, você pode recuperar todos os dados de entrada da requisição recebida como uma [coleção](/docs/{{version}}/collections):
 
 ```php
 $input = $request->collect();
 ```
 
-The `collect` method also allows you to retrieve a subset of the incoming request's input as a collection:
+O método `collect` também permite recuperar um subconjunto da entrada da requisição recebida como uma coleção:
 
 ```php
 $request->collect('users')->each(function (string $user) {
@@ -322,21 +322,21 @@ $request->collect('users')->each(function (string $user) {
 ```
 
 <a name="retrieving-an-input-value"></a>
-#### Retrieving an Input Value
+#### Obtendo um Valor de Entrada
 
-Using a few simple methods, you may access all of the user input from your `Illuminate\Http\Request` instance without worrying about which HTTP verb was used for the request. Regardless of the HTTP verb, the `input` method may be used to retrieve user input:
+Usando alguns métodos simples, você pode acessar toda a entrada do usuário a partir da sua instância de `Illuminate\Http\Request` sem se preocupar com qual verbo HTTP foi usado para a requisição. Independentemente do verbo HTTP, o método `input` pode ser usado para recuperar a entrada do usuário:
 
 ```php
 $name = $request->input('name');
 ```
 
-You may pass a default value as the second argument to the `input` method. This value will be returned if the requested input value is not present on the request:
+Você pode passar um valor padrão como segundo argumento para o método `input`. Este valor será retornado se o valor de entrada solicitado não estiver presente na requisição:
 
 ```php
 $name = $request->input('name', 'Sally');
 ```
 
-When working with forms that contain array inputs, use "dot" notation to access the arrays:
+Ao trabalhar com formulários que contêm entradas em array, use a notação "ponto" para acessar os arrays:
 
 ```php
 $name = $request->input('products.0.name');
@@ -344,73 +344,73 @@ $name = $request->input('products.0.name');
 $names = $request->input('products.*.name');
 ```
 
-You may call the `input` method without any arguments in order to retrieve all of the input values as an associative array:
+Você pode chamar o método `input` sem nenhum argumento para recuperar todos os valores de entrada como um array associativo:
 
 ```php
 $input = $request->input();
 ```
 
 <a name="retrieving-input-from-the-query-string"></a>
-#### Retrieving Input From the Query String
+#### Obtendo a Entrada da Query String
 
-While the `input` method retrieves values from the entire request payload (including the query string), the `query` method will only retrieve values from the query string:
+Embora o método `input` recupere valores de todo o payload da requisição (incluindo a query string), o método `query` recuperará apenas valores da query string:
 
 ```php
 $name = $request->query('name');
 ```
 
-If the requested query string value data is not present, the second argument to this method will be returned:
+Se os dados do valor da query string solicitado não estiverem presentes, o segundo argumento deste método será retornado:
 
 ```php
 $name = $request->query('name', 'Helen');
 ```
 
-You may call the `query` method without any arguments in order to retrieve all of the query string values as an associative array:
+Você pode chamar o método `query` sem nenhum argumento para recuperar todos os valores da query string como um array associativo:
 
 ```php
 $query = $request->query();
 ```
 
 <a name="retrieving-json-input-values"></a>
-#### Retrieving JSON Input Values
+#### Obtendo Valores de Entrada JSON
 
-When sending JSON requests to your application, you may access the JSON data via the `input` method as long as the `Content-Type` header of the request is properly set to `application/json`. You may even use "dot" syntax to retrieve values that are nested within JSON arrays / objects:
+Ao enviar requisições JSON para sua aplicação, você pode acessar os dados JSON por meio do método `input`, desde que o cabeçalho `Content-Type` da requisição esteja corretamente definido como `application/json`. Você pode até usar a sintaxe "ponto" para recuperar valores aninhados em arrays / objetos JSON:
 
 ```php
 $name = $request->input('user.name');
 ```
 
 <a name="retrieving-stringable-input-values"></a>
-#### Retrieving Stringable Input Values
+#### Obtendo Valores de Entrada Stringable
 
-Instead of retrieving the request's input data as a primitive `string`, you may use the `string` method to retrieve the request data as an instance of [Illuminate\Support\Stringable](/docs/{{version}}/strings):
+Em vez de recuperar os dados de entrada da requisição como uma `string` primitiva, você pode usar o método `string` para recuperar os dados da requisição como uma instância de [Illuminate\Support\Stringable](/docs/{{version}}/strings):
 
 ```php
 $name = $request->string('name')->trim();
 ```
 
 <a name="retrieving-integer-input-values"></a>
-#### Retrieving Integer Input Values
+#### Obtendo Valores de Entrada Inteiros
 
-To retrieve input values as integers, you may use the `integer` method. This method will attempt to cast the input value to an integer. If the input is not present, it will return the default value you specify. This is particularly useful for pagination or other numeric inputs:
+Para recuperar valores de entrada como inteiros, você pode usar o método `integer`. Este método tentará converter o valor de entrada para um inteiro. Se a entrada não estiver presente, ele retornará o valor padrão que você especificar. Isso é particularmente útil para paginação ou outras entradas numéricas:
 
 ```php
 $perPage = $request->integer('per_page');
 ```
 
 <a name="retrieving-boolean-input-values"></a>
-#### Retrieving Boolean Input Values
+#### Obtendo Valores de Entrada Booleanos
 
-When dealing with HTML elements like checkboxes, your application may receive "truthy" values that are actually strings. For example, "true" or "on". For convenience, you may use the `boolean` method to retrieve these values as booleans. The `boolean` method returns `true` for 1, "1", true, "true", "on", and "yes". All other values will return `false`:
+Ao lidar com elementos HTML como checkboxes, sua aplicação pode receber valores "truthy" que são, na verdade, strings. Por exemplo, "true" ou "on". Por conveniência, você pode usar o método `boolean` para recuperar esses valores como booleanos. O método `boolean` retorna `true` para 1, "1", true, "true", "on" e "yes". Todos os outros valores retornarão `false`:
 
 ```php
 $archived = $request->boolean('archived');
 ```
 
 <a name="retrieving-input-values-strictly"></a>
-#### Retrieving Input Values Strictly
+#### Obtendo Valores de Entrada de Forma Estrita
 
-The `string`, `integer`, `float`, and `boolean` methods cast whatever input they receive. For example, `?count=abc` is cast to `0` by the `integer` method, while `?name[]=taylor` causes the `string` method to trigger an "Array to string conversion" error. If you would rather receive the default value when the input does not have the expected type, you may pass `strict: true` to these methods:
+Os métodos `string`, `integer`, `float` e `boolean` convertem qualquer entrada que recebam. Por exemplo, `?count=abc` é convertido para `0` pelo método `integer`, enquanto `?name[]=taylor` faz com que o método `string` dispare um erro "Array to string conversion". Se você preferir receber o valor padrão quando a entrada não tiver o tipo esperado, você pode passar `strict: true` para esses métodos:
 
 ```php
 $count = $request->integer('count', 5, strict: true);
@@ -422,44 +422,44 @@ $name = $request->string('name', 'Guest', strict: true);
 $archived = $request->boolean('archived', strict: true);
 ```
 
-When strict, the `integer` and `float` methods return the default unless the input is a valid integer or number, the `string` method returns the default unless the input is a string or a number, and the `boolean` method returns the default unless the input is one of `1`, `true`, `on`, `yes`, `0`, `false`, `off`, or `no`.
+Quando estrito, os métodos `integer` e `float` retornam o padrão, a menos que a entrada seja um inteiro ou número válido, o método `string` retorna o padrão, a menos que a entrada seja uma string ou um número, e o método `boolean` retorna o padrão, a menos que a entrada seja um dos valores `1`, `true`, `on`, `yes`, `0`, `false`, `off` ou `no`.
 
 <a name="retrieving-array-input-values"></a>
-#### Retrieving Array Input Values
+#### Obtendo Valores de Entrada em Array
 
-Input values containing arrays may be retrieved using the `array` method. This method will always cast the input value to an array. If the request does not contain an input value with the given name, an empty array will be returned:
+Valores de entrada que contêm arrays podem ser recuperados usando o método `array`. Este método sempre converterá o valor de entrada para um array. Se a requisição não contiver um valor de entrada com o nome informado, um array vazio será retornado:
 
 ```php
 $versions = $request->array('versions');
 ```
 
 <a name="retrieving-date-input-values"></a>
-#### Retrieving Date Input Values
+#### Obtendo Valores de Entrada de Data
 
-For convenience, input values containing dates / times may be retrieved as Carbon instances using the `date` method. If the request does not contain an input value with the given name, `null` will be returned:
+Por conveniência, valores de entrada que contêm datas / horas podem ser recuperados como instâncias Carbon usando o método `date`. Se a requisição não contiver um valor de entrada com o nome informado, `null` será retornado:
 
 ```php
 $birthday = $request->date('birthday');
 ```
 
-The second and third arguments accepted by the `date` method may be used to specify the date's format and timezone, respectively:
+O segundo e o terceiro argumentos aceitos pelo método `date` podem ser usados para especificar o formato e o fuso horário da data, respectivamente:
 
 ```php
 $elapsed = $request->date('elapsed', '!H:i', 'Europe/Madrid');
 ```
 
-If the input value is present but has an invalid format, an `InvalidArgumentException` will be thrown; therefore, it is recommended that you validate the input before invoking the `date` method.
+Se o valor de entrada estiver presente, mas tiver um formato inválido, uma `InvalidArgumentException` será lançada; portanto, recomenda-se validar a entrada antes de invocar o método `date`.
 
 <a name="retrieving-interval-input-values"></a>
-#### Retrieving Interval Input Values
+#### Obtendo Valores de Entrada de Intervalo
 
-Input values containing durations may be retrieved as `CarbonInterval` instances using the `interval` method. If the request does not contain an input value with the given name, `null` will be returned:
+Valores de entrada que contêm durações podem ser recuperados como instâncias de `CarbonInterval` usando o método `interval`. Se a requisição não contiver um valor de entrada com o nome informado, `null` será retornado:
 
 ```php
 $duration = $request->interval('duration');
 ```
 
-If the input value is numeric, you may provide a unit as the second argument. The unit may be a string such as `second`, `minute`, or `day`, or a `Carbon\Unit` enum instance:
+Se o valor de entrada for numérico, você pode fornecer uma unidade como segundo argumento. A unidade pode ser uma string como `second`, `minute` ou `day`, ou uma instância do enum `Carbon\Unit`:
 
 ```php
 use Carbon\Unit;
@@ -469,12 +469,12 @@ $timeout = $request->interval('timeout', 'second');
 $delay = $request->interval('delay', Unit::Minute);
 ```
 
-If the input value is present but has an invalid format, an `InvalidArgumentException` will be thrown; therefore, it is recommended that you validate the input before invoking the `interval` method.
+Se o valor de entrada estiver presente, mas tiver um formato inválido, uma `InvalidArgumentException` será lançada; portanto, recomenda-se validar a entrada antes de invocar o método `interval`.
 
 <a name="retrieving-uuid-input-values"></a>
-#### Retrieving UUID and ULID Input Values
+#### Obtendo Valores de Entrada UUID e ULID
 
-Input values containing UUIDs or ULIDs may be retrieved using the `uuid` and `ulid` methods, which return `Ramsey\Uuid\UuidInterface` and `Symfony\Component\Uid\Ulid` instances respectively. If the request does not contain an input value with the given name, `null` will be returned:
+Valores de entrada que contêm UUIDs ou ULIDs podem ser recuperados usando os métodos `uuid` e `ulid`, que retornam instâncias de `Ramsey\Uuid\UuidInterface` e `Symfony\Component\Uid\Ulid`, respectivamente. Se a requisição não contiver um valor de entrada com o nome informado, `null` será retornado:
 
 ```php
 $orderId = $request->uuid('order_id');
@@ -482,12 +482,12 @@ $orderId = $request->uuid('order_id');
 $eventId = $request->ulid('event_id');
 ```
 
-If the input value is present but is not a valid UUID or ULID, an `InvalidArgumentException` will be thrown; therefore, it is recommended that you validate the input before invoking these methods.
+Se o valor de entrada estiver presente, mas não for um UUID ou ULID válido, uma `InvalidArgumentException` será lançada; portanto, recomenda-se validar a entrada antes de invocar esses métodos.
 
 <a name="retrieving-enum-input-values"></a>
-#### Retrieving Enum Input Values
+#### Obtendo Valores de Entrada Enum
 
-Input values that correspond to [PHP enums](https://www.php.net/manual/en/language.types.enumerations.php) may also be retrieved from the request. If the request does not contain an input value with the given name or the enum does not have a backing value that matches the input value, `null` will be returned. The `enum` method accepts the name of the input value and the enum class as its first and second arguments:
+Valores de entrada que correspondem a [enums do PHP](https://www.php.net/manual/en/language.types.enumerations.php) também podem ser recuperados da requisição. Se a requisição não contiver um valor de entrada com o nome informado ou se o enum não tiver um valor de suporte que corresponda ao valor de entrada, `null` será retornado. O método `enum` aceita o nome do valor de entrada e a classe do enum como primeiro e segundo argumentos:
 
 ```php
 use App\Enums\Status;
@@ -495,13 +495,13 @@ use App\Enums\Status;
 $status = $request->enum('status', Status::class);
 ```
 
-You may also provide a default value that will be returned if the value is missing or invalid:
+Você também pode fornecer um valor padrão que será retornado se o valor estiver ausente ou for inválido:
 
 ```php
 $status = $request->enum('status', Status::class, Status::Pending);
 ```
 
-If the input value is an array of values that correspond to a PHP enum, you may use the `enums` method to retrieve the array of values as enum instances:
+Se o valor de entrada for um array de valores que correspondem a um enum do PHP, você pode usar o método `enums` para recuperar o array de valores como instâncias de enum:
 
 ```php
 use App\Enums\Product;
@@ -510,9 +510,9 @@ $products = $request->enums('products', Product::class);
 ```
 
 <a name="retrieving-model-input-values"></a>
-#### Retrieving Model Input Values
+#### Obtendo Valores de Entrada de Modelo
 
-When using [form requests](/docs/{{version}}/validation#form-request-validation), you may retrieve Eloquent models using the identifiers present in the request's input. The `model` method returns `null` if the input is empty or no matching record exists, while the `modelOrFail` method throws an `Illuminate\Database\Eloquent\ModelNotFoundException`. If the input value is an array of identifiers, you may use the `models` method to retrieve an Eloquent collection of the matching records:
+Ao usar [form requests](/docs/{{version}}/validation#form-request-validation), você pode recuperar modelos Eloquent usando os identificadores presentes na entrada da requisição. O método `model` retorna `null` se a entrada estiver vazia ou se nenhum registro correspondente existir, enquanto o método `modelOrFail` lança uma `Illuminate\Database\Eloquent\ModelNotFoundException`. Se o valor de entrada for um array de identificadores, você pode usar o método `models` para recuperar uma coleção Eloquent dos registros correspondentes:
 
 ```php
 use App\Models\User;
@@ -524,7 +524,7 @@ $user = $request->modelOrFail('user_id', User::class);
 $users = $request->models('user_ids', User::class);
 ```
 
-If you omit the model class, Laravel will guess it from the input key by removing any `_id` or `_ids` suffix and converting the remaining name to its singular, "studly" case form. The model is resolved from your application's `Models` namespace, falling back to the application's root namespace if no such model exists:
+Se você omitir a classe do modelo, o Laravel a adivinhará a partir da chave de entrada removendo qualquer sufixo `_id` ou `_ids` e convertendo o nome restante para sua forma singular e em "studly" case. O modelo é resolvido a partir do namespace `Models` da sua aplicação, recorrendo ao namespace raiz da aplicação se tal modelo não existir:
 
 ```php
 $user = $request->model('user_id'); // App\Models\User
@@ -532,7 +532,7 @@ $user = $request->model('user_id'); // App\Models\User
 $users = $request->models('user_ids'); // Collection<App\Models\User>
 ```
 
-You may also pass a closure to constrain the query used to retrieve the models. The closure receives an Eloquent query builder instance, and its conditions are grouped together before the identifiers from the request input are applied. The closure may be given as the second argument, or as the third argument after an explicit model class:
+Você também pode passar uma closure para restringir a consulta usada para recuperar os modelos. A closure recebe uma instância do construtor de consultas Eloquent, e suas condições são agrupadas antes que os identificadores da entrada da requisição sejam aplicados. A closure pode ser informada como segundo argumento, ou como terceiro argumento após uma classe de modelo explícita:
 
 ```php
 use App\Models\User;
@@ -548,20 +548,20 @@ $author = $request->modelOrFail('author_id', User::class, function (Builder $que
 ```
 
 <a name="retrieving-input-via-dynamic-properties"></a>
-#### Retrieving Input via Dynamic Properties
+#### Obtendo a Entrada por Meio de Propriedades Dinâmicas
 
-You may also access user input using dynamic properties on the `Illuminate\Http\Request` instance. For example, if one of your application's forms contains a `name` field, you may access the value of the field like so:
+Você também pode acessar a entrada do usuário usando propriedades dinâmicas na instância de `Illuminate\Http\Request`. Por exemplo, se um dos formulários da sua aplicação contiver um campo `name`, você pode acessar o valor do campo da seguinte forma:
 
 ```php
 $name = $request->name;
 ```
 
-When using dynamic properties, Laravel will first look for the parameter's value in the request payload. If it is not present, Laravel will search for the field in the matched route's parameters.
+Ao usar propriedades dinâmicas, o Laravel primeiro procurará o valor do parâmetro no payload da requisição. Se ele não estiver presente, o Laravel procurará o campo nos parâmetros da rota correspondente.
 
 <a name="retrieving-a-portion-of-the-input-data"></a>
-#### Retrieving a Portion of the Input Data
+#### Obtendo uma Parte dos Dados de Entrada
 
-If you need to retrieve a subset of the input data, you may use the `only` and `except` methods. Both of these methods accept a single `array` or a dynamic list of arguments:
+Se você precisar recuperar um subconjunto dos dados de entrada, você pode usar os métodos `only` e `except`. Ambos aceitam um único `array` ou uma lista dinâmica de argumentos:
 
 ```php
 $input = $request->only(['username', 'password']);
@@ -574,12 +574,12 @@ $input = $request->except('credit_card');
 ```
 
 > [!WARNING]
-> The `only` method returns all of the key / value pairs that you request; however, it will not return key / value pairs that are not present on the request.
+> O método `only` retorna todos os pares de chave / valor que você solicitar; no entanto, ele não retornará pares de chave / valor que não estejam presentes na requisição.
 
 <a name="input-presence"></a>
-### Input Presence
+### Presença da Entrada
 
-You may use the `has` method to determine if a value is present on the request. The `has` method returns `true` if the value is present on the request:
+Você pode usar o método `has` para determinar se um valor está presente na requisição. O método `has` retorna `true` se o valor estiver presente na requisição:
 
 ```php
 if ($request->has('name')) {
@@ -587,7 +587,7 @@ if ($request->has('name')) {
 }
 ```
 
-When given an array, the `has` method will determine if all of the specified values are present:
+Quando recebe um array, o método `has` determinará se todos os valores especificados estão presentes:
 
 ```php
 if ($request->has(['name', 'email'])) {
@@ -595,7 +595,7 @@ if ($request->has(['name', 'email'])) {
 }
 ```
 
-The `hasAny` method returns `true` if any of the specified values are present:
+O método `hasAny` retorna `true` se qualquer um dos valores especificados estiver presente:
 
 ```php
 if ($request->hasAny(['name', 'email'])) {
@@ -603,7 +603,7 @@ if ($request->hasAny(['name', 'email'])) {
 }
 ```
 
-The `whenHas` method will execute the given closure if a value is present on the request:
+O método `whenHas` executará a closure informada se um valor estiver presente na requisição:
 
 ```php
 $request->whenHas('name', function (string $input) {
@@ -611,7 +611,7 @@ $request->whenHas('name', function (string $input) {
 });
 ```
 
-A second closure may be passed to the `whenHas` method that will be executed if the specified value is not present on the request:
+Uma segunda closure pode ser passada para o método `whenHas` que será executada se o valor especificado não estiver presente na requisição:
 
 ```php
 $request->whenHas('name', function (string $input) {
@@ -621,7 +621,7 @@ $request->whenHas('name', function (string $input) {
 });
 ```
 
-If you would like to determine if a value is present on the request and is not an empty string, you may use the `filled` method:
+Se você quiser determinar se um valor está presente na requisição e não é uma string vazia, você pode usar o método `filled`:
 
 ```php
 if ($request->filled('name')) {
@@ -629,7 +629,7 @@ if ($request->filled('name')) {
 }
 ```
 
-If you would like to determine if a value is missing from the request or is an empty string, you may use the `isNotFilled` method:
+Se você quiser determinar se um valor está ausente da requisição ou é uma string vazia, você pode usar o método `isNotFilled`:
 
 ```php
 if ($request->isNotFilled('name')) {
@@ -637,7 +637,7 @@ if ($request->isNotFilled('name')) {
 }
 ```
 
-When given an array, the `isNotFilled` method will determine if all of the specified values are missing or empty:
+Quando recebe um array, o método `isNotFilled` determinará se todos os valores especificados estão ausentes ou vazios:
 
 ```php
 if ($request->isNotFilled(['name', 'email'])) {
@@ -645,7 +645,7 @@ if ($request->isNotFilled(['name', 'email'])) {
 }
 ```
 
-The `anyFilled` method returns `true` if any of the specified values is not an empty string:
+O método `anyFilled` retorna `true` se qualquer um dos valores especificados não for uma string vazia:
 
 ```php
 if ($request->anyFilled(['name', 'email'])) {
@@ -653,7 +653,7 @@ if ($request->anyFilled(['name', 'email'])) {
 }
 ```
 
-The `whenFilled` method will execute the given closure if a value is present on the request and is not an empty string:
+O método `whenFilled` executará a closure informada se um valor estiver presente na requisição e não for uma string vazia:
 
 ```php
 $request->whenFilled('name', function (string $input) {
@@ -661,7 +661,7 @@ $request->whenFilled('name', function (string $input) {
 });
 ```
 
-A second closure may be passed to the `whenFilled` method that will be executed if the specified value is not "filled":
+Uma segunda closure pode ser passada para o método `whenFilled` que será executada se o valor especificado não estiver "preenchido":
 
 ```php
 $request->whenFilled('name', function (string $input) {
@@ -671,7 +671,7 @@ $request->whenFilled('name', function (string $input) {
 });
 ```
 
-To determine if a given key is absent from the request, you may use the `missing` and `whenMissing` methods:
+Para determinar se uma determinada chave está ausente da requisição, você pode usar os métodos `missing` e `whenMissing`:
 
 ```php
 if ($request->missing('name')) {
@@ -686,35 +686,35 @@ $request->whenMissing('name', function () {
 ```
 
 <a name="merging-additional-input"></a>
-### Merging Additional Input
+### Mesclando Entrada Adicional
 
-Sometimes you may need to manually merge additional input into the request's existing input data. To accomplish this, you may use the `merge` method. If a given input key already exists on the request, it will be overwritten by the data provided to the `merge` method:
+Às vezes você pode precisar mesclar manualmente entrada adicional com os dados de entrada existentes da requisição. Para isso, você pode usar o método `merge`. Se uma determinada chave de entrada já existir na requisição, ela será substituída pelos dados fornecidos ao método `merge`:
 
 ```php
 $request->merge(['votes' => 0]);
 ```
 
-The `mergeIfMissing` method may be used to merge input into the request if the corresponding keys do not already exist within the request's input data:
+O método `mergeIfMissing` pode ser usado para mesclar entrada na requisição se as chaves correspondentes ainda não existirem nos dados de entrada da requisição:
 
 ```php
 $request->mergeIfMissing(['votes' => 0]);
 ```
 
 <a name="old-input"></a>
-### Old Input
+### Entrada Antiga
 
-Laravel allows you to keep input from one request during the next request. This feature is particularly useful for re-populating forms after detecting validation errors. However, if you are using Laravel's included [validation features](/docs/{{version}}/validation), it is possible that you will not need to manually use these session input flashing methods directly, as some of Laravel's built-in validation facilities will call them automatically.
+O Laravel permite que você mantenha a entrada de uma requisição durante a requisição seguinte. Esse recurso é particularmente útil para repopular formulários após detectar erros de validação. No entanto, se você estiver usando os [recursos de validação](/docs/{{version}}/validation) incluídos no Laravel, é possível que você não precise usar esses métodos de envio de entrada para a sessão diretamente, pois alguns dos recursos de validação integrados do Laravel os chamarão automaticamente.
 
 <a name="flashing-input-to-the-session"></a>
-#### Flashing Input to the Session
+#### Enviando a Entrada para a Sessão
 
-The `flash` method on the `Illuminate\Http\Request` class will flash the current input to the [session](/docs/{{version}}/session) so that it is available during the user's next request to the application:
+O método `flash` da classe `Illuminate\Http\Request` enviará a entrada atual para a [sessão](/docs/{{version}}/session) para que ela esteja disponível durante a próxima requisição do usuário à aplicação:
 
 ```php
 $request->flash();
 ```
 
-You may also use the `flashOnly` and `flashExcept` methods to flash a subset of the request data to the session. These methods are useful for keeping sensitive information such as passwords out of the session:
+Você também pode usar os métodos `flashOnly` e `flashExcept` para enviar um subconjunto dos dados da requisição para a sessão. Esses métodos são úteis para manter informações confidenciais, como senhas, fora da sessão:
 
 ```php
 $request->flashOnly(['username', 'email']);
@@ -723,9 +723,9 @@ $request->flashExcept('password');
 ```
 
 <a name="flashing-input-then-redirecting"></a>
-#### Flashing Input Then Redirecting
+#### Enviando a Entrada e Redirecionando
 
-Since you often will want to flash input to the session and then redirect to the previous page, you may easily chain input flashing onto a redirect using the `withInput` method:
+Como muitas vezes você vai querer enviar a entrada para a sessão e depois redirecionar para a página anterior, você pode facilmente encadear o envio da entrada em um redirecionamento usando o método `withInput`:
 
 ```php
 return redirect('/form')->withInput();
@@ -738,15 +738,15 @@ return redirect('/form')->withInput(
 ```
 
 <a name="retrieving-old-input"></a>
-#### Retrieving Old Input
+#### Obtendo a Entrada Antiga
 
-To retrieve flashed input from the previous request, invoke the `old` method on an instance of `Illuminate\Http\Request`. The `old` method will pull the previously flashed input data from the [session](/docs/{{version}}/session):
+Para recuperar a entrada enviada da requisição anterior, invoque o método `old` em uma instância de `Illuminate\Http\Request`. O método `old` obterá os dados de entrada anteriormente enviados da [sessão](/docs/{{version}}/session):
 
 ```php
 $username = $request->old('username');
 ```
 
-Laravel also provides a global `old` helper. If you are displaying old input within a [Blade template](/docs/{{version}}/blade), it is more convenient to use the `old` helper to repopulate the form. If no old input exists for the given field, `null` will be returned:
+O Laravel também fornece um helper global `old`. Se você estiver exibindo a entrada antiga dentro de um [template Blade](/docs/{{version}}/blade), é mais conveniente usar o helper `old` para repopular o formulário. Se não existir entrada antiga para o campo informado, `null` será retornado:
 
 ```blade
 <input type="text" name="username" value="{{ old('username') }}">
@@ -756,22 +756,22 @@ Laravel also provides a global `old` helper. If you are displaying old input wit
 ### Cookies
 
 <a name="retrieving-cookies-from-requests"></a>
-#### Retrieving Cookies From Requests
+#### Obtendo Cookies das Requisições
 
-All cookies created by the Laravel framework are encrypted and signed with an authentication code, meaning they will be considered invalid if they have been changed by the client. To retrieve a cookie value from the request, use the `cookie` method on an `Illuminate\Http\Request` instance:
+Todos os cookies criados pelo framework Laravel são criptografados e assinados com um código de autenticação, o que significa que serão considerados inválidos se tiverem sido alterados pelo cliente. Para recuperar o valor de um cookie da requisição, use o método `cookie` em uma instância de `Illuminate\Http\Request`:
 
 ```php
 $value = $request->cookie('name');
 ```
 
 <a name="input-trimming-and-normalization"></a>
-## Input Trimming and Normalization
+## Aparagem e Normalização da Entrada
 
-By default, Laravel includes the `Illuminate\Foundation\Http\Middleware\TrimStrings` and `Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull` middleware in your application's global middleware stack. These middleware will automatically trim all incoming string fields on the request, as well as convert any empty string fields to `null`. This allows you to not have to worry about these normalization concerns in your routes and controllers.
+Por padrão, o Laravel inclui os middleware `Illuminate\Foundation\Http\Middleware\TrimStrings` e `Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull` na pilha global de middleware da sua aplicação. Esses middleware apararão automaticamente todos os campos de string recebidos da requisição, bem como converterão qualquer campo de string vazio para `null`. Isso permite que você não precise se preocupar com essas questões de normalização nas suas rotas e controladores.
 
-#### Disabling Input Normalization
+#### Desativando a Normalização da Entrada
 
-If you would like to disable this behavior for all requests, you may remove the two middleware from your application's middleware stack by invoking the `$middleware->remove` method in your application's `bootstrap/app.php` file:
+Se você quiser desativar esse comportamento para todas as requisições, você pode remover os dois middleware da pilha de middleware da sua aplicação invocando o método `$middleware->remove` no arquivo `bootstrap/app.php` da sua aplicação:
 
 ```php
 use Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull;
@@ -785,7 +785,7 @@ use Illuminate\Foundation\Http\Middleware\TrimStrings;
 })
 ```
 
-If you would like to disable string trimming and empty string conversion for a subset of requests to your application, you may use the `trimStrings` and `convertEmptyStringsToNull` middleware methods within your application's `bootstrap/app.php` file. Both methods accept an array of closures, which should return `true` or `false` to indicate whether input normalization should be skipped:
+Se você quiser desativar a aparagem de strings e a conversão de strings vazias para um subconjunto de requisições à sua aplicação, você pode usar os métodos de middleware `trimStrings` e `convertEmptyStringsToNull` no arquivo `bootstrap/app.php` da sua aplicação. Ambos os métodos aceitam um array de closures, que devem retornar `true` ou `false` para indicar se a normalização da entrada deve ser ignorada:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -800,12 +800,12 @@ If you would like to disable string trimming and empty string conversion for a s
 ```
 
 <a name="files"></a>
-## Files
+## Arquivos
 
 <a name="retrieving-uploaded-files"></a>
-### Retrieving Uploaded Files
+### Obtendo Arquivos Enviados
 
-You may retrieve uploaded files from an `Illuminate\Http\Request` instance using the `file` method or using dynamic properties. The `file` method returns an instance of the `Illuminate\Http\UploadedFile` class, which extends the PHP `SplFileInfo` class and provides a variety of methods for interacting with the file:
+Você pode recuperar arquivos enviados de uma instância de `Illuminate\Http\Request` usando o método `file` ou usando propriedades dinâmicas. O método `file` retorna uma instância da classe `Illuminate\Http\UploadedFile`, que estende a classe `SplFileInfo` do PHP e fornece vários métodos para interagir com o arquivo:
 
 ```php
 $file = $request->file('photo');
@@ -813,7 +813,7 @@ $file = $request->file('photo');
 $file = $request->photo;
 ```
 
-You may determine if a file is present on the request using the `hasFile` method:
+Você pode determinar se um arquivo está presente na requisição usando o método `hasFile`:
 
 ```php
 if ($request->hasFile('photo')) {
@@ -821,18 +821,18 @@ if ($request->hasFile('photo')) {
 }
 ```
 
-If the uploaded file is an image that you need to manipulate before storing, you may use the `image` method to retrieve an `Illuminate\Image\Image` instance, or `null` if the file is not present:
+Se o arquivo enviado for uma imagem que você precisa manipular antes de armazenar, você pode usar o método `image` para recuperar uma instância de `Illuminate\Image\Image`, ou `null` se o arquivo não estiver presente:
 
 ```php
 $image = $request->image('photo');
 ```
 
-For more information on manipulating images, please consult the complete [image manipulation documentation](/docs/{{version}}/images).
+Para mais informações sobre como manipular imagens, consulte a [documentação completa de manipulação de imagens](/docs/{{version}}/images).
 
 <a name="validating-successful-uploads"></a>
-#### Validating Successful Uploads
+#### Validando Envios Bem-Sucedidos
 
-In addition to checking if the file is present, you may verify that there were no problems uploading the file via the `isValid` method:
+Além de verificar se o arquivo está presente, você pode verificar se não houve problemas no envio do arquivo por meio do método `isValid`:
 
 ```php
 if ($request->file('photo')->isValid()) {
@@ -841,9 +841,9 @@ if ($request->file('photo')->isValid()) {
 ```
 
 <a name="file-paths-extensions"></a>
-#### File Paths and Extensions
+#### Caminhos e Extensões de Arquivo
 
-The `UploadedFile` class also contains methods for accessing the file's fully-qualified path and its extension. The `extension` method will attempt to guess the file's extension based on its contents. This extension may be different from the extension that was supplied by the client:
+A classe `UploadedFile` também contém métodos para acessar o caminho totalmente qualificado do arquivo e sua extensão. O método `extension` tentará adivinhar a extensão do arquivo com base no seu conteúdo. Essa extensão pode ser diferente da extensão fornecida pelo cliente:
 
 ```php
 $path = $request->photo->path();
@@ -852,18 +852,18 @@ $extension = $request->photo->extension();
 ```
 
 <a name="other-file-methods"></a>
-#### Other File Methods
+#### Outros Métodos de Arquivo
 
-There are a variety of other methods available on `UploadedFile` instances. Check out the [API documentation for the class](https://github.com/symfony/symfony/blob/6.0/src/Symfony/Component/HttpFoundation/File/UploadedFile.php) for more information regarding these methods.
+Há vários outros métodos disponíveis em instâncias de `UploadedFile`. Confira a [documentação da API da classe](https://github.com/symfony/symfony/blob/6.0/src/Symfony/Component/HttpFoundation/File/UploadedFile.php) para mais informações sobre esses métodos.
 
 <a name="storing-uploaded-files"></a>
-### Storing Uploaded Files
+### Armazenando Arquivos Enviados
 
-To store an uploaded file, you will typically use one of your configured [filesystems](/docs/{{version}}/filesystem). The `UploadedFile` class has a `store` method that will move an uploaded file to one of your disks, which may be a location on your local filesystem or a cloud storage location like Amazon S3.
+Para armazenar um arquivo enviado, você normalmente usará um dos seus [sistemas de arquivos](/docs/{{version}}/filesystem) configurados. A classe `UploadedFile` tem um método `store` que moverá um arquivo enviado para um dos seus discos, que pode ser um local no seu sistema de arquivos local ou um local de armazenamento em nuvem como o Amazon S3.
 
-The `store` method accepts the path where the file should be stored relative to the filesystem's configured root directory. This path should not contain a filename, since a unique ID will automatically be generated to serve as the filename.
+O método `store` aceita o caminho onde o arquivo deve ser armazenado em relação ao diretório raiz configurado do sistema de arquivos. Esse caminho não deve conter um nome de arquivo, pois um ID exclusivo será gerado automaticamente para servir como nome de arquivo.
 
-The `store` method also accepts an optional second argument for the name of the disk that should be used to store the file. The method will return the path of the file relative to the disk's root:
+O método `store` também aceita um segundo argumento opcional para o nome do disco que deve ser usado para armazenar o arquivo. O método retornará o caminho do arquivo em relação à raiz do disco:
 
 ```php
 $path = $request->photo->store('images');
@@ -871,7 +871,7 @@ $path = $request->photo->store('images');
 $path = $request->photo->store('images', 's3');
 ```
 
-If you do not want a filename to be automatically generated, you may use the `storeAs` method, which accepts the path, filename, and disk name as its arguments:
+Se você não quiser que um nome de arquivo seja gerado automaticamente, você pode usar o método `storeAs`, que aceita caminho, nome de arquivo e nome do disco como argumentos:
 
 ```php
 $path = $request->photo->storeAs('images', 'filename.jpg');
@@ -880,14 +880,14 @@ $path = $request->photo->storeAs('images', 'filename.jpg', 's3');
 ```
 
 > [!NOTE]
-> For more information about file storage in Laravel, check out the complete [file storage documentation](/docs/{{version}}/filesystem).
+> Para mais informações sobre o armazenamento de arquivos no Laravel, consulte a [documentação completa de armazenamento de arquivos](/docs/{{version}}/filesystem).
 
 <a name="configuring-trusted-proxies"></a>
-## Configuring Trusted Proxies
+## Configurando Proxies Confiáveis
 
-When running your applications behind a load balancer that terminates TLS / SSL certificates, you may notice your application sometimes does not generate HTTPS links when using the `url` helper. Typically this is because your application is being forwarded traffic from your load balancer on port 80 and does not know it should generate secure links.
+Ao executar suas aplicações atrás de um balanceador de carga que encerra certificados TLS / SSL, você pode perceber que sua aplicação às vezes não gera links HTTPS ao usar o helper `url`. Normalmente, isso acontece porque sua aplicação está recebendo tráfego do seu balanceador de carga na porta 80 e não sabe que deve gerar links seguros.
 
-To solve this, you may enable the `Illuminate\Http\Middleware\TrustProxies` middleware that is included in your Laravel application, which allows you to quickly customize the load balancers or proxies that should be trusted by your application. Your trusted proxies should be specified using the `trustProxies` middleware method in your application's `bootstrap/app.php` file:
+Para resolver isso, você pode ativar o middleware `Illuminate\Http\Middleware\TrustProxies` incluído na sua aplicação Laravel, que permite personalizar rapidamente os balanceadores de carga ou proxies que devem ser confiáveis pela sua aplicação. Seus proxies confiáveis devem ser especificados usando o método de middleware `trustProxies` no arquivo `bootstrap/app.php` da sua aplicação:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -898,7 +898,7 @@ To solve this, you may enable the `Illuminate\Http\Middleware\TrustProxies` midd
 })
 ```
 
-In addition to configuring the trusted proxies, you may also configure the proxy headers that should be trusted:
+Além de configurar os proxies confiáveis, você também pode configurar os cabeçalhos de proxy que devem ser confiáveis:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -912,12 +912,12 @@ In addition to configuring the trusted proxies, you may also configure the proxy
 ```
 
 > [!NOTE]
-> If you are using AWS Elastic Load Balancing, the `headers` value should be `Request::HEADER_X_FORWARDED_AWS_ELB`. If your load balancer uses the standard `Forwarded` header from [RFC 7239](https://www.rfc-editor.org/rfc/rfc7239#section-4), the `headers` value should be `Request::HEADER_FORWARDED`. For more information on the constants that may be used in the `headers` value, check out Symfony's documentation on [trusting proxies](https://symfony.com/doc/current/deployment/proxies.html).
+> Se você estiver usando o AWS Elastic Load Balancing, o valor de `headers` deve ser `Request::HEADER_X_FORWARDED_AWS_ELB`. Se o seu balanceador de carga usar o cabeçalho padrão `Forwarded` da [RFC 7239](https://www.rfc-editor.org/rfc/rfc7239#section-4), o valor de `headers` deve ser `Request::HEADER_FORWARDED`. Para mais informações sobre as constantes que podem ser usadas no valor de `headers`, consulte a documentação do Symfony sobre [confiança em proxies](https://symfony.com/doc/current/deployment/proxies.html).
 
 <a name="trusting-all-proxies"></a>
-#### Trusting All Proxies
+#### Confiando em Todos os Proxies
 
-If you are using Amazon AWS or another "cloud" load balancer provider, you may not know the IP addresses of your actual balancers. In this case, you may use `*` to trust all proxies:
+Se você estiver usando a Amazon AWS ou outro provedor de balanceador de carga "em nuvem", você pode não conhecer os endereços IP dos seus balanceadores reais. Nesse caso, você pode usar `*` para confiar em todos os proxies:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -926,13 +926,13 @@ If you are using Amazon AWS or another "cloud" load balancer provider, you may n
 ```
 
 <a name="configuring-trusted-hosts"></a>
-## Configuring Trusted Hosts
+## Configurando Hosts Confiáveis
 
-By default, Laravel will respond to all requests it receives regardless of the content of the HTTP request's `Host` header. In addition, the `Host` header's value will be used when generating absolute URLs to your application during a web request.
+Por padrão, o Laravel responderá a todas as requisições que receber, independentemente do conteúdo do cabeçalho `Host` da requisição HTTP. Além disso, o valor do cabeçalho `Host` será usado ao gerar URLs absolutas para sua aplicação durante uma requisição web.
 
-Typically, you should configure your web server, such as Nginx or Apache, to only send requests to your application that match a given hostname. However, if you do not have the ability to customize your web server directly and need to instruct Laravel to only respond to certain hostnames, you may do so by enabling the `Illuminate\Http\Middleware\TrustHosts` middleware for your application.
+Normalmente, você deve configurar seu servidor web, como Nginx ou Apache, para enviar apenas requisições à sua aplicação que correspondam a um determinado hostname. No entanto, se você não tiver a capacidade de personalizar seu servidor web diretamente e precisar instruir o Laravel a responder apenas a determinados hostnames, você pode fazê-lo ativando o middleware `Illuminate\Http\Middleware\TrustHosts` para sua aplicação.
 
-To enable the `TrustHosts` middleware, you should invoke the `trustHosts` middleware method in your application's `bootstrap/app.php` file. Using the `at` argument of this method, you may specify the hostnames that your application should respond to. The hostname string is treated as a regular expression. Incoming requests with other `Host` headers will be rejected:
+Para ativar o middleware `TrustHosts`, você deve invocar o método de middleware `trustHosts` no arquivo `bootstrap/app.php` da sua aplicação. Usando o argumento `at` deste método, você pode especificar os hostnames aos quais sua aplicação deve responder. A string do hostname é tratada como uma expressão regular. As requisições recebidas com outros cabeçalhos `Host` serão rejeitadas:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -940,7 +940,7 @@ To enable the `TrustHosts` middleware, you should invoke the `trustHosts` middle
 })
 ```
 
-By default, requests coming from subdomains of the application's URL are also automatically trusted. If you would like to disable this behavior, you may use the `subdomains` argument:
+Por padrão, as requisições provenientes de subdomínios da URL da aplicação também são consideradas confiáveis automaticamente. Se você quiser desativar esse comportamento, você pode usar o argumento `subdomains`:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -948,7 +948,7 @@ By default, requests coming from subdomains of the application's URL are also au
 })
 ```
 
-If you need to access your application's configuration files or database to determine your trusted hosts, you may provide a closure to the `at` argument:
+Se você precisar acessar os arquivos de configuração da sua aplicação ou o banco de dados para determinar seus hosts confiáveis, você pode fornecer uma closure ao argumento `at`:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -956,7 +956,7 @@ If you need to access your application's configuration files or database to dete
 })
 ```
 
-If you only need to trust your application's own host, you may omit the `at` argument. Laravel will then trust the host defined by your application's `app.url` configuration value, along with all of its subdomains:
+Se você precisar confiar apenas no próprio host da sua aplicação, você pode omitir o argumento `at`. O Laravel então confiará no host definido pelo valor de configuração `app.url` da sua aplicação, juntamente com todos os seus subdomínios:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -964,7 +964,7 @@ If you only need to trust your application's own host, you may omit the `at` arg
 })
 ```
 
-If you would like to trust only the host defined by your application's `app.url` configuration value, without any of its subdomains, you may pass `false` to the `subdomains` argument:
+Se você quiser confiar apenas no host definido pelo valor de configuração `app.url` da sua aplicação, sem nenhum dos seus subdomínios, você pode passar `false` ao argumento `subdomains`:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {

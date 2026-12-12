@@ -1,46 +1,46 @@
 # Laravel Socialite
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-- [Upgrading Socialite](#upgrading-socialite)
-- [Configuration](#configuration)
-- [Authentication](#authentication)
-    - [Routing](#routing)
-    - [Authentication and Storage](#authentication-and-storage)
-    - [Access Scopes](#access-scopes)
-    - [Slack Bot Scopes](#slack-bot-scopes)
-    - [Optional Parameters](#optional-parameters)
-- [Retrieving User Details](#retrieving-user-details)
-- [Testing](#testing)
+- [Introdução](#introduction)
+- [Instalação](#installation)
+- [Atualizando o Socialite](#upgrading-socialite)
+- [Configuração](#configuration)
+- [Autenticação](#authentication)
+    - [Roteamento](#routing)
+    - [Autenticação e Armazenamento](#authentication-and-storage)
+    - [Scopes de Acesso](#access-scopes)
+    - [Scopes do Bot do Slack](#slack-bot-scopes)
+    - [Parâmetros Opcionais](#optional-parameters)
+- [Obtendo os Detalhes do Usuário](#retrieving-user-details)
+- [Testes](#testing)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-In addition to typical, form based authentication, Laravel also provides a simple, convenient way to authenticate with OAuth providers using [Laravel Socialite](https://github.com/laravel/socialite). Socialite currently supports authentication via Facebook, X, LinkedIn, Google, GitHub, GitLab, Bitbucket, and Slack.
+Além da autenticação típica baseada em formulários, o Laravel também oferece uma maneira simples e conveniente de se autenticar com providers OAuth usando o [Laravel Socialite](https://github.com/laravel/socialite). Atualmente, o Socialite oferece suporte à autenticação por meio do Facebook, X, LinkedIn, Google, GitHub, GitLab, Bitbucket e Slack.
 
 > [!NOTE]
-> Adapters for other platforms are available via the community driven [Socialite Providers](https://socialiteproviders.com/) website.
+> Adaptadores para outras plataformas estão disponíveis por meio do site [Socialite Providers](https://socialiteproviders.com/), mantido pela comunidade.
 
 <a name="installation"></a>
-## Installation
+## Instalação
 
-To get started with Socialite, use the Composer package manager to add the package to your project's dependencies:
+Para começar a usar o Socialite, use o gerenciador de pacotes Composer para adicionar o pacote às dependências do seu projeto:
 
 ```shell
 composer require laravel/socialite
 ```
 
 <a name="upgrading-socialite"></a>
-## Upgrading Socialite
+## Atualizando o Socialite
 
-When upgrading to a new major version of Socialite, it's important that you carefully review [the upgrade guide](https://github.com/laravel/socialite/blob/master/UPGRADE.md).
+Ao atualizar para uma nova versão principal do Socialite, é importante que você revise cuidadosamente [o guia de atualização](https://github.com/laravel/socialite/blob/master/UPGRADE.md).
 
 <a name="configuration"></a>
-## Configuration
+## Configuração
 
-Before using Socialite, you will need to add credentials for the OAuth providers your application utilizes. Typically, these credentials may be retrieved by creating a "developer application" within the dashboard of the service you will be authenticating with.
+Antes de usar o Socialite, você precisará adicionar credenciais para os providers OAuth que sua aplicação utiliza. Normalmente, essas credenciais podem ser obtidas criando um "aplicativo de desenvolvedor" no painel do serviço com o qual você se autenticará.
 
-These credentials should be placed in your application's `config/services.php` configuration file, and should use the key `facebook`, `x`, `linkedin-openid`, `google`, `github`, `gitlab`, `bitbucket`, `slack`, or `slack-openid`, depending on the providers your application requires:
+Essas credenciais devem ser colocadas no arquivo de configuração `config/services.php` da sua aplicação e devem usar a chave `facebook`, `x`, `linkedin-openid`, `google`, `github`, `gitlab`, `bitbucket`, `slack` ou `slack-openid`, dependendo dos providers que sua aplicação requer:
 
 ```php
 'github' => [
@@ -51,15 +51,15 @@ These credentials should be placed in your application's `config/services.php` c
 ```
 
 > [!NOTE]
-> If the `redirect` option contains a relative path, it will automatically be resolved to a fully qualified URL.
+> Se a opção `redirect` contiver um caminho relativo, ela será resolvida automaticamente para uma URL completa.
 
 <a name="authentication"></a>
-## Authentication
+## Autenticação
 
 <a name="routing"></a>
-### Routing
+### Roteamento
 
-To authenticate users using an OAuth provider, you will need two routes: one for redirecting the user to the OAuth provider, and another for receiving the callback from the provider after authentication. The example routes below demonstrate the implementation of both routes:
+Para autenticar usuários usando um provider OAuth, você precisará de duas rotas: uma para redirecionar o usuário para o provider OAuth e outra para receber o callback do provider após a autenticação. As rotas de exemplo abaixo demonstram a implementação de ambas as rotas:
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -75,12 +75,12 @@ Route::get('/auth/callback', function () {
 });
 ```
 
-The `redirect` method provided by the `Socialite` facade takes care of redirecting the user to the OAuth provider, while the `user` method will examine the incoming request and retrieve the user's information from the provider after they have approved the authentication request.
+O método `redirect`, fornecido pela facade `Socialite`, cuida de redirecionar o usuário para o provider OAuth, enquanto o método `user` examinará a requisição de entrada e recuperará as informações do usuário do provider depois que ele aprovar a requisição de autenticação.
 
 <a name="authentication-and-storage"></a>
-### Authentication and Storage
+### Autenticação e Armazenamento
 
-Once the user has been retrieved from the OAuth provider, you may determine if the user exists in your application's database and [authenticate the user](/docs/{{version}}/authentication#authenticate-a-user-instance). If the user does not exist in your application's database, you will typically create a new record in your database to represent the user:
+Depois que o usuário for recuperado do provider OAuth, você poderá determinar se o usuário existe no banco de dados da sua aplicação e [autenticar o usuário](/docs/{{version}}/authentication#authenticate-a-user-instance). Se o usuário não existir no banco de dados da sua aplicação, você geralmente criará um novo registro no seu banco de dados para representar o usuário:
 
 ```php
 use App\Models\User;
@@ -106,12 +106,12 @@ Route::get('/auth/callback', function () {
 ```
 
 > [!NOTE]
-> For more information regarding what user information is available from specific OAuth providers, please consult the documentation on [retrieving user details](#retrieving-user-details).
+> Para mais informações sobre quais informações do usuário estão disponíveis em providers OAuth específicos, consulte a documentação sobre [obtendo os detalhes do usuário](#retrieving-user-details).
 
 <a name="access-scopes"></a>
-### Access Scopes
+### Scopes de Acesso
 
-Before redirecting the user, you may use the `scopes` method to specify the "scopes" that should be included in the authentication request. This method will merge all previously specified scopes with the scopes that you specify:
+Antes de redirecionar o usuário, você poderá usar o método `scopes` para especificar os "scopes" que devem ser incluídos na requisição de autenticação. Esse método mesclará todos os scopes especificados anteriormente com os scopes que você especificar:
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -121,7 +121,7 @@ return Socialite::driver('github')
     ->redirect();
 ```
 
-You can overwrite all existing scopes on the authentication request using the `setScopes` method:
+Você pode sobrescrever todos os scopes existentes na requisição de autenticação usando o método `setScopes`:
 
 ```php
 return Socialite::driver('github')
@@ -130,20 +130,20 @@ return Socialite::driver('github')
 ```
 
 <a name="slack-bot-scopes"></a>
-### Slack Bot Scopes
+### Scopes do Bot do Slack
 
-Slack's API provides [different types of access tokens](https://api.slack.com/authentication/token-types), each with their own set of [permission scopes](https://api.slack.com/scopes). Socialite is compatible with both of the following Slack access tokens types:
+A API do Slack fornece [diferentes tipos de tokens de acesso](https://api.slack.com/authentication/token-types), cada um com seu próprio conjunto de [scopes de permissão](https://api.slack.com/scopes). O Socialite é compatível com ambos os seguintes tipos de tokens de acesso do Slack:
 
 <div class="content-list" markdown="1">
 
-- Bot (prefixed with `xoxb-`)
-- User (prefixed with `xoxp-`)
+- Bot (prefixado com `xoxb-`)
+- User (prefixado com `xoxp-`)
 
 </div>
 
-By default, the `slack` driver will generate a `user` token and invoking the driver's `user` method will return the user's details.
+Por padrão, o driver `slack` gerará um token `user` e invocar o método `user` do driver retornará os detalhes do usuário.
 
-Bot tokens are primarily useful if your application will be sending notifications to external Slack workspaces that are owned by your application's users. To generate a bot token, invoke the `asBotUser` method before redirecting the user to Slack for authentication:
+Os tokens de bot são úteis principalmente se sua aplicação enviará notificações para workspaces do Slack externos pertencentes aos usuários da sua aplicação. Para gerar um token de bot, invoque o método `asBotUser` antes de redirecionar o usuário para o Slack para autenticação:
 
 ```php
 return Socialite::driver('slack')
@@ -152,18 +152,18 @@ return Socialite::driver('slack')
     ->redirect();
 ```
 
-In addition, you must invoke the `asBotUser` method before invoking the `user` method after Slack redirects the user back to your application after authentication:
+Além disso, você deve invocar o método `asBotUser` antes de invocar o método `user` depois que o Slack redirecionar o usuário de volta para sua aplicação após a autenticação:
 
 ```php
 $user = Socialite::driver('slack')->asBotUser()->user();
 ```
 
-When generating a bot token, the `user` method will still return a `Laravel\Socialite\Two\User` instance; however, only the `token` property will be hydrated. This token may be stored in order to [send notifications to the authenticated user's Slack workspaces](/docs/{{version}}/notifications#notifying-external-slack-workspaces).
+Ao gerar um token de bot, o método `user` ainda retornará uma instância de `Laravel\Socialite\Two\User`; no entanto, somente a propriedade `token` será hidratada. Esse token pode ser armazenado para [enviar notificações para os workspaces do Slack do usuário autenticado](/docs/{{version}}/notifications#notifying-external-slack-workspaces).
 
 <a name="optional-parameters"></a>
-### Optional Parameters
+### Parâmetros Opcionais
 
-A number of OAuth providers support other optional parameters on the redirect request. To include any optional parameters in the request, call the `with` method with an associative array:
+Vários providers OAuth oferecem suporte a outros parâmetros opcionais na requisição de redirecionamento. Para incluir qualquer parâmetro opcional na requisição, chame o método `with` com um array associativo:
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -174,14 +174,14 @@ return Socialite::driver('google')
 ```
 
 > [!WARNING]
-> When using the `with` method, be careful not to pass any reserved keywords such as `state` or `response_type`.
+> Ao usar o método `with`, tenha cuidado para não passar nenhuma palavra-chave reservada, como `state` ou `response_type`.
 
 <a name="retrieving-user-details"></a>
-## Retrieving User Details
+## Obtendo os Detalhes do Usuário
 
-After the user is redirected back to your application's authentication callback route, you may retrieve the user's details using Socialite's `user` method. The user object returned by the `user` method provides a variety of properties and methods you may use to store information about the user in your own database.
+Depois que o usuário for redirecionado de volta para a rota de callback de autenticação da sua aplicação, você poderá recuperar os detalhes do usuário usando o método `user` do Socialite. O objeto de usuário retornado pelo método `user` fornece várias propriedades e métodos que você poderá usar para armazenar informações sobre o usuário no seu próprio banco de dados.
 
-Differing properties and methods may be available on this object depending on whether the OAuth provider you are authenticating with supports OAuth 1.0 or OAuth 2.0:
+Propriedades e métodos diferentes podem estar disponíveis neste objeto dependendo se o provider OAuth com o qual você está se autenticando oferece suporte ao OAuth 1.0 ou ao OAuth 2.0:
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -208,9 +208,9 @@ Route::get('/auth/callback', function () {
 ```
 
 <a name="retrieving-user-details-from-a-token-oauth2"></a>
-#### Retrieving User Details From a Token
+#### Obtendo os Detalhes do Usuário a partir de um Token
 
-If you already have a valid access token for a user, you can retrieve their user details using Socialite's `userFromToken` method:
+Se você já tiver um token de acesso válido para um usuário, poderá recuperar os detalhes desse usuário usando o método `userFromToken` do Socialite:
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -218,16 +218,16 @@ use Laravel\Socialite\Socialite;
 $user = Socialite::driver('github')->userFromToken($token);
 ```
 
-If you are using Facebook Limited Login via an iOS application, Facebook will return an OIDC token instead of an access token. To retrieve user details from the OIDC token, provide the nonce used to initiate the login to the `userFromToken` method:
+Se você estiver usando o Facebook Limited Login por meio de um aplicativo iOS, o Facebook retornará um token OIDC em vez de um token de acesso. Para recuperar os detalhes do usuário a partir do token OIDC, forneça o nonce usado para iniciar o login ao método `userFromToken`:
 
 ```php
 $user = Socialite::driver('facebook')->userFromToken($token, $nonce);
 ```
 
 <a name="stateless-authentication"></a>
-#### Stateless Authentication
+#### Autenticação sem Estado
 
-The `stateless` method may be used to disable session state verification. This is useful when adding social authentication to a stateless API that does not utilize cookie based sessions:
+O método `stateless` pode ser usado para desativar a verificação do estado da sessão. Isso é útil ao adicionar autenticação social a uma API sem estado que não utiliza sessões baseadas em cookies:
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -236,14 +236,14 @@ return Socialite::driver('google')->stateless()->user();
 ```
 
 <a name="testing"></a>
-## Testing
+## Testes
 
-Laravel Socialite provides a convenient way to test OAuth authentication flows without making actual requests to OAuth providers. The `fake` method allows you to mock the OAuth provider's behavior and define the user data that should be returned.
+O Laravel Socialite fornece uma maneira conveniente de testar fluxos de autenticação OAuth sem fazer requisições reais aos providers OAuth. O método `fake` permite que você simule o comportamento do provider OAuth e defina os dados do usuário que devem ser retornados.
 
 <a name="faking-the-redirect"></a>
-#### Faking the Redirect
+#### Simulando o Redirecionamento
 
-To test that your application correctly redirects users to an OAuth provider, you may invoke the `fake` method before making a request to your redirect route. This will cause Socialite to return a redirect to a fake authorization URL instead of redirecting to the actual OAuth provider:
+Para testar se sua aplicação redireciona corretamente os usuários para um provider OAuth, você poderá invocar o método `fake` antes de fazer uma requisição para sua rota de redirecionamento. Isso fará com que o Socialite retorne um redirecionamento para uma URL de autorização falsa em vez de redirecionar para o provider OAuth real:
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -258,9 +258,9 @@ test('user is redirected to github', function () {
 ```
 
 <a name="faking-the-callback"></a>
-#### Faking the Callback
+#### Simulando o Callback
 
-To test your application's callback route, you may invoke the `fake` method and provide a `User` instance that should be returned when your application requests the user's details from the provider. The `User` instance may be created using the `fake` method:
+Para testar a rota de callback da sua aplicação, você poderá invocar o método `fake` e fornecer uma instância de `User` que deverá ser retornada quando sua aplicação solicitar os detalhes do usuário ao provider. A instância de `User` pode ser criada usando o método `fake`:
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -285,7 +285,7 @@ test('user can login with github', function () {
 });
 ```
 
-By default, the `User` instance will include fake OAuth token values. If needed, you may override these values by passing additional attributes to the `fake` method:
+Por padrão, a instância de `User` incluirá valores fictícios de token OAuth. Se necessário, você poderá substituir esses valores passando atributos adicionais para o método `fake`:
 
 ```php
 $fakeUser = User::fake([
@@ -299,4 +299,4 @@ $fakeUser = User::fake([
 ]);
 ```
 
-OAuth 1 users may be faked using the `Laravel\Socialite\One\User` class.
+Os usuários do OAuth 1 podem ser simulados usando a classe `Laravel\Socialite\One\User`.

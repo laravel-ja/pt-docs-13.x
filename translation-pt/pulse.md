@@ -1,73 +1,73 @@
 # Laravel Pulse
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-    - [Configuration](#configuration)
-- [Dashboard](#dashboard)
-    - [Authorization](#dashboard-authorization)
-    - [Customization](#dashboard-customization)
-    - [Resolving Users](#dashboard-resolving-users)
-    - [Cards](#dashboard-cards)
-- [Capturing Entries](#capturing-entries)
+- [Introdução](#introduction)
+- [Instalação](#installation)
+    - [Configuração](#configuration)
+- [Painel de Administração](#dashboard)
+    - [Autorização do Painel de Administração](#dashboard-authorization)
+    - [Personalização](#dashboard-customization)
+    - [Resolução de Usuários](#dashboard-resolving-users)
+    - [Cartões](#dashboard-cards)
+- [Capturando Entradas](#capturing-entries)
     - [Recorders](#recorders)
-    - [Filtering](#filtering)
-- [Performance](#performance)
-    - [Using a Different Database](#using-a-different-database)
-    - [Redis Ingest](#ingest)
-    - [Sampling](#sampling)
-    - [Trimming](#trimming)
-    - [Handling Pulse Exceptions](#pulse-exceptions)
-- [Custom Cards](#custom-cards)
-    - [Card Components](#custom-card-components)
-    - [Styling](#custom-card-styling)
-    - [Data Capture and Aggregation](#custom-card-data)
+    - [Filtragem](#filtering)
+- [Desempenho](#performance)
+    - [Usando um Banco de Dados Diferente](#using-a-different-database)
+    - [Ingestão via Redis](#ingest)
+    - [Amostragem](#sampling)
+    - [Aparagem](#trimming)
+    - [Tratando Exceções do Pulse](#pulse-exceptions)
+- [Cartões Personalizados](#custom-cards)
+    - [Componentes de Cartões](#custom-card-components)
+    - [Estilização](#custom-card-styling)
+    - [Captura e Agregação de Dados](#custom-card-data)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-[Laravel Pulse](https://github.com/laravel/pulse) delivers at-a-glance insights into your application's performance and usage. With Pulse, you can track down bottlenecks like slow jobs and endpoints, find your most active users, and more.
+O [Laravel Pulse](https://github.com/laravel/pulse) fornece uma visão geral rápida sobre o desempenho e o uso da sua aplicação. Com o Pulse, você pode identificar gargalos, como jobs e endpoints lentos, encontrar seus usuários mais ativos e muito mais.
 
-For in-depth debugging of individual events, check out [Laravel Telescope](/docs/{{version}}/telescope).
+Para uma depuração detalhada de eventos individuais, consulte o [Laravel Telescope](/docs/{{version}}/telescope).
 
 <a name="installation"></a>
-## Installation
+## Instalação
 
 > [!WARNING]
-> Pulse's first-party storage implementation currently requires a MySQL, MariaDB, or PostgreSQL database. If you are using a different database engine, you will need a separate MySQL, MariaDB, or PostgreSQL database for your Pulse data.
+> A implementação de armazenamento first-party do Pulse atualmente requer um banco de dados MySQL, MariaDB ou PostgreSQL. Se você estiver usando um mecanismo de banco de dados diferente, precisará de um banco de dados MySQL, MariaDB ou PostgreSQL separado para os dados do Pulse.
 
-You may install Pulse using the Composer package manager:
+Você pode instalar o Pulse usando o gerenciador de pacotes Composer:
 
 ```shell
 composer require laravel/pulse
 ```
 
-Next, you should publish the Pulse configuration and migration files using the `vendor:publish` Artisan command:
+Em seguida, você deve publicar os arquivos de configuração e de migração do Pulse usando o comando Artisan `vendor:publish`:
 
 ```shell
 php artisan vendor:publish --provider="Laravel\Pulse\PulseServiceProvider"
 ```
 
-Finally, you should run the `migrate` command in order to create the tables needed to store Pulse's data:
+Por fim, você deve executar o comando `migrate` para criar as tabelas necessárias para armazenar os dados do Pulse:
 
 ```shell
 php artisan migrate
 ```
 
-Once Pulse's database migrations have been run, you may access the Pulse dashboard via the `/pulse` route.
+Depois que as migrações do banco de dados do Pulse forem executadas, você poderá acessar o painel de administração do Pulse pela rota `/pulse`.
 
 > [!NOTE]
-> If you do not want to store Pulse data in your application's primary database, you may [specify a dedicated database connection](#using-a-different-database).
+> Se você não quiser armazenar os dados do Pulse no banco de dados principal da sua aplicação, poderá [especificar uma conexão de banco de dados dedicada](#using-a-different-database).
 
 <a name="configuration"></a>
-### Configuration
+### Configuração
 
-Many of Pulse's configuration options can be controlled using environment variables. To see the available options, register new recorders, or configure advanced options, you may publish the `config/pulse.php` configuration file:
+Muitas das opções de configuração do Pulse podem ser controladas por meio de variáveis de ambiente. Para ver as opções disponíveis, registrar novos recorders ou configurar opções avançadas, você pode publicar o arquivo de configuração `config/pulse.php`:
 
 ```shell
 php artisan vendor:publish --tag=pulse-config
 ```
 
-If your cache configuration defines a `serializable_classes` array, you will need to add these classes to that array to support the default Pulse cards:
+Se a configuração do seu cache definir um array `serializable_classes`, você precisará adicionar essas classes a esse array para dar suporte aos cartões padrão do Pulse:
 
 ```php
 'serializable_classes' => [
@@ -79,12 +79,12 @@ If your cache configuration defines a `serializable_classes` array, you will nee
 ```
 
 <a name="dashboard"></a>
-## Dashboard
+## Painel de Administração
 
 <a name="dashboard-authorization"></a>
-### Authorization
+### Autorização do Painel de Administração
 
-The Pulse dashboard may be accessed via the `/pulse` route. By default, you will only be able to access this dashboard in the `local` environment, so you will need to configure authorization for your production environments by customizing the `'viewPulse'` authorization gate. You can accomplish this within your application's `app/Providers/AppServiceProvider.php` file:
+O painel de administração do Pulse pode ser acessado pela rota `/pulse`. Por padrão, você só poderá acessar esse painel no ambiente `local`, portanto precisará configurar a autorização para seus ambientes de produção personalizando o gate de autorização `'viewPulse'`. Você pode fazer isso no arquivo `app/Providers/AppServiceProvider.php` da sua aplicação:
 
 ```php
 use App\Models\User;
@@ -104,17 +104,17 @@ public function boot(): void
 ```
 
 <a name="dashboard-customization"></a>
-### Customization
+### Personalização
 
-The Pulse dashboard cards and layout may be configured by publishing the dashboard view. The dashboard view will be published to `resources/views/vendor/pulse/dashboard.blade.php`:
+Os cartões e o layout do painel de administração do Pulse podem ser configurados publicando a view do painel. A view do painel será publicada em `resources/views/vendor/pulse/dashboard.blade.php`:
 
 ```shell
 php artisan vendor:publish --tag=pulse-dashboard
 ```
 
-The dashboard is powered by [Livewire](https://livewire.laravel.com/), and allows you to customize the cards and layout without needing to rebuild any JavaScript assets.
+O painel de administração é alimentado pelo [Livewire](https://livewire.laravel.com/), e permite personalizar os cartões e o layout sem precisar reconstruir nenhum asset JavaScript.
 
-Within this file, the `<x-pulse>` component is responsible for rendering the dashboard and provides a grid layout for the cards. If you would like the dashboard to span the full width of the screen, you may provide the `full-width` prop to the component:
+Neste arquivo, o componente `<x-pulse>` é responsável por renderizar o painel de administração e fornece um layout em grade para os cartões. Se você quiser que o painel de administração ocupe toda a largura da tela, poderá fornecer a prop `full-width` ao componente:
 
 ```blade
 <x-pulse full-width>
@@ -122,7 +122,7 @@ Within this file, the `<x-pulse>` component is responsible for rendering the das
 </x-pulse>
 ```
 
-By default, the `<x-pulse>` component will create a 12 column grid, but you may customize this using the `cols` prop:
+Por padrão, o componente `<x-pulse>` criará uma grade de 12 colunas, mas você pode personalizar isso usando a prop `cols`:
 
 ```blade
 <x-pulse cols="16">
@@ -130,26 +130,26 @@ By default, the `<x-pulse>` component will create a 12 column grid, but you may 
 </x-pulse>
 ```
 
-Each card accepts a `cols` and `rows` prop to control the space and positioning:
+Cada cartão aceita props `cols` e `rows` para controlar o espaço e o posicionamento:
 
 ```blade
 <livewire:pulse.usage cols="4" rows="2" />
 ```
 
-Most cards also accept an `expand` prop to show the full card instead of scrolling:
+A maioria dos cartões também aceita uma prop `expand` para mostrar o cartão completo em vez de rolar:
 
 ```blade
 <livewire:pulse.slow-queries expand />
 ```
 
 <a name="dashboard-resolving-users"></a>
-### Resolving Users
+### Resolução de Usuários
 
-For cards that display information about your users, such as the Application Usage card, Pulse will only record the user's ID. When rendering the dashboard, Pulse will resolve the `name` and `email` fields from your default `Authenticatable` model and display avatars using the Gravatar web service.
+Para cartões que exibem informações sobre seus usuários, como o cartão de Uso da Aplicação, o Pulse registrará apenas o ID do usuário. Ao renderizar o painel de administração, o Pulse resolverá os campos `name` e `email` a partir do seu model `Authenticatable` padrão e exibirá avatares usando o serviço web Gravatar.
 
-You may customize the fields and avatar by invoking the `Pulse::user` method within your application's `App\Providers\AppServiceProvider` class.
+Você pode personalizar os campos e o avatar invocando o método `Pulse::user` na classe `App\Providers\AppServiceProvider` da sua aplicação.
 
-The `user` method accepts a closure which will receive the `Authenticatable` model to be displayed and should return an array containing `name`, `extra`, and `avatar` information for the user:
+O método `user` aceita uma closure que receberá o model `Authenticatable` a ser exibido e deve retornar um array contendo as informações `name`, `extra` e `avatar` do usuário:
 
 ```php
 use Laravel\Pulse\Facades\Pulse;
@@ -170,28 +170,28 @@ public function boot(): void
 ```
 
 > [!NOTE]
-> You may completely customize how the authenticated user is captured and retrieved by implementing the `Laravel\Pulse\Contracts\ResolvesUsers` contract and binding it in Laravel's [service container](/docs/{{version}}/container#binding-a-singleton).
+> Você pode personalizar completamente como o usuário autenticado é capturado e recuperado implementando o contrato `Laravel\Pulse\Contracts\ResolvesUsers` e vinculando-o no [service container](/docs/{{version}}/container#binding-a-singleton) do Laravel.
 
 <a name="dashboard-cards"></a>
-### Cards
+### Cartões
 
 <a name="servers-card"></a>
-#### Servers
+#### Servidores
 
-The `<livewire:pulse.servers />` card displays system resource usage for all servers running the `pulse:check` command. Please refer to the documentation regarding the [servers recorder](#servers-recorder) for more information on system resource reporting.
+O cartão `<livewire:pulse.servers />` exibe o uso de recursos do sistema de todos os servidores que executam o comando `pulse:check`. Consulte a documentação do [recorder de servidores](#servers-recorder) para obter mais informações sobre o relatório de recursos do sistema.
 
-If you replace a server in your infrastructure, you may wish to stop displaying the inactive server in the Pulse dashboard after a given duration. You may accomplish this using the `ignore-after` prop, which accepts the number of seconds after which inactive servers should be removed from the Pulse dashboard. Alternatively, you may provide a relative time formatted string, such as `1 hour` or `3 days and 1 hour`:
+Se você substituir um servidor na sua infraestrutura, talvez queira deixar de exibir o servidor inativo no painel de administração do Pulse após um determinado período. Você pode fazer isso usando a prop `ignore-after`, que aceita o número de segundos após os quais servidores inativos devem ser removidos do painel de administração do Pulse. Como alternativa, você pode fornecer uma string formatada de tempo relativo, como `1 hour` ou `3 days and 1 hour`:
 
 ```blade
 <livewire:pulse.servers ignore-after="3 hours" />
 ```
 
 <a name="application-usage-card"></a>
-#### Application Usage
+#### Uso da Aplicação
 
-The `<livewire:pulse.usage />` card displays the top 10 users making requests to your application, dispatching jobs, and experiencing slow requests.
+O cartão `<livewire:pulse.usage />` exibe os 10 usuários principais que fazem requisições à sua aplicação, despacham jobs e apresentam requisições lentas.
 
-If you wish to view all usage metrics on screen at the same time, you may include the card multiple times and specify the `type` attribute:
+Se você quiser ver todas as métricas de uso na tela ao mesmo tempo, poderá incluir o cartão várias vezes e especificar o atributo `type`:
 
 ```blade
 <livewire:pulse.usage type="requests" />
@@ -199,94 +199,94 @@ If you wish to view all usage metrics on screen at the same time, you may includ
 <livewire:pulse.usage type="jobs" />
 ```
 
-To learn how to customize how Pulse retrieves and displays user information, consult our documentation on [resolving users](#dashboard-resolving-users).
+Para saber como personalizar como o Pulse recupera e exibe informações do usuário, consulte nossa documentação sobre [resolução de usuários](#dashboard-resolving-users).
 
 > [!NOTE]
-> If your application receives a lot of requests or dispatches a lot of jobs, you may wish to enable [sampling](#sampling). See the [user requests recorder](#user-requests-recorder), [user jobs recorder](#user-jobs-recorder), and [slow jobs recorder](#slow-jobs-recorder) documentation for more information.
+> Se sua aplicação receber muitas requisições ou despachar muitos jobs, talvez você queira habilitar a [amostragem](#sampling). Consulte a documentação do [recorder de requisições de usuário](#user-requests-recorder), do [recorder de jobs de usuário](#user-jobs-recorder) e do [recorder de jobs lentos](#slow-jobs-recorder) para obter mais informações.
 
 <a name="exceptions-card"></a>
-#### Exceptions
+#### Exceções
 
-The `<livewire:pulse.exceptions />` card shows the frequency and recency of exceptions occurring in your application. By default, exceptions are grouped based on the exception class and location where it occurred. See the [exceptions recorder](#exceptions-recorder) documentation for more information.
+O cartão `<livewire:pulse.exceptions />` mostra a frequência e a recência das exceções que ocorrem na sua aplicação. Por padrão, as exceções são agrupadas com base na classe da exceção e no local onde ela ocorreu. Consulte a documentação do [recorder de exceções](#exceptions-recorder) para obter mais informações.
 
 <a name="queues-card"></a>
-#### Queues
+#### Filas
 
-The `<livewire:pulse.queues />` card shows the throughput of the queues in your application, including the number of jobs queued, processing, processed, released, and failed. See the [queues recorder](#queues-recorder) documentation for more information.
+O cartão `<livewire:pulse.queues />` mostra o throughput das filas da sua aplicação, incluindo o número de jobs enfileirados, em processamento, processados, liberados e com falha. Consulte a documentação do [recorder de filas](#queues-recorder) para obter mais informações.
 
 <a name="slow-requests-card"></a>
-#### Slow Requests
+#### Requisições Lentas
 
-The `<livewire:pulse.slow-requests />` card shows incoming requests to your application that exceed the configured threshold, which is 1,000ms by default. See the [slow requests recorder](#slow-requests-recorder) documentation for more information.
+O cartão `<livewire:pulse.slow-requests />` mostra as requisições recebidas pela sua aplicação que excedem o limiar configurado, que é de 1,000ms por padrão. Consulte a documentação do [recorder de requisições lentas](#slow-requests-recorder) para obter mais informações.
 
 <a name="slow-jobs-card"></a>
-#### Slow Jobs
+#### Jobs Lentos
 
-The `<livewire:pulse.slow-jobs />` card shows the queued jobs in your application that exceed the configured threshold, which is 1,000ms by default. See the [slow jobs recorder](#slow-jobs-recorder) documentation for more information.
+O cartão `<livewire:pulse.slow-jobs />` mostra os jobs enfileirados na sua aplicação que excedem o limiar configurado, que é de 1,000ms por padrão. Consulte a documentação do [recorder de jobs lentos](#slow-jobs-recorder) para obter mais informações.
 
 <a name="slow-queries-card"></a>
-#### Slow Queries
+#### Consultas Lentas
 
-The `<livewire:pulse.slow-queries />` card shows the database queries in your application that exceed the configured threshold, which is 1,000ms by default.
+O cartão `<livewire:pulse.slow-queries />` mostra as consultas ao banco de dados na sua aplicação que excedem o limiar configurado, que é de 1,000ms por padrão.
 
-By default, slow queries are grouped based on the SQL query (without bindings) and the location where it occurred, but you may choose to not capture the location if you wish to group solely on the SQL query.
+Por padrão, as consultas lentas são agrupadas com base na consulta SQL (sem bindings) e no local onde ela ocorreu, mas você pode optar por não capturar o local se quiser agrupar somente pela consulta SQL.
 
-If you encounter rendering performance issues due to extremely large SQL queries receiving syntax highlighting, you may disable highlighting by adding the `without-highlighting` prop:
+Se você encontrar problemas de desempenho de renderização devido a consultas SQL extremamente grandes receberem destaque de sintaxe, poderá desativar o destaque adicionando a prop `without-highlighting`:
 
 ```blade
 <livewire:pulse.slow-queries without-highlighting />
 ```
 
-See the [slow queries recorder](#slow-queries-recorder) documentation for more information.
+Consulte a documentação do [recorder de consultas lentas](#slow-queries-recorder) para obter mais informações.
 
 <a name="slow-outgoing-requests-card"></a>
-#### Slow Outgoing Requests
+#### Requisições de Saída Lentas
 
-The `<livewire:pulse.slow-outgoing-requests />` card shows outgoing requests made using Laravel's [HTTP client](/docs/{{version}}/http-client) that exceed the configured threshold, which is 1,000ms by default.
+O cartão `<livewire:pulse.slow-outgoing-requests />` mostra as requisições de saída feitas usando o [cliente HTTP](/docs/{{version}}/http-client) do Laravel que excedem o limiar configurado, que é de 1,000ms por padrão.
 
-By default, entries will be grouped by the full URL. However, you may wish to normalize or group similar outgoing requests using regular expressions. See the [slow outgoing requests recorder](#slow-outgoing-requests-recorder) documentation for more information.
+Por padrão, as entradas serão agrupadas pela URL completa. No entanto, você pode querer normalizar ou agrupar requisições de saída semelhantes usando expressões regulares. Consulte a documentação do [recorder de requisições de saída lentas](#slow-outgoing-requests-recorder) para obter mais informações.
 
 <a name="cache-card"></a>
 #### Cache
 
-The `<livewire:pulse.cache />` card shows the cache hit and miss statistics for your application, both globally and for individual keys.
+O cartão `<livewire:pulse.cache />` mostra as estatísticas de acertos e falhas de cache da sua aplicação, tanto globalmente quanto para chaves individuais.
 
-By default, entries will be grouped by key. However, you may wish to normalize or group similar keys using regular expressions. See the [cache interactions recorder](#cache-interactions-recorder) documentation for more information.
+Por padrão, as entradas serão agrupadas por chave. No entanto, você pode querer normalizar ou agrupar chaves semelhantes usando expressões regulares. Consulte a documentação do [recorder de interações com o cache](#cache-interactions-recorder) para obter mais informações.
 
 <a name="capturing-entries"></a>
-## Capturing Entries
+## Capturando Entradas
 
-Most Pulse recorders will automatically capture entries based on framework events dispatched by Laravel. However, the [servers recorder](#servers-recorder) and some third-party cards must poll for information regularly. To use these cards, you must run the `pulse:check` daemon on all of your individual application servers:
+A maioria dos recorders do Pulse capturará entradas automaticamente com base nos eventos do framework despachados pelo Laravel. No entanto, o [recorder de servidores](#servers-recorder) e alguns cartões de terceiros precisam fazer polling de informações regularmente. Para usar esses cartões, você deve executar o daemon `pulse:check` em todos os servidores individuais da sua aplicação:
 
 ```shell
 php artisan pulse:check
 ```
 
 > [!NOTE]
-> To keep the `pulse:check` process running permanently in the background, you should use a process monitor such as Supervisor to ensure that the command does not stop running.
+> Para manter o processo `pulse:check` em execução permanentemente em segundo plano, você deve usar um monitor de processos como o Supervisor para garantir que o comando não pare de ser executado.
 
-As the `pulse:check` command is a long-lived process, it will not see changes to your codebase without being restarted. You should gracefully restart the command by calling the `pulse:restart` command during your application's deployment process:
+Como o comando `pulse:check` é um processo de longa duração, ele não verá alterações no seu código sem ser reiniciado. Você deve reiniciar o comando graciosamente chamando o comando `pulse:restart` durante o processo de implantação da sua aplicação:
 
 ```shell
 php artisan pulse:restart
 ```
 
 > [!NOTE]
-> Pulse uses the [cache](/docs/{{version}}/cache) to store restart signals, so you should verify that a cache driver is properly configured for your application before using this feature.
+> O Pulse usa o [cache](/docs/{{version}}/cache) para armazenar sinais de reinicialização, portanto você deve verificar se um driver de cache está configurado corretamente para sua aplicação antes de usar esse recurso.
 
 <a name="recorders"></a>
 ### Recorders
 
-Recorders are responsible for capturing entries from your application to be recorded in the Pulse database. Recorders are registered and configured in the `recorders` section of the [Pulse configuration file](#configuration).
+Os recorders são responsáveis por capturar entradas da sua aplicação para serem registradas no banco de dados do Pulse. Os recorders são registrados e configurados na seção `recorders` do [arquivo de configuração do Pulse](#configuration).
 
 <a name="cache-interactions-recorder"></a>
-#### Cache Interactions
+#### Interações com o Cache
 
-The `CacheInteractions` recorder captures information about the [cache](/docs/{{version}}/cache) hits and misses occurring in your application for display on the [Cache](#cache-card) card.
+O recorder `CacheInteractions` captura informações sobre acertos e falhas do [cache](/docs/{{version}}/cache) que ocorrem na sua aplicação para exibição no cartão [Cache](#cache-card).
 
-You may optionally adjust the [sample rate](#sampling) and ignored key patterns.
+Opcionalmente, você pode ajustar a [taxa de amostragem](#sampling) e os padrões de chaves ignoradas.
 
-You may also configure key grouping so that similar keys are grouped as a single entry. For example, you may wish to remove unique IDs from keys caching the same type of information. Groups are configured using a regular expression to "find and replace" parts of the key. An example is included in the configuration file:
+Você também pode configurar o agrupamento de chaves para que chaves semelhantes sejam agrupadas como uma única entrada. Por exemplo, você pode querer remover IDs exclusivos de chaves que armazenam em cache o mesmo tipo de informação. Os grupos são configurados usando uma expressão regular para "localizar e substituir" partes da chave. Um exemplo está incluído no arquivo de configuração:
 
 ```php
 Recorders\CacheInteractions::class => [
@@ -297,30 +297,30 @@ Recorders\CacheInteractions::class => [
 ],
 ```
 
-The first pattern that matches will be used. If no patterns match, then the key will be captured as-is.
+O primeiro padrão correspondente será usado. Se nenhum padrão corresponder, a chave será capturada como está.
 
 <a name="exceptions-recorder"></a>
-#### Exceptions
+#### Exceções
 
-The `Exceptions` recorder captures information about reportable exceptions occurring in your application for display on the [Exceptions](#exceptions-card) card.
+O recorder `Exceptions` captura informações sobre exceções relatáveis que ocorrem na sua aplicação para exibição no cartão [Exceções](#exceptions-card).
 
-You may optionally adjust the [sample rate](#sampling) and ignored exception patterns. You may also configure whether to capture the location that the exception originated from. The captured location will be displayed on the Pulse dashboard which can help to track down the exception origin; however, if the same exception occurs in multiple locations then it will appear multiple times for each unique location.
+Opcionalmente, você pode ajustar a [taxa de amostragem](#sampling) e os padrões de exceções ignoradas. Você também pode configurar se deseja capturar o local de onde a exceção se originou. O local capturado será exibido no painel de administração do Pulse, o que pode ajudar a rastrear a origem da exceção; no entanto, se a mesma exceção ocorrer em vários locais, ela aparecerá várias vezes para cada local exclusivo.
 
 <a name="queues-recorder"></a>
-#### Queues
+#### Filas
 
-The `Queues` recorder captures information about your application's queues for display on the [Queues](#queues-card).
+O recorder `Queues` captura informações sobre as filas da sua aplicação para exibição no cartão [Filas](#queues-card).
 
-You may optionally adjust the [sample rate](#sampling) and ignored jobs patterns.
+Opcionalmente, você pode ajustar a [taxa de amostragem](#sampling) e os padrões de jobs ignorados.
 
 <a name="slow-jobs-recorder"></a>
-#### Slow Jobs
+#### Jobs Lentos
 
-The `SlowJobs` recorder captures information about slow jobs occurring in your application for display on the [Slow Jobs](#slow-jobs-recorder) card.
+O recorder `SlowJobs` captura informações sobre jobs lentos que ocorrem na sua aplicação para exibição no cartão [Jobs Lentos](#slow-jobs-recorder).
 
-You may optionally adjust the slow job threshold, [sample rate](#sampling), and ignored job patterns.
+Opcionalmente, você pode ajustar o limiar de jobs lentos, a [taxa de amostragem](#sampling) e os padrões de jobs ignorados.
 
-You may have some jobs that you expect to take longer than others. In those cases, you may configure per-job thresholds:
+Você pode ter alguns jobs que espera que levem mais tempo do que outros. Nesses casos, você pode configurar limiares por job:
 
 ```php
 Recorders\SlowJobs::class => [
@@ -332,16 +332,16 @@ Recorders\SlowJobs::class => [
 ],
 ```
 
-If no regular expression patterns match the job's classname, then the `'default'` value will be used.
+Se nenhum padrão de expressão regular corresponder ao nome da classe do job, o valor `'default'` será usado.
 
 <a name="slow-outgoing-requests-recorder"></a>
-#### Slow Outgoing Requests
+#### Requisições de Saída Lentas
 
-The `SlowOutgoingRequests` recorder captures information about outgoing HTTP requests made using Laravel's [HTTP client](/docs/{{version}}/http-client) that exceed the configured threshold for display on the [Slow Outgoing Requests](#slow-outgoing-requests-card) card.
+O recorder `SlowOutgoingRequests` captura informações sobre requisições HTTP de saída feitas usando o [cliente HTTP](/docs/{{version}}/http-client) do Laravel que excedem o limiar configurado para exibição no cartão [Requisições de Saída Lentas](#slow-outgoing-requests-card).
 
-You may optionally adjust the slow outgoing request threshold, [sample rate](#sampling), and ignored URL patterns.
+Opcionalmente, você pode ajustar o limiar de requisições de saída lentas, a [taxa de amostragem](#sampling) e os padrões de URL ignorados.
 
-You may have some outgoing requests that you expect to take longer than others. In those cases, you may configure per-request thresholds:
+Você pode ter algumas requisições de saída que espera que levem mais tempo do que outras. Nesses casos, você pode configurar limiares por requisição:
 
 ```php
 Recorders\SlowOutgoingRequests::class => [
@@ -353,9 +353,9 @@ Recorders\SlowOutgoingRequests::class => [
 ],
 ```
 
-If no regular expression patterns match the request's URL, then the `'default'` value will be used.
+Se nenhum padrão de expressão regular corresponder à URL da requisição, o valor `'default'` será usado.
 
-You may also configure URL grouping so that similar URLs are grouped as a single entry. For example, you may wish to remove unique IDs from URL paths or group by domain only. Groups are configured using a regular expression to "find and replace" parts of the URL. Some examples are included in the configuration file:
+Você também pode configurar o agrupamento de URL para que URLs semelhantes sejam agrupadas como uma única entrada. Por exemplo, você pode querer remover IDs exclusivos dos caminhos de URL ou agrupar apenas por domínio. Os grupos são configurados usando uma expressão regular para "localizar e substituir" partes da URL. Alguns exemplos estão incluídos no arquivo de configuração:
 
 ```php
 Recorders\SlowOutgoingRequests::class => [
@@ -368,16 +368,16 @@ Recorders\SlowOutgoingRequests::class => [
 ],
 ```
 
-The first pattern that matches will be used. If no patterns match, then the URL will be captured as-is.
+O primeiro padrão correspondente será usado. Se nenhum padrão corresponder, a URL será capturada como está.
 
 <a name="slow-queries-recorder"></a>
-#### Slow Queries
+#### Consultas Lentas
 
-The `SlowQueries` recorder captures any database queries in your application that exceed the configured threshold for display on the [Slow Queries](#slow-queries-card) card.
+O recorder `SlowQueries` captura todas as consultas ao banco de dados na sua aplicação que excedem o limiar configurado para exibição no cartão [Consultas Lentas](#slow-queries-card).
 
-You may optionally adjust the slow query threshold, [sample rate](#sampling), and ignored query patterns. You may also configure whether to capture the query location. The captured location will be displayed on the Pulse dashboard which can help to track down the query origin; however, if the same query is made in multiple locations then it will appear multiple times for each unique location.
+Opcionalmente, você pode ajustar o limiar de consultas lentas, a [taxa de amostragem](#sampling) e os padrões de consultas ignorados. Você também pode configurar se deseja capturar o local da consulta. O local capturado será exibido no painel de administração do Pulse, o que pode ajudar a rastrear a origem da consulta; no entanto, se a mesma consulta for feita em vários locais, ela aparecerá várias vezes para cada local exclusivo.
 
-You may have some queries that you expect to take longer than others. In those cases, you may configure per-query thresholds:
+Você pode ter algumas consultas que espera que levem mais tempo do que outras. Nesses casos, você pode configurar limiares por consulta:
 
 ```php
 Recorders\SlowQueries::class => [
@@ -389,16 +389,16 @@ Recorders\SlowQueries::class => [
 ],
 ```
 
-If no regular expression patterns match the query's SQL, then the `'default'` value will be used.
+Se nenhum padrão de expressão regular corresponder ao SQL da consulta, o valor `'default'` será usado.
 
 <a name="slow-requests-recorder"></a>
-#### Slow Requests
+#### Requisições Lentas
 
-The `Requests` recorder captures information about requests made to your application for display on the [Slow Requests](#slow-requests-card) and [Application Usage](#application-usage-card) cards.
+O recorder `Requests` captura informações sobre requisições feitas à sua aplicação para exibição nos cartões [Requisições Lentas](#slow-requests-card) e [Uso da Aplicação](#application-usage-card).
 
-You may optionally adjust the slow route threshold, [sample rate](#sampling), and ignored paths.
+Opcionalmente, você pode ajustar o limiar de rotas lentas, a [taxa de amostragem](#sampling) e os caminhos ignorados.
 
-You may have some requests that you expect to take longer than others. In those cases, you may configure per-request thresholds:
+Você pode ter algumas requisições que espera que levem mais tempo do que outras. Nesses casos, você pode configurar limiares por requisição:
 
 ```php
 Recorders\SlowRequests::class => [
@@ -410,39 +410,39 @@ Recorders\SlowRequests::class => [
 ],
 ```
 
-If no regular expression patterns match the request's URL, then the `'default'` value will be used.
+Se nenhum padrão de expressão regular corresponder à URL da requisição, o valor `'default'` será usado.
 
 <a name="servers-recorder"></a>
-#### Servers
+#### Servidores
 
-The `Servers` recorder captures CPU, memory, and storage usage of the servers that power your application for display on the [Servers](#servers-card) card. This recorder requires the [pulse:check command](#capturing-entries) to be running on each of the servers you wish to monitor.
+O recorder `Servers` captura o uso de CPU, memória e armazenamento dos servidores que sustentam sua aplicação para exibição no cartão [Servidores](#servers-card). Esse recorder requer que o [comando pulse:check](#capturing-entries) esteja em execução em cada um dos servidores que você deseja monitorar.
 
-Each reporting server must have a unique name. By default, Pulse will use the value returned by PHP's `gethostname` function. If you wish to customize this, you may set the `PULSE_SERVER_NAME` environment variable:
+Cada servidor que relata dados deve ter um nome exclusivo. Por padrão, o Pulse usará o valor retornado pela função `gethostname` do PHP. Se você quiser personalizar isso, poderá definir a variável de ambiente `PULSE_SERVER_NAME`:
 
 ```env
 PULSE_SERVER_NAME=load-balancer
 ```
 
-The Pulse configuration file also allows you to customize the directories that are monitored.
+O arquivo de configuração do Pulse também permite personalizar os diretórios monitorados.
 
 <a name="user-jobs-recorder"></a>
-#### User Jobs
+#### Jobs de Usuário
 
-The `UserJobs` recorder captures information about the users dispatching jobs in your application for display on the [Application Usage](#application-usage-card) card.
+O recorder `UserJobs` captura informações sobre os usuários que despacham jobs na sua aplicação para exibição no cartão [Uso da Aplicação](#application-usage-card).
 
-You may optionally adjust the [sample rate](#sampling) and ignored job patterns.
+Opcionalmente, você pode ajustar a [taxa de amostragem](#sampling) e os padrões de jobs ignorados.
 
 <a name="user-requests-recorder"></a>
-#### User Requests
+#### Requisições de Usuário
 
-The `UserRequests` recorder captures information about the users making requests to your application for display on the [Application Usage](#application-usage-card) card.
+O recorder `UserRequests` captura informações sobre os usuários que fazem requisições à sua aplicação para exibição no cartão [Uso da Aplicação](#application-usage-card).
 
-You may optionally adjust the [sample rate](#sampling) and ignored URL patterns.
+Opcionalmente, você pode ajustar a [taxa de amostragem](#sampling) e os padrões de URL ignorados.
 
 <a name="filtering"></a>
-### Filtering
+### Filtragem
 
-As we have seen, many [recorders](#recorders) offer the ability to, via configuration, "ignore" incoming entries based on their value, such as a request's URL. But, sometimes it may be useful to filter out records based on other factors, such as the currently authenticated user. To filter out these records, you may pass a closure to Pulse's `filter` method. Typically, the `filter` method should be invoked within the `boot` method of your application's `AppServiceProvider`:
+Como vimos, muitos [recorders](#recorders) oferecem a capacidade de, por meio da configuração, "ignorar" entradas recebidas com base no seu valor, como a URL de uma requisição. No entanto, às vezes pode ser útil filtrar registros com base em outros fatores, como o usuário atualmente autenticado. Para filtrar esses registros, você pode passar uma closure para o método `filter` do Pulse. Normalmente, o método `filter` deve ser invocado dentro do método `boot` do `AppServiceProvider` da sua aplicação:
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -464,80 +464,80 @@ public function boot(): void
 ```
 
 <a name="performance"></a>
-## Performance
+## Desempenho
 
-Pulse has been designed to drop into an existing application without requiring any additional infrastructure. However, for high-traffic applications, there are several ways of removing any impact Pulse may have on your application's performance.
+O Pulse foi projetado para ser incorporado a uma aplicação existente sem exigir nenhuma infraestrutura adicional. No entanto, para aplicações com alto tráfego, há várias maneiras de remover qualquer impacto que o Pulse possa ter sobre o desempenho da sua aplicação.
 
 <a name="using-a-different-database"></a>
-### Using a Different Database
+### Usando um Banco de Dados Diferente
 
-For high-traffic applications, you may prefer to use a dedicated database connection for Pulse to avoid impacting your application database.
+Para aplicações com alto tráfego, você pode preferir usar uma conexão de banco de dados dedicada para o Pulse, a fim de evitar impactar o banco de dados da sua aplicação.
 
-You may customize the [database connection](/docs/{{version}}/database#configuration) used by Pulse by setting the `PULSE_DB_CONNECTION` environment variable.
+Você pode personalizar a [conexão de banco de dados](/docs/{{version}}/database#configuration) usada pelo Pulse definindo a variável de ambiente `PULSE_DB_CONNECTION`:
 
 ```env
 PULSE_DB_CONNECTION=pulse
 ```
 
 <a name="ingest"></a>
-### Redis Ingest
+### Ingestão via Redis
 
 > [!WARNING]
-> The Redis Ingest requires Redis 6.2 or greater and `phpredis` or `predis` as the application's configured Redis client driver.
+> A ingestão via Redis requer Redis 6.2 ou superior e `phpredis` ou `predis` como o driver de cliente Redis configurado da aplicação.
 
-By default, Pulse will store entries directly to the [configured database connection](#using-a-different-database) after the HTTP response has been sent to the client or a job has been processed; however, you may use Pulse's Redis ingest driver to send entries to a Redis stream instead. This can be enabled by configuring the `PULSE_INGEST_DRIVER` environment variable:
+Por padrão, o Pulse armazenará entradas diretamente na [conexão de banco de dados configurada](#using-a-different-database) depois que a resposta HTTP tiver sido enviada ao cliente ou um job tiver sido processado; no entanto, você pode usar o driver de ingestão via Redis do Pulse para enviar entradas a um stream do Redis. Isso pode ser habilitado configurando a variável de ambiente `PULSE_INGEST_DRIVER`:
 
 ```ini
 PULSE_INGEST_DRIVER=redis
 ```
 
-Pulse will use your default [Redis connection](/docs/{{version}}/redis#configuration) by default, but you may customize this via the `PULSE_REDIS_CONNECTION` environment variable:
+O Pulse usará sua [conexão Redis](/docs/{{version}}/redis#configuration) padrão por padrão, mas você pode personalizar isso por meio da variável de ambiente `PULSE_REDIS_CONNECTION`:
 
 ```ini
 PULSE_REDIS_CONNECTION=pulse
 ```
 
 > [!WARNING]
-> When using the Redis ingest driver, your Pulse installation should always use a different Redis connection than your Redis powered queue, if applicable.
+> Ao usar o driver de ingestão via Redis, sua instalação do Pulse deve sempre usar uma conexão Redis diferente da fila alimentada pelo Redis, se aplicável.
 
-When using the Redis ingest, you will need to run the `pulse:work` command to monitor the stream and move entries from Redis into Pulse's database tables.
+Ao usar a ingestão via Redis, você precisará executar o comando `pulse:work` para monitorar o stream e mover as entradas do Redis para as tabelas do banco de dados do Pulse.
 
 ```shell
 php artisan pulse:work
 ```
 
 > [!NOTE]
-> To keep the `pulse:work` process running permanently in the background, you should use a process monitor such as Supervisor to ensure that the Pulse worker does not stop running.
+> Para manter o processo `pulse:work` em execução permanentemente em segundo plano, você deve usar um monitor de processos como o Supervisor para garantir que o worker do Pulse não pare de ser executado.
 
-As the `pulse:work` command is a long-lived process, it will not see changes to your codebase without being restarted. You should gracefully restart the command by calling the `pulse:restart` command during your application's deployment process:
+Como o comando `pulse:work` é um processo de longa duração, ele não verá alterações no seu código sem ser reiniciado. Você deve reiniciar o comando graciosamente chamando o comando `pulse:restart` durante o processo de implantação da sua aplicação:
 
 ```shell
 php artisan pulse:restart
 ```
 
 > [!NOTE]
-> Pulse uses the [cache](/docs/{{version}}/cache) to store restart signals, so you should verify that a cache driver is properly configured for your application before using this feature.
+> O Pulse usa o [cache](/docs/{{version}}/cache) para armazenar sinais de reinicialização, portanto você deve verificar se um driver de cache está configurado corretamente para sua aplicação antes de usar esse recurso.
 
 <a name="sampling"></a>
-### Sampling
+### Amostragem
 
-By default, Pulse will capture every relevant event that occurs in your application. For high-traffic applications, this can result in needing to aggregate millions of database rows in the dashboard, especially for longer time periods.
+Por padrão, o Pulse capturará todos os eventos relevantes que ocorrem na sua aplicação. Para aplicações com alto tráfego, isso pode resultar na necessidade de agregar milhões de linhas do banco de dados no painel de administração, especialmente para períodos mais longos.
 
-You may instead choose to enable "sampling" on certain Pulse data recorders. For example, setting the sample rate to `0.1` on the [User Requests](#user-requests-recorder) recorder will mean that you only record approximately 10% of the requests to your application. In the dashboard, the values will be scaled up and prefixed with a `~` to indicate that they are an approximation.
+Em vez disso, você pode optar por habilitar a "amostragem" em determinados recorders de dados do Pulse. Por exemplo, definir a taxa de amostragem como `0.1` no recorder [Requisições de Usuário](#user-requests-recorder) fará com que você registre apenas aproximadamente 10% das requisições da sua aplicação. No painel de administração, os valores serão ampliados e prefixados com um `~` para indicar que são uma aproximação.
 
-In general, the more entries you have for a particular metric, the lower you can safely set the sample rate without sacrificing too much accuracy.
+Em geral, quanto mais entradas você tiver para uma métrica específica, menor poderá definir a taxa de amostragem com segurança sem sacrificar muita precisão.
 
 <a name="trimming"></a>
-### Trimming
+### Aparagem
 
-Pulse will automatically trim its stored entries once they are outside of the dashboard window. Trimming occurs when ingesting data using a lottery system which may be customized in the Pulse [configuration file](#configuration).
+O Pulse aparará automaticamente suas entradas armazenadas assim que elas estiverem fora da janela do painel de administração. A aparagem ocorre durante a ingestão de dados usando um sistema de loteria que pode ser personalizado no [arquivo de configuração](#configuration) do Pulse.
 
 <a name="pulse-exceptions"></a>
-### Handling Pulse Exceptions
+### Tratando Exceções do Pulse
 
-If an exception occurs while capturing Pulse data, such as being unable to connect to the storage database, Pulse will silently fail to avoid impacting your application.
+Se ocorrer uma exceção durante a captura de dados do Pulse, como a impossibilidade de conectar ao banco de dados de armazenamento, o Pulse falhará silenciosamente para evitar impactar sua aplicação.
 
-If you wish to customize how these exceptions are handled, you may provide a closure to the `handleExceptionsUsing` method:
+Se você quiser personalizar como essas exceções são tratadas, poderá fornecer uma closure ao método `handleExceptionsUsing`:
 
 ```php
 use Laravel\Pulse\Facades\Pulse;
@@ -552,14 +552,14 @@ Pulse::handleExceptionsUsing(function ($e) {
 ```
 
 <a name="custom-cards"></a>
-## Custom Cards
+## Cartões Personalizados
 
-Pulse allows you to build custom cards to display data relevant to your application's specific needs. Pulse uses [Livewire](https://livewire.laravel.com), so you may want to [review its documentation](https://livewire.laravel.com/docs) before building your first custom card.
+O Pulse permite criar cartões personalizados para exibir dados relevantes para as necessidades específicas da sua aplicação. O Pulse usa o [Livewire](https://livewire.laravel.com), portanto você pode querer [consultar sua documentação](https://livewire.laravel.com/docs) antes de criar seu primeiro cartão personalizado.
 
 <a name="custom-card-components"></a>
-### Card Components
+### Componentes de Cartões
 
-Creating a custom card in Laravel Pulse starts with extending the base `Card` Livewire component and defining a corresponding view:
+Criar um cartão personalizado no Laravel Pulse começa estendendo o componente Livewire base `Card` e definindo uma view correspondente:
 
 ```php
 namespace App\Livewire\Pulse;
@@ -577,9 +577,9 @@ class TopSellers extends Card
 }
 ```
 
-When using Livewire's [lazy loading](https://livewire.laravel.com/docs/lazy) feature, The `Card` component will automatically provide a placeholder that respects the `cols` and `rows` attributes passed to your component.
+Ao usar o recurso de [carregamento preguiçoso](https://livewire.laravel.com/docs/lazy) do Livewire, o componente `Card` fornecerá automaticamente um placeholder que respeita os atributos `cols` e `rows` passados para seu componente.
 
-When writing your Pulse card's corresponding view, you may leverage Pulse's Blade components for a consistent look and feel:
+Ao escrever a view correspondente do seu cartão do Pulse, você pode aproveitar os componentes Blade do Pulse para uma aparência consistente:
 
 ```blade
 <x-pulse::card :cols="$cols" :rows="$rows" :class="$class" wire:poll.5s="">
@@ -595,9 +595,9 @@ When writing your Pulse card's corresponding view, you may leverage Pulse's Blad
 </x-pulse::card>
 ```
 
-The `$cols`, `$rows`, `$class`, and `$expand` variables should be passed to their respective Blade components so the card layout may be customized from the dashboard view. You may also wish to include the `wire:poll.5s=""` attribute in your view to have the card automatically update.
+As variáveis `$cols`, `$rows`, `$class` e `$expand` devem ser passadas aos seus respectivos componentes Blade para que o layout do cartão possa ser personalizado a partir da view do painel de administração. Você também pode querer incluir o atributo `wire:poll.5s=""` na sua view para que o cartão seja atualizado automaticamente.
 
-Once you have defined your Livewire component and template, the card may be included in your [dashboard view](#dashboard-customization):
+Depois de definir seu componente Livewire e template, o cartão pode ser incluído na sua [view do painel de administração](#dashboard-customization):
 
 ```blade
 <x-pulse>
@@ -608,17 +608,17 @@ Once you have defined your Livewire component and template, the card may be incl
 ```
 
 > [!NOTE]
-> If your card is included in a package, you will need to register the component with Livewire using the `Livewire::component` method.
+> Se seu cartão estiver incluído em um pacote, você precisará registrar o componente no Livewire usando o método `Livewire::component`.
 
 <a name="custom-card-styling"></a>
-### Styling
+### Estilização
 
-If your card requires additional styling beyond the classes and components included with Pulse, there are a few options for including custom CSS for your cards.
+Se seu cartão requerer estilização adicional além das classes e componentes incluídos com o Pulse, existem algumas opções para incluir CSS personalizado para seus cartões.
 
 <a name="custom-card-styling-vite"></a>
-#### Laravel Vite Integration
+#### Integração com o Laravel Vite
 
-If your custom card lives within your application's code base and you are using Laravel's [Vite integration](/docs/{{version}}/vite), you may update your `vite.config.js` file to include a dedicated CSS entry point for your card:
+Se seu cartão personalizado estiver dentro da base de código da sua aplicação e você estiver usando a [integração com o Vite](/docs/{{version}}/vite) do Laravel, você pode atualizar seu arquivo `vite.config.js` para incluir um ponto de entrada CSS dedicado para seu cartão:
 
 ```js
 laravel({
@@ -629,7 +629,7 @@ laravel({
 }),
 ```
 
-You may then use the `@vite` Blade directive in your [dashboard view](#dashboard-customization), specifying the CSS entrypoint for your card:
+Em seguida, você pode usar a diretiva Blade `@vite` na sua [view do painel de administração](#dashboard-customization), especificando o ponto de entrada CSS do seu cartão:
 
 ```blade
 <x-pulse>
@@ -640,9 +640,9 @@ You may then use the `@vite` Blade directive in your [dashboard view](#dashboard
 ```
 
 <a name="custom-card-styling-css"></a>
-#### CSS Files
+#### Arquivos CSS
 
-For other use cases, including Pulse cards contained within a package, you may instruct Pulse to load additional stylesheets by defining a `css` method on your Livewire component that returns the file path to your CSS file:
+Para outros casos de uso, incluindo cartões do Pulse contidos em um pacote, você pode instruir o Pulse a carregar folhas de estilo adicionais definindo um método `css` no seu componente Livewire que retorna o caminho do arquivo para seu arquivo CSS:
 
 ```php
 class TopSellers extends Card
@@ -656,12 +656,12 @@ class TopSellers extends Card
 }
 ```
 
-When this card is included on the dashboard, Pulse will automatically include the contents of this file within a `<style>` tag so it does not need to be published to the `public` directory.
+Quando esse cartão é incluído no painel de administração, o Pulse incluirá automaticamente o conteúdo desse arquivo dentro de uma tag `<style>` para que ele não precise ser publicado no diretório `public`.
 
 <a name="custom-card-styling-tailwind"></a>
 #### Tailwind CSS
 
-When using Tailwind CSS, you should create a dedicated CSS entrypoint. The following example excludes Tailwind's [Preflight](https://tailwindcss.com/docs/preflight) base styles which are already included by Pulse, and scopes Tailwind using a CSS selector to avoid conflicts with Pulse's Tailwind classes:
+Ao usar o Tailwind CSS, você deve criar um ponto de entrada CSS dedicado. O exemplo a seguir exclui os estilos base do [Preflight](https://tailwindcss.com/docs/preflight) do Tailwind, que já são incluídos pelo Pulse, e aplica escopo ao Tailwind usando um seletor CSS para evitar conflitos com as classes Tailwind do Pulse:
 
 ```css
 @import "tailwindcss/theme.css";
@@ -678,7 +678,7 @@ When using Tailwind CSS, you should create a dedicated CSS entrypoint. The follo
 }
 ```
 
-You will also need to include an `id` or `class` attribute in your card's view that matches the CSS selector in your entrypoint:
+Você também precisará incluir um atributo `id` ou `class` na view do seu cartão que corresponda ao seletor CSS no seu ponto de entrada:
 
 ```blade
 <x-pulse::card id="top-sellers" :cols="$cols" :rows="$rows" class="$class">
@@ -687,14 +687,14 @@ You will also need to include an `id` or `class` attribute in your card's view t
 ```
 
 <a name="custom-card-data"></a>
-### Data Capture and Aggregation
+### Captura e Agregação de Dados
 
-Custom cards may fetch and display data from anywhere; however, you may wish to leverage Pulse's powerful and efficient data recording and aggregation system.
+Cartões personalizados podem buscar e exibir dados de qualquer lugar; no entanto, você pode querer aproveitar o sistema poderoso e eficiente de registro e agregação de dados do Pulse.
 
 <a name="custom-card-data-capture"></a>
-#### Capturing Entries
+#### Capturando Entradas
 
-Pulse allows you to record "entries" using the `Pulse::record` method:
+O Pulse permite registrar "entradas" usando o método `Pulse::record`:
 
 ```php
 use Laravel\Pulse\Facades\Pulse;
@@ -704,9 +704,9 @@ Pulse::record('user_sale', $user->id, $sale->amount)
     ->count();
 ```
 
-The first argument provided to the `record` method is the `type` for the entry you are recording, while the second argument is the `key` that determines how the aggregated data should be grouped. For most aggregation methods you will also need to specify a `value` to be aggregated. In the example above, the value being aggregated is `$sale->amount`. You may then invoke one or more aggregation methods (such as `sum`) so that Pulse may capture pre-aggregated values into "buckets" for efficient retrieval later.
+O primeiro argumento fornecido ao método `record` é o `type` da entrada que você está registrando, enquanto o segundo argumento é a `key` que determina como os dados agregados devem ser agrupados. Para a maioria dos métodos de agregação, você também precisará especificar um `value` a ser agregado. No exemplo acima, o valor que está sendo agregado é `$sale->amount`. Em seguida, você pode invocar um ou mais métodos de agregação (como `sum`) para que o Pulse possa capturar valores pré-agregados em "buckets" para recuperação eficiente posteriormente.
 
-The available aggregation methods are:
+Os métodos de agregação disponíveis são:
 
 * `avg`
 * `count`
@@ -715,12 +715,12 @@ The available aggregation methods are:
 * `sum`
 
 > [!NOTE]
-> When building a card package that captures the currently authenticated user ID, you should use the `Pulse::resolveAuthenticatedUserId()` method, which respects any [user resolver customizations](#dashboard-resolving-users) made to the application.
+> Ao criar um pacote de cartão que captura o ID do usuário atualmente autenticado, você deve usar o método `Pulse::resolveAuthenticatedUserId()`, que respeita quaisquer [personalizações do resolvedor de usuários](#dashboard-resolving-users) feitas na aplicação.
 
 <a name="custom-card-data-retrieval"></a>
-#### Retrieving Aggregate Data
+#### Recuperando Dados Agregados
 
-When extending Pulse's `Card` Livewire component, you may use the `aggregate` method to retrieve aggregated data for the period being viewed in the dashboard:
+Ao estender o componente Livewire `Card` do Pulse, você pode usar o método `aggregate` para recuperar dados agregados do período exibido no painel de administração:
 
 ```php
 class TopSellers extends Card
@@ -734,7 +734,7 @@ class TopSellers extends Card
 }
 ```
 
-The `aggregate` method returns a collection of PHP `stdClass` objects. Each object will contain the `key` property captured earlier, along with keys for each of the requested aggregates:
+O método `aggregate` retorna uma coleção de objetos PHP `stdClass`. Cada objeto conterá a propriedade `key` capturada anteriormente, juntamente com chaves para cada um dos agregados solicitados:
 
 ```blade
 @foreach ($topSellers as $seller)
@@ -744,18 +744,18 @@ The `aggregate` method returns a collection of PHP `stdClass` objects. Each obje
 @endforeach
 ```
 
-Pulse will primarily retrieve data from the pre-aggregated buckets; therefore, the specified aggregates must have been captured up-front using the `Pulse::record` method. The oldest bucket will typically fall partially outside the period, so Pulse will aggregate the oldest entries to fill the gap and give an accurate value for the entire period, without needing to aggregate the entire period on each poll request.
+O Pulse recuperará principalmente dados dos buckets pré-agregados; portanto, os agregados especificados devem ter sido capturados previamente usando o método `Pulse::record`. O bucket mais antigo normalmente ficará parcialmente fora do período, então o Pulse agregará as entradas mais antigas para preencher a lacuna e fornecer um valor preciso para todo o período, sem precisar agregar todo o período em cada requisição de polling.
 
-You may also retrieve a total value for a given type by using the `aggregateTotal` method. For example, the following method would retrieve the total of all user sales instead of grouping them by user.
+Você também pode recuperar um valor total para um determinado tipo usando o método `aggregateTotal`. Por exemplo, o método a seguir recuperaria o total de todas as vendas de usuários em vez de agrupá-las por usuário.
 
 ```php
 $total = $this->aggregateTotal('user_sale', 'sum');
 ```
 
 <a name="custom-card-displaying-users"></a>
-#### Displaying Users
+#### Exibindo Usuários
 
-When working with aggregates that record a user ID as the key, you may resolve the keys to user records using the `Pulse::resolveUsers` method:
+Ao trabalhar com agregados que registram um ID de usuário como a chave, você pode resolver as chaves para registros de usuários usando o método `Pulse::resolveUsers`:
 
 ```php
 $aggregates = $this->aggregate('user_sale', ['sum', 'count']);
@@ -771,18 +771,18 @@ return view('livewire.pulse.top-sellers', [
 ]);
 ```
 
-The `find` method returns an object containing `name`, `extra`, and `avatar` keys, which you may optionally pass directly to the `<x-pulse::user-card>` Blade component:
+O método `find` retorna um objeto contendo as chaves `name`, `extra` e `avatar`, que você pode opcionalmente passar diretamente para o componente Blade `<x-pulse::user-card>`:
 
 ```blade
 <x-pulse::user-card :user="{{ $seller->user }}" :stats="{{ $seller->sum }}" />
 ```
 
 <a name="custom-recorders"></a>
-#### Custom Recorders
+#### Recorders Personalizados
 
-Package authors may wish to provide recorder classes to allow users to configure the capturing of data.
+Autores de pacotes podem querer fornecer classes de recorder para permitir que os usuários configurem a captura de dados.
 
-Recorders are registered in the `recorders` section of the application's `config/pulse.php` configuration file:
+Os recorders são registrados na seção `recorders` do arquivo de configuração `config/pulse.php` da aplicação:
 
 ```php
 [
@@ -797,7 +797,7 @@ Recorders are registered in the `recorders` section of the application's `config
 ]
 ```
 
-Recorders may listen to events by specifying a `$listen` property. Pulse will automatically register the listeners and call the recorders `record` method:
+Os recorders podem escutar eventos especificando uma propriedade `$listen`. O Pulse registrará automaticamente os listeners e chamará o método `record` do recorder:
 
 ```php
 <?php

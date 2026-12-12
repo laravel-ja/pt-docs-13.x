@@ -1,29 +1,29 @@
 # Frontend
 
-- [Introduction](#introduction)
-- [Using PHP](#using-php)
-    - [PHP and Blade](#php-and-blade)
+- [Introdução](#introduction)
+- [Usando PHP](#using-php)
+    - [PHP e Blade](#php-and-blade)
     - [Livewire](#livewire)
-    - [Starter Kits](#php-starter-kits)
-- [Using React, Svelte, or Vue](#using-react-svelte-or-vue)
+    - [Kits Iniciais](#php-starter-kits)
+- [Usando React, Svelte ou Vue](#using-react-svelte-or-vue)
     - [Inertia](#inertia)
-    - [Starter Kits](#inertia-starter-kits)
-- [Bundling Assets](#bundling-assets)
+    - [Kits Iniciais](#inertia-starter-kits)
+- [Empacotando Assets](#bundling-assets)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-Laravel is a backend framework that provides all of the features you need to build modern web applications, such as [routing](/docs/{{version}}/routing), [validation](/docs/{{version}}/validation), [caching](/docs/{{version}}/cache), [queues](/docs/{{version}}/queues), [file storage](/docs/{{version}}/filesystem), and more. However, we believe it's important to offer developers a beautiful full-stack experience, including powerful approaches for building your application's frontend.
+O Laravel é um framework de backend que oferece todos os recursos de que você precisa para criar aplicações web modernas, como [roteamento](/docs/{{version}}/routing), [validação](/docs/{{version}}/validation), [cache](/docs/{{version}}/cache), [filas](/docs/{{version}}/queues), [armazenamento de arquivos](/docs/{{version}}/filesystem) e muito mais. No entanto, acreditamos que é importante oferecer aos desenvolvedores uma excelente experiência full-stack, incluindo abordagens poderosas para construir o frontend da sua aplicação.
 
-There are two primary ways to tackle frontend development when building an application with Laravel, and which approach you choose is determined by whether you would like to build your frontend by leveraging PHP or by using JavaScript frameworks such as React, Svelte, and Vue. We'll discuss both of these options below so that you can make an informed decision regarding the best approach to frontend development for your application.
+Existem dois modos principais de abordar o desenvolvimento do frontend ao criar uma aplicação com o Laravel, e a abordagem que você escolhe depende de você querer construir seu frontend aproveitando o PHP ou usando frameworks JavaScript como React, Svelte e Vue. Discutiremos as duas opções abaixo para que você possa tomar uma decisão informada sobre a melhor abordagem de desenvolvimento do frontend da sua aplicação.
 
 <a name="using-php"></a>
-## Using PHP
+## Usando PHP
 
 <a name="php-and-blade"></a>
-### PHP and Blade
+### PHP e Blade
 
-In the past, most PHP applications rendered HTML to the browser using simple HTML templates interspersed with PHP `echo` statements which render data that was retrieved from a database during the request:
+No passado, a maioria das aplicações PHP renderizava HTML no navegador usando templates HTML simples intercalados com instruções `echo` do PHP que exibem dados que foram recuperados de um banco de dados durante a requisição:
 
 ```blade
 <div>
@@ -33,7 +33,7 @@ In the past, most PHP applications rendered HTML to the browser using simple HTM
 </div>
 ```
 
-In Laravel, this approach to rendering HTML can still be achieved using [views](/docs/{{version}}/views) and [Blade](/docs/{{version}}/blade). Blade is an extremely light-weight templating language that provides convenient, short syntax for displaying data, iterating over data, and more:
+No Laravel, essa abordagem de renderização de HTML ainda pode ser obtida usando [views](/docs/{{version}}/views) e [Blade](/docs/{{version}}/blade). O Blade é uma linguagem de templates extremamente leve que oferece uma sintaxe conveniente e curta para exibir dados, iterar sobre dados e muito mais:
 
 ```blade
 <div>
@@ -43,23 +43,23 @@ In Laravel, this approach to rendering HTML can still be achieved using [views](
 </div>
 ```
 
-When building applications in this fashion, form submissions and other page interactions typically receive an entirely new HTML document from the server and the entire page is re-rendered by the browser. Even today, many applications may be perfectly suited to having their frontends constructed in this way using simple Blade templates.
+Ao criar aplicações dessa forma, envios de formulários e outras interações com a página normalmente recebem um documento HTML totalmente novo do servidor e a página inteira é renderizada novamente pelo navegador. Mesmo hoje, muitas aplicações podem ser perfeitamente adequadas para ter seus frontends construídos dessa forma usando templates Blade simples.
 
 <a name="growing-expectations"></a>
-#### Growing Expectations
+#### Expectativas Crescentes
 
-However, as user expectations regarding web applications have matured, many developers have found the need to build more dynamic frontends with interactions that feel more polished. In light of this, some developers choose to begin building their application's frontend using JavaScript frameworks such as React, Svelte, and Vue.
+No entanto, à medida que as expectativas dos usuários em relação às aplicações web amadureceram, muitos desenvolvedores sentiram a necessidade de criar frontends mais dinâmicos, com interações mais refinadas. Diante disso, alguns desenvolvedores optam por começar a criar o frontend de suas aplicações usando frameworks JavaScript como React, Svelte e Vue.
 
-Others, preferring to stick with the backend language they are comfortable with, have developed solutions that allow the construction of modern web application UIs while still primarily utilizing their backend language of choice. For example, in the [Rails](https://rubyonrails.org/) ecosystem, this has spurred the creation of libraries such as [Turbo](https://turbo.hotwired.dev/) [Hotwire](https://hotwired.dev/), and [Stimulus](https://stimulus.hotwired.dev/).
+Outros, preferindo permanecer na linguagem de backend com a qual estão confortáveis, desenvolveram soluções que permitem a criação de UIs de aplicações web modernas ainda utilizando principalmente a linguagem de backend de sua escolha. Por exemplo, no ecossistema do [Rails](https://rubyonrails.org/), isso impulsionou a criação de bibliotecas como [Turbo](https://turbo.hotwired.dev/) [Hotwire](https://hotwired.dev/) e [Stimulus](https://stimulus.hotwired.dev/).
 
-Within the Laravel ecosystem, the need to create modern, dynamic frontends by primarily using PHP has led to the creation of [Laravel Livewire](https://livewire.laravel.com) and [Alpine.js](https://alpinejs.dev/).
+Dentro do ecossistema do Laravel, a necessidade de criar frontends modernos e dinâmicos utilizando principalmente PHP levou à criação do [Laravel Livewire](https://livewire.laravel.com) e do [Alpine.js](https://alpinejs.dev/).
 
 <a name="livewire"></a>
 ### Livewire
 
-[Laravel Livewire](https://livewire.laravel.com) is a framework for building Laravel powered frontends that feel dynamic, modern, and alive just like frontends built with modern JavaScript frameworks like React, Svelte, and Vue.
+O [Laravel Livewire](https://livewire.laravel.com) é um framework para criar frontends baseados no Laravel que parecem dinâmicos, modernos e vivos, assim como frontends criados com frameworks JavaScript modernos como React, Svelte e Vue.
 
-When using Livewire, you will create Livewire "components" that render a discrete portion of your UI and expose methods and data that can be invoked and interacted with from your application's frontend. For example, a simple "Counter" component might look like the following:
+Ao usar o Livewire, você criará "componentes" do Livewire que renderizam uma parte discreta da sua UI e expõem métodos e dados que podem ser invocados e interagidos a partir do frontend da sua aplicação. Por exemplo, um componente simples "Counter" pode ser assim:
 
 ```php
 <?php
@@ -84,32 +84,32 @@ new class extends Component
 
 ```
 
-As you can see, Livewire enables you to write new HTML attributes such as `wire:click` that connect your Laravel application's frontend and backend. In addition, you can render your component's current state using simple Blade expressions.
+Como você pode ver, o Livewire permite escrever novos atributos HTML como `wire:click` que conectam o frontend e o backend da sua aplicação Laravel. Além disso, você pode renderizar o estado atual do seu componente usando expressões Blade simples.
 
-For many, Livewire has revolutionized frontend development with Laravel, allowing them to stay within the comfort of Laravel while constructing modern, dynamic web applications. Typically, developers using Livewire will also utilize [Alpine.js](https://alpinejs.dev/) to "sprinkle" JavaScript onto their frontend only where it is needed, such as in order to render a dialog window.
+Para muitos, o Livewire revolucionou o desenvolvimento de frontend com o Laravel, permitindo que permaneçam no conforto do Laravel enquanto constroem aplicações web modernas e dinâmicas. Normalmente, desenvolvedores que usam o Livewire também utilizam o [Alpine.js](https://alpinejs.dev/) para "polvilhar" JavaScript no seu frontend apenas onde é necessário, como para renderizar uma janela de diálogo.
 
-If you're new to Laravel, we recommend getting familiar with the basic usage of [views](/docs/{{version}}/views) and [Blade](/docs/{{version}}/blade). Then, consult the official [Laravel Livewire documentation](https://livewire.laravel.com/docs) to learn how to take your application to the next level with interactive Livewire components.
+Se você é novo no Laravel, recomendamos se familiarizar com o uso básico de [views](/docs/{{version}}/views) e [Blade](/docs/{{version}}/blade). Em seguida, consulte a [documentação oficial do Laravel Livewire](https://livewire.laravel.com/docs) para aprender como levar sua aplicação ao próximo nível com componentes Livewire interativos.
 
 <a name="php-starter-kits"></a>
-### Starter Kits
+### Kits Iniciais
 
-If you would like to build your frontend using PHP and Livewire, you can leverage our [Livewire starter kit](/docs/{{version}}/starter-kits) to jump-start your application's development.
+Se você quiser criar seu frontend usando PHP e Livewire, pode aproveitar nosso [kit inicial do Livewire](/docs/{{version}}/starter-kits) para dar um impulso inicial ao desenvolvimento da sua aplicação.
 
 <a name="using-react-svelte-or-vue"></a>
-## Using React, Svelte, or Vue
+## Usando React, Svelte ou Vue
 
-Although it's possible to build modern frontends using Laravel and Livewire, many developers still prefer to leverage the power of a JavaScript framework like React, Svelte, or Vue. This allows developers to take advantage of the rich ecosystem of JavaScript packages and tools available via NPM.
+Embora seja possível criar frontends modernos usando Laravel e Livewire, muitos desenvolvedores ainda preferem aproveitar o poder de um framework JavaScript como React, Svelte ou Vue. Isso permite que os desenvolvedores tirem vantagem do rico ecossistema de pacotes e ferramentas JavaScript disponíveis via NPM.
 
-However, without additional tooling, pairing Laravel with React, Svelte, or Vue would leave us needing to solve a variety of complicated problems such as client-side routing, data hydration, and authentication. Client-side routing is often simplified by using opinionated React / Svelte / Vue frameworks such as [Next](https://nextjs.org/) and [Nuxt](https://nuxt.com/); however, data hydration and authentication remain complicated and cumbersome problems to solve when pairing a backend framework like Laravel with these frontend frameworks.
+No entanto, sem ferramentas adicionais, combinar o Laravel com React, Svelte ou Vue nos deixaria precisando resolver uma variedade de problemas complicados, como roteamento no lado do cliente, hidratação de dados e autenticação. O roteamento no lado do cliente é frequentemente simplificado usando frameworks opinativos de React / Svelte / Vue como [Next](https://nextjs.org/) e [Nuxt](https://nuxt.com/); no entanto, a hidratação de dados e a autenticação continuam sendo problemas complicados e trabalhosos de resolver ao combinar um framework de backend como o Laravel com esses frameworks de frontend.
 
-In addition, developers are left maintaining two separate code repositories, often needing to coordinate maintenance, releases, and deployments across both repositories. While these problems are not insurmountable, we don't believe it's a productive or enjoyable way to develop applications.
+Além disso, os desenvolvedores ficam mantendo dois repositórios de código separados, muitas vezes precisando coordenar manutenção, lançamentos e implantações entre os dois repositórios. Embora esses problemas não sejam intransponíveis, não acreditamos que seja uma forma produtiva ou agradável de desenvolver aplicações.
 
 <a name="inertia"></a>
 ### Inertia
 
-Thankfully, Laravel offers the best of both worlds. [Inertia](https://inertiajs.com) bridges the gap between your Laravel application and your modern React, Svelte, or Vue frontend, allowing you to build full-fledged, modern frontends using React, Svelte, or Vue while leveraging Laravel routes and controllers for routing, data hydration, and authentication — all within a single code repository. With this approach, you can enjoy the full power of both Laravel and React / Svelte / Vue without crippling the capabilities of either tool.
+Felizmente, o Laravel oferece o melhor dos dois mundos. O [Inertia](https://inertiajs.com) conecta sua aplicação Laravel ao seu frontend moderno em React, Svelte ou Vue, permitindo que você crie frontends modernos e completos usando React, Svelte ou Vue enquanto aproveita rotas e controladores do Laravel para roteamento, hidratação de dados e autenticação — tudo dentro de um único repositório de código. Com essa abordagem, você pode desfrutar de todo o poder do Laravel e do React / Svelte / Vue sem prejudicar os recursos de nenhuma das ferramentas.
 
-After installing Inertia into your Laravel application, you will write routes and controllers like normal. However, instead of returning a Blade template from your controller, you will return an Inertia page:
+Depois de instalar o Inertia na sua aplicação Laravel, você escreverá rotas e controladores como de costume. No entanto, em vez de retornar um template Blade do seu controlador, você retornará uma página do Inertia:
 
 ```php
 <?php
@@ -134,7 +134,7 @@ class UserController extends Controller
 }
 ```
 
-An Inertia page corresponds to a React, Svelte, or Vue component, typically stored within the `resources/js/pages` directory of your application. The data given to the page via the `Inertia::render` method will be used to hydrate the "props" of the page component:
+Uma página do Inertia corresponde a um componente React, Svelte ou Vue, normalmente armazenado no diretório `resources/js/pages` da sua aplicação. Os dados passados à página por meio do método `Inertia::render` serão usados para hidratar as "props" do componente da página:
 
 ```jsx
 import Layout from '@/layouts/authenticated';
@@ -151,25 +151,25 @@ export default function Show({ user }) {
 }
 ```
 
-As you can see, Inertia allows you to leverage the full power of React, Svelte, or Vue when building your frontend, while providing a light-weight bridge between your Laravel powered backend and your JavaScript powered frontend.
+Como você pode ver, o Inertia permite que você aproveite todo o poder do React, Svelte ou Vue ao criar seu frontend, ao mesmo tempo em que fornece uma ponte leve entre seu backend baseado no Laravel e seu frontend baseado em JavaScript.
 
-#### Server-Side Rendering
+#### Renderização do Lado do Servidor
 
-If you're concerned about diving into Inertia because your application requires server-side rendering, don't worry. Inertia offers [server-side rendering support](https://inertiajs.com/server-side-rendering). And, when deploying your application via [Laravel Cloud](https://cloud.laravel.com) or [Laravel Forge](https://forge.laravel.com), it's a breeze to ensure that Inertia's server-side rendering process is always running.
+Se você está preocupado em mergulhar no Inertia porque sua aplicação exige renderização no lado do servidor, não se preocupe. O Inertia oferece [suporte à renderização no lado do servidor](https://inertiajs.com/server-side-rendering). E, ao implantar sua aplicação via [Laravel Cloud](https://cloud.laravel.com) ou [Laravel Forge](https://forge.laravel.com), é muito fácil garantir que o processo de renderização no lado do servidor do Inertia esteja sempre em execução.
 
 <a name="inertia-starter-kits"></a>
-### Starter Kits
+### Kits Iniciais
 
-If you would like to build your frontend using Inertia and React / Svelte / Vue, you can leverage our [React, Svelte, or Vue application starter kits](/docs/{{version}}/starter-kits) to jump-start your application's development. All of these starter kits scaffold your application's backend and frontend authentication flow using Inertia, React / Svelte / Vue, [Tailwind](https://tailwindcss.com), and [Vite](https://vitejs.dev) so that you can start building your next big idea.
+Se você quiser criar seu frontend usando Inertia e React / Svelte / Vue, pode aproveitar nossos [kits iniciais de aplicação React, Svelte ou Vue](/docs/{{version}}/starter-kits) para impulsionar o desenvolvimento da sua aplicação. Todos esses kits iniciais criam a estrutura do fluxo de autenticação de backend e frontend da sua aplicação usando Inertia, React / Svelte / Vue, [Tailwind](https://tailwindcss.com) e [Vite](https://vitejs.dev) para que você possa começar a criar sua próxima grande ideia.
 
 <a name="bundling-assets"></a>
-## Bundling Assets
+## Empacotando Assets
 
-Regardless of whether you choose to develop your frontend using Blade and Livewire or React / Svelte / Vue and Inertia, you will likely need to bundle your application's CSS into production-ready assets. Of course, if you choose to build your application's frontend with React, Svelte, or Vue, you will also need to bundle your components into browser ready JavaScript assets.
+Independentemente de você optar por desenvolver seu frontend usando Blade e Livewire ou React / Svelte / Vue e Inertia, provavelmente precisará empacotar o CSS da sua aplicação em assets prontos para produção. É claro que, se você optar por criar o frontend da sua aplicação com React, Svelte ou Vue, também precisará empacotar seus componentes em assets JavaScript prontos para o navegador.
 
-By default, Laravel utilizes [Vite](https://vitejs.dev) to bundle your assets. Vite provides lightning-fast build times and near instantaneous Hot Module Replacement (HMR) during local development. In all new Laravel applications, including those using our [starter kits](/docs/{{version}}/starter-kits), you will find a `vite.config.js` file that loads our light-weight Laravel Vite plugin that makes Vite a joy to use with Laravel applications.
+Por padrão, o Laravel utiliza o [Vite](https://vitejs.dev) para empacotar seus assets. O Vite oferece tempos de compilação extremamente rápidos e Hot Module Replacement (HMR) quase instantânea durante o desenvolvimento local. Em todas as novas aplicações Laravel, incluindo aquelas que usam nossos [kits iniciais](/docs/{{version}}/starter-kits), você encontrará um arquivo `vite.config.js` que carrega nosso plugin leve do Laravel para o Vite, que torna o uso do Vite nas aplicações Laravel um prazer.
 
-The fastest way to get started with Laravel and Vite is by beginning your application's development using [our application starter kits](/docs/{{version}}/starter-kits), which jump-starts your application by providing frontend and backend authentication scaffolding.
+A maneira mais rápida de começar com Laravel e Vite é iniciar o desenvolvimento da sua aplicação usando [nossos kits iniciais de aplicação](/docs/{{version}}/starter-kits), que dão um impulso inicial à sua aplicação fornecendo a estrutura de autenticação de frontend e backend.
 
 > [!NOTE]
-> For more detailed documentation on utilizing Vite with Laravel, please see our [dedicated documentation on bundling and compiling your assets](/docs/{{version}}/vite).
+> Para obter documentação mais detalhada sobre o uso do Vite com o Laravel, consulte nossa [documentação dedicada sobre empacotamento e compilação dos seus assets](/docs/{{version}}/vite).

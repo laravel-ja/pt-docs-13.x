@@ -1,36 +1,36 @@
 # Precognition
 
-- [Introduction](#introduction)
-- [Live Validation](#live-validation)
-    - [Using Vue](#using-vue)
-    - [Using React](#using-react)
-    - [Using Alpine and Blade](#using-alpine)
-    - [Configuring Axios](#configuring-axios)
-- [Validating Arrays](#validating-arrays)
-- [Customizing Validation Rules](#customizing-validation-rules)
-- [Handling File Uploads](#handling-file-uploads)
-- [Managing Side-Effects](#managing-side-effects)
-- [Testing](#testing)
+- [Introdução](#introduction)
+- [Validação ao Vivo](#live-validation)
+    - [Usando o Vue](#using-vue)
+    - [Usando o React](#using-react)
+    - [Usando o Alpine e o Blade](#using-alpine)
+    - [Configurando o Axios](#configuring-axios)
+- [Validando Arrays](#validating-arrays)
+- [Personalizando as Regras de Validação](#customizing-validation-rules)
+- [Manipulando Uploads de Arquivos](#handling-file-uploads)
+- [Gerenciando Efeitos Colaterais](#managing-side-effects)
+- [Testes](#testing)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-Laravel Precognition allows you to anticipate the outcome of a future HTTP request. One of the primary use cases of Precognition is the ability to provide "live" validation for your frontend JavaScript application without having to duplicate your application's backend validation rules.
+O Laravel Precognition permite antecipar o resultado de uma futura requisição HTTP. Um dos principais casos de uso do Precognition é a capacidade de fornecer validação "ao vivo" para sua aplicação JavaScript de frontend sem precisar duplicar as regras de validação do backend da sua aplicação.
 
-When Laravel receives a "precognitive request", it will execute all of the route's middleware and resolve the route's controller dependencies, including validating [form requests](/docs/{{version}}/validation#form-request-validation) - but it will not actually execute the route's controller method.
+Quando o Laravel recebe uma "requisição precognitiva", ele executará todos os middleware da rota e resolverá as dependências do controlador da rota, incluindo a validação de [requisições de formulário](/docs/{{version}}/validation#form-request-validation) - mas não executará de fato o método do controlador da rota.
 
 > [!NOTE]
-> As of Inertia 2.3, Precognition support is built-in. Please consult the [Inertia Forms documentation](https://inertiajs.com/forms) for more information. Earlier Inertia versions require Precognition 0.x.
+> A partir do Inertia 2.3, o suporte ao Precognition é integrado. Consulte a [documentação de Formulários do Inertia](https://inertiajs.com/forms) para mais informações. As versões anteriores do Inertia exigem o Precognition 0.x.
 
 <a name="live-validation"></a>
-## Live Validation
+## Validação ao Vivo
 
 <a name="using-vue"></a>
-### Using Vue
+### Usando o Vue
 
-Using Laravel Precognition, you can offer live validation experiences to your users without having to duplicate your validation rules in your frontend Vue application. To illustrate how it works, let's build a form for creating new users within our application.
+Usando o Laravel Precognition, você pode oferecer experiências de validação ao vivo aos seus usuários sem precisar duplicar suas regras de validação na sua aplicação Vue de frontend. Para ilustrar como isso funciona, vamos criar um formulário para criar novos usuários dentro da nossa aplicação.
 
-First, to enable Precognition for a route, the `HandlePrecognitiveRequests` middleware should be added to the route definition. You should also create a [form request](/docs/{{version}}/validation#form-request-validation) to house the route's validation rules:
+Primeiro, para habilitar o Precognition para uma rota, o middleware `HandlePrecognitiveRequests` deve ser adicionado à definição da rota. Você também deve criar uma [requisição de formulário](/docs/{{version}}/validation#form-request-validation) para conter as regras de validação da rota:
 
 ```php
 use App\Http\Requests\StoreUserRequest;
@@ -41,15 +41,15 @@ Route::post('/users', function (StoreUserRequest $request) {
 })->middleware([HandlePrecognitiveRequests::class]);
 ```
 
-Next, you should install the Laravel Precognition frontend helpers for Vue via NPM:
+Em seguida, você deve instalar os helpers de frontend do Laravel Precognition para Vue via NPM:
 
 ```shell
 npm install laravel-precognition-vue
 ```
 
-With the Laravel Precognition package installed, you can now create a form object using Precognition's `useForm` function, providing the HTTP method (`post`), the target URL (`/users`), and the initial form data.
+Com o pacote Laravel Precognition instalado, agora você pode criar um objeto de formulário usando a função `useForm` do Precognition, fornecendo o método HTTP (`post`), a URL de destino (`/users`) e os dados iniciais do formulário.
 
-Then, to enable live validation, invoke the form's `validate` method on each input's `change` event, providing the input's name:
+Em seguida, para habilitar a validação ao vivo, invoque o método `validate` do formulário no evento `change` de cada campo, fornecendo o nome do campo:
 
 ```vue
 <script setup>
@@ -93,13 +93,13 @@ const submit = () => form.submit();
 </template>
 ```
 
-Now, as the form is filled by the user, Precognition will provide live validation output powered by the validation rules in the route's form request. When the form's inputs are changed, a debounced "precognitive" validation request will be sent to your Laravel application. You may configure the debounce timeout by calling the form's `setValidationTimeout` function:
+Agora, conforme o formulário é preenchido pelo usuário, o Precognition fornecerá uma saída de validação ao vivo alimentada pelas regras de validação da requisição de formulário da rota. Quando os campos do formulário são alterados, uma requisição de validação "precognitiva" com debounce será enviada para sua aplicação Laravel. Você pode configurar o timeout do debounce chamando a função `setValidationTimeout` do formulário:
 
 ```js
 form.setValidationTimeout(3000);
 ```
 
-When a validation request is in-flight, the form's `validating` property will be `true`:
+Quando uma requisição de validação está em andamento, a propriedade `validating` do formulário será `true`:
 
 ```html
 <div v-if="form.validating">
@@ -107,7 +107,7 @@ When a validation request is in-flight, the form's `validating` property will be
 </div>
 ```
 
-Any validation errors returned during a validation request or a form submission will automatically populate the form's `errors` object:
+Qualquer erro de validação retornado durante uma requisição de validação ou um envio de formulário preencherá automaticamente o objeto `errors` do formulário:
 
 ```html
 <div v-if="form.invalid('email')">
@@ -115,7 +115,7 @@ Any validation errors returned during a validation request or a form submission 
 </div>
 ```
 
-You can determine if the form has any errors using the form's `hasErrors` property:
+Você pode determinar se o formulário tem algum erro usando a propriedade `hasErrors` do formulário:
 
 ```html
 <div v-if="form.hasErrors">
@@ -123,7 +123,7 @@ You can determine if the form has any errors using the form's `hasErrors` proper
 </div>
 ```
 
-You may also determine if an input has passed or failed validation by passing the input's name to the form's `valid` and `invalid` functions, respectively:
+Você também pode determinar se um campo passou ou falhou na validação passando o nome do campo para as funções `valid` e `invalid` do formulário, respectivamente:
 
 ```html
 <span v-if="form.valid('email')">
@@ -136,9 +136,9 @@ You may also determine if an input has passed or failed validation by passing th
 ```
 
 > [!WARNING]
-> A form input will only appear as valid or invalid once it has changed and a validation response has been received.
+> Um campo de formulário só aparecerá como válido ou inválido depois que tiver sido alterado e uma resposta de validação tiver sido recebida.
 
-If you are validating a subset of a form's inputs with Precognition, it can be useful to manually clear errors. You may use the form's `forgetError` function to achieve this:
+Se você estiver validando um subconjunto dos campos de um formulário com o Precognition, pode ser útil limpar os erros manualmente. Você pode usar a função `forgetError` do formulário para isso:
 
 ```html
 <input
@@ -152,9 +152,9 @@ If you are validating a subset of a form's inputs with Precognition, it can be u
 >
 ```
 
-As we have seen, you can hook into an input's `change` event and validate individual inputs as the user interacts with them; however, you may need to validate inputs that the user has not yet interacted with. This is common when building a "wizard", where you want to validate all visible inputs, whether the user has interacted with them or not, before moving to the next step.
+Como vimos, você pode se conectar ao evento `change` de um campo e validar campos individuais à medida que o usuário interage com eles; porém, talvez você precise validar campos com os quais o usuário ainda não interagiu. Isso é comum ao criar um "wizard", onde você deseja validar todos os campos visíveis, o usuário tenha interagido com eles ou não, antes de passar para a próxima etapa.
 
-To do this with Precognition, you should call the `validate` method passing the field names you wish to validate to the `only` configuration key. You may handle the validation result with `onSuccess` or `onValidationError` callbacks:
+Para fazer isso com o Precognition, você deve chamar o método `validate` passando os nomes dos campos que deseja validar para a chave de configuração `only`. Você pode tratar o resultado da validação com os callbacks `onSuccess` ou `onValidationError`:
 
 ```html
 <button
@@ -167,7 +167,7 @@ To do this with Precognition, you should call the `validate` method passing the 
 >Next Step</button>
 ```
 
-Of course, you may also execute code in reaction to the response to the form submission. The form's `submit` function returns an Axios request promise. This provides a convenient way to access the response payload, reset the form inputs on successful submission, or handle a failed request:
+Claro, você também pode executar código em reação à resposta do envio do formulário. A função `submit` do formulário retorna uma promise de requisição do Axios. Isso fornece uma maneira conveniente de acessar o payload da resposta, redefinir os campos do formulário após um envio bem-sucedido ou tratar uma requisição com falha:
 
 ```js
 const submit = () => form.submit()
@@ -181,7 +181,7 @@ const submit = () => form.submit()
     });
 ```
 
-You may determine if a form submission request is in-flight by inspecting the form's `processing` property:
+Você pode determinar se uma requisição de envio de formulário está em andamento inspecionando a propriedade `processing` do formulário:
 
 ```html
 <button :disabled="form.processing">
@@ -190,11 +190,11 @@ You may determine if a form submission request is in-flight by inspecting the fo
 ```
 
 <a name="using-react"></a>
-### Using React
+### Usando o React
 
-Using Laravel Precognition, you can offer live validation experiences to your users without having to duplicate your validation rules in your frontend React application. To illustrate how it works, let's build a form for creating new users within our application.
+Usando o Laravel Precognition, você pode oferecer experiências de validação ao vivo aos seus usuários sem precisar duplicar suas regras de validação na sua aplicação React de frontend. Para ilustrar como isso funciona, vamos criar um formulário para criar novos usuários dentro da nossa aplicação.
 
-First, to enable Precognition for a route, the `HandlePrecognitiveRequests` middleware should be added to the route definition. You should also create a [form request](/docs/{{version}}/validation#form-request-validation) to house the route's validation rules:
+Primeiro, para habilitar o Precognition para uma rota, o middleware `HandlePrecognitiveRequests` deve ser adicionado à definição da rota. Você também deve criar uma [requisição de formulário](/docs/{{version}}/validation#form-request-validation) para conter as regras de validação da rota:
 
 ```php
 use App\Http\Requests\StoreUserRequest;
@@ -205,15 +205,15 @@ Route::post('/users', function (StoreUserRequest $request) {
 })->middleware([HandlePrecognitiveRequests::class]);
 ```
 
-Next, you should install the Laravel Precognition frontend helpers for React via NPM:
+Em seguida, você deve instalar os helpers de frontend do Laravel Precognition para React via NPM:
 
 ```shell
 npm install laravel-precognition-react
 ```
 
-With the Laravel Precognition package installed, you can now create a form object using Precognition's `useForm` function, providing the HTTP method (`post`), the target URL (`/users`), and the initial form data.
+Com o pacote Laravel Precognition instalado, agora você pode criar um objeto de formulário usando a função `useForm` do Precognition, fornecendo o método HTTP (`post`), a URL de destino (`/users`) e os dados iniciais do formulário.
 
-To enable live validation, you should listen to each input's `change` and `blur` event. In the `change` event handler, you should set the form's data with the `setData` function, passing the input's name and new value. Then, in the `blur` event handler invoke the form's `validate` method, providing the input's name:
+Para habilitar a validação ao vivo, você deve escutar os eventos `change` e `blur` de cada campo. No manipulador do evento `change`, você deve definir os dados do formulário com a função `setData`, passando o nome e o novo valor do campo. Em seguida, no manipulador do evento `blur`, invoque o método `validate` do formulário, fornecendo o nome do campo:
 
 ```jsx
 import { useForm } from 'laravel-precognition-react';
@@ -258,31 +258,31 @@ export default function Form() {
 };
 ```
 
-Now, as the form is filled by the user, Precognition will provide live validation output powered by the validation rules in the route's form request. When the form's inputs are changed, a debounced "precognitive" validation request will be sent to your Laravel application. You may configure the debounce timeout by calling the form's `setValidationTimeout` function:
+Agora, conforme o formulário é preenchido pelo usuário, o Precognition fornecerá uma saída de validação ao vivo alimentada pelas regras de validação da requisição de formulário da rota. Quando os campos do formulário são alterados, uma requisição de validação "precognitiva" com debounce será enviada para sua aplicação Laravel. Você pode configurar o timeout do debounce chamando a função `setValidationTimeout` do formulário:
 
 ```js
 form.setValidationTimeout(3000);
 ```
 
-When a validation request is in-flight, the form's `validating` property will be `true`:
+Quando uma requisição de validação está em andamento, a propriedade `validating` do formulário será `true`:
 
 ```jsx
 {form.validating && <div>Validating...</div>}
 ```
 
-Any validation errors returned during a validation request or a form submission will automatically populate the form's `errors` object:
+Qualquer erro de validação retornado durante uma requisição de validação ou um envio de formulário preencherá automaticamente o objeto `errors` do formulário:
 
 ```jsx
 {form.invalid('email') && <div>{form.errors.email}</div>}
 ```
 
-You can determine if the form has any errors using the form's `hasErrors` property:
+Você pode determinar se o formulário tem algum erro usando a propriedade `hasErrors` do formulário:
 
 ```jsx
 {form.hasErrors && <div><!-- ... --></div>}
 ```
 
-You may also determine if an input has passed or failed validation by passing the input's name to the form's `valid` and `invalid` functions, respectively:
+Você também pode determinar se um campo passou ou falhou na validação passando o nome do campo para as funções `valid` e `invalid` do formulário, respectivamente:
 
 ```jsx
 {form.valid('email') && <span>✅</span>}
@@ -291,9 +291,9 @@ You may also determine if an input has passed or failed validation by passing th
 ```
 
 > [!WARNING]
-> A form input will only appear as valid or invalid once it has changed and a validation response has been received.
+> Um campo de formulário só aparecerá como válido ou inválido depois que tiver sido alterado e uma resposta de validação tiver sido recebida.
 
-If you are validating a subset of a form's inputs with Precognition, it can be useful to manually clear errors. You may use the form's `forgetError` function to achieve this:
+Se você estiver validando um subconjunto dos campos de um formulário com o Precognition, pode ser útil limpar os erros manualmente. Você pode usar a função `forgetError` do formulário para isso:
 
 ```jsx
 <input
@@ -307,9 +307,9 @@ If you are validating a subset of a form's inputs with Precognition, it can be u
 >
 ```
 
-As we have seen, you can hook into an input's `blur` event and validate individual inputs as the user interacts with them; however, you may need to validate inputs that the user has not yet interacted with. This is common when building a "wizard", where you want to validate all visible inputs, whether the user has interacted with them or not, before moving to the next step.
+Como vimos, você pode se conectar ao evento `blur` de um campo e validar campos individuais à medida que o usuário interage com eles; porém, talvez você precise validar campos com os quais o usuário ainda não interagiu. Isso é comum ao criar um "wizard", onde você deseja validar todos os campos visíveis, o usuário tenha interagido com eles ou não, antes de passar para a próxima etapa.
 
-To do this with Precognition, you should call the `validate` method passing the field names you wish to validate to the `only` configuration key. You may handle the validation result with `onSuccess` or `onValidationError` callbacks:
+Para fazer isso com o Precognition, você deve chamar o método `validate` passando os nomes dos campos que deseja validar para a chave de configuração `only`. Você pode tratar o resultado da validação com os callbacks `onSuccess` ou `onValidationError`:
 
 ```jsx
 <button
@@ -322,7 +322,7 @@ To do this with Precognition, you should call the `validate` method passing the 
 >Next Step</button>
 ```
 
-Of course, you may also execute code in reaction to the response to the form submission. The form's `submit` function returns an Axios request promise. This provides a convenient way to access the response payload, reset the form's inputs on a successful form submission, or handle a failed request:
+Claro, você também pode executar código em reação à resposta do envio do formulário. A função `submit` do formulário retorna uma promise de requisição do Axios. Isso fornece uma maneira conveniente de acessar o payload da resposta, redefinir os campos do formulário após um envio de formulário bem-sucedido ou tratar uma requisição com falha:
 
 ```js
 const submit = (e) => {
@@ -340,7 +340,7 @@ const submit = (e) => {
 };
 ```
 
-You may determine if a form submission request is in-flight by inspecting the form's `processing` property:
+Você pode determinar se uma requisição de envio de formulário está em andamento inspecionando a propriedade `processing` do formulário:
 
 ```html
 <button disabled={form.processing}>
@@ -349,11 +349,11 @@ You may determine if a form submission request is in-flight by inspecting the fo
 ```
 
 <a name="using-alpine"></a>
-### Using Alpine and Blade
+### Usando o Alpine e o Blade
 
-Using Laravel Precognition, you can offer live validation experiences to your users without having to duplicate your validation rules in your frontend Alpine application. To illustrate how it works, let's build a form for creating new users within our application.
+Usando o Laravel Precognition, você pode oferecer experiências de validação ao vivo aos seus usuários sem precisar duplicar suas regras de validação na sua aplicação Alpine de frontend. Para ilustrar como isso funciona, vamos criar um formulário para criar novos usuários dentro da nossa aplicação.
 
-First, to enable Precognition for a route, the `HandlePrecognitiveRequests` middleware should be added to the route definition. You should also create a [form request](/docs/{{version}}/validation#form-request-validation) to house the route's validation rules:
+Primeiro, para habilitar o Precognition para uma rota, o middleware `HandlePrecognitiveRequests` deve ser adicionado à definição da rota. Você também deve criar uma [requisição de formulário](/docs/{{version}}/validation#form-request-validation) para conter as regras de validação da rota:
 
 ```php
 use App\Http\Requests\CreateUserRequest;
@@ -364,13 +364,13 @@ Route::post('/users', function (CreateUserRequest $request) {
 })->middleware([HandlePrecognitiveRequests::class]);
 ```
 
-Next, you should install the Laravel Precognition frontend helpers for Alpine via NPM:
+Em seguida, você deve instalar os helpers de frontend do Laravel Precognition para Alpine via NPM:
 
 ```shell
 npm install laravel-precognition-alpine
 ```
 
-Then, register the Precognition plugin with Alpine in your `resources/js/app.js` file:
+Em seguida, registre o plugin do Precognition no Alpine no seu arquivo `resources/js/app.js`:
 
 ```js
 import Alpine from 'alpinejs';
@@ -382,9 +382,9 @@ Alpine.plugin(Precognition);
 Alpine.start();
 ```
 
-With the Laravel Precognition package installed and registered, you can now create a form object using Precognition's `$form` "magic", providing the HTTP method (`post`), the target URL (`/users`), and the initial form data.
+Com o pacote Laravel Precognition instalado e registrado, agora você pode criar um objeto de formulário usando a "magia" `$form` do Precognition, fornecendo o método HTTP (`post`), a URL de destino (`/users`) e os dados iniciais do formulário.
 
-To enable live validation, you should bind the form's data to its relevant input and then listen to each input's `change` event. In the `change` event handler, you should invoke the form's `validate` method, providing the input's name:
+Para habilitar a validação ao vivo, você deve vincular os dados do formulário ao seu campo relevante e, em seguida, escutar o evento `change` de cada campo. No manipulador do evento `change`, você deve invocar o método `validate` do formulário, fornecendo o nome do campo:
 
 ```html
 <form x-data="{
@@ -422,13 +422,13 @@ To enable live validation, you should bind the form's data to its relevant input
 </form>
 ```
 
-Now, as the form is filled by the user, Precognition will provide live validation output powered by the validation rules in the route's form request. When the form's inputs are changed, a debounced "precognitive" validation request will be sent to your Laravel application. You may configure the debounce timeout by calling the form's `setValidationTimeout` function:
+Agora, conforme o formulário é preenchido pelo usuário, o Precognition fornecerá uma saída de validação ao vivo alimentada pelas regras de validação da requisição de formulário da rota. Quando os campos do formulário são alterados, uma requisição de validação "precognitiva" com debounce será enviada para sua aplicação Laravel. Você pode configurar o timeout do debounce chamando a função `setValidationTimeout` do formulário:
 
 ```js
 form.setValidationTimeout(3000);
 ```
 
-When a validation request is in-flight, the form's `validating` property will be `true`:
+Quando uma requisição de validação está em andamento, a propriedade `validating` do formulário será `true`:
 
 ```html
 <template x-if="form.validating">
@@ -436,7 +436,7 @@ When a validation request is in-flight, the form's `validating` property will be
 </template>
 ```
 
-Any validation errors returned during a validation request or a form submission will automatically populate the form's `errors` object:
+Qualquer erro de validação retornado durante uma requisição de validação ou um envio de formulário preencherá automaticamente o objeto `errors` do formulário:
 
 ```html
 <template x-if="form.invalid('email')">
@@ -444,7 +444,7 @@ Any validation errors returned during a validation request or a form submission 
 </template>
 ```
 
-You can determine if the form has any errors using the form's `hasErrors` property:
+Você pode determinar se o formulário tem algum erro usando a propriedade `hasErrors` do formulário:
 
 ```html
 <template x-if="form.hasErrors">
@@ -452,7 +452,7 @@ You can determine if the form has any errors using the form's `hasErrors` proper
 </template>
 ```
 
-You may also determine if an input has passed or failed validation by passing the input's name to the form's `valid` and `invalid` functions, respectively:
+Você também pode determinar se um campo passou ou falhou na validação passando o nome do campo para as funções `valid` e `invalid` do formulário, respectivamente:
 
 ```html
 <template x-if="form.valid('email')">
@@ -465,11 +465,11 @@ You may also determine if an input has passed or failed validation by passing th
 ```
 
 > [!WARNING]
-> A form input will only appear as valid or invalid once it has changed and a validation response has been received.
+> Um campo de formulário só aparecerá como válido ou inválido depois que tiver sido alterado e uma resposta de validação tiver sido recebida.
 
-As we have seen, you can hook into an input's `change` event and validate individual inputs as the user interacts with them; however, you may need to validate inputs that the user has not yet interacted with. This is common when building a "wizard", where you want to validate all visible inputs, whether the user has interacted with them or not, before moving to the next step.
+Como vimos, você pode se conectar ao evento `change` de um campo e validar campos individuais à medida que o usuário interage com eles; porém, talvez você precise validar campos com os quais o usuário ainda não interagiu. Isso é comum ao criar um "wizard", onde você deseja validar todos os campos visíveis, o usuário tenha interagido com eles ou não, antes de passar para a próxima etapa.
 
-To do this with Precognition, you should call the `validate` method passing the field names you wish to validate to the `only` configuration key. You may handle the validation result with `onSuccess` or `onValidationError` callbacks:
+Para fazer isso com o Precognition, você deve chamar o método `validate` passando os nomes dos campos que deseja validar para a chave de configuração `only`. Você pode tratar o resultado da validação com os callbacks `onSuccess` ou `onValidationError`:
 
 ```html
 <button
@@ -482,7 +482,7 @@ To do this with Precognition, you should call the `validate` method passing the 
 >Next Step</button>
 ```
 
-You may determine if a form submission request is in-flight by inspecting the form's `processing` property:
+Você pode determinar se uma requisição de envio de formulário está em andamento inspecionando a propriedade `processing` do formulário:
 
 ```html
 <button :disabled="form.processing">
@@ -491,9 +491,9 @@ You may determine if a form submission request is in-flight by inspecting the fo
 ```
 
 <a name="repopulating-old-form-data"></a>
-#### Repopulating Old Form Data
+#### Repreenchendo Dados Antigos do Formulário
 
-In the user creation example discussed above, we are using Precognition to perform live validation; however, we are performing a traditional server-side form submission to submit the form. So, the form should be populated with any "old" input and validation errors returned from the server-side form submission:
+No exemplo de criação de usuário discutido acima, estamos usando o Precognition para realizar validação ao vivo; porém, estamos realizando um envio de formulário tradicional do lado do servidor para enviar o formulário. Portanto, o formulário deve ser preenchido com qualquer entrada "antiga" e erros de validação retornados do envio de formulário do lado do servidor:
 
 ```html
 <form x-data="{
@@ -504,7 +504,7 @@ In the user creation example discussed above, we are using Precognition to perfo
 }">
 ```
 
-Alternatively, if you would like to submit the form via XHR you may use the form's `submit` function, which returns an Axios request promise:
+Como alternativa, se você preferir enviar o formulário via XHR, pode usar a função `submit` do formulário, que retorna uma promise de requisição do Axios:
 
 ```html
 <form
@@ -530,9 +530,9 @@ Alternatively, if you would like to submit the form via XHR you may use the form
 ```
 
 <a name="configuring-axios"></a>
-### Configuring Axios
+### Configurando o Axios
 
-The Precognition validation libraries use the [Axios](https://github.com/axios/axios) HTTP client to send requests to your application's backend. For convenience, the Axios instance may be customized if required by your application. For example, when using the `laravel-precognition-vue` library, you may add additional request headers to each outgoing request in your application's `resources/js/app.js` file:
+As bibliotecas de validação do Precognition usam o cliente HTTP [Axios](https://github.com/axios/axios) para enviar requisições ao backend da sua aplicação. Para maior conveniência, a instância do Axios pode ser personalizada, se necessário, pela sua aplicação. Por exemplo, ao usar a biblioteca `laravel-precognition-vue`, você pode adicionar cabeçalhos de requisição adicionais a cada requisição de saída no arquivo `resources/js/app.js` da sua aplicação:
 
 ```js
 import { client } from 'laravel-precognition-vue';
@@ -540,7 +540,7 @@ import { client } from 'laravel-precognition-vue';
 client.axios().defaults.headers.common['Authorization'] = authToken;
 ```
 
-Or, if you already have a configured Axios instance for your application, you may tell Precognition to use that instance instead:
+Ou, se você já tem uma instância do Axios configurada para sua aplicação, pode dizer ao Precognition para usar essa instância:
 
 ```js
 import Axios from 'axios';
@@ -553,9 +553,9 @@ client.use(window.axios)
 ```
 
 <a name="validating-arrays"></a>
-## Validating Arrays
+## Validando Arrays
 
-You may use wildcards to validate fields within arrays or nested objects. Each `*` matches a single path segment:
+Você pode usar curingas para validar campos dentro de arrays ou objetos aninhados. Cada `*` corresponde a um único segmento de caminho:
 
 ```js
 // Validate email for all users in an array...
@@ -569,11 +569,11 @@ form.validate('users.*.*');
 ```
 
 <a name="customizing-validation-rules"></a>
-## Customizing Validation Rules
+## Personalizando as Regras de Validação
 
-It is possible to customize the validation rules executed during a precognitive request by using the request's `isPrecognitive` method.
+É possível personalizar as regras de validação executadas durante uma requisição precognitiva usando o método `isPrecognitive` da requisição.
 
-For example, on a user creation form, we may want to validate that a password is "uncompromised" only on the final form submission. For precognitive validation requests, we will simply validate that the password is required and has a minimum of 8 characters. Using the `isPrecognitive` method, we can customize the rules defined by our form request:
+Por exemplo, em um formulário de criação de usuário, talvez queiramos validar que uma senha está "não comprometida" apenas no envio final do formulário. Para requisições de validação precognitivas, simplesmente validaremos que a senha é obrigatória e tem um mínimo de 8 caracteres. Usando o método `isPrecognitive`, podemos personalizar as regras definidas pela nossa requisição de formulário:
 
 ```php
 <?php
@@ -606,11 +606,11 @@ class StoreUserRequest extends FormRequest
 ```
 
 <a name="handling-file-uploads"></a>
-## Handling File Uploads
+## Manipulando Uploads de Arquivos
 
-By default, Laravel Precognition does not upload or validate files during a precognitive validation request. This ensure that large files are not unnecessarily uploaded multiple times.
+Por padrão, o Laravel Precognition não faz upload nem valida arquivos durante uma requisição de validação precognitiva. Isso garante que arquivos grandes não sejam enviados várias vezes desnecessariamente.
 
-Because of this behavior, you should ensure that your application [customizes the corresponding form request's validation rules](#customizing-validation-rules) to specify the field is only required for full form submissions:
+Por causa desse comportamento, você deve garantir que sua aplicação [personaliza as regras de validação da requisição de formulário correspondente](#customizing-validation-rules) para especificar que o campo só é obrigatório para envios completos de formulário:
 
 ```php
 /**
@@ -632,18 +632,18 @@ public function rules()
 }
 ```
 
-If you would like to include files in every validation request, you may invoke the `validateFiles` function on your client-side form instance:
+Se você quiser incluir arquivos em cada requisição de validação, pode invocar a função `validateFiles` na instância do formulário do lado do cliente:
 
 ```js
 form.validateFiles();
 ```
 
 <a name="managing-side-effects"></a>
-## Managing Side-Effects
+## Gerenciando Efeitos Colaterais
 
-When adding the `HandlePrecognitiveRequests` middleware to a route, you should consider if there are any side-effects in _other_ middleware that should be skipped during a precognitive request.
+Ao adicionar o middleware `HandlePrecognitiveRequests` a uma rota, você deve considerar se há efeitos colaterais em _outros_ middleware que devem ser ignorados durante uma requisição precognitiva.
 
-For example, you may have a middleware that increments the total number of "interactions" each user has with your application, but you may not want precognitive requests to be counted as an interaction. To accomplish this, we may check the request's `isPrecognitive` method before incrementing the interaction count:
+Por exemplo, você pode ter um middleware que incrementa o número total de "interações" que cada usuário tem com sua aplicação, mas talvez você não queira que requisições precognitivas sejam contadas como uma interação. Para isso, podemos verificar o método `isPrecognitive` da requisição antes de incrementar a contagem de interações:
 
 ```php
 <?php
@@ -671,11 +671,11 @@ class InteractionMiddleware
 ```
 
 <a name="testing"></a>
-## Testing
+## Testes
 
-If you would like to make precognitive requests in your tests, Laravel's `TestCase` includes a `withPrecognition` helper which will add the `Precognition` request header.
+Se você quiser fazer requisições precognitivas nos seus testes, o `TestCase` do Laravel inclui um helper `withPrecognition` que adicionará o cabeçalho de requisição `Precognition`.
 
-Additionally, if you would like to assert that a precognitive request was successful, e.g., did not return any validation errors, you may use the `assertSuccessfulPrecognition` method on the response:
+Além disso, se você quiser afirmar que uma requisição precognitiva foi bem-sucedida, por exemplo, não retornou nenhum erro de validação, você pode usar o método `assertSuccessfulPrecognition` na resposta:
 
 ```php tab=Pest
 it('validates registration form with precognition', function () {

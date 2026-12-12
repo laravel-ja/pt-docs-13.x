@@ -1,80 +1,80 @@
 # Laravel Passport
 
-- [Introduction](#introduction)
-    - [Passport or Sanctum?](#passport-or-sanctum)
-- [Installation](#installation)
-    - [Deploying Passport](#deploying-passport)
-    - [Upgrading Passport](#upgrading-passport)
-- [Configuration](#configuration)
-    - [Token Lifetimes](#token-lifetimes)
-    - [Overriding Default Models](#overriding-default-models)
-    - [Overriding Routes](#overriding-routes)
-- [Authorization Code Grant](#authorization-code-grant)
-    - [Managing Clients](#managing-clients)
-    - [Requesting Tokens](#requesting-tokens)
-    - [Managing Tokens](#managing-tokens)
-    - [Refreshing Tokens](#refreshing-tokens)
-    - [Revoking Tokens](#revoking-tokens)
-    - [Purging Tokens](#purging-tokens)
-- [Authorization Code Grant With PKCE](#code-grant-pkce)
-    - [Creating the Client](#creating-a-auth-pkce-grant-client)
-    - [Requesting Tokens](#requesting-auth-pkce-grant-tokens)
-- [Device Authorization Grant](#device-authorization-grant)
-    - [Creating a Device Authorization Grant Client](#creating-a-device-authorization-grant-client)
-    - [Requesting Tokens](#requesting-device-authorization-grant-tokens)
-- [Password Grant](#password-grant)
-    - [Creating a Password Grant Client](#creating-a-password-grant-client)
-    - [Requesting Tokens](#requesting-password-grant-tokens)
-    - [Requesting All Scopes](#requesting-all-scopes)
-    - [Customizing the User Provider](#customizing-the-user-provider)
-    - [Customizing the Username Field](#customizing-the-username-field)
-    - [Customizing the Password Validation](#customizing-the-password-validation)
-- [Implicit Grant](#implicit-grant)
-- [Client Credentials Grant](#client-credentials-grant)
-    - [Retrieving Tokens](#retrieving-tokens)
-- [Personal Access Tokens](#personal-access-tokens)
-    - [Creating a Personal Access Client](#creating-a-personal-access-client)
-    - [Customizing the User Provider](#customizing-the-user-provider-for-pat)
-    - [Managing Personal Access Tokens](#managing-personal-access-tokens)
-- [Protecting Routes](#protecting-routes)
+- [Introdução](#introduction)
+    - [Passport ou Sanctum?](#passport-or-sanctum)
+- [Instalação](#installation)
+    - [Implantando o Passport](#deploying-passport)
+    - [Atualizando o Passport](#upgrading-passport)
+- [Configuração](#configuration)
+    - [Duração dos Tokens](#token-lifetimes)
+    - [Sobrescrevendo os Models Padrão](#overriding-default-models)
+    - [Sobrescrevendo as Rotas](#overriding-routes)
+- [Grant de Código de Autorização](#authorization-code-grant)
+    - [Gerenciando Clientes](#managing-clients)
+    - [Solicitando Tokens](#requesting-tokens)
+    - [Gerenciando Tokens](#managing-tokens)
+    - [Atualizando Tokens](#refreshing-tokens)
+    - [Revogando Tokens](#revoking-tokens)
+    - [Expurgando Tokens](#purging-tokens)
+- [Grant de Código de Autorização com PKCE](#code-grant-pkce)
+    - [Criando o Cliente](#creating-a-auth-pkce-grant-client)
+    - [Solicitando Tokens](#requesting-auth-pkce-grant-tokens)
+- [Grant de Autorização de Dispositivo](#device-authorization-grant)
+    - [Criando um Cliente de Grant de Autorização de Dispositivo](#creating-a-device-authorization-grant-client)
+    - [Solicitando Tokens](#requesting-device-authorization-grant-tokens)
+- [Grant de Senha](#password-grant)
+    - [Criando um Cliente de Grant de Senha](#creating-a-password-grant-client)
+    - [Solicitando Tokens](#requesting-password-grant-tokens)
+    - [Solicitando Todos os Scopes](#requesting-all-scopes)
+    - [Personalizando o Provider de Usuário](#customizing-the-user-provider)
+    - [Personalizando o Campo de Nome de Usuário](#customizing-the-username-field)
+    - [Personalizando a Validação de Senha](#customizing-the-password-validation)
+- [Grant Implícito](#implicit-grant)
+- [Grant de Credenciais do Cliente](#client-credentials-grant)
+    - [Obtendo Tokens](#retrieving-tokens)
+- [Tokens de Acesso Pessoal](#personal-access-tokens)
+    - [Criando um Cliente de Acesso Pessoal](#creating-a-personal-access-client)
+    - [Personalizando o Provider de Usuário](#customizing-the-user-provider-for-pat)
+    - [Gerenciando Tokens de Acesso Pessoal](#managing-personal-access-tokens)
+- [Protegendo Rotas](#protecting-routes)
     - [Via Middleware](#via-middleware)
-    - [Passing the Access Token](#passing-the-access-token)
-- [Token Scopes](#token-scopes)
-    - [Defining Scopes](#defining-scopes)
-    - [Default Scope](#default-scope)
-    - [Assigning Scopes to Tokens](#assigning-scopes-to-tokens)
-    - [Checking Scopes](#checking-scopes)
-- [SPA Authentication](#spa-authentication)
-- [Events](#events)
-- [Testing](#testing)
+    - [Passando o Token de Acesso](#passing-the-access-token)
+- [Scopes do Token](#token-scopes)
+    - [Definindo Scopes](#defining-scopes)
+    - [Scope Padrão](#default-scope)
+    - [Atribuindo Scopes aos Tokens](#assigning-scopes-to-tokens)
+    - [Verificando Scopes](#checking-scopes)
+- [Autenticação de SPA](#spa-authentication)
+- [Eventos](#events)
+- [Testes](#testing)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-[Laravel Passport](https://github.com/laravel/passport) provides a full OAuth2 server implementation for your Laravel application in a matter of minutes. Passport is built on top of the [League OAuth2 server](https://github.com/thephpleague/oauth2-server) that is maintained by Andy Millington and Simon Hamp.
+[Laravel Passport](https://github.com/laravel/passport) fornece uma implementação completa de servidor OAuth2 para sua aplicação Laravel em poucos minutos. O Passport é construído sobre o [servidor OAuth2 do League](https://github.com/thephpleague/oauth2-server) mantido por Andy Millington e Simon Hamp.
 
 > [!NOTE]
-> This documentation assumes you are already familiar with OAuth2. If you do not know anything about OAuth2, consider familiarizing yourself with the general [terminology](https://oauth2.thephpleague.com/terminology/) and features of OAuth2 before continuing.
+> Esta documentação pressupõe que você já está familiarizado com o OAuth2. Se você não sabe nada sobre OAuth2, considere familiarizar-se com a [terminologia](https://oauth2.thephpleague.com/terminology/) geral e os recursos do OAuth2 antes de continuar.
 
 <a name="passport-or-sanctum"></a>
-### Passport or Sanctum?
+### Passport ou Sanctum?
 
-Before getting started, you may wish to determine if your application would be better served by Laravel Passport or [Laravel Sanctum](/docs/{{version}}/sanctum). If your application absolutely needs to support OAuth2, then you should use Laravel Passport.
+Antes de começar, talvez você queira determinar se sua aplicação seria melhor atendida pelo Laravel Passport ou pelo [Laravel Sanctum](/docs/{{version}}/sanctum). Se sua aplicação absolutamente precisa ser compatível com OAuth2, então você deve usar o Laravel Passport.
 
-However, if you are attempting to authenticate a single-page application, mobile application, or issue API tokens, you should use [Laravel Sanctum](/docs/{{version}}/sanctum). Laravel Sanctum does not support OAuth2; however, it provides a much simpler API authentication development experience.
+No entanto, se você está tentando autenticar uma aplicação de página única (single-page application), uma aplicação móvel ou emitir tokens de API, deve usar o [Laravel Sanctum](/docs/{{version}}/sanctum). O Laravel Sanctum não é compatível com OAuth2; no entanto, ele oferece uma experiência de desenvolvimento de autenticação de API muito mais simples.
 
 <a name="installation"></a>
-## Installation
+## Instalação
 
-You may install Laravel Passport via the `install:api` Artisan command:
+Você pode instalar o Laravel Passport por meio do comando Artisan `install:api`:
 
 ```shell
 php artisan install:api --passport
 ```
 
-This command will publish and run the database migrations necessary for creating the tables your application needs to store OAuth2 clients and access tokens. The command will also create the encryption keys required to generate secure access tokens.
+Este comando publicará e executará as migrações de banco de dados necessárias para criar as tabelas de que sua aplicação precisa para armazenar clientes OAuth2 e tokens de acesso. O comando também criará as chaves de criptografia necessárias para gerar tokens de acesso seguros.
 
-After running the `install:api` command, add the `Laravel\Passport\HasApiTokens` trait and `Laravel\Passport\Contracts\OAuthenticatable` interface to your `App\Models\User` model. This trait will provide a few helper methods to your model which allow you to inspect the authenticated user's token and scopes:
+Depois de executar o comando `install:api`, adicione a trait `Laravel\Passport\HasApiTokens` e a interface `Laravel\Passport\Contracts\OAuthenticatable` ao seu model `App\Models\User`. Essa trait fornecerá alguns métodos auxiliares ao seu model que permitem inspecionar o token e os scopes do usuário autenticado:
 
 ```php
 <?php
@@ -93,7 +93,7 @@ class User extends Authenticatable implements OAuthenticatable
 }
 ```
 
-Finally, in your application's `config/auth.php` configuration file, you should define an `api` authentication guard and set the `driver` option to `passport`. This will instruct your application to use Passport's `TokenGuard` when authenticating incoming API requests:
+Por fim, no arquivo de configuração `config/auth.php` da sua aplicação, você deve definir um guard de autenticação `api` e definir a opção `driver` como `passport`. Isso instruirá sua aplicação a usar o `TokenGuard` do Passport ao autenticar requisições de API de entrada:
 
 ```php
 'guards' => [
@@ -110,15 +110,15 @@ Finally, in your application's `config/auth.php` configuration file, you should 
 ```
 
 <a name="deploying-passport"></a>
-### Deploying Passport
+### Implantando o Passport
 
-When deploying Passport to your application's servers for the first time, you will likely need to run the `passport:keys` command. This command generates the encryption keys Passport needs in order to generate access tokens. The generated keys are not typically kept in source control:
+Ao implantar o Passport nos servidores da sua aplicação pela primeira vez, você provavelmente precisará executar o comando `passport:keys`. Esse comando gera as chaves de criptografia de que o Passport precisa para gerar tokens de acesso. As chaves geradas normalmente não são mantidas no controle de versão:
 
 ```shell
 php artisan passport:keys
 ```
 
-If necessary, you may define the path where Passport's keys should be loaded from. You may use the `Passport::loadKeysFrom` method to accomplish this. Typically, this method should be called from the `boot` method of your application's `App\Providers\AppServiceProvider` class:
+Se necessário, você pode definir o caminho de onde as chaves do Passport devem ser carregadas. Você pode usar o método `Passport::loadKeysFrom` para isso. Normalmente, esse método deve ser chamado a partir do método `boot` da classe `App\Providers\AppServiceProvider` da sua aplicação:
 
 ```php
 /**
@@ -131,15 +131,15 @@ public function boot(): void
 ```
 
 <a name="loading-keys-from-the-environment"></a>
-#### Loading Keys From the Environment
+#### Carregando Chaves a partir do Ambiente
 
-Alternatively, you may publish Passport's configuration file using the `vendor:publish` Artisan command:
+Como alternativa, você pode publicar o arquivo de configuração do Passport usando o comando Artisan `vendor:publish`:
 
 ```shell
 php artisan vendor:publish --tag=passport-config
 ```
 
-After the configuration file has been published, you may load your application's encryption keys by defining them as environment variables:
+Depois que o arquivo de configuração for publicado, você pode carregar as chaves de criptografia da sua aplicação definindo-as como variáveis de ambiente:
 
 ```ini
 PASSPORT_PRIVATE_KEY="-----BEGIN RSA PRIVATE KEY-----
@@ -152,17 +152,17 @@ PASSPORT_PUBLIC_KEY="-----BEGIN PUBLIC KEY-----
 ```
 
 <a name="upgrading-passport"></a>
-### Upgrading Passport
+### Atualizando o Passport
 
-When upgrading to a new major version of Passport, it's important that you carefully review [the upgrade guide](https://github.com/laravel/passport/blob/master/UPGRADE.md).
+Ao atualizar para uma nova versão principal do Passport, é importante revisar cuidadosamente [o guia de atualização](https://github.com/laravel/passport/blob/master/UPGRADE.md).
 
 <a name="configuration"></a>
-## Configuration
+## Configuração
 
 <a name="token-lifetimes"></a>
-### Token Lifetimes
+### Duração dos Tokens
 
-By default, Passport issues long-lived access tokens that expire after one year. If you would like to configure a longer / shorter token lifetime, you may use the `tokensExpireIn`, `refreshTokensExpireIn`, and `personalAccessTokensExpireIn` methods. These methods should be called from the `boot` method of your application's `App\Providers\AppServiceProvider` class:
+Por padrão, o Passport emite tokens de acesso de longa duração que expiram após um ano. Se você quiser configurar uma duração de token mais longa / mais curta, pode usar os métodos `tokensExpireIn`, `refreshTokensExpireIn` e `personalAccessTokensExpireIn`. Esses métodos devem ser chamados a partir do método `boot` da classe `App\Providers\AppServiceProvider` da sua aplicação:
 
 ```php
 use Carbon\CarbonInterval;
@@ -179,12 +179,12 @@ public function boot(): void
 ```
 
 > [!WARNING]
-> The `expires_at` columns on Passport's database tables are read-only and for display purposes only. When issuing tokens, Passport stores the expiration information within the signed and encrypted tokens. If you need to invalidate a token you should [revoke it](#revoking-tokens).
+> As colunas `expires_at` nas tabelas de banco de dados do Passport são somente leitura e servem apenas para exibição. Ao emitir tokens, o Passport armazena as informações de expiração dentro dos tokens assinados e criptografados. Se você precisar invalidar um token, deve [revogá-lo](#revoking-tokens).
 
 <a name="overriding-default-models"></a>
-### Overriding Default Models
+### Sobrescrevendo os Models Padrão
 
-You are free to extend the models used internally by Passport by defining your own model and extending the corresponding Passport model:
+Você pode estender os models usados internamente pelo Passport definindo seu próprio model e estendendo o model correspondente do Passport:
 
 ```php
 use Laravel\Passport\Client as PassportClient;
@@ -195,7 +195,7 @@ class Client extends PassportClient
 }
 ```
 
-After defining your model, you may instruct Passport to use your custom model via the `Laravel\Passport\Passport` class. Typically, you should inform Passport about your custom models in the `boot` method of your application's `App\Providers\AppServiceProvider` class:
+Depois de definir seu model, você pode instruir o Passport a usar seu model personalizado por meio da classe `Laravel\Passport\Passport`. Normalmente, você deve informar ao Passport sobre seus models personalizados no método `boot` da classe `App\Providers\AppServiceProvider` da sua aplicação:
 
 ```php
 use App\Models\Passport\AuthCode;
@@ -219,9 +219,9 @@ public function boot(): void
 ```
 
 <a name="overriding-routes"></a>
-### Overriding Routes
+### Sobrescrevendo as Rotas
 
-Sometimes you may wish to customize the routes defined by Passport. To achieve this, you first need to ignore the routes registered by Passport by adding `Passport::ignoreRoutes` to the `register` method of your application's `AppServiceProvider`:
+Às vezes, você pode querer personalizar as rotas definidas pelo Passport. Para isso, primeiro você precisa ignorar as rotas registradas pelo Passport adicionando `Passport::ignoreRoutes` ao método `register` do `AppServiceProvider` da sua aplicação:
 
 ```php
 use Laravel\Passport\Passport;
@@ -235,7 +235,7 @@ public function register(): void
 }
 ```
 
-Then, you may copy the routes defined by Passport in [its routes file](https://github.com/laravel/passport/blob/master/routes/web.php) to your application's `routes/web.php` file and modify them to your liking:
+Em seguida, você pode copiar as rotas definidas pelo Passport em [seu arquivo de rotas](https://github.com/laravel/passport/blob/master/routes/web.php) para o arquivo `routes/web.php` da sua aplicação e modificá-las como preferir:
 
 ```php
 Route::group([
@@ -248,13 +248,13 @@ Route::group([
 ```
 
 <a name="authorization-code-grant"></a>
-## Authorization Code Grant
+## Grant de Código de Autorização
 
-Using OAuth2 via authorization codes is how most developers are familiar with OAuth2. When using authorization codes, a client application will redirect a user to your server where they will either approve or deny the request to issue an access token to the client.
+Usar o OAuth2 por meio de códigos de autorização é a forma como a maioria dos desenvolvedores conhece o OAuth2. Ao usar códigos de autorização, uma aplicação cliente redirecionará um usuário para o seu servidor, onde ele poderá aprovar ou negar a requisição para emitir um token de acesso ao cliente.
 
-To get started, we need to instruct Passport how to return our "authorization" view.
+Para começar, precisamos instruir o Passport sobre como retornar nossa view de "autorização".
 
-All the authorization view's rendering logic may be customized using the appropriate methods available via the `Laravel\Passport\Passport` class. Typically, you should call this method from the `boot` method of your application's `App\Providers\AppServiceProvider` class:
+Toda a lógica de renderização da view de autorização pode ser personalizada usando os métodos apropriados disponíveis na classe `Laravel\Passport\Passport`. Normalmente, você deve chamar esse método a partir do método `boot` da classe `App\Providers\AppServiceProvider` da sua aplicação:
 
 ```php
 use Inertia\Inertia;
@@ -281,32 +281,32 @@ public function boot(): void
 }
 ```
 
-Passport will automatically define the `/oauth/authorize` route that returns this view. Your `auth.oauth.authorize` template should include a form that makes a POST request to the `passport.authorizations.approve` route to approve the authorization and a form that makes a DELETE request to the `passport.authorizations.deny` route to deny the authorization. The `passport.authorizations.approve` and `passport.authorizations.deny` routes expect `state`, `client_id`, and `auth_token` fields.
+O Passport definirá automaticamente a rota `/oauth/authorize` que retorna essa view. Seu template `auth.oauth.authorize` deve incluir um formulário que faça uma requisição POST para a rota `passport.authorizations.approve` para aprovar a autorização e um formulário que faça uma requisição DELETE para a rota `passport.authorizations.deny` para negar a autorização. As rotas `passport.authorizations.approve` e `passport.authorizations.deny` esperam os campos `state`, `client_id` e `auth_token`.
 
 <a name="managing-clients"></a>
-### Managing Clients
+### Gerenciando Clientes
 
-Developers building applications that need to interact with your application's API will need to register their application with yours by creating a "client". Typically, this consists of providing the name of their application and a URI that your application can redirect to after users approve their request for authorization.
+Desenvolvedores que constroem aplicações que precisam interagir com a API da sua aplicação precisarão registrar sua aplicação na sua, criando um "cliente". Normalmente, isso consiste em fornecer o nome da sua aplicação e uma URI para a qual sua aplicação pode redirecionar após os usuários aprovarem sua requisição de autorização.
 
 <a name="managing-first-party-clients"></a>
-#### First-Party Clients
+#### Clientes First-Party
 
-The simplest way to create a client is using the `passport:client` Artisan command. This command may be used to create first-party clients or testing your OAuth2 functionality. When you run the `passport:client` command, Passport will prompt you for more information about your client and will provide you with a client ID and secret:
+A maneira mais simples de criar um cliente é usar o comando Artisan `passport:client`. Esse comando pode ser usado para criar clientes first-party ou para testar sua funcionalidade OAuth2. Ao executar o comando `passport:client`, o Passport solicitará mais informações sobre seu cliente e fornecerá um ID de cliente e um segredo:
 
 ```shell
 php artisan passport:client
 ```
 
-If you would like to allow multiple redirect URIs for your client, you may specify them using a comma-delimited list when prompted for the URI by the `passport:client` command. Any URIs which contain commas should be URI encoded:
+Se você quiser permitir várias URIs de redirecionamento para seu cliente, pode especificá-las usando uma lista delimitada por vírgulas quando solicitado pela URI pelo comando `passport:client`. Todas as URIs que contêm vírgulas devem ser codificadas em URI:
 
 ```shell
 https://third-party-app.com/callback,https://example.com/oauth/redirect
 ```
 
 <a name="managing-third-party-clients"></a>
-#### Third-Party Clients
+#### Clientes de Terceiros
 
-Since your application's users will not be able to utilize the `passport:client` command, you may use `createAuthorizationCodeGrantClient` method of the `Laravel\Passport\ClientRepository` class to register a client for a given user:
+Como os usuários da sua aplicação não poderão utilizar o comando `passport:client`, você pode usar o método `createAuthorizationCodeGrantClient` da classe `Laravel\Passport\ClientRepository` para registrar um cliente para um determinado usuário:
 
 ```php
 use App\Models\User;
@@ -327,15 +327,15 @@ $client = app(ClientRepository::class)->createAuthorizationCodeGrantClient(
 $clients = $user->oauthApps()->get();
 ```
 
-The `createAuthorizationCodeGrantClient` method returns an instance of `Laravel\Passport\Client`. You may display the `$client->id` as the client ID and `$client->plainSecret` as the client secret to the user.
+O método `createAuthorizationCodeGrantClient` retorna uma instância de `Laravel\Passport\Client`. Você pode exibir o `$client->id` como o ID do cliente e o `$client->plainSecret` como o segredo do cliente para o usuário.
 
 <a name="requesting-tokens"></a>
-### Requesting Tokens
+### Solicitando Tokens
 
 <a name="requesting-tokens-redirecting-for-authorization"></a>
-#### Redirecting for Authorization
+#### Redirecionando para Autorização
 
-Once a client has been created, developers may use their client ID and secret to request an authorization code and access token from your application. First, the consuming application should make a redirect request to your application's `/oauth/authorize` route like so:
+Depois que um cliente for criado, os desenvolvedores podem usar seu ID de cliente e segredo para solicitar um código de autorização e um token de acesso da sua aplicação. Primeiro, a aplicação consumidora deve fazer uma requisição de redirecionamento para a rota `/oauth/authorize` da sua aplicação, da seguinte forma:
 
 ```php
 use Illuminate\Http\Request;
@@ -357,21 +357,21 @@ Route::get('/redirect', function (Request $request) {
 });
 ```
 
-The `prompt` parameter may be used to specify the authentication behavior of the Passport application.
+O parâmetro `prompt` pode ser usado para especificar o comportamento de autenticação da aplicação Passport.
 
-If the `prompt` value is `none`, Passport will always throw an authentication error if the user is not already authenticated with the Passport application. If the value is `consent`, Passport will always display the authorization approval screen, even if all scopes were previously granted to the consuming application. When the value is `login`, the Passport application will always prompt the user to re-login to the application, even if they already have an existing session.
+Se o valor de `prompt` for `none`, o Passport sempre lançará um erro de autenticação se o usuário ainda não estiver autenticado na aplicação Passport. Se o valor for `consent`, o Passport sempre exibirá a tela de aprovação da autorização, mesmo que todos os scopes já tenham sido concedidos anteriormente à aplicação consumidora. Quando o valor for `login`, a aplicação Passport sempre solicitará que o usuário faça login novamente na aplicação, mesmo que ele já tenha uma sessão existente.
 
-If no `prompt` value is provided, the user will be prompted for authorization only if they have not previously authorized access to the consuming application for the requested scopes.
+Se nenhum valor de `prompt` for fornecido, o usuário será solicitado a autorizar apenas se ele não tiver autorizado anteriormente o acesso à aplicação consumidora para os scopes solicitados.
 
 > [!NOTE]
-> Remember, the `/oauth/authorize` route is already defined by Passport. You do not need to manually define this route.
+> Lembre-se: a rota `/oauth/authorize` já é definida pelo Passport. Você não precisa definir essa rota manualmente.
 
 <a name="approving-the-request"></a>
-#### Approving the Request
+#### Aprovando a Requisição
 
-When receiving authorization requests, Passport will automatically respond based on the value of `prompt` parameter (if present) and may display a template to the user allowing them to approve or deny the authorization request. If they approve the request, they will be redirected back to the `redirect_uri` that was specified by the consuming application. The `redirect_uri` must match the `redirect` URL that was specified when the client was created.
+Ao receber requisições de autorização, o Passport responderá automaticamente com base no valor do parâmetro `prompt` (se presente) e pode exibir um template ao usuário permitindo que ele aprove ou negue a requisição de autorização. Se ele aprovar a requisição, será redirecionado de volta para o `redirect_uri` especificado pela aplicação consumidora. O `redirect_uri` deve corresponder à URL `redirect` especificada quando o cliente foi criado.
 
-Sometimes you may wish to skip the authorization prompt, such as when authorizing a first-party client. You may accomplish this by [extending the `Client` model](#overriding-default-models) and defining a `skipsAuthorization` method. If `skipsAuthorization` returns `true` the client will be approved and the user will be redirected back to the `redirect_uri` immediately, unless the consuming application has explicitly set the `prompt` parameter when redirecting for authorization:
+Às vezes, você pode querer ignorar o prompt de autorização, como ao autorizar um cliente first-party. Você pode fazer isso [estendendo o model `Client`](#overriding-default-models) e definindo um método `skipsAuthorization`. Se `skipsAuthorization` retornar `true`, o cliente será aprovado e o usuário será redirecionado de volta para o `redirect_uri` imediatamente, a menos que a aplicação consumidora tenha definido explicitamente o parâmetro `prompt` ao redirecionar para autorização:
 
 ```php
 <?php
@@ -396,9 +396,9 @@ class Client extends BaseClient
 ```
 
 <a name="requesting-tokens-converting-authorization-codes-to-access-tokens"></a>
-#### Converting Authorization Codes to Access Tokens
+#### Convertendo Códigos de Autorização em Tokens de Acesso
 
-If the user approves the authorization request, they will be redirected back to the consuming application. The consumer should first verify the `state` parameter against the value that was stored prior to the redirect. If the state parameter matches then the consumer should issue a `POST` request to your application to request an access token. The request should include the authorization code that was issued by your application when the user approved the authorization request:
+Se o usuário aprovar a requisição de autorização, ele será redirecionado de volta para a aplicação consumidora. O consumidor deve primeiro verificar o parâmetro `state` em relação ao valor armazenado antes do redirecionamento. Se o parâmetro state corresponder, o consumidor deve emitir uma requisição `POST` para sua aplicação para solicitar um token de acesso. A requisição deve incluir o código de autorização emitido pela sua aplicação quando o usuário aprovou a requisição de autorização:
 
 ```php
 use Illuminate\Http\Request;
@@ -425,15 +425,15 @@ Route::get('/callback', function (Request $request) {
 });
 ```
 
-This `/oauth/token` route will return a JSON response containing `access_token`, `refresh_token`, and `expires_in` attributes. The `expires_in` attribute contains the number of seconds until the access token expires.
+Esta rota `/oauth/token` retornará uma resposta JSON contendo os atributos `access_token`, `refresh_token` e `expires_in`. O atributo `expires_in` contém o número de segundos até o token de acesso expirar.
 
 > [!NOTE]
-> Like the `/oauth/authorize` route, the `/oauth/token` route is defined for you by Passport. There is no need to manually define this route.
+> Como a rota `/oauth/authorize`, a rota `/oauth/token` é definida para você pelo Passport. Não há necessidade de definir essa rota manualmente.
 
 <a name="managing-tokens"></a>
-### Managing Tokens
+### Gerenciando Tokens
 
-You may retrieve user's authorized tokens using the `tokens` method of the `Laravel\Passport\HasApiTokens` trait. For example, this may be used to offer your users a dashboard to keep track of their connections with third-party applications:
+Você pode obter os tokens autorizados do usuário usando o método `tokens` da trait `Laravel\Passport\HasApiTokens`. Por exemplo, isso pode ser usado para oferecer aos seus usuários um painel de administração para acompanhar suas conexões com aplicações de terceiros:
 
 ```php
 use App\Models\User;
@@ -462,9 +462,9 @@ $connections = $tokens->load('client')
 ```
 
 <a name="refreshing-tokens"></a>
-### Refreshing Tokens
+### Atualizando Tokens
 
-If your application issues short-lived access tokens, users will need to refresh their access tokens via the refresh token that was provided to them when the access token was issued:
+Se sua aplicação emite tokens de acesso de curta duração, os usuários precisarão atualizar seus tokens de acesso por meio do refresh token fornecido a eles quando o token de acesso foi emitido:
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -480,12 +480,12 @@ $response = Http::asForm()->post('https://passport-app.test/oauth/token', [
 return $response->json();
 ```
 
-This `/oauth/token` route will return a JSON response containing `access_token`, `refresh_token`, and `expires_in` attributes. The `expires_in` attribute contains the number of seconds until the access token expires.
+Esta rota `/oauth/token` retornará uma resposta JSON contendo os atributos `access_token`, `refresh_token` e `expires_in`. O atributo `expires_in` contém o número de segundos até o token de acesso expirar.
 
 <a name="revoking-tokens"></a>
-### Revoking Tokens
+### Revogando Tokens
 
-You may revoke a token by using the `revoke` method on the `Laravel\Passport\Token` model. You may revoke a token's refresh token using the `revoke` method on the `Laravel\Passport\RefreshToken` model:
+Você pode revogar um token usando o método `revoke` no model `Laravel\Passport\Token`. Você pode revogar o refresh token de um token usando o método `revoke` no model `Laravel\Passport\RefreshToken`:
 
 ```php
 use Laravel\Passport\Passport;
@@ -507,9 +507,9 @@ User::find($userId)->tokens()->each(function (Token $token) {
 ```
 
 <a name="purging-tokens"></a>
-### Purging Tokens
+### Expurgando Tokens
 
-When tokens have been revoked or expired, you might want to purge them from the database. Passport's included `passport:purge` Artisan command can do this for you:
+Quando os tokens tiverem sido revogados ou expirados, você pode querer expurgá-los do banco de dados. O comando Artisan `passport:purge` incluído no Passport pode fazer isso por você:
 
 ```shell
 # Purge revoked and expired tokens, auth codes, and device codes...
@@ -525,7 +525,7 @@ php artisan passport:purge --revoked
 php artisan passport:purge --expired
 ```
 
-You may also configure a [scheduled job](/docs/{{version}}/scheduling) in your application's `routes/console.php` file to automatically prune your tokens on a schedule:
+Você também pode configurar um [job agendado](/docs/{{version}}/scheduling) no arquivo `routes/console.php` da sua aplicação para expurgar automaticamente seus tokens conforme uma programação:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -534,30 +534,30 @@ Schedule::command('passport:purge')->hourly();
 ```
 
 <a name="code-grant-pkce"></a>
-## Authorization Code Grant With PKCE
+## Grant de Código de Autorização com PKCE
 
-The Authorization Code grant with "Proof Key for Code Exchange" (PKCE) is a secure way to authenticate single page applications or mobile applications to access your API. This grant should be used when you can't guarantee that the client secret will be stored confidentially or in order to mitigate the threat of having the authorization code intercepted by an attacker. A combination of a "code verifier" and a "code challenge" replaces the client secret when exchanging the authorization code for an access token.
+O grant de código de autorização com "Proof Key for Code Exchange" (PKCE) é uma maneira segura de autenticar aplicações de página única ou aplicações móveis para acessar sua API. Esse grant deve ser usado quando você não pode garantir que o segredo do cliente será armazenado de forma confidencial ou para mitigar a ameaça de o código de autorização ser interceptado por um atacante. Uma combinação de um "verificador de código" e um "desafio de código" substitui o segredo do cliente ao trocar o código de autorização por um token de acesso.
 
 <a name="creating-a-auth-pkce-grant-client"></a>
-### Creating the Client
+### Criando o Cliente
 
-Before your application can issue tokens via the authorization code grant with PKCE, you will need to create a PKCE-enabled client. You may do this using the `passport:client` Artisan command with the `--public` option:
+Antes que sua aplicação possa emitir tokens por meio do grant de código de autorização com PKCE, você precisará criar um cliente com PKCE habilitado. Você pode fazer isso usando o comando Artisan `passport:client` com a opção `--public`:
 
 ```shell
 php artisan passport:client --public
 ```
 
 <a name="requesting-auth-pkce-grant-tokens"></a>
-### Requesting Tokens
+### Solicitando Tokens
 
 <a name="code-verifier-code-challenge"></a>
-#### Code Verifier and Code Challenge
+#### Verificador de Código e Desafio de Código
 
-As this authorization grant does not provide a client secret, developers will need to generate a combination of a code verifier and a code challenge in order to request a token.
+Como esse grant de autorização não fornece um segredo de cliente, os desenvolvedores precisarão gerar uma combinação de um verificador de código e um desafio de código para solicitar um token.
 
-The code verifier should be a random string of between 43 and 128 characters containing letters, numbers, and `"-"`, `"."`, `"_"`, `"~"` characters, as defined in the [RFC 7636 specification](https://tools.ietf.org/html/rfc7636).
+O verificador de código deve ser uma string aleatória de entre 43 e 128 caracteres contendo letras, números e caracteres `"-"`, `"."`, `"_"`, `"~"`, conforme definido na [especificação RFC 7636](https://tools.ietf.org/html/rfc7636).
 
-The code challenge should be a Base64 encoded string with URL and filename-safe characters. The trailing `'='` characters should be removed and no line breaks, whitespace, or other additional characters should be present.
+O desafio de código deve ser uma string codificada em Base64 com caracteres seguros para URL e nomes de arquivo. Os caracteres `'='` finais devem ser removidos e nenhuma quebra de linha, espaço em branco ou outros caracteres adicionais devem estar presentes.
 
 ```php
 $encoded = base64_encode(hash('sha256', $codeVerifier, true));
@@ -566,9 +566,9 @@ $codeChallenge = strtr(rtrim($encoded, '='), '+/', '-_');
 ```
 
 <a name="code-grant-pkce-redirecting-for-authorization"></a>
-#### Redirecting for Authorization
+#### Redirecionando para Autorização
 
-Once a client has been created, you may use the client ID and the generated code verifier and code challenge to request an authorization code and access token from your application. First, the consuming application should make a redirect request to your application's `/oauth/authorize` route:
+Depois que um cliente for criado, você pode usar o ID do cliente e o verificador de código e o desafio de código gerados para solicitar um código de autorização e um token de acesso da sua aplicação. Primeiro, a aplicação consumidora deve fazer uma requisição de redirecionamento para a rota `/oauth/authorize` da sua aplicação:
 
 ```php
 use Illuminate\Http\Request;
@@ -601,11 +601,11 @@ Route::get('/redirect', function (Request $request) {
 ```
 
 <a name="code-grant-pkce-converting-authorization-codes-to-access-tokens"></a>
-#### Converting Authorization Codes to Access Tokens
+#### Convertendo Códigos de Autorização em Tokens de Acesso
 
-If the user approves the authorization request, they will be redirected back to the consuming application. The consumer should verify the `state` parameter against the value that was stored prior to the redirect, as in the standard Authorization Code Grant.
+Se o usuário aprovar a requisição de autorização, ele será redirecionado de volta para a aplicação consumidora. O consumidor deve verificar o parâmetro `state` em relação ao valor armazenado antes do redirecionamento, como no Grant de Código de Autorização padrão.
 
-If the state parameter matches, the consumer should issue a `POST` request to your application to request an access token. The request should include the authorization code that was issued by your application when the user approved the authorization request along with the originally generated code verifier:
+Se o parâmetro state corresponder, o consumidor deve emitir uma requisição `POST` para sua aplicação para solicitar um token de acesso. A requisição deve incluir o código de autorização emitido pela sua aplicação quando o usuário aprovou a requisição de autorização, juntamente com o verificador de código gerado originalmente:
 
 ```php
 use Illuminate\Http\Request;
@@ -634,13 +634,13 @@ Route::get('/callback', function (Request $request) {
 ```
 
 <a name="device-authorization-grant"></a>
-## Device Authorization Grant
+## Grant de Autorização de Dispositivo
 
-The OAuth2 device authorization grant allows browserless or limited input devices, such as TVs and game consoles, to obtain an access token by exchanging a "device code". When using device flow, the device client will instruct the user to use a secondary device, such as a computer or a smartphone and connect to your server where they will enter the provided "user code" and either approve or deny the access request.
+O grant de autorização de dispositivo OAuth2 permite que dispositivos sem navegador ou com entrada limitada, como TVs e consoles de videogame, obtenham um token de acesso trocando um "código de dispositivo". Ao usar o fluxo de dispositivo, o cliente de dispositivo instruirá o usuário a usar um dispositivo secundário, como um computador ou um smartphone, e conectar-se ao seu servidor, onde ele inserirá o "código de usuário" fornecido e aprovará ou negará a requisição de acesso.
 
-To get started, we need to instruct Passport how to return our "user code" and "authorization" views.
+Para começar, precisamos instruir o Passport sobre como retornar nossas views de "código de usuário" e de "autorização".
 
-All the authorization view's rendering logic may be customized using the appropriate methods available via the `Laravel\Passport\Passport` class. Typically, you should call this method from the `boot` method of your application's `App\Providers\AppServiceProvider` class.
+Toda a lógica de renderização da view de autorização pode ser personalizada usando os métodos apropriados disponíveis na classe `Laravel\Passport\Passport`. Normalmente, você deve chamar esse método a partir do método `boot` da classe `App\Providers\AppServiceProvider` da sua aplicação.
 
 ```php
 use Inertia\Inertia;
@@ -674,20 +674,20 @@ public function boot(): void
 }
 ```
 
-Passport will automatically define routes that return these views. Your `auth.oauth.device.user-code` template should include a form that makes a GET request to the `passport.device.authorizations.authorize` route. The `passport.device.authorizations.authorize` route expects a `user_code` query parameter.
+O Passport definirá automaticamente rotas que retornam essas views. Seu template `auth.oauth.device.user-code` deve incluir um formulário que faça uma requisição GET para a rota `passport.device.authorizations.authorize`. A rota `passport.device.authorizations.authorize` espera um parâmetro de consulta `user_code`.
 
-Your `auth.oauth.device.authorize` template should include a form that makes a POST request to the `passport.device.authorizations.approve` route to approve the authorization and a form that makes a DELETE request to the `passport.device.authorizations.deny` route to deny the authorization. The `passport.device.authorizations.approve` and `passport.device.authorizations.deny` routes expect `state`, `client_id`, and `auth_token` fields.
+Seu template `auth.oauth.device.authorize` deve incluir um formulário que faça uma requisição POST para a rota `passport.device.authorizations.approve` para aprovar a autorização e um formulário que faça uma requisição DELETE para a rota `passport.device.authorizations.deny` para negar a autorização. As rotas `passport.device.authorizations.approve` e `passport.device.authorizations.deny` esperam os campos `state`, `client_id` e `auth_token`.
 
 <a name="creating-a-device-authorization-grant-client"></a>
-### Creating a Device Authorization Grant Client
+### Criando um Cliente de Grant de Autorização de Dispositivo
 
-Before your application can issue tokens via the device authorization grant, you will need to create a device flow enabled client. You may do this using the `passport:client` Artisan command with the `--device` option. This command will create a first-party device flow enabled client and provide you with a client ID and secret:
+Antes que sua aplicação possa emitir tokens por meio do grant de autorização de dispositivo, você precisará criar um cliente com o fluxo de dispositivo habilitado. Você pode fazer isso usando o comando Artisan `passport:client` com a opção `--device`. Esse comando criará um cliente first-party com o fluxo de dispositivo habilitado e fornecerá um ID de cliente e um segredo:
 
 ```shell
 php artisan passport:client --device
 ```
 
-Additionally, you may use `createDeviceAuthorizationGrantClient` method on the `ClientRepository` class to register a third-party client that belongs to the given user:
+Além disso, você pode usar o método `createDeviceAuthorizationGrantClient` na classe `ClientRepository` para registrar um cliente de terceiros que pertence ao usuário informado:
 
 ```php
 use App\Models\User;
@@ -703,12 +703,12 @@ $client = app(ClientRepository::class)->createDeviceAuthorizationGrantClient(
 ```
 
 <a name="requesting-device-authorization-grant-tokens"></a>
-### Requesting Tokens
+### Solicitando Tokens
 
 <a name="device-code"></a>
-#### Requesting a Device Code
+#### Solicitando um Código de Dispositivo
 
-Once a client has been created, developers may use their client ID to request a device code from your application. First, the consuming device should make a `POST` request to your application's `/oauth/device/code` route to request a device code:
+Depois que um cliente for criado, os desenvolvedores podem usar seu ID de cliente para solicitar um código de dispositivo da sua aplicação. Primeiro, o dispositivo consumidor deve fazer uma requisição `POST` para a rota `/oauth/device/code` da sua aplicação para solicitar um código de dispositivo:
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -721,20 +721,20 @@ $response = Http::asForm()->post('https://passport-app.test/oauth/device/code', 
 return $response->json();
 ```
 
-This will return a JSON response containing `device_code`, `user_code`, `verification_uri`, `interval`, and `expires_in` attributes. The `expires_in` attribute contains the number of seconds until the device code expires. The `interval` attribute contains the number of seconds the consuming device should wait between requests when polling `/oauth/token` route to avoid rate limit errors.
+Isso retornará uma resposta JSON contendo os atributos `device_code`, `user_code`, `verification_uri`, `interval` e `expires_in`. O atributo `expires_in` contém o número de segundos até o código de dispositivo expirar. O atributo `interval` contém o número de segundos que o dispositivo consumidor deve aguardar entre as requisições ao consultar a rota `/oauth/token` para evitar erros de limitação de taxa:
 
 > [!NOTE]
-> Remember, the `/oauth/device/code` route is already defined by Passport. You do not need to manually define this route.
+> Lembre-se: a rota `/oauth/device/code` já é definida pelo Passport. Você não precisa definir essa rota manualmente.
 
 <a name="user-code"></a>
-#### Displaying the Verification URI and User Code
+#### Exibindo a URI de Verificação e o Código de Usuário
 
-Once a device code request has been obtained, the consuming device should instruct the user to use another device and visit the provided `verification_uri` and enter the `user_code` in order to approve the authorization request.
+Depois que uma requisição de código de dispositivo for obtida, o dispositivo consumidor deve instruir o usuário a usar outro dispositivo e visitar o `verification_uri` fornecido e inserir o `user_code` para aprovar a requisição de autorização.
 
 <a name="polling-token-request"></a>
-#### Polling Token Request
+#### Polling da Requisição de Token
 
-Since the user will be using a separate device to grant (or deny) access, the consuming device should poll your application's `/oauth/token` route to determine when the user has responded to the request. The consuming device should use the minimum polling `interval` provided in the JSON response when requesting device code to avoid rate limit errors:
+Como o usuário estará usando um dispositivo separado para conceder (ou negar) acesso, o dispositivo consumidor deve consultar a rota `/oauth/token` da sua aplicação para determinar quando o usuário respondeu à requisição. O dispositivo consumidor deve usar o `interval` mínimo de polling fornecido na resposta JSON ao solicitar o código de dispositivo para evitar erros de limitação de taxa:
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -760,17 +760,17 @@ do {
 return $response->json();
 ```
 
-If the user has approved the authorization request, this will return a JSON response containing `access_token`, `refresh_token`, and `expires_in` attributes. The `expires_in` attribute contains the number of seconds until the access token expires.
+Se o usuário tiver aprovado a requisição de autorização, isso retornará uma resposta JSON contendo os atributos `access_token`, `refresh_token` e `expires_in`. O atributo `expires_in` contém o número de segundos até o token de acesso expirar.
 
 <a name="password-grant"></a>
-## Password Grant
+## Grant de Senha
 
 > [!WARNING]
-> We no longer recommend using password grant tokens. Instead, you should choose [a grant type that is currently recommended by OAuth2 Server](https://oauth2.thephpleague.com/authorization-server/which-grant/).
+> Não recomendamos mais o uso de tokens de grant de senha. Em vez disso, você deve escolher [um tipo de grant recomendado atualmente pelo OAuth2 Server](https://oauth2.thephpleague.com/authorization-server/which-grant/).
 
-The OAuth2 password grant allows your other first-party clients, such as a mobile application, to obtain an access token using an email address / username and password. This allows you to issue access tokens securely to your first-party clients without requiring your users to go through the entire OAuth2 authorization code redirect flow.
+O grant de senha OAuth2 permite que seus outros clientes first-party, como uma aplicação móvel, obtenham um token de acesso usando um endereço de e-mail / nome de usuário e uma senha. Isso permite emitir tokens de acesso com segurança para seus clientes first-party sem exigir que seus usuários passem por todo o fluxo de redirecionamento de código de autorização OAuth2.
 
-To enable the password grant, call the `enablePasswordGrant` method in the `boot` method of your application's `App\Providers\AppServiceProvider` class:
+Para habilitar o grant de senha, chame o método `enablePasswordGrant` no método `boot` da classe `App\Providers\AppServiceProvider` da sua aplicação:
 
 ```php
 /**
@@ -783,18 +783,18 @@ public function boot(): void
 ```
 
 <a name="creating-a-password-grant-client"></a>
-### Creating a Password Grant Client
+### Criando um Cliente de Grant de Senha
 
-Before your application can issue tokens via the password grant, you will need to create a password grant client. You may do this using the `passport:client` Artisan command with the `--password` option.
+Antes que sua aplicação possa emitir tokens por meio do grant de senha, você precisará criar um cliente de grant de senha. Você pode fazer isso usando o comando Artisan `passport:client` com a opção `--password`.
 
 ```shell
 php artisan passport:client --password
 ```
 
 <a name="requesting-password-grant-tokens"></a>
-### Requesting Tokens
+### Solicitando Tokens
 
-Once you have enabled the grant and have created a password grant client, you may request an access token by issuing a `POST` request to the `/oauth/token` route with the user's email address and password. Remember, this route is already registered by Passport so there is no need to define it manually. If the request is successful, you will receive an `access_token` and `refresh_token` in the JSON response from the server:
+Depois de habilitar o grant e criar um cliente de grant de senha, você pode solicitar um token de acesso emitindo uma requisição `POST` para a rota `/oauth/token` com o endereço de e-mail e a senha do usuário. Lembre-se: essa rota já é registrada pelo Passport, portanto não há necessidade de defini-la manualmente. Se a requisição for bem-sucedida, você receberá um `access_token` e um `refresh_token` na resposta JSON do servidor:
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -812,12 +812,12 @@ return $response->json();
 ```
 
 > [!NOTE]
-> Remember, access tokens are long-lived by default. However, you are free to [configure your maximum access token lifetime](#configuration) if needed.
+> Lembre-se: os tokens de acesso são de longa duração por padrão. No entanto, você pode [configurar a duração máxima do seu token de acesso](#configuration) se necessário.
 
 <a name="requesting-all-scopes"></a>
-### Requesting All Scopes
+### Solicitando Todos os Scopes
 
-When using the password grant or client credentials grant, you may wish to authorize the token for all of the scopes supported by your application. You can do this by requesting the `*` scope. If you request the `*` scope, the `can` method on the token instance will always return `true`. This scope may only be assigned to a token that is issued using the `password` or `client_credentials` grant:
+Ao usar o grant de senha ou o grant de credenciais do cliente, você pode querer autorizar o token para todos os scopes suportados pela sua aplicação. Você pode fazer isso solicitando o scope `*`. Se você solicitar o scope `*`, o método `can` na instância do token sempre retornará `true`. Esse scope só pode ser atribuído a um token emitido usando o grant `password` ou `client_credentials`:
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -833,14 +833,14 @@ $response = Http::asForm()->post('https://passport-app.test/oauth/token', [
 ```
 
 <a name="customizing-the-user-provider"></a>
-### Customizing the User Provider
+### Personalizando o Provider de Usuário
 
-If your application uses more than one [authentication user provider](/docs/{{version}}/authentication#introduction), you may specify which user provider the password grant client uses by providing a `--provider` option when creating the client via the `artisan passport:client --password` command. The given provider name should match a valid provider defined in your application's `config/auth.php` configuration file. You can then [protect your route using middleware](#multiple-authentication-guards) to ensure that only users from the guard's specified provider are authorized.
+Se sua aplicação usa mais de um [provider de usuário de autenticação](/docs/{{version}}/authentication#introduction), você pode especificar qual provider de usuário o cliente de grant de senha usa fornecendo uma opção `--provider` ao criar o cliente por meio do comando `artisan passport:client --password`. O nome do provider informado deve corresponder a um provider válido definido no arquivo de configuração `config/auth.php` da sua aplicação. Você pode então [proteger sua rota usando middleware](#multiple-authentication-guards) para garantir que apenas usuários do provider especificado pelo guard estejam autorizados.
 
 <a name="customizing-the-username-field"></a>
-### Customizing the Username Field
+### Personalizando o Campo de Nome de Usuário
 
-When authenticating using the password grant, Passport will use the `email` attribute of your authenticatable model as the "username". However, you may customize this behavior by defining a `findForPassport` method on your model:
+Ao autenticar usando o grant de senha, o Passport usará o atributo `email` do seu model autenticável como o "nome de usuário". No entanto, você pode personalizar esse comportamento definindo um método `findForPassport` no seu model:
 
 ```php
 <?php
@@ -868,9 +868,9 @@ class User extends Authenticatable implements OAuthenticatable
 ```
 
 <a name="customizing-the-password-validation"></a>
-### Customizing the Password Validation
+### Personalizando a Validação de Senha
 
-When authenticating using the password grant, Passport will use the `password` attribute of your model to validate the given password. If your model does not have a `password` attribute or you wish to customize the password validation logic, you can define a `validateForPassportPasswordGrant` method on your model:
+Ao autenticar usando o grant de senha, o Passport usará o atributo `password` do seu model para validar a senha informada. Se seu model não tiver um atributo `password` ou se você quiser personalizar a lógica de validação de senha, pode definir um método `validateForPassportPasswordGrant` no seu model:
 
 ```php
 <?php
@@ -898,12 +898,12 @@ class User extends Authenticatable implements OAuthenticatable
 ```
 
 <a name="implicit-grant"></a>
-## Implicit Grant
+## Grant Implícito
 
 > [!WARNING]
-> We no longer recommend using implicit grant tokens. Instead, you should choose [a grant type that is currently recommended by OAuth2 Server](https://oauth2.thephpleague.com/authorization-server/which-grant/).
+> Não recomendamos mais o uso de tokens de grant implícito. Em vez disso, você deve escolher [um tipo de grant recomendado atualmente pelo OAuth2 Server](https://oauth2.thephpleague.com/authorization-server/which-grant/).
 
-The implicit grant is similar to the authorization code grant; however, the token is returned to the client without exchanging an authorization code. This grant is most commonly used for JavaScript or mobile applications where the client credentials can't be securely stored. To enable the grant, call the `enableImplicitGrant` method in the `boot` method of your application's `App\Providers\AppServiceProvider` class:
+O grant implícito é semelhante ao grant de código de autorização; no entanto, o token é retornado ao cliente sem trocar um código de autorização. Esse grant é mais comumente usado para aplicações JavaScript ou móveis onde as credenciais do cliente não podem ser armazenadas com segurança. Para habilitar o grant, chame o método `enableImplicitGrant` no método `boot` da classe `App\Providers\AppServiceProvider` da sua aplicação:
 
 ```php
 /**
@@ -915,13 +915,13 @@ public function boot(): void
 }
 ```
 
-Before your application can issue tokens via the implicit grant, you will need to create an implicit grant client. You may do this using the `passport:client` Artisan command with the `--implicit` option.
+Antes que sua aplicação possa emitir tokens por meio do grant implícito, você precisará criar um cliente de grant implícito. Você pode fazer isso usando o comando Artisan `passport:client` com a opção `--implicit`.
 
 ```shell
 php artisan passport:client --implicit
 ```
 
-Once the grant has been enabled and an implicit client has been created, developers may use their client ID to request an access token from your application. The consuming application should make a redirect request to your application's `/oauth/authorize` route like so:
+Depois que o grant tiver sido habilitado e um cliente implícito tiver sido criado, os desenvolvedores podem usar seu ID de cliente para solicitar um token de acesso da sua aplicação. A aplicação consumidora deve fazer uma requisição de redirecionamento para a rota `/oauth/authorize` da sua aplicação, da seguinte forma:
 
 ```php
 use Illuminate\Http\Request;
@@ -943,20 +943,20 @@ Route::get('/redirect', function (Request $request) {
 ```
 
 > [!NOTE]
-> Remember, the `/oauth/authorize` route is already defined by Passport. You do not need to manually define this route.
+> Lembre-se: a rota `/oauth/authorize` já é definida pelo Passport. Você não precisa definir essa rota manualmente.
 
 <a name="client-credentials-grant"></a>
-## Client Credentials Grant
+## Grant de Credenciais do Cliente
 
-The client credentials grant is suitable for machine-to-machine authentication. For example, you might use this grant in a scheduled job which is performing maintenance tasks over an API.
+O grant de credenciais do cliente é adequado para autenticação máquina a máquina. Por exemplo, você pode usar esse grant em um job agendado que está executando tarefas de manutenção em uma API.
 
-Before your application can issue tokens via the client credentials grant, you will need to create a client credentials grant client. You may do this using the `--client` option of the `passport:client` Artisan command:
+Antes que sua aplicação possa emitir tokens por meio do grant de credenciais do cliente, você precisará criar um cliente de grant de credenciais do cliente. Você pode fazer isso usando a opção `--client` do comando Artisan `passport:client`:
 
 ```shell
 php artisan passport:client --client
 ```
 
-Next, assign the `Laravel\Passport\Http\Middleware\EnsureClientIsResourceOwner` middleware to a route:
+Em seguida, atribua o middleware `Laravel\Passport\Http\Middleware\EnsureClientIsResourceOwner` a uma rota:
 
 ```php
 use Laravel\Passport\Http\Middleware\EnsureClientIsResourceOwner;
@@ -966,7 +966,7 @@ Route::get('/orders', function (Request $request) {
 })->middleware(EnsureClientIsResourceOwner::class);
 ```
 
-To restrict access to the route to specific scopes, you may provide a list of the required scopes to the `using` method`:
+Para restringir o acesso à rota a scopes específicos, você pode fornecer uma lista dos scopes necessários ao método `using`:
 
 ```php
 Route::get('/orders', function (Request $request) {
@@ -975,12 +975,12 @@ Route::get('/orders', function (Request $request) {
 ```
 
 > [!WARNING]
-> The [underlying OAuth2 server](https://oauth2.thephpleague.com/database-setup/#:~:text=Please%20note%20that,the%20bearer%20token.) sets the token's `sub` claim to the client's identifier for client credentials tokens. By default, Passport uses UUIDs for clients, so this cannot collide with a user's integer primary key. However, if you have set `Passport::$clientUuids` to `false`, a client credentials token may inadvertently resolve a user whose ID matches the client's ID. In such cases, using this middleware cannot guarantee that the incoming token is a client credentials token.
+> O [servidor OAuth2 subjacente](https://oauth2.thephpleague.com/database-setup/#:~:text=Please%20note%20that,the%20bearer%20token.) define a claim `sub` do token como o identificador do cliente para tokens de credenciais do cliente. Por padrão, o Passport usa UUIDs para clientes, então isso não pode colidir com a chave primária inteira de um usuário. No entanto, se você tiver definido `Passport::$clientUuids` como `false`, um token de credenciais do cliente pode resolver inadvertidamente um usuário cujo ID corresponde ao ID do cliente. Nesses casos, usar esse middleware não pode garantir que o token de entrada seja um token de credenciais do cliente.
 
 <a name="retrieving-tokens"></a>
-### Retrieving Tokens
+### Obtendo Tokens
 
-To retrieve a token using this grant type, make a request to the `oauth/token` endpoint:
+Para obter um token usando esse tipo de grant, faça uma requisição para o endpoint `oauth/token`:
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -996,31 +996,31 @@ return $response->json()['access_token'];
 ```
 
 <a name="personal-access-tokens"></a>
-## Personal Access Tokens
+## Tokens de Acesso Pessoal
 
-Sometimes, your users may want to issue access tokens to themselves without going through the typical authorization code redirect flow. Allowing users to issue tokens to themselves via your application's UI can be useful for allowing users to experiment with your API or may serve as a simpler approach to issuing access tokens in general.
+Às vezes, seus usuários podem querer emitir tokens de acesso para si mesmos sem passar pelo fluxo típico de redirecionamento de código de autorização. Permitir que os usuários emitam tokens para si mesmos por meio da interface da sua aplicação pode ser útil para permitir que os usuários experimentem sua API ou pode servir como uma abordagem mais simples para emitir tokens de acesso em geral.
 
 > [!NOTE]
-> If your application is using Passport primarily to issue personal access tokens, consider using [Laravel Sanctum](/docs/{{version}}/sanctum), Laravel's light-weight first-party library for issuing API access tokens.
+> Se sua aplicação estiver usando o Passport principalmente para emitir tokens de acesso pessoais, considere usar o [Laravel Sanctum](/docs/{{version}}/sanctum), a biblioteca first-party leve do Laravel para emitir tokens de acesso de API.
 
 <a name="creating-a-personal-access-client"></a>
-### Creating a Personal Access Client
+### Criando um Cliente de Acesso Pessoal
 
-Before your application can issue personal access tokens, you will need to create a personal access client. You may do this by executing the `passport:client` Artisan command with the `--personal` option. If you have already run the `passport:install` command, you do not need to run this command:
+Antes que sua aplicação possa emitir tokens de acesso pessoais, você precisará criar um cliente de acesso pessoal. Você pode fazer isso executando o comando Artisan `passport:client` com a opção `--personal`. Se você já executou o comando `passport:install`, não precisa executar este comando:
 
 ```shell
 php artisan passport:client --personal
 ```
 
 <a name="customizing-the-user-provider-for-pat"></a>
-### Customizing the User Provider
+### Personalizando o Provider de Usuário
 
-If your application uses more than one [authentication user provider](/docs/{{version}}/authentication#introduction), you may specify which user provider the personal access grant client uses by providing a `--provider` option when creating the client via the `artisan passport:client --personal` command. The given provider name should match a valid provider defined in your application's `config/auth.php` configuration file. You can then [protect your route using middleware](#multiple-authentication-guards) to ensure that only users from the guard's specified provider are authorized.
+Se sua aplicação usa mais de um [provider de usuário de autenticação](/docs/{{version}}/authentication#introduction), você pode especificar qual provider de usuário o cliente de grant de acesso pessoal usa fornecendo uma opção `--provider` ao criar o cliente por meio do comando `artisan passport:client --personal`. O nome do provider informado deve corresponder a um provider válido definido no arquivo de configuração `config/auth.php` da sua aplicação. Você pode então [proteger sua rota usando middleware](#multiple-authentication-guards) para garantir que apenas usuários do provider especificado pelo guard estejam autorizados.
 
 <a name="managing-personal-access-tokens"></a>
-### Managing Personal Access Tokens
+### Gerenciando Tokens de Acesso Pessoal
 
-Once you have created a personal access client, you may issue tokens for a given user using the `createToken` method on the `App\Models\User` model instance. The `createToken` method accepts the name of the token as its first argument and an optional array of [scopes](#token-scopes) as its second argument:
+Depois de criar um cliente de acesso pessoal, você pode emitir tokens para um determinado usuário usando o método `createToken` na instância do model `App\Models\User`. O método `createToken` aceita o nome do token como seu primeiro argumento e um array opcional de [scopes](#token-scopes) como seu segundo argumento:
 
 ```php
 use App\Models\User;
@@ -1048,12 +1048,12 @@ $tokens = $user->tokens()
 ```
 
 <a name="protecting-routes"></a>
-## Protecting Routes
+## Protegendo Rotas
 
 <a name="via-middleware"></a>
 ### Via Middleware
 
-Passport includes an [authentication guard](/docs/{{version}}/authentication#adding-custom-guards) that will validate access tokens on incoming requests. Once you have configured the `api` guard to use the `passport` driver, you only need to specify the `auth:api` middleware on any routes that should require a valid access token:
+O Passport inclui um [guard de autenticação](/docs/{{version}}/authentication#adding-custom-guards) que validará tokens de acesso em requisições de entrada. Depois de configurar o guard `api` para usar o driver `passport`, você só precisa especificar o middleware `auth:api` em qualquer rota que deva exigir um token de acesso válido:
 
 ```php
 Route::get('/user', function () {
@@ -1062,12 +1062,12 @@ Route::get('/user', function () {
 ```
 
 > [!WARNING]
-> If you are using the [client credentials grant](#client-credentials-grant), you should use [the `Laravel\Passport\Http\Middleware\EnsureClientIsResourceOwner` middleware](#client-credentials-grant) to protect your routes instead of the `auth:api` middleware.
+> Se você estiver usando o [grant de credenciais do cliente](#client-credentials-grant), deve usar [o middleware `Laravel\Passport\Http\Middleware\EnsureClientIsResourceOwner`](#client-credentials-grant) para proteger suas rotas em vez do middleware `auth:api`.
 
 <a name="multiple-authentication-guards"></a>
-#### Multiple Authentication Guards
+#### Vários Guards de Autenticação
 
-If your application authenticates different types of users that perhaps use entirely different Eloquent models, you will likely need to define a guard configuration for each user provider type in your application. This allows you to protect requests intended for specific user providers. For example, given the following guard configuration the `config/auth.php` configuration file:
+Se sua aplicação autentica diferentes tipos de usuários que talvez usem models Eloquent totalmente diferentes, você provavelmente precisará definir uma configuração de guard para cada tipo de provider de usuário na sua aplicação. Isso permite proteger requisições destinadas a providers de usuário específicos. Por exemplo, dada a seguinte configuração de guard no arquivo de configuração `config/auth.php`:
 
 ```php
 'guards' => [
@@ -1083,7 +1083,7 @@ If your application authenticates different types of users that perhaps use enti
 ],
 ```
 
-The following route will utilize the `api-customers` guard, which uses the `customers` user provider, to authenticate incoming requests:
+A rota a seguir utilizará o guard `api-customers`, que usa o provider de usuário `customers`, para autenticar requisições de entrada:
 
 ```php
 Route::get('/customer', function () {
@@ -1092,12 +1092,12 @@ Route::get('/customer', function () {
 ```
 
 > [!NOTE]
-> For more information on using multiple user providers with Passport, please consult the [personal access tokens documentation](#customizing-the-user-provider-for-pat) and [password grant documentation](#customizing-the-user-provider).
+> Para mais informações sobre o uso de vários providers de usuário com o Passport, consulte a [documentação de tokens de acesso pessoais](#customizing-the-user-provider-for-pat) e a [documentação do grant de senha](#customizing-the-user-provider).
 
 <a name="passing-the-access-token"></a>
-### Passing the Access Token
+### Passando o Token de Acesso
 
-When calling routes that are protected by Passport, your application's API consumers should specify their access token as a `Bearer` token in the `Authorization` header of their request. For example, when using the `Http` Facade:
+Ao chamar rotas protegidas pelo Passport, os consumidores da API da sua aplicação devem especificar seu token de acesso como um token `Bearer` no cabeçalho `Authorization` da sua requisição. Por exemplo, ao usar a Facade `Http`:
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -1111,14 +1111,14 @@ return $response->json();
 ```
 
 <a name="token-scopes"></a>
-## Token Scopes
+## Scopes do Token
 
-Scopes allow your API clients to request a specific set of permissions when requesting authorization to access an account. For example, if you are building an e-commerce application, not all API consumers will need the ability to place orders. Instead, you may allow the consumers to only request authorization to access order shipment statuses. In other words, scopes allow your application's users to limit the actions a third-party application can perform on their behalf.
+Scopes permitem que seus clientes de API solicitem um conjunto específico de permissões ao solicitar autorização para acessar uma conta. Por exemplo, se você está construindo uma aplicação de comércio eletrônico, nem todos os consumidores da API precisarão da capacidade de fazer pedidos. Em vez disso, você pode permitir que os consumidores solicitem apenas autorização para acessar os status de envio de pedidos. Em outras palavras, scopes permitem que os usuários da sua aplicação limitem as ações que uma aplicação de terceiros pode executar em seu nome.
 
 <a name="defining-scopes"></a>
-### Defining Scopes
+### Definindo Scopes
 
-You may define your API's scopes using the `Passport::tokensCan` method in the `boot` method of your application's `App\Providers\AppServiceProvider` class. The `tokensCan` method accepts an array of scope names and scope descriptions. The scope description may be anything you wish and will be displayed to users on the authorization approval screen:
+Você pode definir os scopes da sua API usando o método `Passport::tokensCan` no método `boot` da classe `App\Providers\AppServiceProvider` da sua aplicação. O método `tokensCan` aceita um array de nomes de scopes e descrições de scopes. A descrição do scope pode ser qualquer coisa que você desejar e será exibida aos usuários na tela de aprovação da autorização:
 
 ```php
 /**
@@ -1135,9 +1135,9 @@ public function boot(): void
 ```
 
 <a name="default-scope"></a>
-### Default Scope
+### Scope Padrão
 
-If a client does not request any specific scopes, you may configure your Passport server to attach default scopes to the token using the `defaultScopes` method. Typically, you should call this method from the `boot` method of your application's `App\Providers\AppServiceProvider` class:
+Se um cliente não solicitar nenhum scope específico, você pode configurar seu servidor Passport para anexar scopes padrão ao token usando o método `defaultScopes`. Normalmente, você deve chamar esse método a partir do método `boot` da classe `App\Providers\AppServiceProvider` da sua aplicação:
 
 ```php
 use Laravel\Passport\Passport;
@@ -1155,12 +1155,12 @@ Passport::defaultScopes([
 ```
 
 <a name="assigning-scopes-to-tokens"></a>
-### Assigning Scopes to Tokens
+### Atribuindo Scopes aos Tokens
 
 <a name="when-requesting-authorization-codes"></a>
-#### When Requesting Authorization Codes
+#### Ao Solicitar Códigos de Autorização
 
-When requesting an access token using the authorization code grant, consumers should specify their desired scopes as the `scope` query string parameter. The `scope` parameter should be a space-delimited list of scopes:
+Ao solicitar um token de acesso usando o grant de código de autorização, os consumidores devem especificar seus scopes desejados como o parâmetro de query string `scope`. O parâmetro `scope` deve ser uma lista de scopes delimitada por espaços:
 
 ```php
 Route::get('/redirect', function () {
@@ -1176,23 +1176,23 @@ Route::get('/redirect', function () {
 ```
 
 <a name="when-issuing-personal-access-tokens"></a>
-#### When Issuing Personal Access Tokens
+#### Ao Emitir Tokens de Acesso Pessoais
 
-If you are issuing personal access tokens using the `App\Models\User` model's `createToken` method, you may pass the array of desired scopes as the second argument to the method:
+Se você estiver emitindo tokens de acesso pessoais usando o método `createToken` do model `App\Models\User`, pode passar o array de scopes desejados como o segundo argumento do método:
 
 ```php
 $token = $user->createToken('My Token', ['orders:create'])->accessToken;
 ```
 
 <a name="checking-scopes"></a>
-### Checking Scopes
+### Verificando Scopes
 
-Passport includes two middleware that may be used to verify that an incoming request is authenticated with a token that has been granted a given scope.
+O Passport inclui dois middleware que podem ser usados para verificar se uma requisição de entrada está autenticada com um token ao qual foi concedido um determinado scope.
 
 <a name="check-for-all-scopes"></a>
-#### Check For All Scopes
+#### Verificando Todos os Scopes
 
-The `Laravel\Passport\Http\Middleware\CheckToken` middleware may be assigned to a route to verify that the incoming request's access token has all the listed scopes:
+O middleware `Laravel\Passport\Http\Middleware\CheckToken` pode ser atribuído a uma rota para verificar se o token de acesso da requisição de entrada tem todos os scopes listados:
 
 ```php
 use Laravel\Passport\Http\Middleware\CheckToken;
@@ -1203,9 +1203,9 @@ Route::get('/orders', function () {
 ```
 
 <a name="check-for-any-scopes"></a>
-#### Check for Any Scopes
+#### Verificando Qualquer Scope
 
-The `Laravel\Passport\Http\Middleware\CheckTokenForAnyScope` middleware may be assigned to a route to verify that the incoming request's access token has *at least one* of the listed scopes:
+O middleware `Laravel\Passport\Http\Middleware\CheckTokenForAnyScope` pode ser atribuído a uma rota para verificar se o token de acesso da requisição de entrada tem *pelo menos um* dos scopes listados:
 
 ```php
 use Laravel\Passport\Http\Middleware\CheckTokenForAnyScope;
@@ -1216,9 +1216,9 @@ Route::get('/orders', function () {
 ```
 
 <a name="scope-attributes"></a>
-#### Scope Attributes
+#### Atributos de Scope
 
-If your application uses [controller middleware attributes](/docs/{{version}}/controllers#middleware-attributes), you may use the `Laravel\Passport\Attributes\AuthorizeToken` attribute as a convenient shortcut for Passport's scope middleware:
+Se sua aplicação usa [atributos de middleware de controladores](/docs/{{version}}/controllers#middleware-attributes), você pode usar o atributo `Laravel\Passport\Attributes\AuthorizeToken` como um atalho conveniente para o middleware de scope do Passport:
 
 ```php
 <?php
@@ -1244,12 +1244,12 @@ class OrderController
 }
 ```
 
-By default, the `AuthorizeToken` attribute requires all given scopes. If you pass `anyScope: true`, the request is authorized when the token has at least one of the given scopes.
+Por padrão, o atributo `AuthorizeToken` exige todos os scopes informados. Se você passar `anyScope: true`, a requisição será autorizada quando o token tiver pelo menos um dos scopes informados.
 
 <a name="checking-scopes-on-a-token-instance"></a>
-#### Checking Scopes on a Token Instance
+#### Verificando Scopes em uma Instância de Token
 
-Once an access token authenticated request has entered your application, you may still check if the token has a given scope using the `tokenCan` method on the authenticated `App\Models\User` instance:
+Depois que uma requisição autenticada com token de acesso entrar na sua aplicação, você ainda pode verificar se o token tem um determinado scope usando o método `tokenCan` na instância autenticada de `App\Models\User`:
 
 ```php
 use Illuminate\Http\Request;
@@ -1262,9 +1262,9 @@ Route::get('/orders', function (Request $request) {
 ```
 
 <a name="additional-scope-methods"></a>
-#### Additional Scope Methods
+#### Métodos Adicionais de Scope
 
-The `scopeIds` method will return an array of all defined IDs / names:
+O método `scopeIds` retornará um array de todos os IDs / nomes definidos:
 
 ```php
 use Laravel\Passport\Passport;
@@ -1272,30 +1272,30 @@ use Laravel\Passport\Passport;
 Passport::scopeIds();
 ```
 
-The `scopes` method will return an array of all defined scopes as instances of `Laravel\Passport\Scope`:
+O método `scopes` retornará um array de todos os scopes definidos como instâncias de `Laravel\Passport\Scope`:
 
 ```php
 Passport::scopes();
 ```
 
-The `scopesFor` method will return an array of `Laravel\Passport\Scope` instances matching the given IDs / names:
+O método `scopesFor` retornará um array de instâncias de `Laravel\Passport\Scope` correspondentes aos IDs / nomes informados:
 
 ```php
 Passport::scopesFor(['user:read', 'orders:create']);
 ```
 
-You may determine if a given scope has been defined using the `hasScope` method:
+Você pode determinar se um determinado scope foi definido usando o método `hasScope`:
 
 ```php
 Passport::hasScope('orders:create');
 ```
 
 <a name="spa-authentication"></a>
-## SPA Authentication
+## Autenticação de SPA
 
-When building an API, it can be extremely useful to be able to consume your own API from your JavaScript application. This approach to API development allows your own application to consume the same API that you are sharing with the world. The same API may be consumed by your web application, mobile applications, third-party applications, and any SDKs that you may publish on various package managers.
+Ao construir uma API, pode ser extremamente útil poder consumir sua própria API a partir da sua aplicação JavaScript. Essa abordagem para o desenvolvimento de API permite que sua própria aplicação consuma a mesma API que você está compartilhando com o mundo. A mesma API pode ser consumida pela sua aplicação web, por aplicações móveis, por aplicações de terceiros e por quaisquer SDKs que você possa publicar em vários gerenciadores de pacotes.
 
-Typically, if you want to consume your API from your JavaScript application, you would need to manually send an access token to the application and pass it with each request to your application. However, Passport includes a middleware that can handle this for you. All you need to do is append the `CreateFreshApiToken` middleware to the `web` middleware group in your application's `bootstrap/app.php` file:
+Normalmente, se você quiser consumir sua API a partir da sua aplicação JavaScript, precisaria enviar manualmente um token de acesso para a aplicação e passá-lo com cada requisição para sua aplicação. No entanto, o Passport inclui um middleware que pode lidar com isso para você. Tudo o que você precisa fazer é anexar o middleware `CreateFreshApiToken` ao grupo de middleware `web` no arquivo `bootstrap/app.php` da sua aplicação:
 
 ```php
 use Laravel\Passport\Http\Middleware\CreateFreshApiToken;
@@ -1308,9 +1308,9 @@ use Laravel\Passport\Http\Middleware\CreateFreshApiToken;
 ```
 
 > [!WARNING]
-> You should ensure that the `CreateFreshApiToken` middleware is the last middleware listed in your middleware stack.
+> Você deve garantir que o middleware `CreateFreshApiToken` seja o último middleware listado na sua pilha de middleware.
 
-This middleware will attach a `laravel_token` cookie to your outgoing responses. This cookie contains an encrypted JWT that Passport will use to authenticate API requests from your JavaScript application. The JWT has a lifetime equal to your `session.lifetime` configuration value. Now, since the browser will automatically send the cookie with all subsequent requests, you may make requests to your application's API without explicitly passing an access token:
+Este middleware anexará um cookie `laravel_token` às suas respostas de saída. Este cookie contém um JWT criptografado que o Passport usará para autenticar requisições de API da sua aplicação JavaScript. O JWT tem uma duração igual ao valor de configuração `session.lifetime`. Agora, como o navegador enviará automaticamente o cookie com todas as requisições subsequentes, você pode fazer requisições para a API da sua aplicação sem passar explicitamente um token de acesso:
 
 ```js
 axios.get('/api/user')
@@ -1320,9 +1320,9 @@ axios.get('/api/user')
 ```
 
 <a name="customizing-the-cookie-name"></a>
-#### Customizing the Cookie Name
+#### Personalizando o Nome do Cookie
 
-If needed, you can customize the `laravel_token` cookie's name using the `Passport::cookie` method. Typically, this method should be called from the `boot` method of your application's `App\Providers\AppServiceProvider` class:
+Se necessário, você pode personalizar o nome do cookie `laravel_token` usando o método `Passport::cookie`. Normalmente, esse método deve ser chamado a partir do método `boot` da classe `App\Providers\AppServiceProvider` da sua aplicação:
 
 ```php
 /**
@@ -1335,21 +1335,21 @@ public function boot(): void
 ```
 
 <a name="csrf-protection"></a>
-#### CSRF Protection
+#### Proteção CSRF
 
-When using this method of authentication, you will need to ensure a valid CSRF token header is included in your requests. The default Laravel JavaScript scaffolding included with the skeleton application and all starter kits includes an [Axios](https://github.com/axios/axios) instance, which will automatically use the encrypted `XSRF-TOKEN` cookie value to send an `X-XSRF-TOKEN` header on same-origin requests.
+Ao usar esse método de autenticação, você precisará garantir que um cabeçalho de token CSRF válido esteja incluído nas suas requisições. O scaffolding JavaScript padrão do Laravel incluído na aplicação esqueleto e em todos os kits iniciais inclui uma instância de [Axios](https://github.com/axios/axios), que usará automaticamente o valor criptografado do cookie `XSRF-TOKEN` para enviar um cabeçalho `X-XSRF-TOKEN` em requisições da mesma origem.
 
 > [!NOTE]
-> If you choose to send the `X-CSRF-TOKEN` header instead of `X-XSRF-TOKEN`, you will need to use the unencrypted token provided by `csrf_token()`.
+> Se você optar por enviar o cabeçalho `X-CSRF-TOKEN` em vez de `X-XSRF-TOKEN`, precisará usar o token não criptografado fornecido por `csrf_token()`.
 
 <a name="events"></a>
-## Events
+## Eventos
 
-Passport raises events when issuing access tokens and refresh tokens. You may [listen for these events](/docs/{{version}}/events) to prune or revoke other access tokens in your database:
+O Passport gera eventos ao emitir tokens de acesso e refresh tokens. Você pode [ouvir esses eventos](/docs/{{version}}/events) para podar ou revogar outros tokens de acesso no seu banco de dados:
 
 <div class="overflow-auto">
 
-| Event Name                                    |
+| Nome do Evento                                    |
 | --------------------------------------------- |
 | `Laravel\Passport\Events\AccessTokenCreated`  |
 | `Laravel\Passport\Events\AccessTokenRevoked`  |
@@ -1358,9 +1358,9 @@ Passport raises events when issuing access tokens and refresh tokens. You may [l
 </div>
 
 <a name="testing"></a>
-## Testing
+## Testes
 
-Passport's `actingAs` method may be used to specify the currently authenticated user as well as its scopes. The first argument given to the `actingAs` method is the user instance and the second is an array of scopes that should be granted to the user's token:
+O método `actingAs` do Passport pode ser usado para especificar o usuário atualmente autenticado, bem como seus scopes. O primeiro argumento informado ao método `actingAs` é a instância do usuário e o segundo é um array de scopes que devem ser concedidos ao token do usuário:
 
 ```php tab=Pest
 use App\Models\User;
@@ -1395,7 +1395,7 @@ public function test_orders_can_be_created(): void
 }
 ```
 
-Passport's `actingAsClient` method may be used to specify the currently authenticated client as well as its scopes. The first argument given to the `actingAsClient` method is the client instance and the second is an array of scopes that should be granted to the client's token:
+O método `actingAsClient` do Passport pode ser usado para especificar o cliente atualmente autenticado, bem como seus scopes. O primeiro argumento informado ao método `actingAsClient` é a instância do cliente e o segundo é um array de scopes que devem ser concedidos ao token do cliente:
 
 ```php tab=Pest
 use Laravel\Passport\Client;

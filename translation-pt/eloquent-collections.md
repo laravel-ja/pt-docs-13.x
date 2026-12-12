@@ -1,15 +1,15 @@
-# Eloquent: Collections
+# Eloquent: Coleções
 
-- [Introduction](#introduction)
-- [Available Methods](#available-methods)
-- [Custom Collections](#custom-collections)
+- [Introdução](#introduction)
+- [Métodos Disponíveis](#available-methods)
+- [Coleções Personalizadas](#custom-collections)
 
 <a name="introduction"></a>
-## Introduction
+## Introdução
 
-All Eloquent methods that return more than one model result will return instances of the `Illuminate\Database\Eloquent\Collection` class, including results retrieved via the `get` method or accessed via a relationship. The Eloquent collection object extends Laravel's [base collection](/docs/{{version}}/collections), so it naturally inherits dozens of methods used to fluently work with the underlying array of Eloquent models. Be sure to review the Laravel collection documentation to learn all about these helpful methods!
+Todos os métodos do Eloquent que retornam mais de um resultado de modelo retornarão instâncias da classe `Illuminate\Database\Eloquent\Collection`, incluindo resultados obtidos pelo método `get` ou acessados por meio de um relacionamento. O objeto de coleção do Eloquent estende a [coleção base](/docs/{{version}}/collections) do Laravel, então herda naturalmente dezenas de métodos usados para trabalhar de forma fluente com o array subjacente de modelos do Eloquent. Não deixe de consultar a documentação das coleções do Laravel para aprender tudo sobre esses métodos úteis!
 
-All collections also serve as iterators, allowing you to loop over them as if they were simple PHP arrays:
+Todas as coleções também servem como iteradores, permitindo percorrê-las como se fossem arrays simples do PHP:
 
 ```php
 use App\Models\User;
@@ -21,7 +21,7 @@ foreach ($users as $user) {
 }
 ```
 
-However, as previously mentioned, collections are much more powerful than arrays and expose a variety of map / reduce operations that may be chained using an intuitive interface. For example, we may remove all inactive models and then gather the first name for each remaining user:
+No entanto, como mencionado anteriormente, as coleções são muito mais poderosas que arrays e expõem uma variedade de operações de mapeamento/redução que podem ser encadeadas usando uma interface intuitiva. Por exemplo, podemos remover todos os modelos inativos e, em seguida, reunir o primeiro nome de cada usuário restante:
 
 ```php
 $names = User::all()->reject(function (User $user) {
@@ -32,16 +32,16 @@ $names = User::all()->reject(function (User $user) {
 ```
 
 <a name="eloquent-collection-conversion"></a>
-#### Eloquent Collection Conversion
+#### Conversão de Coleção do Eloquent
 
-While most Eloquent collection methods return a new instance of an Eloquent collection, the `collapse`, `flatten`, `flip`, `keys`, `pluck`, and `zip` methods return a [base collection](/docs/{{version}}/collections) instance. Likewise, if a `map` operation returns a collection that does not contain any Eloquent models, it will be converted to a base collection instance.
+Enquanto a maioria dos métodos de coleção do Eloquent retorna uma nova instância de uma coleção do Eloquent, os métodos `collapse`, `flatten`, `flip`, `keys`, `pluck` e `zip` retornam uma instância de [coleção base](/docs/{{version}}/collections). Da mesma forma, se uma operação `map` retornar uma coleção que não contém nenhum modelo do Eloquent, ela será convertida em uma instância de coleção base.
 
 <a name="available-methods"></a>
-## Available Methods
+## Métodos Disponíveis
 
-All Eloquent collections extend the base [Laravel collection](/docs/{{version}}/collections#available-methods) object; therefore, they inherit all of the powerful methods provided by the base collection class.
+Todas as coleções do Eloquent estendem o objeto de [coleção base](/docs/{{version}}/collections#available-methods) do Laravel; portanto, herdam todos os métodos poderosos fornecidos pela classe da coleção base.
 
-In addition, the `Illuminate\Database\Eloquent\Collection` class provides a superset of methods to aid with managing your model collections. Most methods return `Illuminate\Database\Eloquent\Collection` instances; however, some methods, like `pluck`, return an `Illuminate\Support\Collection` instance.
+Além disso, a classe `Illuminate\Database\Eloquent\Collection` fornece um superconjunto de métodos para auxiliar no gerenciamento de suas coleções de modelos. A maioria dos métodos retorna instâncias de `Illuminate\Database\Eloquent\Collection`; no entanto, alguns métodos, como `pluck`, retornam uma instância de `Illuminate\Support\Collection`.
 
 <style>
     .collection-method-list > p {
@@ -95,7 +95,7 @@ In addition, the `Illuminate\Database\Eloquent\Collection` class provides a supe
 <a name="method-append"></a>
 #### `append($attributes)` {.collection-method .first-collection-method}
 
-The `append` method may be used to indicate that an attribute should be [appended](/docs/{{version}}/eloquent-serialization#appending-values-to-json) for every model in the collection. This method accepts an array of attributes or a single attribute:
+O método `append` pode ser usado para indicar que um atributo deve ser [acrescentado](/docs/{{version}}/eloquent-serialization#appending-values-to-json) para cada modelo na coleção. Esse método aceita um array de atributos ou um único atributo:
 
 ```php
 $users->append('team');
@@ -106,7 +106,7 @@ $users->append(['team', 'is_admin']);
 <a name="method-contains"></a>
 #### `contains($key, $operator = null, $value = null)` {.collection-method}
 
-The `contains` method may be used to determine if a given model instance is contained by the collection. This method accepts a primary key or a model instance:
+O método `contains` pode ser usado para determinar se uma determinada instância de modelo está contida na coleção. Esse método aceita uma chave primária ou uma instância de modelo:
 
 ```php
 $users->contains(1);
@@ -117,7 +117,7 @@ $users->contains(User::find(1));
 <a name="method-diff"></a>
 #### `diff($items)` {.collection-method}
 
-The `diff` method returns all of the models that are not present in the given collection:
+O método `diff` retorna todos os modelos que não estão presentes na coleção fornecida:
 
 ```php
 use App\Models\User;
@@ -128,7 +128,7 @@ $users = $users->diff(User::whereIn('id', [1, 2, 3])->get());
 <a name="method-except"></a>
 #### `except($keys)` {.collection-method}
 
-The `except` method returns all of the models that do not have the given primary keys:
+O método `except` retorna todos os modelos que não possuem as chaves primárias fornecidas:
 
 ```php
 $users = $users->except([1, 2, 3]);
@@ -137,7 +137,7 @@ $users = $users->except([1, 2, 3]);
 <a name="method-find"></a>
 #### `find($key)` {.collection-method}
 
-The `find` method returns the model that has a primary key matching the given key. If `$key` is a model instance, `find` will attempt to return a model matching the primary key. If `$key` is an array of keys, `find` will return all models which have a primary key in the given array:
+O método `find` retorna o modelo que possui uma chave primária correspondente à chave fornecida. Se `$key` for uma instância de modelo, `find` tentará retornar um modelo correspondente à chave primária. Se `$key` for um array de chaves, `find` retornará todos os modelos que possuem uma chave primária presente no array fornecido:
 
 ```php
 $users = User::all();
@@ -148,7 +148,7 @@ $user = $users->find(1);
 <a name="method-find-or-fail"></a>
 #### `findOrFail($key)` {.collection-method}
 
-The `findOrFail` method returns the model that has a primary key matching the given key or throws an `Illuminate\Database\Eloquent\ModelNotFoundException` exception if no matching model can be found in the collection:
+O método `findOrFail` retorna o modelo que possui uma chave primária correspondente à chave fornecida ou lança uma exceção `Illuminate\Database\Eloquent\ModelNotFoundException` se nenhum modelo correspondente puder ser encontrado na coleção:
 
 ```php
 $users = User::all();
@@ -159,7 +159,7 @@ $user = $users->findOrFail(1);
 <a name="method-fresh"></a>
 #### `fresh($with = [])` {.collection-method}
 
-The `fresh` method retrieves a fresh instance of each model in the collection from the database. In addition, any specified relationships will be eager loaded:
+O método `fresh` recupera uma nova instância de cada modelo na coleção a partir do banco de dados. Além disso, quaisquer relacionamentos especificados serão carregados de forma eager:
 
 ```php
 $users = $users->fresh();
@@ -170,7 +170,7 @@ $users = $users->fresh('comments');
 <a name="method-intersect"></a>
 #### `intersect($items)` {.collection-method}
 
-The `intersect` method returns all of the models that are also present in the given collection:
+O método `intersect` retorna todos os modelos que também estão presentes na coleção fornecida:
 
 ```php
 use App\Models\User;
@@ -181,7 +181,7 @@ $users = $users->intersect(User::whereIn('id', [1, 2, 3])->get());
 <a name="method-load"></a>
 #### `load($relations)` {.collection-method}
 
-The `load` method eager loads the given relationships for all models in the collection:
+O método `load` carrega de forma eager os relacionamentos fornecidos para todos os modelos na coleção:
 
 ```php
 $users->load(['comments', 'posts']);
@@ -194,7 +194,7 @@ $users->load(['comments', 'posts' => fn ($query) => $query->where('active', 1)])
 <a name="method-loadMissing"></a>
 #### `loadMissing($relations)` {.collection-method}
 
-The `loadMissing` method eager loads the given relationships for all models in the collection if the relationships are not already loaded:
+O método `loadMissing` carrega de forma eager os relacionamentos fornecidos para todos os modelos na coleção se os relacionamentos ainda não estiverem carregados:
 
 ```php
 $users->loadMissing(['comments', 'posts']);
@@ -207,7 +207,7 @@ $users->loadMissing(['comments', 'posts' => fn ($query) => $query->where('active
 <a name="method-modelKeys"></a>
 #### `modelKeys()` {.collection-method}
 
-The `modelKeys` method returns the primary keys for all models in the collection:
+O método `modelKeys` retorna as chaves primárias de todos os modelos na coleção:
 
 ```php
 $users->modelKeys();
@@ -218,7 +218,7 @@ $users->modelKeys();
 <a name="method-makeVisible"></a>
 #### `makeVisible($attributes)` {.collection-method}
 
-The `makeVisible` method [makes attributes visible](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json) that are typically "hidden" on each model in the collection:
+O método `makeVisible` [torna atributos visíveis](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json) que normalmente são "ocultos" em cada modelo na coleção:
 
 ```php
 $users = $users->makeVisible(['address', 'phone_number']);
@@ -227,7 +227,7 @@ $users = $users->makeVisible(['address', 'phone_number']);
 <a name="method-makeHidden"></a>
 #### `makeHidden($attributes)` {.collection-method}
 
-The `makeHidden` method [hides attributes](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json) that are typically "visible" on each model in the collection:
+O método `makeHidden` [oculta atributos](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json) que normalmente são "visíveis" em cada modelo na coleção:
 
 ```php
 $users = $users->makeHidden(['address', 'phone_number']);
@@ -236,7 +236,7 @@ $users = $users->makeHidden(['address', 'phone_number']);
 <a name="method-mergeVisible"></a>
 #### `mergeVisible($attributes)` {.collection-method}
 
-The `mergeVisible` method [makes additional attributes visible](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json) while retaining existing visible attributes:
+O método `mergeVisible` [torna atributos adicionais visíveis](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json) mantendo os atributos visíveis existentes:
 
 ```php
 $users = $users->mergeVisible(['middle_name']);
@@ -245,7 +245,7 @@ $users = $users->mergeVisible(['middle_name']);
 <a name="method-mergeHidden"></a>
 #### `mergeHidden($attributes)` {.collection-method}
 
-The `mergeHidden` method [hides additional attributes](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json) while retaining existing hidden attributes:
+O método `mergeHidden` [oculta atributos adicionais](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json) mantendo os atributos ocultos existentes:
 
 ```php
 $users = $users->mergeHidden(['last_login_at']);
@@ -254,7 +254,7 @@ $users = $users->mergeHidden(['last_login_at']);
 <a name="method-only"></a>
 #### `only($keys)` {.collection-method}
 
-The `only` method returns all of the models that have the given primary keys:
+O método `only` retorna todos os modelos que possuem as chaves primárias fornecidas:
 
 ```php
 $users = $users->only([1, 2, 3]);
@@ -263,7 +263,7 @@ $users = $users->only([1, 2, 3]);
 <a name="method-partition"></a>
 #### `partition` {.collection-method}
 
-The `partition` method returns an instance of `Illuminate\Support\Collection` containing `Illuminate\Database\Eloquent\Collection` collection instances:
+O método `partition` retorna uma instância de `Illuminate\Support\Collection` contendo instâncias de coleção `Illuminate\Database\Eloquent\Collection`:
 
 ```php
 $partition = $users->partition(fn ($user) => $user->age > 18);
@@ -276,7 +276,7 @@ dump($partition[1]::class); // Illuminate\Database\Eloquent\Collection
 <a name="method-setAppends"></a>
 #### `setAppends($attributes)` {.collection-method}
 
-The `setAppends` method temporarily overrides all of the [appended attributes](/docs/{{version}}/eloquent-serialization#appending-values-to-json) on each model in the collection:
+O método `setAppends` substitui temporariamente todos os [atributos acrescentados](/docs/{{version}}/eloquent-serialization#appending-values-to-json) em cada modelo na coleção:
 
 ```php
 $users = $users->setAppends(['is_admin']);
@@ -285,7 +285,7 @@ $users = $users->setAppends(['is_admin']);
 <a name="method-setVisible"></a>
 #### `setVisible($attributes)` {.collection-method}
 
-The `setVisible` method [temporarily overrides](/docs/{{version}}/eloquent-serialization#temporarily-modifying-attribute-visibility) all of the visible attributes on each model in the collection:
+O método `setVisible` [substitui temporariamente](/docs/{{version}}/eloquent-serialization#temporarily-modifying-attribute-visibility) todos os atributos visíveis em cada modelo na coleção:
 
 ```php
 $users = $users->setVisible(['id', 'name']);
@@ -294,7 +294,7 @@ $users = $users->setVisible(['id', 'name']);
 <a name="method-setHidden"></a>
 #### `setHidden($attributes)` {.collection-method}
 
-The `setHidden` method [temporarily overrides](/docs/{{version}}/eloquent-serialization#temporarily-modifying-attribute-visibility) all of the hidden attributes on each model in the collection:
+O método `setHidden` [substitui temporariamente](/docs/{{version}}/eloquent-serialization#temporarily-modifying-attribute-visibility) todos os atributos ocultos em cada modelo na coleção:
 
 ```php
 $users = $users->setHidden(['email', 'password', 'remember_token']);
@@ -303,7 +303,7 @@ $users = $users->setHidden(['email', 'password', 'remember_token']);
 <a name="method-toquery"></a>
 #### `toQuery()` {.collection-method}
 
-The `toQuery` method returns an Eloquent query builder instance containing a `whereIn` constraint on the collection model's primary keys:
+O método `toQuery` retorna uma instância do query builder do Eloquent contendo uma restrição `whereIn` sobre as chaves primárias do modelo da coleção:
 
 ```php
 use App\Models\User;
@@ -318,7 +318,7 @@ $users->toQuery()->update([
 <a name="method-unique"></a>
 #### `unique($key = null, $strict = false)` {.collection-method}
 
-The `unique` method returns all of the unique models in the collection. Any models with the same primary key as another model in the collection are removed:
+O método `unique` retorna todos os modelos únicos na coleção. Quaisquer modelos que possuam a mesma chave primária que outro modelo na coleção serão removidos:
 
 ```php
 $users = $users->unique();
@@ -327,16 +327,16 @@ $users = $users->unique();
 <a name="method-withoutAppends"></a>
 #### `withoutAppends()` {.collection-method}
 
-The `withoutAppends` method temporarily removes all of the [appended attributes](/docs/{{version}}/eloquent-serialization#appending-values-to-json) on each model in the collection:
+O método `withoutAppends` remove temporariamente todos os [atributos acrescentados](/docs/{{version}}/eloquent-serialization#appending-values-to-json) em cada modelo na coleção:
 
 ```php
 $users = $users->withoutAppends();
 ```
 
 <a name="custom-collections"></a>
-## Custom Collections
+## Coleções Personalizadas
 
-If you would like to use a custom `Collection` object when interacting with a given model, you may add the `CollectedBy` attribute to your model:
+Se você quiser usar um objeto `Collection` personalizado ao interagir com um determinado modelo, pode adicionar o atributo `CollectedBy` ao seu modelo:
 
 ```php
 <?php
@@ -354,7 +354,7 @@ class User extends Model
 }
 ```
 
-Alternatively, you may define a `newCollection` method on your model:
+Como alternativa, você pode definir um método `newCollection` no seu modelo:
 
 ```php
 <?php
@@ -386,6 +386,6 @@ class User extends Model
 }
 ```
 
-Once you have defined a `newCollection` method or added the `CollectedBy` attribute to your model, you will receive an instance of your custom collection anytime Eloquent would normally return an `Illuminate\Database\Eloquent\Collection` instance.
+Depois de definir um método `newCollection` ou adicionar o atributo `CollectedBy` ao seu modelo, você receberá uma instância da sua coleção personalizada sempre que o Eloquent normalmente retornaria uma instância de `Illuminate\Database\Eloquent\Collection`.
 
-If you would like to use a custom collection for every model in your application, you should define the `newCollection` method on a base model class that is extended by all of your application's models.
+Se você quiser usar uma coleção personalizada para todos os modelos da sua aplicação, deve definir o método `newCollection` em uma classe de modelo base que seja estendida por todos os modelos da sua aplicação.
