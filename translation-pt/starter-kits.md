@@ -7,6 +7,7 @@
     - [Svelte](#svelte)
     - [Vue](#vue)
     - [Livewire](#livewire)
+    - [Agent Kit](#agent-kit)
 - [Personalização do Kit Inicial](#starter-kit-customization)
     - [React](#react-customization)
     - [Svelte](#svelte-customization)
@@ -34,13 +35,17 @@ Embora você seja bem-vindo a usar esses kits iniciais, eles não são obrigató
 <a name="creating-an-application"></a>
 ## Criando uma Aplicação Usando um Kit Inicial
 
-Para criar uma nova aplicação Laravel usando um dos nossos kits iniciais, você deve primeiro [instalar o PHP e a ferramenta Laravel CLI](/docs/{{version}}/installation#installing-php). Se você já tiver o PHP e o Composer instalados, pode instalar a ferramenta CLI do instalador do Laravel via Composer:
+Para criar uma nova aplicação Laravel usando um dos nossos kits iniciais, você deve primeiro [instalar o PHP e a CLI do Laravel](/docs/{{version}}/installation#installing-php). Se você já tiver o PHP e o Composer instalados, pode instalar a CLI do Laravel diretamente:
 
-```shell
-composer global require laravel/installer
+```shell tab=macOS / Linux
+curl -fsSL https://laravel.com/install.sh | sh
 ```
 
-Em seguida, crie uma nova aplicação Laravel usando a CLI do instalador do Laravel. O instalador do Laravel solicitará que você selecione seu kit inicial preferido:
+```powershell tab=Windows PowerShell
+powershell -ExecutionPolicy Bypass -c "irm https://laravel.com/install.ps1 | iex"
+```
+
+Em seguida, crie uma nova aplicação Laravel usando a CLI do Laravel. A CLI solicitará que você selecione seu idioma e seu kit inicial preferido:
 
 ```shell
 laravel new my-app
@@ -94,6 +99,15 @@ Nosso kit inicial do Livewire oferece o ponto de partida perfeito para construir
 O Livewire é uma maneira poderosa de construir UIs dinâmicas e reativas de frontend usando apenas PHP. É uma ótima opção para equipes que usam principalmente templates Blade e procuram uma alternativa mais simples aos frameworks SPA orientados a JavaScript como React, Svelte e Vue.
 
 O kit inicial do Livewire utiliza Livewire, Tailwind e a biblioteca de componentes [Flux UI](https://fluxui.dev).
+
+<a name="agent-kit"></a>
+### Agent Kit
+
+O [Agent Kit](/docs/{{version}}/agent-kit) é um kit inicial para construir agentes de IA que trabalham no Slack, Telegram e GitHub. Ao contrário dos outros kits iniciais, ele não inclui frontend web nem autenticação de usuário. Você pode criar uma aplicação Agent Kit usando o Composer:
+
+```shell
+composer create-project laravel/agent-kit my-agent
+```
 
 <a name="starter-kit-customization"></a>
 ## Personalização do Kit Inicial

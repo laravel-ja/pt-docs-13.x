@@ -14,7 +14,7 @@
 <a name="how-it-works"></a>
 #### Como Funciona
 
-O Laravel obtém concorrência serializando os closures fornecidos e despachando-os para um comando Artisan CLI oculto, que deserializa os closures e os invoca dentro de seu próprio processo PHP. Após o closure ser invocado, o valor resultante é serializado de volta para o processo pai.
+O Laravel alcança concorrência serializando os closures fornecidos e despachando-os para um comando Artisan CLI oculto, que desserializa cada closure e o invoca dentro de seu próprio processo PHP. Depois que o closure é invocado, o valor resultante é serializado de volta para o processo pai.
 
 A facade `Concurrency` suporta três drivers: `process` (o padrão), `fork` e `sync`.
 

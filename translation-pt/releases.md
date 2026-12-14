@@ -28,7 +28,7 @@ Para todos os lançamentos do Laravel, correções de bugs são fornecidas por 1
 | 10      | 8.1 - 8.3 | 14 de fevereiro de 2023 | 6 de agosto de 2024    | 4 de fevereiro de 2025   |
 | 11      | 8.2 - 8.4 | 12 de março de 2024    | 3 de setembro de 2025 | 12 de março de 2026     |
 | 12      | 8.2 - 8.5 | 24 de fevereiro de 2025 | 13 de agosto de 2026   | 24 de fevereiro de 2027  |
-| 13      | 8.3 - 8.5 | 17 de março de 2026    | 3º trimestre de 2027             | 17 de março de 2028     |
+| 13      | 8.3 - 8.6 | 17 de março de 2026    | 3º trimestre de 2027             | 17 de março de 2028     |
 
 </div>
 

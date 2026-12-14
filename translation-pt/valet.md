@@ -312,7 +312,7 @@ valet set-ngrok-token YOUR_TOKEN_HERE
 <a name="sharing-sites-via-expose"></a>
 #### Compartilhando Sites via Expose
 
-Compartilhar seu site usando o Expose exige que você [crie uma conta no Expose](https://expose.dev/register) e [se autentique no Expose por meio do seu token de autenticação](https://expose.dev/docs/getting-started/getting-your-token).
+Compartilhar seu site usando o Expose exige que você [crie uma conta no Expose](https://expose.dev/register) e [se autentique no Expose por meio do seu token de autenticação](https://expose.dev/docs/getting-started/authentication).
 
 Você pode consultar a [documentação do Expose](https://expose.dev/docs) para obter informações sobre os parâmetros adicionais de linha de comando que ela oferece suporte.
 

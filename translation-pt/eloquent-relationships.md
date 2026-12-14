@@ -936,6 +936,9 @@ return $this->belongsToMany(Podcast::class)
     ->wherePivotNotNull('expired_at');
 ```
 
+> [!NOTE]
+> Ao filtrar por um valor pivot proveniente da entrada do usuário, você deve sempre especificar o operador explicitamente: `->wherePivot('invite_code', '=', $code)`.
+
 O `wherePivot` adiciona uma restrição de cláusula where à consulta, mas não adiciona o valor especificado ao criar novos models por meio do relacionamento definido. Se você precisar consultar e criar relacionamentos com um determinado valor pivot, pode usar o método `withPivotValue`:
 
 ```php
@@ -1717,12 +1720,18 @@ use App\Models\Post;
 $posts = Post::whereRelation('comments', 'is_approved', false)->get();
 ```
 
-Naturalmente, assim como nas chamadas ao método `where` do construtor de consultas, você também pode especificar um operador:
+Você também pode especificar um operador:
 
 ```php
 $posts = Post::whereRelation(
     'comments', 'created_at', '>=', now()->minus(hours: 1)
 )->get();
+```
+
+Ao contrário do método `where` do construtor de consultas, quando o operador é omitido, os métodos `whereRelation`, `orWhereRelation`, `whereDoesntHaveRelation`, `orWhereDoesntHaveRelation`, `whereMorphRelation`, `orWhereMorphRelation`, `whereMorphDoesntHaveRelation` e `orWhereMorphDoesntHaveRelation` podem interpretar um valor como `<>` como o operador. Quando o valor vem da entrada do usuário, você deve sempre especificar o operador explicitamente:
+
+```php
+$posts = Post::whereRelation('comments', 'author_id', '=', $request->input('author'))->get();
 ```
 
 <a name="querying-relationship-absence"></a>

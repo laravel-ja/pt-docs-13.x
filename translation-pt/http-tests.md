@@ -1086,7 +1086,9 @@ A classe `Illuminate\Testing\TestResponse` do Laravel fornece uma variedade de m
 [assertContent](#assert-content)
 [assertNoContent](#assert-no-content)
 [assertStreamed](#assert-streamed)
+[assertNotStreamed](#assert-not-streamed)
 [assertStreamedContent](#assert-streamed-content)
+[assertStreamedJsonContent](#assert-streamed-json-content)
 [assertNotFound](#assert-not-found)
 [assertOk](#assert-ok)
 [assertPaymentRequired](#assert-payment-required)
@@ -1096,6 +1098,7 @@ A classe `Illuminate\Testing\TestResponse` do Laravel fornece uma variedade de m
 [assertRedirectBackWithErrors](#assert-redirect-back-with-errors)
 [assertRedirectBackWithoutErrors](#assert-redirect-back-without-errors)
 [assertRedirectContains](#assert-redirect-contains)
+[assertRedirectToAction](#assert-redirect-to-action)
 [assertRedirectToRoute](#assert-redirect-to-route)
 [assertRedirectToSignedRoute](#assert-redirect-to-signed-route)
 [assertRequestTimeout](#assert-request-timeout)
@@ -1652,7 +1655,18 @@ $response->assertNoContent($status = 204);
 
 Afirme que a resposta foi enviada em streaming:
 
-    $response->assertStreamed();
+```php
+$response->assertStreamed();
+```
+
+<a name="assert-not-streamed"></a>
+#### assertNotStreamed
+
+Afirme que a resposta não foi uma resposta em streaming:
+
+```php
+$response->assertNotStreamed();
+```
 
 <a name="assert-streamed-content"></a>
 #### assertStreamedContent
@@ -1661,6 +1675,15 @@ Afirme que a string informada corresponde ao conteúdo da resposta em streaming:
 
 ```php
 $response->assertStreamedContent($value);
+```
+
+<a name="assert-streamed-json-content"></a>
+#### assertStreamedJsonContent
+
+Afirme que os dados informados correspondem ao conteúdo da resposta JSON em streaming:
+
+```php
+$response->assertStreamedJsonContent($value);
 ```
 
 <a name="assert-not-found"></a>
@@ -1744,6 +1767,15 @@ Afirme se a resposta está redirecionando para um URI que contém a string infor
 
 ```php
 $response->assertRedirectContains($string);
+```
+
+<a name="assert-redirect-to-action"></a>
+#### assertRedirectToAction
+
+Afirme que a resposta é um redirecionamento para a [ação do controlador](/docs/{{version}}/controllers) informada:
+
+```php
+$response->assertRedirectToAction($name, parameters: []);
 ```
 
 <a name="assert-redirect-to-route"></a>

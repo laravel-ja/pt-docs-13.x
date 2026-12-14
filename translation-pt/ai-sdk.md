@@ -47,6 +47,7 @@
     - [Usando Arquivos Armazenados em Conversas](#using-stored-files-in-conversations)
 - [Stores Vetoriais](#vector-stores)
     - [Adicionando Arquivos às Stores](#adding-files-to-stores)
+    - [Listando Documentos da Store](#listing-store-documents)
 - [Uso](#usage)
 - [Failover](#failover)
 - [Testes](#testing)
@@ -65,6 +66,8 @@
 ## Introdução
 
 O [Laravel AI SDK](https://github.com/laravel/ai) fornece uma API unificada e expressiva para interagir com providers de IA como OpenAI, Anthropic, Gemini e outros. Com o AI SDK, você pode criar agentes inteligentes com ferramentas e saída estruturada, gerar imagens, sintetizar e transcrever áudio, criar embeddings vetoriais e muito mais — tudo usando uma interface consistente e amigável ao Laravel.
+
+Para conectar seus agentes ao Slack, Telegram, GitHub ou chat web, use o [Laravel Converse](/docs/{{version}}/converse). Para iniciar um novo agente com tudo já conectado, use o [Agent Kit](/docs/{{version}}/agent-kit).
 
 <a name="installation"></a>
 ## Instalação
@@ -967,7 +970,9 @@ return (new SalesCoach)
 <a name="frontend-integration"></a>
 #### Integração com o Frontend
 
-Interfaces de chat criadas com bibliotecas como `useChat` da Vercel ou CopilotKit já renderizam mensagens, chamadas de ferramentas e prompts de aprovação, portanto, a sua aplicação só precisa lidar com as requisições que elas enviam. Cada requisição contém o histórico da conversa, a mensagem do usuário mais recente e quaisquer respostas de aprovação de ferramentas.
+Para adicionar uma interface de chat às páginas da sua aplicação, use o [chat web do Laravel Converse](/docs/{{version}}/converse#web-chat).
+
+Se você estiver construindo sua própria interface com uma biblioteca como `useChat` da Vercel ou o CopilotKit, sua aplicação só precisa lidar com as requisições que ela envia. Cada requisição contém o histórico da conversa, a mensagem do usuário mais recente e quaisquer respostas de aprovação de ferramentas.
 
 Os métodos `Vercel::chat` e `AgentUserInteraction::chat` convertem uma requisição desse tipo em um objeto que pode ser passado diretamente para o método `stream` de um agente:
 
@@ -3192,6 +3197,42 @@ Remover um arquivo de uma store vetorial não o remove do [armazenamento de arqu
 $store->remove('file_abc123', deleteFile: true);
 ```
 
+<a name="listing-store-documents"></a>
+### Listando Documentos da Store
+
+**Providers suportados:** OpenAI, Azure, Gemini
+
+Para listar os documentos em uma store, use o método `documents`. Esse método retorna uma [coleção preguiçosa](/docs/{{version}}/collections#lazy-collections), portanto cada página de documentos só é solicitada ao provider à medida que você itera sobre a coleção:
+
+```php
+use Laravel\Ai\Stores;
+
+$store = Stores::get('store_id');
+
+foreach ($store->documents() as $document) {
+    $document->id;
+    $document->fileId;
+    $document->status;
+    $document->metadata;
+}
+```
+
+A propriedade `status` é um valor do enum `Laravel\Ai\Enums\StoreDocumentStatus` de `Completed`, `Pending` ou `Failed`, ou `null` se o provider não relatar um status. Você pode usar o método `completed` para determinar se o provider concluiu o processamento de um documento. Quaisquer metadados anexados quando o arquivo foi adicionado são retornados como um array.
+
+O ID de um documento nem sempre é o mesmo que o ID do arquivo a partir do qual ele foi criado, portanto você deve passar o próprio documento, ou seu `id`, para o método `remove`. O Gemini não retorna o ID do arquivo original, portanto a propriedade `fileId` será `null` para stores do Gemini.
+
+Como remover documentos altera as páginas retornadas pelo provider, você deve reunir os documentos que deseja remover usando o método `collect` antes de removê-los:
+
+```php
+use Laravel\Ai\Enums\StoreDocumentStatus;
+use Laravel\Ai\Responses\Data\StoreDocument;
+
+$store->documents()
+    ->filter(fn (StoreDocument $document) => $document->status === StoreDocumentStatus::Failed)
+    ->collect()
+    ->each(fn (StoreDocument $document) => $store->remove($document));
+```
+
 <a name="usage"></a>
 ## Uso
 
@@ -3848,6 +3889,21 @@ $store->add(Document::fromString('Hello, World!', 'text/plain')->as('hello.txt')
 
 $store->assertAdded(fn (StorableFile $file) => $file->name() === 'hello.txt');
 $store->assertAdded(fn (StorableFile $file) => $file->content() === 'Hello, World!');
+```
+
+Quando as operações da store são simuladas, os arquivos adicionados a uma store são retornados pelo método `documents` da store, e os arquivos removidos não são. Você também pode popular uma store simulada com documentos usando o método `withDocuments`, que aceita IDs de arquivo ou instâncias de `StoreDocument`:
+
+```php
+use Laravel\Ai\Enums\StoreDocumentStatus;
+use Laravel\Ai\Responses\Data\StoreDocument;
+use Laravel\Ai\Stores;
+
+Stores::fake()->withDocuments('store_id', [
+    'file_id',
+    new StoreDocument('document_id', status: StoreDocumentStatus::Pending),
+]);
+
+$documents = Stores::get('store_id')->documents();
 ```
 
 <a name="events"></a>
