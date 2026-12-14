@@ -381,23 +381,24 @@ class VipsDriver implements Driver
 }
 ```
 
-> [!NOTE]
-> Para entender melhor como implementar um driver de imagem personalizado, você pode revisar a classe `Illuminate\Image\Drivers\InterventionDriver` integrada ao framework.
+Depois de implementar seu driver personalizado, você pode registrá-lo usando o método `extend` da facade `Image`. Normalmente, isso deve ser feito no método `boot` de um service provider. Se sua aplicação usa workers de fila, registre drivers personalizados com `Image::resolved()` para que eles sejam reaplicados depois que instâncias com escopo forem liberadas entre jobs:
 
-Depois de implementar seu driver personalizado, você pode registrá-lo usando o método `extend` da facade `Image`. Normalmente, isso deve ser feito no método `boot` de um service provider:
 
 ```php
 use App\Images\VipsDriver;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\Facades\Image;
+use Illuminate\Image\ImageManager;
 
 /**
  * Bootstrap any application services.
  */
 public function boot(): void
 {
-    Image::extend('vips', function (Application $app) {
-        return new VipsDriver;
+    Image::resolved(function (ImageManager $images) {
+        $images->extend('vips', function (Application $app) {
+            return new VipsDriver;
+        });
     });
 }
 ```
@@ -438,15 +439,18 @@ class Pixelate implements Transformation
 }
 ```
 
-Em seguida, registre um manipulador para a transformação e o driver usando o método `transformUsing` da facade `Image`. Normalmente, isso deve ser feito no método `boot` de um service provider:
+Em seguida, registre um manipulador para a transformação e o driver usando o método `transformUsing` da facade `Image`. Normalmente, isso deve ser feito no método `boot` de um service provider. Se sua aplicação usa workers de fila, registre manipuladores de transformação com `Image::resolved()` para que eles sejam reaplicados depois que instâncias com escopo forem liberadas entre jobs:
 
 ```php
 use App\Images\Transformations\Pixelate;
+use Illuminate\Image\ImageManager;
 use Illuminate\Support\Facades\Image;
 use Intervention\Image\Interfaces\ImageInterface;
 
-Image::transformUsing('gd', Pixelate::class, function (ImageInterface $image, Pixelate $transformation) {
-    return $image->pixelate($transformation->size);
+Image::resolved(function (ImageManager $images) {
+    $images->transformUsing('gd', Pixelate::class, function (ImageInterface $image, Pixelate $transformation) {
+        return $image->pixelate($transformation->size);
+    });
 });
 ```
 

@@ -3089,7 +3089,7 @@ Password::defaults(function () {
 <a name="deriving-rules-from-json-schemas"></a>
 ## Derivando Regras de Esquemas JSON
 
-Se a sua aplicação descrever esquemas de dados usando o construtor [JSON Schema](/docs/{{version}}/ai-sdk#tool-input-schemas) do Laravel ou definições brutas de JSON Schema (como entradas de ferramentas no [Laravel MCP](/docs/{{version}}/mcp#tool-input-schemas)), você pode usar o método `JsonSchema::rules` para derivar automaticamente regras de validação do Laravel a partir de um esquema de objeto:
+Se a sua aplicação descrever esquemas de dados usando o construtor [JSON Schema](/docs/{{version}}/ai-sdk#tools) do Laravel ou definições brutas de JSON Schema (como entradas de ferramentas no [Laravel MCP](/docs/{{version}}/mcp#tool-input-schemas)), você pode usar o método `JsonSchema::rules` para derivar automaticamente regras de validação do Laravel a partir de um esquema de objeto:
 
 ```php
 use Illuminate\JsonSchema\JsonSchema;

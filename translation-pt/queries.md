@@ -47,6 +47,9 @@ O construtor de consultas do Laravel usa o binding de parâmetros do PDO para pr
 > [!WARNING]
 > O PDO não oferece suporte ao binding de nomes de colunas. Portanto, você nunca deve permitir que a entrada do usuário dite os nomes de colunas referenciados pelas suas consultas, incluindo as colunas do "order by".
 
+> [!WARNING]
+> Apenas o valor de uma cláusula where é vinculado como um parâmetro de consulta. Ao passar a entrada do usuário para um método que aceita um operador e um valor, como `whereNot`, `whereRelation` ou `wherePivot`, você deve sempre especificar o operador explicitamente. Por exemplo, use `whereNot('email', '=', $email)` em vez de `whereNot('email', $email)`. Quando o operador é omitido, esses métodos podem interpretar um valor como `<>` como o operador.
+
 <a name="running-database-queries"></a>
 ## Executando Consultas no Banco de Dados
 
@@ -615,6 +618,14 @@ $products = DB::table('products')
         $query->where('clearance', true)
             ->orWhere('price', '<', 10);
         })
+    ->get();
+```
+
+Os métodos `whereNot` e `orWhereNot` também aceitam uma coluna, um operador e um valor:
+
+```php
+$users = DB::table('users')
+    ->whereNot('email', '=', $email)
     ->get();
 ```
 

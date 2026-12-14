@@ -700,6 +700,31 @@ public function handle(Request $request): array
 }
 ```
 
+<a name="embedded-resource-responses"></a>
+#### Respostas com Recurso Incorporado
+
+Ferramentas e prompts podem incorporar diretamente o conteúdo de um recurso em sua resposta usando o método `embeddedResource`. A URI, o tipo MIME, as anotações e o conteúdo são obtidos do método `handle` do recurso, portanto o cliente de IA recebe o mesmo conteúdo que receberia ao ler o recurso, sem fazer uma requisição separada:
+
+```php
+return Response::embeddedResource(WeatherGuidelinesResource::class);
+```
+
+Ao incorporar um [template de recurso](#resource-templates), passe as variáveis do template como segundo argumento. Você também pode substituir as anotações do recurso usando o argumento `annotations`:
+
+```php
+return Response::embeddedResource(UserFileResource::class, ['userId' => 42, 'fileId' => 'notes.md']);
+
+return Response::embeddedResource(WeatherGuidelinesResource::class, annotations: ['priority' => 0.9]);
+```
+
+Para incorporar conteúdo de texto ou blob que não pertença a uma classe de recurso, encadeie o método `asResource` em uma resposta `text` ou `blob`, fornecendo a URI e um tipo MIME opcional:
+
+```php
+return Response::text($report)->asResource('file:///reports/weather.md', 'text/markdown');
+
+return Response::blob($radar)->asResource('file:///images/radar.png', 'image/png');
+```
+
 <a name="structured-responses"></a>
 #### Respostas Estruturadas
 
@@ -1708,6 +1733,36 @@ class ReleaseChecklist extends Skill
 
 Somente `SKILL.md` aparece em `resources/list`, enquanto todos os arquivos de suporte no diretório são legíveis por meio de `resources/read`. Dotfiles e links simbólicos são ignorados, e cada skill é limitada a 512 arquivos e 16 MiB.
 
+Se suas skills não estiverem armazenadas em disco, como skills armazenadas no seu banco de dados, você pode defini-las a partir de seu conteúdo usando o método `Skill::make`. O frontmatter do `SKILL.md` é gerado a partir do nome e da descrição informados, e as chaves do array `files` são os caminhos dos arquivos de suporte dentro da skill. Como a propriedade `$skills` é lida depois que o método `boot` do seu servidor é executado, você pode construir a lista para cada requisição:
+
+```php
+use App\Models\SkillRecord;
+use Laravel\Mcp\Server;
+use Laravel\Mcp\Server\Skill;
+
+class ProjectServer extends Server
+{
+    /**
+     * Bootstrap the server.
+     */
+    protected function boot(): void
+    {
+        $this->skills = SkillRecord::all()
+            ->map(fn (SkillRecord $record) => Skill::make(
+                name: $record->name,
+                description: $record->description,
+                instructions: $record->instructions,
+                files: [
+                    'references/checklist.md' => $record->checklist,
+                ],
+            ))
+            ->all();
+    }
+}
+```
+
+Skills definidas usando `Skill::make` são servidas em `skill://{name}/SKILL.md` e seguem as mesmas regras de nomenclatura e limites dos diretórios de skill.
+
 <a name="metadata"></a>
 ## Metadados
 
@@ -1837,6 +1892,20 @@ public function handle(Request $request): Response
 ```
 
 Objetos de capacidade declarados como arrays (incluindo objetos vazios como `['sampling' => ['tools' => []]]`) são avaliados como `true`. Flags booleanas de capacidade são retornadas como declaradas, então `['roots' => ['listChanged' => true]]` retorna `true` para `roots.listChanged`, enquanto `['sampling' => ['enabled' => false]]` retorna `false` para `sampling.enabled`.
+
+Como identificadores de extensão como `io.modelcontextprotocol/ui` contêm pontos, você deve usar o método `clientSupportsExtension` para determinar se o cliente declarou uma extensão. Esse método aceita um caso de `Laravel\Mcp\Enums\Extension` ou uma string de identificador de extensão:
+
+```php
+use Laravel\Mcp\Enums\Extension;
+
+if ($request->clientSupportsExtension(Extension::Ui)) {
+    // ...
+}
+
+if ($request->clientSupportsExtension('io.modelcontextprotocol/tasks')) {
+    // ...
+}
+```
 
 <a name="authentication"></a>
 ## Autenticação
