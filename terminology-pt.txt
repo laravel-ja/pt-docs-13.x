@@ -29,6 +29,10 @@ e-mail : correio eletrónico, correio eletrônico
 controlador : controladora
 registrar : registar
 configuração : configuraçao
+# 2026-12-15 追加（散文の出現数で確認: jobs enfileirados 39 / jobs em fila 0）
+# 注: `disparar` は禁止にしない。dispatch 以外に trigger / fire の訳として正しく使われている
+#     （facades.md・telescope.md の実例）。dispatch の訳語統一はレビューで見る。
+jobs enfileirados : jobs em fila
 # 翻訳中に確定した用語（2026-12-12 第1弾）:
 #   breaking changes = alterações incompatíveis / alterações que quebram a compatibilidade（文脈で）
 #   branch / pull request / issue = 英語のまま（git 文脈で定着）
