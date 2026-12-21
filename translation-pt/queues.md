@@ -3002,6 +3002,9 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
+> [!NOTE]
+> Ao usar o Amazon SQS, o backoff de um job pode ser de até 12 horas.
+
 <a name="cleaning-up-after-failed-jobs"></a>
 ### Limpeza Após Jobs com Falha
 
@@ -3562,6 +3565,16 @@ Bus::assertBatched(function (PendingBatch $batch) {
         fn (ProcessCsvRow $job) => $job->row === 3,
     ]);
 });
+```
+
+Se você só precisar afirmar que um determinado job foi despachado dentro de um lote, você pode usar o método `assertBatchedJob`. Esse método busca entre os jobs de todos os lotes despachados, incluindo jobs dentro de encadeamentos. Assim como o método `assertDispatched`, você pode passar um número inteiro para afirmar que o job foi incluído em lotes um número específico de vezes, um array de valores de propriedades esperados ou uma closure que recebe a instância do job:
+
+```php
+Bus::assertBatchedJob(ProcessCsvRow::class, 3);
+
+Bus::assertBatchedJob(ProcessCsvRow::class, ['row' => 1]);
+
+Bus::assertBatchedJob(fn (ProcessCsvRow $job) => $job->row === 2);
 ```
 
 Você pode usar o método `assertBatchCount` para afirmar que um determinado número de lotes foi despachado:
