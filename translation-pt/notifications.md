@@ -210,6 +210,9 @@ public function withDelay(object $notifiable): array
 }
 ```
 
+> [!WARNING]
+> O serviço de filas do Amazon SQS permite um atraso máximo de 15 minutos.
+
 <a name="customizing-the-notification-queue-connection"></a>
 #### Personalizando a Conexão da Fila de Notificação
 

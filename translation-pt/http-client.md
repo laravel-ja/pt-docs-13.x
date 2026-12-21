@@ -284,9 +284,10 @@ Por conveniência, você também pode fornecer um array como primeiro argumento 
 $response = Http::retry([100, 200])->post(/* ... */);
 ```
 
-Se necessário, você pode passar um terceiro argumento para o método `retry`. O terceiro argumento deve ser um callable que determina se as novas tentativas devem realmente acontecer. Por exemplo, você pode querer tentar novamente apenas se a requisição inicial encontrar um `ConnectionException`:
+Se necessário, você pode passar um terceiro argumento para o método `retry`. O terceiro argumento deve ser um callable que determina se as novas tentativas devem realmente ser realizadas. Por exemplo, você pode querer tentar a requisição novamente apenas se a requisição inicial resultar em uma `ConnectionException`:
 
 ```php
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
 use Throwable;
 

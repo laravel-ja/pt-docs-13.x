@@ -1028,6 +1028,9 @@ Mail::to($request->user())
     ->later(now()->plus(minutes: 10), new OrderShipped($order));
 ```
 
+> [!WARNING]
+> O serviço de fila do Amazon SQS tem um tempo máximo de atraso de 15 minutos.
+
 <a name="pushing-to-specific-queues"></a>
 #### Enviando para Filas Específicas
 
