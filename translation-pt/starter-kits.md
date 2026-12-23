@@ -17,6 +17,7 @@
     - [Ativando e Desativando Recursos](#enabling-and-disabling-features)
     - [Personalizando a Criação de Usuário e a Redefinição de Senha](#customizing-actions)
     - [Autenticação de Dois Fatores](#two-factor-authentication)
+    - [Passkeys](#passkeys)
     - [Limitação de Taxa](#rate-limiting)
 - [Equipes](#teams)
 - [Autenticação com WorkOS AuthKit](#workos)
@@ -410,6 +411,9 @@ use Laravel\Fortify\Features;
         'confirm' => true,
         'confirmPassword' => true,
     ]),
+    Features::passkeys([
+        'confirmPassword' => true,
+    ]),
 ],
 ```
 
@@ -459,6 +463,13 @@ public function create(array $input): User
 Os kits iniciais incluem autenticação de dois fatores (2FA) integrada, permitindo que os usuários protejam suas contas usando qualquer aplicativo autenticador compatível com TOTP. A 2FA é ativada por padrão via `Features::twoFactorAuthentication()` no arquivo de configuração `config/fortify.php` da sua aplicação.
 
 A opção `confirm` exige que os usuários verifiquem um código antes que a 2FA seja totalmente ativada, enquanto `confirmPassword` exige a confirmação de senha antes de ativar ou desativar a 2FA. Para mais detalhes, consulte a [documentação de autenticação de dois fatores do Fortify](/docs/{{version}}/fortify#two-factor-authentication).
+
+<a name="passkeys"></a>
+### Passkeys
+
+Os kits iniciais incluem suporte integrado a passkeys, permitindo que os usuários façam login com Face ID, Touch ID, Windows Hello ou uma chave de segurança física em vez de uma senha. As passkeys são ativadas por padrão por meio de `Features::passkeys()` no arquivo de configuração `config/fortify.php` da sua aplicação.
+
+A opção `confirmPassword` exige a confirmação de senha antes que um usuário cadastre ou exclua uma passkey. Para mais detalhes, consulte a [documentação de passkeys do Fortify](/docs/{{version}}/fortify#passkeys).
 
 <a name="rate-limiting"></a>
 ### Limitação de Taxa
