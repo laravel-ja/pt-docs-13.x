@@ -115,4 +115,4 @@
     - [Socialite](/docs/{{version}}/socialite)
     - [Telescope](/docs/{{version}}/telescope)
     - [Valet](/docs/{{version}}/valet)
-- [Documentação da API](https://api.laravel.com/docs/13.x)
+- [Documentação da API](https://api.laravel.com/docs/13.x/)

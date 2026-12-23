@@ -135,7 +135,7 @@ O Laravel Boost oferece um servidor MCP (Model Context Protocol) que expõe ferr
 | Esquema do Banco de Dados | Ler o esquema do banco de dados |
 | Obter URL Absoluta | Converter URIs de caminho relativo em absolutos para que os agentes gerem URLs válidas |
 | Último Erro | Ler o último erro dos arquivos de log da aplicação |
-| Ler Entradas de Log | Ler as últimas N entradas de log |
+| Ler Entradas do Log | Ler as últimas N entradas do log, opcionalmente de um canal de log específico                                         |
 | Registrar Regra | Registrar uma [regra do projeto](#project-rules) durável em `.ai/rules` para que agentes futuros a herdem |
 | Pesquisar na Documentação | Consultar o serviço de API de documentação hospedado pelo Laravel para recuperar documentação com base nos pacotes instalados |
 

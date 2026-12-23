@@ -214,6 +214,9 @@ Se o seu placeholder contiver apenas letras maiúsculas, ou tiver apenas a prime
 'goodbye' => 'Goodbye, :Name', // Goodbye, Dayle
 ```
 
+> [!WARNING]
+> A função `__` não escapa a string de tradução nem seus valores de substituição. Ao exibir uma string de tradução em um template Blade, você deve usar a sintaxe de eco `{{ }}` para que a saída seja escapada. As diretivas Blade `@lang` e `@choice` exibem a string de tradução sem escapá-la, assim como a sintaxe `{!! !!}`, portanto você mesmo deve escapar quaisquer valores de substituição fornecidos pelo usuário: `@lang('messages.welcome', ['name' => e($user->name)])`.
+
 <a name="object-replacement-formatting"></a>
 #### Formatação da Substituição de Objetos
 

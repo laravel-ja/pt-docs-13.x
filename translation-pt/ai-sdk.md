@@ -103,6 +103,7 @@ DEEPSEEK_API_KEY=
 ELEVENLABS_API_KEY=
 GEMINI_API_KEY=
 GROQ_API_KEY=
+LARAVEL_CLOUD_MODEL_GATEWAY_API_KEY=
 MISTRAL_API_KEY=
 OLLAMA_API_KEY=
 OPENAI_API_KEY=
@@ -307,13 +308,13 @@ O AI SDK suporta uma variedade de providers em seus recursos. A tabela a seguir 
 
 | Recurso | Providers |
 |---|---|
-| Texto | OpenAI, OpenAI Compatible, Anthropic, Gemini, Azure, Bedrock, Groq, xAI, DeepSeek, Mistral, Ollama, OpenRouter, Cohere |
+| Texto | OpenAI, OpenAI Compatible, Anthropic, Gemini, Azure, Bedrock, Groq, xAI, DeepSeek, Mistral, Ollama, OpenRouter, Cohere, Laravel Cloud |
 | Imagens | OpenAI, Gemini, xAI, Azure, Bedrock, OpenRouter |
 | TTS | OpenAI, ElevenLabs, Gemini, Mistral, OpenRouter |
 | STT | OpenAI, OpenAI Compatible, ElevenLabs, Groq, Mistral, Gemini, OpenRouter |
-| Embeddings | OpenAI, OpenAI Compatible, Gemini, Azure, Bedrock, Cohere, Mistral, Jina, VoyageAI, Ollama, OpenRouter |
+| Embeddings | OpenAI, OpenAI Compatible, Gemini, Azure, Bedrock, Cohere, Mistral, Jina, VoyageAI, Ollama, OpenRouter, Laravel Cloud |
 | Reordenação | Cohere, Jina, VoyageAI, Bedrock, OpenRouter |
-| Classificação | OpenAI, OpenAI Compatible, Gemini, TypeSafe, OpenRouter |
+| Classificação | OpenAI, OpenAI Compatible, Gemini, TypeSafe, OpenRouter, Laravel Cloud |
 | Arquivos | OpenAI, Anthropic, Gemini, Azure, OpenRouter |
 
 </div>
@@ -2124,8 +2125,26 @@ Prefixos em cache são mantidos por cinco minutos por padrão. A Anthropic pode 
 
 Como alternativa, o cache automático da Anthropic pode ser habilitado por meio de uma [opção de provider](#provider-options) `cache_control` no nível superior. Isso coloca um único breakpoint após o último bloco da requisição, de modo que o breakpoint avança conforme a conversa cresce e cada turno lê os turnos anteriores do cache. Ambos os mecanismos podem ser combinados.
 
+O atributo `CacheMessages` é o equivalente do cache automático na forma de atributo. Ele coloca um breakpoint após a última mensagem, de modo que o breakpoint avança conforme a conversa cresce, e aceita um TTL opcional de `'1h'`. Ele é suportado pelos providers `anthropic`, `bedrock` e `openrouter`:
+
+```php
+use Laravel\Ai\Attributes\CacheMessages;
+use Laravel\Ai\Attributes\CacheToolDefinitions;
+
+#[CacheToolDefinitions]
+#[CacheMessages]
+class SalesCoach implements Agent
+{
+    use Promptable;
+
+    // ...
+}
+```
+
+Se você também passar uma opção de provider `cache_control` no nível superior, ela terá precedência sobre o atributo `CacheMessages`.
+
 > [!WARNING]
-> Como os providers constroem prompts na ordem ferramentas, instruções e mensagens, fazer cache das instruções por uma hora também exige fazer cache das definições de ferramentas por uma hora. Misturar os dois lança uma `InvalidArgumentException`.
+> Os providers montam os prompts na ordem ferramentas, instruções e mensagens, portanto, um breakpoint de uma hora pode não vir após um breakpoint de menor duração. Por exemplo, `#[CacheToolDefinitions('1h')]` com `#[CacheInstructions('5m')]` é permitido, mas `#[CacheInstructions('1h')]` com `#[CacheToolDefinitions('5m')]` lança uma `InvalidArgumentException`. Da mesma forma, um atributo `CacheMessages` de uma hora ou uma opção `cache_control` de nível superior lança uma exceção se as suas instruções ou definições de ferramentas forem armazenadas em cache por menos de uma hora.
 
 <a name="human-tool-approval"></a>
 ## Aprovação Humana de Ferramentas
@@ -2889,7 +2908,7 @@ $result->meta->provider;
 <a name="classifying-images"></a>
 ### Classificando Imagens
 
-Ao usar os providers OpenAI, compatível com OpenAI, Gemini, TypeSafe ou OpenRouter, imagens podem ser classificadas junto com o conteúdo dado, passando-as como o segundo argumento para o método `of`. As imagens podem ser criadas usando as mesmas [classes de arquivo usadas para anexos](#attachments):
+Ao usar os providers OpenAI, OpenAI Compatible, Gemini, TypeSafe, OpenRouter ou Laravel Cloud, imagens podem ser classificadas junto com o conteúdo fornecido, ao passá-las como segundo argumento do método `of`. As imagens podem ser criadas usando as mesmas [classes de arquivo usadas para anexos](#attachments):
 
 ```php
 use Laravel\Ai\Classification;
