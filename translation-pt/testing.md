@@ -8,6 +8,7 @@
     - [Relatando a Cobertura dos Testes](#reporting-test-coverage)
 - [Profiling de Testes](#profiling-tests)
 - [Cache de Configuração](#configuration-caching)
+- [Cache da Descoberta de Eventos](#event-discovery-caching)
 
 <a name="introduction"></a>
 ## Introdução
@@ -278,3 +279,36 @@ class ConfigTest extends TestCase
     // ...
 }
 ```
+
+<a name="event-discovery-caching"></a>
+## Cache da Descoberta de Eventos
+
+Para evitar percorrer os caminhos de [descoberta de eventos](/docs/{{version}}/events#event-discovery) da sua aplicação cada vez que o Laravel inicializa a aplicação para um teste, você pode usar a trait `Illuminate\Foundation\Testing\WithCachedEvents`. Os testes que usam essa trait reutilizam os listeners descobertos na memória dentro do mesmo processo de teste:
+
+```php tab=Pest
+<?php
+
+use Illuminate\Foundation\Testing\WithCachedEvents;
+
+pest()->use(WithCachedEvents::class);
+
+// ...
+```
+
+```php tab=PHPUnit
+<?php
+
+namespace Tests\Feature;
+
+use Illuminate\Foundation\Testing\WithCachedEvents;
+use Tests\TestCase;
+
+class EventTest extends TestCase
+{
+    use WithCachedEvents;
+
+    // ...
+}
+```
+
+Se seus testes dependem de diferentes [listeners descobertos dinamicamente](/docs/{{version}}/events#dynamic-event-discovery), não use a trait nesses testes para que o Laravel descubra seus listeners novamente.

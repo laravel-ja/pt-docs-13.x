@@ -167,7 +167,7 @@ Ao capturar vários segmentos, os segmentos capturados serão injetados na pági
 <a name="route-model-binding"></a>
 ## Binding de Modelos de Rota
 
-Se um segmento curinga do nome de arquivo do template da sua página corresponder a um dos modelos Eloquent da sua aplicação, o Folio aproveitará automaticamente os recursos de binding de modelos de rota do Laravel e tentará injetar a instância do modelo resolvida na sua página:
+Se um segmento curinga do nome do arquivo do template da sua página corresponder a um dos modelos Eloquent da sua aplicação, o Folio aproveitará automaticamente os recursos de binding de modelos de rota do Laravel e tentará injetar a instância do modelo resolvido na sua página:
 
 ```shell
 php artisan folio:page "users/[User]"
