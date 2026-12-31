@@ -37,17 +37,23 @@ A interface do PayPal é exibida no idioma do seu navegador. O antigo botão “
 
 > Por gentileza, não faça relatos enquanto a tradução não estiver concluída.
 
-* Ao relatar erros de tradução, typos, partes não traduzidas etc., inclua as seguintes informações:
+* Ao relatar erros de tradução, typos, partes não traduzidas etc., inclua as seguintes informações: (Na página do readouble.com, a página, o original e a tradução atual são preenchidos automaticamente.)
     * A página (capítulo): URL do GitHub ou do readouble.com, título da página (“Filas”, “Autenticação”) etc. O formato não importa, desde que a página seja identificável. (Não é necessário colar um link com número de linha, pois isso dá mais trabalho para o relato.)
     * O texto em português incorreto e, se possível, sua sugestão de texto correto (encontre o trecho por meio de busca no editor.)
 * Para inconsistências de terminologia técnica, a busca é feita em todo o projeto, então não é necessário indicar a página. Para outras variações de grafia, indique a página correspondente. (Variações de expressão não podem ser corrigidas de uma só vez; serão ajustadas aos poucos, conforme forem percebidas.)
 * Este repositório gerencia apenas a tradução para português da versão 13.x. Informações sobre a versão em português publicada no readouble.com serão divulgadas posteriormente.
 
-#### Para relatar por issue
+#### Como relatar
 
-Relatar por Issue é a forma mais simples.
+Use uma das formas abaixo.
 
-Clique em “New issue” na página <https://github.com/laravel-ja/pt-docs-13.x/issues> e envie seu relato.
+* Relatar pela página do readouble.com
+
+  Na página correspondente, abra o menu de contexto (clique com o botão direito) sobre o parágrafo e selecione “Relatar erro ou melhoria de tradução”. Abre-se um formulário com a URL da página, o original e a tradução atual já preenchidos; escreva a tradução sugerida e o motivo e envie. O conteúdo enviado é registrado como uma issue de relato.
+
+* Relatar pela issue deste repositório
+
+  Clique em “New issue” na página <https://github.com/laravel-ja/pt-docs-13.x/issues> e envie seu relato.
 
 > A documentação de pacotes de terceiros incorporados, como o Cashier-mollie, não está incluída nem no original em inglês nem neste repositório de tradução. Como o número de usuários dessa documentação é pequeno, em princípio não traduzimos documentação de pacotes de terceiros, como a do mollie.
 
