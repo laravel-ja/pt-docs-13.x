@@ -55,8 +55,6 @@ Use uma das formas abaixo.
 
   Clique em “New issue” na página <https://github.com/laravel-ja/pt-docs-13.x/issues> e envie seu relato.
 
-> A documentação de pacotes de terceiros incorporados, como o Cashier-mollie, não está incluída nem no original em inglês nem neste repositório de tradução. Como o número de usuários dessa documentação é pequeno, em princípio não traduzimos documentação de pacotes de terceiros, como a do mollie.
-
 #### Para relatar por pull request
 
 * Altere somente os arquivos Markdown de tradução em português na pasta translation-pt. Não altere outros arquivos.
