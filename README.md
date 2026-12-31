@@ -61,3 +61,13 @@ Use uma das formas abaixo.
 * O original da versão traduzida está na pasta original-en. Observe que ele não é a versão mais recente do repositório de documentação do Laravel.
 * Não altere a estrutura de pastas/arquivos.
 * Mantenha a estrutura do texto idêntica à do original. Original e tradução mantêm exatamente a mesma estrutura linha a linha (linhas em branco, títulos etc.). Isso facilita encontrar a qual parte do original cada trecho traduzido corresponde e também ajuda a automatizar a aplicação das alterações do original à tradução.
+
+## Política de tradução
+
+A tradução é destinada a quem tem dificuldade em ler inglês — engenheiros que não leem bem o inglês. Por isso, respeitamos os termos já consagrados na comunidade técnica brasileira. Termos técnicos ingleses consolidados são mantidos em inglês ou como empréstimos (por exemplo, requisição, evento), e, quando ainda não existe um termo adequado, adota-se a pronúncia do inglês americano como base para o termo traduzido.
+
+Tornar o texto acessível a iniciantes faz com que ele fique verboso para engenheiros já formados. Quem precisa desta tradução tende a ser mais desenvolvedor experiente do que iniciante. Por isso, em vez de facilitar para iniciantes, escolhemos termos técnicos de nível que um engenheiro com alguma experiência já conhece ou consegue pesquisar.
+
+Sobre listas de validação e semelhantes, há quem prefira manter o original. Eu mesmo decido a cada nova oportunidade de revisão se traduzo ou mantenho o original. No momento, seguindo a política básica, traduzo para termos técnicos (das áreas de computação, matemática e desenvolvimento de software).
+
+Ao abrir uma issue pedindo mudança de tradução, considere a perspectiva de “engenheiro que tem dificuldade em ler inglês”. Muitas pessoas que abrem issues conseguem ler inglês e usam a tradução como apoio à documentação oficial; eu também a uso assim, mas a política básica é que a tradução sirva para ajudar quem tem dificuldade em ler a documentação oficial em inglês, não como apoio para ler em inglês.
