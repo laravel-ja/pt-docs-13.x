@@ -71,7 +71,7 @@ Context::add('trace_id', Str::uuid()->toString());
 ProcessPodcast::dispatch($podcast);
 ```
 
-Quando o job é despachado, quaisquer informações atualmente armazenadas no contexto são capturadas e compartilhadas com o job. As informações capturadas são então hidratadas de volta ao contexto atual enquanto o job está sendo executado. Portanto, se o método `handle` do nosso job escrevesse no log:
+Quando o job é despachado, quaisquer informações atualmente armazenadas no contexto são capturadas e compartilhadas com o job. As informações capturadas são então hidratadas de volta ao contexto atual enquanto o job é executado. Portanto, se o método `handle` do nosso job escrevesse no log:
 
 ```php
 class ProcessPodcast implements ShouldQueue

@@ -24,7 +24,7 @@
 <a name="introduction"></a>
 ## Introdução
 
-A classe `Illuminate\Http\Request` do Laravel fornece uma forma orientada a objetos de interagir com a requisição HTTP atual que está sendo tratada pela sua aplicação, bem como de recuperar a entrada, os cookies e os arquivos enviados com a requisição.
+A classe `Illuminate\Http\Request` do Laravel fornece uma forma orientada a objetos de interagir com a requisição HTTP atual tratada pela sua aplicação, bem como de recuperar a entrada, os cookies e os arquivos enviados com a requisição.
 
 <a name="interacting-with-the-request"></a>
 ## Interagindo com a Requisição

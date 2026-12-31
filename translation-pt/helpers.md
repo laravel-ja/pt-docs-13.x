@@ -3459,7 +3459,7 @@ Lottery::determineResultsNormally();
 <a name="pipeline"></a>
 ### Pipeline
 
-A facade `Pipeline` do Laravel fornece uma maneira conveniente de "canalizar" uma entrada fornecida através de uma série de classes invocáveis, closures ou callables, dando a cada classe a oportunidade de inspecionar ou modificar a entrada e invocar o próximo callable no pipeline:
+A facade `Pipeline` do Laravel fornece uma maneira conveniente de "canalizar" uma entrada fornecida por meio de uma série de classes invocáveis, closures ou callables, dando a cada classe a oportunidade de inspecionar ou modificar a entrada e invocar o próximo callable no pipeline:
 
 ```php
 use Closure;

@@ -1971,7 +1971,7 @@ public function boot(): void
 <a name="observers-and-database-transactions"></a>
 #### Observers e Transações de Banco de Dados
 
-Quando os models estão sendo criados dentro de uma transação do banco de dados, você pode querer instruir um observer a executar seus manipuladores de evento apenas depois que a transação do banco de dados for confirmada (committed). Você pode fazer isso implementando a interface `ShouldHandleEventsAfterCommit` no seu observer. Se uma transação do banco de dados não estiver em andamento, os manipuladores de evento serão executados imediatamente:
+Quando models são criados dentro de uma transação do banco de dados, você pode querer instruir um observer a executar seus manipuladores de evento apenas depois que a transação do banco de dados for confirmada (committed). Você pode fazer isso implementando a interface `ShouldHandleEventsAfterCommit` no seu observer. Se uma transação do banco de dados não estiver em andamento, os manipuladores de evento serão executados imediatamente:
 
 ```php
 <?php

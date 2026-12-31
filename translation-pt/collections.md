@@ -24,7 +24,7 @@ $collection = collect(['Taylor', 'Abigail', null])->map(function (?string $name)
 });
 ```
 
-Como você pode ver, a classe `Collection` permite encadear seus métodos para realizar o mapeamento e a redução do array subjacente de forma fluente. Em geral, as coleções são imutáveis, o que significa que cada método `Collection` retorna uma instância `Collection` totalmente nova.
+Como você pode ver, a classe `Collection` permite encadear seus métodos para mapear e reduzir o array subjacente de forma fluente. Em geral, as coleções são imutáveis, o que significa que cada método `Collection` retorna uma instância `Collection` totalmente nova.
 
 <a name="creating-collections"></a>
 ### Criando Coleções

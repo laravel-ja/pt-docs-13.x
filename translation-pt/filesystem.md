@@ -575,7 +575,7 @@ $path = Storage::putFile('photos', new File('/path/to/photo'));
 $path = Storage::putFileAs('photos', new File('/path/to/photo'), 'photo.jpg');
 ```
 
-Há algumas coisas importantes a serem observadas sobre o método `putFile`. Observe que especificamos apenas um nome de diretório, e não um nome de arquivo. Por padrão, o método `putFile` gerará um ID exclusivo para servir como nome de arquivo. A extensão do arquivo será determinada examinando o tipo MIME do arquivo. O caminho para o arquivo será retornado pelo método `putFile`, para que você possa armazenar o caminho, incluindo o nome de arquivo gerado, no seu banco de dados.
+Há alguns pontos importantes a observar sobre o método `putFile`. Observe que especificamos apenas um nome de diretório, e não um nome de arquivo. Por padrão, o método `putFile` gerará um ID exclusivo para servir como nome de arquivo. A extensão do arquivo será determinada examinando o tipo MIME do arquivo. O caminho para o arquivo será retornado pelo método `putFile`, para que você possa armazenar o caminho, incluindo o nome de arquivo gerado, no seu banco de dados.
 
 Os métodos `putFile` e `putFileAs` também aceitam um argumento para especificar a "visibilidade" do arquivo armazenado. Isso é especialmente útil se você estiver armazenando o arquivo em um disco em nuvem, como o Amazon S3, e quiser que o arquivo seja acessível publicamente por meio de URLs geradas:
 
@@ -609,7 +609,7 @@ class UserAvatarController extends Controller
 }
 ```
 
-Há algumas coisas importantes a serem observadas sobre este exemplo. Observe que especificamos apenas um nome de diretório, e não um nome de arquivo. Por padrão, o método `store` gerará um ID exclusivo para servir como nome de arquivo. A extensão do arquivo será determinada examinando o tipo MIME do arquivo. O caminho para o arquivo será retornado pelo método `store`, para que você possa armazenar o caminho, incluindo o nome de arquivo gerado, no seu banco de dados.
+Há alguns pontos importantes a observar sobre este exemplo. Observe que especificamos apenas um nome de diretório, e não um nome de arquivo. Por padrão, o método `store` gerará um ID exclusivo para servir como nome de arquivo. A extensão do arquivo será determinada examinando o tipo MIME do arquivo. O caminho para o arquivo será retornado pelo método `store`, para que você possa armazenar o caminho, incluindo o nome de arquivo gerado, no seu banco de dados.
 
 Você também pode chamar o método `putFile` na facade `Storage` para executar a mesma operação de armazenamento de arquivo do exemplo acima:
 

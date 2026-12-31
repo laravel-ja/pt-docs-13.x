@@ -640,7 +640,7 @@ Os eventos são transmitidos por "canais", que podem ser especificados como púb
 <a name="using-example-application"></a>
 ### Usando um Aplicativo de Exemplo
 
-Antes de mergulhar em cada componente do broadcasting de eventos, vamos fazer uma visão geral de alto nível usando uma loja de e-commerce como exemplo.
+Antes de mergulhar em cada componente do broadcasting de eventos, vamos apresentar uma visão geral de alto nível usando uma loja de e-commerce como exemplo.
 
 Na nossa aplicação, vamos supor que temos uma página que permite aos usuários ver o status de envio dos seus pedidos. Vamos também supor que um evento `OrderShipmentStatusUpdated` é despachado quando uma atualização do status de envio é processada pela aplicação:
 
@@ -963,7 +963,7 @@ class ServerCreated implements ShouldBroadcast, ShouldDispatchAfterCommit
 <a name="authorizing-channels"></a>
 ## Autorizando Canais
 
-Canais privados requerem que você autorize que o usuário atualmente autenticado possa realmente escutar no canal. Isso é realizado fazendo uma requisição HTTP à sua aplicação Laravel com o nome do canal e permitindo que a sua aplicação determine se o usuário pode escutar nesse canal. Ao usar o [Laravel Echo](#client-side-installation), a requisição HTTP para autorizar assinaturas em canais privados será feita automaticamente.
+Canais privados exigem que você autorize o usuário atualmente autenticado a realmente escutar no canal. Para isso, envie uma requisição HTTP à sua aplicação Laravel com o nome do canal e permitindo que a sua aplicação determine se o usuário pode escutar nesse canal. Ao usar o [Laravel Echo](#client-side-installation), a requisição HTTP para autorizar assinaturas em canais privados será feita automaticamente.
 
 Quando o broadcasting é instalado, o Laravel tenta registrar automaticamente a rota `/broadcasting/auth` para lidar com requisições de autorização. Se o Laravel não registrar essas rotas automaticamente, você pode registrá-las manualmente no arquivo `/bootstrap/app.php` da sua aplicação:
 

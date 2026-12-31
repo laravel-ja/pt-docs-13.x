@@ -162,7 +162,7 @@ class FlightController extends Controller
 <a name="determining-if-the-current-user-is-authenticated"></a>
 #### Determinando se o Usuário Atual Está Autenticado
 
-Para determinar se o usuário que está fazendo a requisição HTTP recebida está autenticado, você pode usar o método `check` da facade `Auth`. Esse método retornará `true` se o usuário estiver autenticado:
+Para determinar se o usuário que faz a requisição HTTP recebida está autenticado, você pode usar o método `check` da facade `Auth`. Esse método retornará `true` se o usuário estiver autenticado:
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -314,7 +314,7 @@ if (Auth::attempt([
 > [!NOTE]
 > Nesses exemplos, `email` não é uma opção obrigatória, é apenas usado como exemplo. Você deve usar o nome de coluna que corresponde a um "nome de usuário" na sua tabela do banco de dados.
 
-O método `attemptWhen`, que recebe um closure como segundo argumento, pode ser usado para realizar uma inspeção mais extensa do usuário em potencial antes de realmente autenticar o usuário. O closure recebe o usuário em potencial e deve retornar `true` ou `false` para indicar se o usuário pode ser autenticado:
+O método `attemptWhen`, que recebe um closure como segundo argumento, pode ser usado para inspecionar mais detalhadamente o usuário em potencial antes de realmente autenticar o usuário. O closure recebe o usuário em potencial e deve retornar `true` ou `false` para indicar se o usuário pode ser autenticado:
 
 ```php
 if (Auth::attemptWhen([

@@ -289,7 +289,7 @@ return redirect()->away('https://www.google.com');
 <a name="redirecting-with-flashed-session-data"></a>
 ### Redirecionando com Dados Flash da Sessão
 
-Redirecionar para uma nova URL e [enviar dados flash para a sessão](/docs/{{version}}/session#flash-data) geralmente são feitos ao mesmo tempo. Normalmente, isso é feito após executar uma ação com sucesso, quando você envia uma mensagem de sucesso para a sessão como dados flash. Para conveniência, você pode criar uma instância de `RedirectResponse` e enviar dados flash para a sessão em uma única cadeia de métodos fluente:
+Redirecionar para uma nova URL e [enviar dados flash para a sessão](/docs/{{version}}/session#flash-data) costumam acontecer ao mesmo tempo. Normalmente, isso é feito após executar uma ação com sucesso, quando você envia uma mensagem de sucesso para a sessão como dados flash. Para conveniência, você pode criar uma instância de `RedirectResponse` e enviar dados flash para a sessão em uma única cadeia de métodos fluente:
 
 ```php
 Route::post('/user/profile', function () {

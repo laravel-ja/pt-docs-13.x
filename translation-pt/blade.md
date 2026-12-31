@@ -151,7 +151,7 @@ Como muitos frameworks JavaScript também usam chaves "curly" para indicar que u
 Hello, @{{ name }}.
 ```
 
-Neste exemplo, o símbolo `@` será removido pelo Blade; no entanto, a expressão `{{ name }}` não será alterada pelo mecanismo do Blade, permitindo que ela seja renderizada pelo seu framework JavaScript.
+Neste exemplo, o Blade removerá o símbolo `@`; no entanto, o mecanismo do Blade não alterará a expressão `{{ name }}`, permitindo que o seu framework JavaScript a renderize.
 
 O símbolo `@` também pode ser usado para escapar diretivas do Blade:
 

@@ -149,7 +149,7 @@ php artisan migrate:fresh --seed --seeder=UserSeeder
 <a name="forcing-seeding-production"></a>
 #### Forçando Seeders a Serem Executados em Produção
 
-Algumas operações de seeding podem fazer com que você altere ou perca dados. Para protegê-lo de executar comandos de seeding no seu banco de dados de produção, você será solicitado a confirmar antes que os seeders sejam executados no ambiente `production`. Para forçar a execução dos seeders sem um prompt, use a flag `--force`:
+Algumas operações de seeding podem fazer com que você altere ou perca dados. Para protegê-lo de executar comandos de seeding no seu banco de dados de produção, será pedido que você confirme antes que os seeders sejam executados no ambiente `production`. Para forçar a execução dos seeders sem um prompt, use a flag `--force`:
 
 ```shell
 php artisan db:seed --force

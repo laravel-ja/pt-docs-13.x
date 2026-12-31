@@ -42,7 +42,7 @@ Primeiro, o middleware verifica o cabeçalho `Sec-Fetch-Site` do navegador. Nave
 
 Se a verificação de origem não for aprovada — por exemplo, porque a requisição vem de um navegador mais antigo que não envia o cabeçalho `Sec-Fetch-Site` ou porque a conexão não é segura — o middleware recorre à validação tradicional de token CSRF.
 
-O Laravel gera automaticamente um "token" CSRF para cada [sessão de usuário](/docs/{{version}}/session) ativa gerenciada pela aplicação. Esse token é usado para verificar que o usuário autenticado é realmente a pessoa que está fazendo as requisições à aplicação. Como esse token é armazenado na sessão do usuário e muda a cada vez que a sessão é regenerada, uma aplicação maliciosa não consegue acessá-lo.
+O Laravel gera automaticamente um "token" CSRF para cada [sessão de usuário](/docs/{{version}}/session) ativa gerenciada pela aplicação. Esse token é usado para verificar que o usuário autenticado é realmente a pessoa que faz as requisições à aplicação. Como esse token é armazenado na sessão do usuário e muda a cada vez que a sessão é regenerada, uma aplicação maliciosa não consegue acessá-lo.
 
 O token CSRF da sessão atual pode ser acessado pela sessão da requisição ou pela função auxiliar `csrf_token`:
 

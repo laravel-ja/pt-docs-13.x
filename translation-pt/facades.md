@@ -151,7 +151,7 @@ public function test_basic_example(): void
 
 Em uma aplicação Laravel, uma facade é uma classe que fornece acesso a um objeto do container. O mecanismo que faz isso funcionar está na classe `Facade`. As facades do Laravel, e qualquer facade personalizada que você criar, estenderão a classe base `Illuminate\Support\Facades\Facade`.
 
-A classe base `Facade` usa o método mágico `__callStatic()` para delegar chamadas da sua facade a um objeto resolvido do container. No exemplo abaixo, uma chamada é feita ao sistema de cache do Laravel. Ao observar esse código, pode-se supor que o método estático `get` está sendo chamado na classe `Cache`:
+A classe base `Facade` usa o método mágico `__callStatic()` para delegar chamadas da sua facade a um objeto resolvido do container. No exemplo abaixo, uma chamada é feita ao sistema de cache do Laravel. Ao observar esse código, pode-se supor que o método estático `get` é chamado na classe `Cache`:
 
 ```php
 <?php

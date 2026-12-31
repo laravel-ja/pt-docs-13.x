@@ -2544,7 +2544,7 @@ public function boot(): void
 }
 ```
 
-Seu resolvedor precisa retornar um modelo Eloquent ou um objeto com uma propriedade `id`, e deve retornar apenas um participante como o qual a requisição atual está autorizada a conversar. Depois que um resolvedor é registrado, o Converse ignora a opção `guard` da conexão, então leia o usuário do guard de que você precisar dentro da closure, como `$request->user('admin')`.
+Seu resolvedor precisa retornar um modelo Eloquent ou um objeto com uma propriedade `id`, e deve retornar apenas um participante em nome de quem a requisição atual está autorizada a conversar. Depois que um resolvedor é registrado, o Converse ignora a opção `guard` da conexão, então leia o usuário do guard de que você precisar dentro da closure, como `$request->user('admin')`.
 
 Seu resolvedor também é executado durante o [chat no terminal](#chatting-from-the-terminal) com `--user`. Nesse caso, o Converse passa o nome da conexão do terminal e uma requisição cujo método `user` retorna o usuário carregado daquele guard.
 

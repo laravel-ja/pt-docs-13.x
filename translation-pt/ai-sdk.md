@@ -1505,7 +1505,7 @@ class SupportAgent implements Agent, HasSkills
 }
 ```
 
-As origens podem ser diretórios, instâncias de `Skill` ou closures que retornam skills, as quais só são invocadas quando o agente precisa delas. Quando duas skills compartilham um nome, a origem listada primeiro tem precedência.
+As origens podem ser diretórios, instâncias de `Skill` ou closures que retornam skills, que só são invocadas quando o agente precisa delas. Quando duas skills compartilham um nome, a origem listada primeiro tem precedência.
 
 O agente recebe uma ferramenta `LoadSkill` que lista o nome e a descrição de cada skill, carregando as instruções completas e os arquivos de texto agrupados de uma skill somente quando um prompt exige isso. Arquivos binários e arquivos maiores que 256 KB não são retornados.
 

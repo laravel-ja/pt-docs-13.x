@@ -155,7 +155,7 @@ class SendEmails extends Command
 ```
 
 > [!NOTE]
-> Para maior reutilização de código, é uma boa prática manter seus comandos de console leves e deixar que eles deleguem aos serviços da aplicação a realização de suas tarefas. No exemplo acima, note que injetamos uma classe de serviço para fazer o "trabalho pesado" de enviar os e-mails.
+> Para maior reutilização de código, é uma boa prática manter seus comandos de console leves e deixar que eles deleguem suas tarefas aos serviços da aplicação. No exemplo acima, note que injetamos uma classe de serviço para fazer o "trabalho pesado" de enviar os e-mails.
 
 <a name="exit-codes"></a>
 #### Códigos de Saída
@@ -496,7 +496,7 @@ return [
 > [!NOTE]
 A documentação abrangente do [Laravel Prompts](/docs/{{version}}/prompts) inclui informações adicionais sobre os prompts disponíveis e seu uso.
 
-Se você quiser solicitar que o usuário selecione ou insira [opções](#options), pode incluir prompts no método `handle` do seu comando. No entanto, se quiser fazer uma solicitação apenas quando o usuário também tiver sido questionado automaticamente por causa de argumentos ausentes, pode implementar o método `afterPromptingForMissingArguments`:
+Se você quiser solicitar que o usuário selecione ou insira [opções](#options), pode incluir prompts no método `handle` do seu comando. No entanto, se quiser exibir um prompt apenas quando o usuário também tiver sido questionado automaticamente por causa de argumentos ausentes, pode implementar o método `afterPromptingForMissingArguments`:
 
 ```php
 use Symfony\Component\Console\Input\InputInterface;

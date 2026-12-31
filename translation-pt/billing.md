@@ -566,7 +566,7 @@ Você pode criar um novo ID fiscal fornecendo um [tipo](https://stripe.com/docs/
 $taxId = $user->createTaxId('eu_vat', 'BE0123456789');
 ```
 
-O método `createTaxId` adicionará imediatamente o ID de IVA à conta do cliente. [A verificação de IDs de IVA também é feita pelo Stripe](https://stripe.com/docs/invoicing/customer/tax-ids#validation); no entanto, esse é um processo assíncrono. Você pode ser notificado sobre atualizações de verificação ao se inscrever no evento de webhook `customer.tax_id.updated` e inspecionar [o parâmetro `verification` dos IDs de IVA](https://stripe.com/docs/api/customer_tax_ids/object#tax_id_object-verification). Para mais informações sobre o tratamento de webhooks, consulte a [documentação sobre como definir manipuladores de webhook](#handling-stripe-webhooks).
+O método `createTaxId` adicionará imediatamente o ID de IVA à conta do cliente. [A verificação de IDs de IVA também é feita pelo Stripe](https://stripe.com/docs/invoicing/customer/tax-ids#validation); no entanto, esse é um processo assíncrono. Você pode receber notificações sobre atualizações de verificação ao se inscrever no evento de webhook `customer.tax_id.updated` e inspecionar [o parâmetro `verification` dos IDs de IVA](https://stripe.com/docs/api/customer_tax_ids/object#tax_id_object-verification). Para mais informações sobre o tratamento de webhooks, consulte a [documentação sobre como definir manipuladores de webhook](#handling-stripe-webhooks).
 
 Você pode excluir um ID fiscal usando o método `deleteTaxId`:
 
@@ -1933,7 +1933,7 @@ Por padrão, o webhook criado apontará para a URL definida pela variável de am
 php artisan cashier:webhook --url "https://example.com/stripe/webhook"
 ```
 
-O webhook criado usará a mesma versão da API do Stripe que o Cashier, a qual é determinada pela versão instalada de `stripe/stripe-php`. Se você quiser usar uma versão diferente do Stripe, pode fornecer a opção `--api-version`:
+O webhook criado usará a mesma versão da API do Stripe que o Cashier, que é determinada pela versão instalada de `stripe/stripe-php`. Se você quiser usar uma versão diferente do Stripe, pode fornecer a opção `--api-version`:
 
 ```shell
 php artisan cashier:webhook --api-version="2019-12-03"
@@ -2504,7 +2504,7 @@ try {
 }
 ```
 
-Na página de confirmação de pagamento, o cliente será solicitado a inserir novamente as informações do seu cartão de crédito e realizar quaisquer ações adicionais exigidas pelo Stripe, como a confirmação "3D Secure". Depois de confirmar o pagamento, o usuário será redirecionado à URL fornecida pelo parâmetro `redirect` especificado acima. No redirecionamento, as variáveis da query string `message` (string) e `success` (inteiro) serão adicionadas à URL. A página de pagamento atualmente suporta os seguintes tipos de método de pagamento:
+Na página de confirmação de pagamento, o cliente deverá inserir novamente as informações do seu cartão de crédito e executar quaisquer ações adicionais exigidas pelo Stripe, como a confirmação "3D Secure". Depois de confirmar o pagamento, o usuário será redirecionado à URL fornecida pelo parâmetro `redirect` especificado acima. No redirecionamento, as variáveis da query string `message` (string) e `success` (inteiro) serão adicionadas à URL. A página de pagamento atualmente suporta os seguintes tipos de método de pagamento:
 
 <div class="content-list" markdown="1">
 

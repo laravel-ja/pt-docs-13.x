@@ -542,7 +542,7 @@ Process::fake([
 <a name="faking-asynchronous-process-lifecycles"></a>
 ### Simulando Ciclos de Vida de Processos Assíncronos
 
-Até agora, discutimos principalmente a simulação de processos invocados de forma síncrona usando o método `run`. No entanto, se você estiver tentando testar código que interage com processos assíncronos invocados através de `start`, poderá precisar de uma abordagem mais sofisticada para descrever seus processos simulados.
+Até agora, discutimos principalmente a simulação de processos invocados de forma síncrona usando o método `run`. No entanto, se você estiver tentando testar código que interage com processos assíncronos invocados por meio de `start`, poderá precisar de uma abordagem mais sofisticada para descrever seus processos simulados.
 
 Por exemplo, vamos imaginar a seguinte rota que interage com um processo assíncrono:
 

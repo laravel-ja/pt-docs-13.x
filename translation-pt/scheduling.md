@@ -112,7 +112,7 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::job(new Heartbeat)->everyFiveMinutes();
 ```
 
-Argumentos opcionais segundo e terceiro podem ser fornecidos ao método `job`, os quais especificam o nome da fila e a conexão da fila que devem ser usados para enfileirar o job:
+Argumentos opcionais segundo e terceiro podem ser fornecidos ao método `job`, que especificam o nome da fila e a conexão da fila usados para enfileirar o job:
 
 ```php
 use App\Jobs\Heartbeat;

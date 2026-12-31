@@ -413,7 +413,7 @@ use Throwable;
 })
 ```
 
-Você também pode limitar a taxa de exceções registradas ou enviadas a um serviço externo de rastreamento de erros retornando uma instância de `Limit` em vez de uma instância de `Lottery`. Isso é útil se você quiser se proteger contra rajadas repentinas de exceções inundando seus logs, por exemplo, quando um serviço de terceiros usado pela sua aplicação está fora do ar:
+Você também pode limitar a taxa de exceções registradas ou enviadas a um serviço externo de rastreamento de erros retornando uma instância de `Limit` em vez de uma instância de `Lottery`. Isso é útil se você quiser se proteger contra rajadas repentinas de exceções lotando seus logs, por exemplo, quando um serviço de terceiros usado pela sua aplicação está fora do ar:
 
 ```php
 use Illuminate\Broadcasting\BroadcastException;

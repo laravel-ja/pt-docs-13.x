@@ -48,7 +48,7 @@ $this->artisan('inspire')->assertFailed();
 <a name="input-output-expectations"></a>
 ## Expectativas de Entrada / Saída
 
-O Laravel permite que você "simule" facilmente a entrada do usuário para seus comandos de console usando o método `expectsQuestion`. Além disso, você pode especificar o código de saída e o texto que espera que sejam exibidos pelo comando de console usando os métodos `assertExitCode` e `expectsOutput`. Por exemplo, considere o seguinte comando de console:
+O Laravel permite que você "simule" facilmente a entrada do usuário para seus comandos de console usando o método `expectsQuestion`. Além disso, você pode especificar o código de saída e o texto que você espera que o comando de console exiba usando os métodos `assertExitCode` e `expectsOutput`. Por exemplo, considere o seguinte comando de console:
 
 ```php
 Artisan::command('question', function () {

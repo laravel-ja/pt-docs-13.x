@@ -150,7 +150,7 @@ php artisan env:encrypt --key=3UVsEgGVK36XN82KKeyLFMhvosbZN1aF
 ```
 
 > [!NOTE]
-> O comprimento da chave fornecida deve corresponder ao comprimento de chave exigido pela cifra de criptografia que está sendo usada. Por padrão, o Laravel usará a cifra `AES-256-CBC`, que exige uma chave de 32 caracteres. Você pode usar livremente qualquer cifra suportada pelo [encrypter](/docs/{{version}}/encryption) do Laravel passando a opção `--cipher` ao invocar o comando.
+> O comprimento da chave fornecida deve corresponder ao comprimento de chave exigido pela cifra de criptografia em uso. Por padrão, o Laravel usará a cifra `AES-256-CBC`, que exige uma chave de 32 caracteres. Você pode usar livremente qualquer cifra suportada pelo [encrypter](/docs/{{version}}/encryption) do Laravel passando a opção `--cipher` ao invocar o comando.
 
 Se a sua aplicação tiver vários arquivos de ambiente, como `.env` e `.env.staging`, você pode especificar o arquivo de ambiente que deve ser criptografado fornecendo o nome do ambiente por meio da opção `--env`:
 
@@ -315,7 +315,7 @@ A opção `debug` no seu arquivo de configuração `config/app.php` determina qu
 <a name="maintenance-mode"></a>
 ## Modo de Manutenção
 
-Quando a sua aplicação está em modo de manutenção, uma view personalizada será exibida para todas as requisições à sua aplicação. Isso facilita "desativar" a sua aplicação enquanto ela está sendo atualizada ou quando você está realizando manutenção. Uma verificação do modo de manutenção está incluída na pilha de middleware padrão da sua aplicação. Se a aplicação estiver em modo de manutenção, uma instância de `Symfony\Component\HttpKernel\Exception\HttpException` será lançada com um código de status 503.
+Quando a sua aplicação está em modo de manutenção, uma view personalizada será exibida para todas as requisições à sua aplicação. Isso facilita "desativar" a sua aplicação enquanto ela é atualizada ou passa por manutenção. Uma verificação do modo de manutenção está incluída na pilha de middleware padrão da sua aplicação. Se a aplicação estiver em modo de manutenção, uma instância de `Symfony\Component\HttpKernel\Exception\HttpException` será lançada com um código de status 503.
 
 Para ativar o modo de manutenção, execute o comando Artisan `down`:
 

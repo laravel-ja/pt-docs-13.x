@@ -196,7 +196,7 @@ php artisan migrate --isolated
 <a name="forcing-migrations-to-run-in-production"></a>
 #### Forçando a Execução de Migrações em Produção
 
-Algumas operações de migração são destrutivas, o que significa que podem fazer você perder dados. Para protegê-lo de executar esses comandos no seu banco de dados de produção, você será solicitado a confirmar antes que os comandos sejam executados. Para forçar a execução dos comandos sem um prompt, use a flag `--force`:
+Algumas operações de migração são destrutivas, o que significa que podem fazer você perder dados. Para protegê-lo de executar esses comandos no seu banco de dados de produção, será pedido que você confirme antes que os comandos sejam executados. Para forçar a execução dos comandos sem um prompt, use a flag `--force`:
 
 ```shell
 php artisan migrate --force
