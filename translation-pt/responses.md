@@ -212,7 +212,7 @@ Route::get('/dashboard', function () {
 
 ```php
 Route::post('/user/profile', function () {
-    // Validate the request...
+    // Valide a requisição
 
     return back()->withInput();
 });
@@ -408,7 +408,7 @@ Route::get('/stream', function () {
             echo $string;
             ob_flush();
             flush();
-            sleep(2); // Simulate delay between chunks...
+            sleep(2); // Simule atraso entre blocos
         }
     }, 200, ['X-Accel-Buffering' => 'no']);
 });
@@ -1088,7 +1088,7 @@ use Illuminate\Support\ServiceProvider;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Bootstrap any application services.
+     * Inicializar quaisquer serviços da aplicação
      */
     public function boot(): void
     {

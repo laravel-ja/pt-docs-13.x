@@ -69,7 +69,7 @@ use Illuminate\View\View;
 class UserController extends Controller
 {
     /**
-     * Show a list of all of the application's users.
+     * Mostre uma lista de todos os usuários da aplicação
      */
     public function index(): View
     {

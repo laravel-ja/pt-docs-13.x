@@ -224,7 +224,7 @@ use App\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
 
 /**
- * Bootstrap any application services.
+ * Inicializar quaisquer serviços da aplicação
  */
 public function boot(): void
 {

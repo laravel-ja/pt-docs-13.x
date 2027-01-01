@@ -91,7 +91,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Gate;
 
 /**
- * Bootstrap any application services.
+ * Inicializar quaisquer serviços da aplicação
  */
 public function boot(): void
 {
@@ -451,7 +451,7 @@ use Laravel\Pulse\Facades\Pulse;
 use Laravel\Pulse\Value;
 
 /**
- * Bootstrap any application services.
+ * Inicializar quaisquer serviços da aplicação
  */
 public function boot(): void
 {

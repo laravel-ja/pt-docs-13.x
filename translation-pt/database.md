@@ -241,7 +241,7 @@ use Illuminate\View\View;
 class UserController extends Controller
 {
     /**
-     * Show a list of all of the application's users.
+     * Mostre uma lista de todos os usuários da aplicação
      */
     public function index(): View
     {
@@ -422,7 +422,7 @@ use Illuminate\Support\ServiceProvider;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * Registrar quaisquer serviços da aplicação
      */
     public function register(): void
     {
@@ -430,7 +430,7 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Bootstrap any application services.
+     * Inicializar quaisquer serviços da aplicação
      */
     public function boot(): void
     {
@@ -462,7 +462,7 @@ use Illuminate\Database\Events\QueryExecuted;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * Registrar quaisquer serviços da aplicação
      */
     public function register(): void
     {
@@ -470,12 +470,12 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Bootstrap any application services.
+     * Inicializar quaisquer serviços da aplicação
      */
     public function boot(): void
     {
         DB::whenQueryingForLongerThan(500, function (Connection $connection, QueryExecuted $event) {
-            // Notify development team...
+            // Notifique a equipe de desenvolvimento
         });
     }
 }
@@ -620,7 +620,7 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Notification;
 
 /**
- * Bootstrap any application services.
+ * Inicializar quaisquer serviços da aplicação
  */
 public function boot(): void
 {

@@ -37,12 +37,12 @@ use Illuminate\Support\Str;
 class UserFactory extends Factory
 {
     /**
-     * The current password being used by the factory.
+     * A senha atual usada pela factory
      */
     protected static ?string $password;
 
     /**
-     * Define the model's default state.
+     * Defina o estado padrão do modelo
      *
      * @return array<string, mixed>
      */
@@ -58,7 +58,7 @@ class UserFactory extends Factory
     }
 
     /**
-     * Indicate that the model's email address should be unverified.
+     * Indique que o endereço de e-mail do modelo deve estar não verificado
      */
     public function unverified(): static
     {
@@ -206,7 +206,7 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * Indicate that the user is suspended.
+ * Indique que o usuário está suspenso
  */
 public function suspended(): Factory
 {
@@ -634,7 +634,7 @@ Se as colunas do relacionamento dependerem da factory que o define, você pode a
 
 ```php
 /**
- * Define the model's default state.
+ * Defina o estado padrão do modelo
  *
  * @return array<string, mixed>
  */

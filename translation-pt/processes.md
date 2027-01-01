@@ -446,10 +446,10 @@ test('process is invoked', function () {
 
     $response = $this->get('/import');
 
-    // Simple process assertion...
+    // Asserção simples de processo
     Process::assertRan('bash import.sh');
 
-    // Or, inspecting the process configuration...
+    // Ou, inspecionando a configuração do processo
     Process::assertRan(function (PendingProcess $process, ProcessResult $result) {
         return $process->command === 'bash import.sh' &&
                $process->timeout === 60;
@@ -475,10 +475,10 @@ class ExampleTest extends TestCase
 
         $response = $this->get('/import');
 
-        // Simple process assertion...
+        // Asserção simples de processo
         Process::assertRan('bash import.sh');
 
-        // Or, inspecting the process configuration...
+        // Ou, inspecionando a configuração do processo
         Process::assertRan(function (PendingProcess $process, ProcessResult $result) {
             return $process->command === 'bash import.sh' &&
                    $process->timeout === 60;
@@ -679,9 +679,9 @@ Process::fake([
     'ls *' => 'Test output...',
 ]);
 
-// Fake response is returned...
+// Uma resposta simulada é retornada
 Process::run('ls -la');
 
-// An exception is thrown...
+// Uma exceção é lançada
 Process::run('bash import.sh');
 ```

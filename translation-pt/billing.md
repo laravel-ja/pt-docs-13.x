@@ -142,7 +142,7 @@ use App\Models\Cashier\User;
 use Laravel\Cashier\Cashier;
 
 /**
- * Bootstrap any application services.
+ * Inicializar quaisquer serviços da aplicação
  */
 public function boot(): void
 {
@@ -194,7 +194,7 @@ Graças ao [Stripe Tax](https://stripe.com/tax), é possível calcular impostos 
 use Laravel\Cashier\Cashier;
 
 /**
- * Bootstrap any application services.
+ * Inicializar quaisquer serviços da aplicação
  */
 public function boot(): void
 {
@@ -238,7 +238,7 @@ use App\Models\Cashier\Subscription;
 use App\Models\Cashier\SubscriptionItem;
 
 /**
- * Bootstrap any application services.
+ * Inicializar quaisquer serviços da aplicação
  */
 public function boot(): void
 {
@@ -409,12 +409,12 @@ use Symfony\Component\HttpFoundation\Response;
 class Subscribed
 {
     /**
-     * Handle an incoming request.
+     * Manipular uma requisição recebida
      */
     public function handle(Request $request, Closure $next): Response
     {
         if (! $request->user()?->subscribed()) {
-            // Redirect user to billing page and ask them to subscribe...
+            // Redirecionar o usuário para a página de faturamento e solicitar que ele assine
             return redirect('/billing');
         }
 
@@ -540,7 +540,7 @@ foreach ($transactions as $transaction) {
     // Transaction amount...
     $amount = $transaction->amount(); // $2.31
 
-    // Retrieve the related invoice when available...
+    // Recuperar a fatura relacionada quando disponível
     $invoice = $transaction->invoice();
 }
 ```
@@ -691,7 +691,7 @@ Monte o Payment Element usando o `client_secret` do Setup Intent:
         });
 
         if (error) {
-            // Display "error.message" to the user...
+            // Exibir "error.message" para o usuário
         }
     });
 </script>
@@ -774,7 +774,7 @@ Em seguida, monte o Payment Element e confirme o pagamento:
         });
 
         if (error) {
-            // Display "error.message" to the user...
+            // Exibir "error.message" para o usuário
         }
     });
 </script>
@@ -1111,14 +1111,14 @@ use Symfony\Component\HttpFoundation\Response;
 class EnsureUserIsSubscribed
 {
     /**
-     * Handle an incoming request.
+     * Manipular uma requisição recebida
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
     public function handle(Request $request, Closure $next): Response
     {
         if ($request->user() && ! $request->user()->subscribed('default')) {
-            // This user is not a paying customer...
+            // Este usuário não é um cliente pagante
             return redirect('/billing');
         }
 
@@ -1228,7 +1228,7 @@ Se você quiser que a assinatura ainda seja considerada ativa quando estiver em 
 use Laravel\Cashier\Cashier;
 
 /**
- * Register any application services.
+ * Registrar quaisquer serviços da aplicação
  */
 public function register(): void
 {
@@ -1246,7 +1246,7 @@ public function register(): void
 A maioria dos estados da assinatura também está disponível como escopos de consulta, para que você possa consultar facilmente seu banco de dados em busca de assinaturas que estejam em um determinado estado:
 
 ```php
-// Get all active subscriptions...
+// Obter todas as assinaturas ativas
 $subscriptions = Subscription::query()->active()->get();
 
 // Get all of the canceled subscriptions for a user...
@@ -1326,7 +1326,7 @@ $user = User::find(1);
 
 $user->subscription('default')->incrementQuantity();
 
-// Add five to the subscription's current quantity...
+// Adicionar cinco à quantidade atual da assinatura
 $user->subscription('default')->incrementQuantity(5);
 
 $user->subscription('default')->decrementQuantity();
@@ -1494,7 +1494,7 @@ $user = User::find(1);
 
 $subscriptionItem = $user->subscription('default')->items->first();
 
-// Retrieve the Stripe price and quantity for a specific item...
+// Recuperar o preço e a quantidade do Stripe para um item específico
 $stripePrice = $subscriptionItem->stripe_price;
 $quantity = $subscriptionItem->quantity;
 ```
@@ -2259,7 +2259,7 @@ use Laravel\Cashier\Invoice;
 class ApiInvoiceRenderer implements InvoiceRenderer
 {
     /**
-     * Render the given invoice and return the raw PDF bytes.
+     * Renderizar a fatura fornecida e retornar os bytes brutos do PDF
      */
     public function render(Invoice $invoice, array $data = [], array $options = []): string
     {
@@ -2546,7 +2546,7 @@ try {
     // Get the payment intent status...
     $exception->payment->status;
 
-    // Check specific conditions...
+    // Verificar condições específicas
     if ($exception->payment->requiresPaymentMethod()) {
         // ...
     } elseif ($exception->payment->requiresConfirmation()) {

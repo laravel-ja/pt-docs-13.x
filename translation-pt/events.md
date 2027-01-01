@@ -135,7 +135,7 @@ class SendPodcastNotification implements ShouldBeDiscovered
     }
 
     /**
-     * Determine if the listener should be discovered.
+     * Determine se o listener deve ser descoberto
      */
     public static function shouldBeDiscovered(): bool
     {
@@ -155,7 +155,7 @@ use App\Domain\Orders\Listeners\SendPodcastNotification;
 use Illuminate\Support\Facades\Event;
 
 /**
- * Bootstrap any application services.
+ * Inicializar quaisquer serviços da aplicação
  */
 public function boot(): void
 {
@@ -182,7 +182,7 @@ use App\Events\PodcastProcessed;
 use Illuminate\Support\Facades\Event;
 
 /**
- * Bootstrap any application services.
+ * Inicializar quaisquer serviços da aplicação
  */
 public function boot(): void
 {
@@ -203,7 +203,7 @@ use function Illuminate\Events\queueable;
 use Illuminate\Support\Facades\Event;
 
 /**
- * Bootstrap any application services.
+ * Inicializar quaisquer serviços da aplicação
  */
 public function boot(): void
 {
@@ -232,7 +232,7 @@ use Throwable;
 Event::listen(queueable(function (PodcastProcessed $event) {
     // ...
 })->catch(function (PodcastProcessed $event, Throwable $e) {
-    // The queued listener failed...
+    // O listener enfileirado falhou
 }));
 ```
 
@@ -267,7 +267,7 @@ class OrderShipped
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
     /**
-     * Create a new event instance.
+     * Crie uma nova instância de evento
      */
     public function __construct(
         public Order $order,
@@ -373,7 +373,7 @@ public function viaConnection(): string
 }
 
 /**
- * Get the name of the listener's queue.
+ * Obtenha o nome da fila do listener
  */
 public function viaQueue(): string
 {
@@ -381,7 +381,7 @@ public function viaQueue(): string
 }
 
 /**
- * Get the number of seconds before the job should be processed.
+ * Obtenha o número de segundos antes de o job ser processado
  */
 public function withDelay(OrderShipped $event): int
 {
@@ -415,7 +415,7 @@ class RewardGiftCard implements ShouldQueue
     }
 
     /**
-     * Determine whether the listener should be queued.
+     * Determine se o listener deve ser enfileirado
      */
     public function shouldQueue(OrderCreated $event): bool
     {
@@ -443,7 +443,7 @@ class SendShipmentNotification implements ShouldQueue
     use InteractsWithQueue;
 
     /**
-     * Handle the event.
+     * Manipule o evento
      */
     public function handle(OrderShipped $event): void
     {
@@ -503,7 +503,7 @@ class SendShipmentNotification implements ShouldQueue
     }
 
     /**
-     * Get the middleware the listener should pass through.
+     * Obtenha o middleware pelo qual o listener deve passar
      *
      * @return array<int, object>
      */
@@ -576,7 +576,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 class AcquireProductKey implements ShouldQueue, ShouldBeUnique
 {
     /**
-     * The number of seconds after which the listener's unique lock will be released.
+     * O número de segundos após o qual o lock exclusivo do listener será liberado
      *
      * @var int
      */
@@ -588,7 +588,7 @@ class AcquireProductKey implements ShouldQueue, ShouldBeUnique
     }
 
     /**
-     * Get the unique ID for the listener.
+     * Obtenha o ID exclusivo do listener
      */
     public function uniqueId(LicenseSaved $event): string
     {
@@ -641,7 +641,7 @@ class AcquireProductKey implements ShouldQueue, ShouldBeUnique
     // ...
 
     /**
-     * Get the cache driver for the unique listener lock.
+     * Obtenha o driver de cache para o lock exclusivo do listener
      */
     public function uniqueVia(LicenseSaved $event): Repository
     {
@@ -671,15 +671,15 @@ use Illuminate\Queue\Attributes\DebounceFor;
 class UpdateProductSearchIndex implements ShouldQueue
 {
     /**
-     * Handle the event.
+     * Manipule o evento
      */
     public function handle(ProductUpdated $event): void
     {
-        // Update the product's search index...
+        // Atualize o índice de busca do produto
     }
 
     /**
-     * Get the debounce ID for the listener.
+     * Obtenha o ID de debounce do listener
      */
     public function debounceId(ProductUpdated $event): string
     {
@@ -737,7 +737,7 @@ class SendShipmentNotification implements ShouldQueue
     use InteractsWithQueue;
 
     /**
-     * Handle the event.
+     * Manipule o evento
      */
     public function handle(OrderShipped $event): void
     {
@@ -745,7 +745,7 @@ class SendShipmentNotification implements ShouldQueue
     }
 
     /**
-     * Handle a job failure.
+     * Manipule uma falha de job
      */
     public function failed(OrderShipped $event, Throwable $exception): void
     {
@@ -832,7 +832,7 @@ Se você precisar de uma lógica mais complexa para determinar o tempo de backof
 
 ```php
 /**
- * Calculate the number of seconds to wait before retrying the queued listener.
+ * Calcule o número de segundos a aguardar antes de tentar novamente o listener enfileirado
  */
 public function backoff(OrderShipped $event): int
 {
@@ -844,7 +844,7 @@ Você pode configurar facilmente backoffs "exponenciais" retornando um array de 
 
 ```php
 /**
- * Calculate the number of seconds to wait before retrying the queued listener.
+ * Calcule o número de segundos a aguardar antes de tentar novamente o listener enfileirado
  *
  * @return list<int>
  */
@@ -877,7 +877,7 @@ class SendShipmentNotification implements ShouldQueue
     use InteractsWithQueue;
 
     /**
-     * Handle the event.
+     * Manipule o evento
      */
     public function handle(OrderShipped $event): void
     {
@@ -951,7 +951,7 @@ class OrderShipmentController extends Controller
     {
         $order = Order::findOrFail($request->order_id);
 
-        // Order shipment logic...
+        // Lógica de envio do pedido
 
         OrderShipped::dispatch($order);
 
@@ -994,7 +994,7 @@ class OrderShipped implements ShouldDispatchAfterCommit
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
     /**
-     * Create a new event instance.
+     * Crie uma nova instância de evento
      */
     public function __construct(
         public Order $order,
@@ -1065,7 +1065,7 @@ class UserEventSubscriber
     public function handleUserLogout(Logout $event): void {}
 
     /**
-     * Register the listeners for the subscriber.
+     * Registre os listeners para o assinante
      */
     public function subscribe(Dispatcher $events): void
     {
@@ -1106,7 +1106,7 @@ class UserEventSubscriber
     public function handleUserLogout(Logout $event): void {}
 
     /**
-     * Register the listeners for the subscriber.
+     * Registre os listeners para o assinante
      *
      * @return array<string, string>
      */
@@ -1137,7 +1137,7 @@ use Illuminate\Support\ServiceProvider;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Bootstrap any application services.
+     * Inicializar quaisquer serviços da aplicação
      */
     public function boot(): void
     {
@@ -1163,9 +1163,9 @@ use Illuminate\Support\Facades\Event;
 test('orders can be shipped', function () {
     Event::fake();
 
-    // Perform order shipping...
+    // Realize o envio do pedido
 
-    // Assert that an event was dispatched...
+    // Afirme que um evento foi despachado
     Event::assertDispatched(OrderShipped::class);
 
     // Assert an event was dispatched twice...
@@ -1203,7 +1203,7 @@ class ExampleTest extends TestCase
 
         // Perform order shipping...
 
-        // Assert that an event was dispatched...
+        // Afirme que um evento foi despachado
         Event::assertDispatched(OrderShipped::class);
 
         // Assert an event was dispatched twice...
@@ -1273,7 +1273,7 @@ test('orders can be processed', function () {
 
 ```php tab=PHPUnit
 /**
- * Test order process.
+ * Teste o processo do pedido
  */
 public function test_orders_can_be_processed(): void
 {
@@ -1321,7 +1321,7 @@ test('orders can be processed', function () {
         return $order;
     });
 
-    // Events are dispatched as normal and observers will run...
+    // Os eventos são despachados normalmente e os observadores serão executados
     $order->update([
         // ...
     ]);
@@ -1353,7 +1353,7 @@ class ExampleTest extends TestCase
             return $order;
         });
 
-        // Events are dispatched as normal and observers will run...
+        // Os eventos são despachados normalmente e os observadores serão executados
         $order->update([
             // ...
         ]);

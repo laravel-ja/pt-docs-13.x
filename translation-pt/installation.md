@@ -88,7 +88,7 @@ Se você não tiver PHP e Composer instalados na sua máquina local, os comandos
 ```
 
 ```shell tab=Windows PowerShell
-# Run as administrator...
+# Executar como administrador
 Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://php.new/install/windows/8.5'))
 ```
 

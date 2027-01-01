@@ -456,7 +456,7 @@ resources/
 O exemplo a seguir demonstra como o Vite tratará URLs relativas e absolutas:
 
 ```html
-<!-- This asset is not handled by Vite and will not be included in the build -->
+<!-- Este asset não é tratado pelo Vite e não será incluído no build-->
 <img src="/taylor.png">
 
 <!-- This asset will be re-written, versioned, and bundled by Vite -->
@@ -730,7 +730,7 @@ use Illuminate\Support\ServiceProvider;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * Registrar quaisquer serviços da aplicação
      */
     public function register(): void
     {
@@ -738,7 +738,7 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Bootstrap any application services.
+     * Inicializar quaisquer serviços da aplicação
      */
     public function boot(): void
     {
@@ -751,7 +751,7 @@ No exemplo acima, os assets serão pré-carregados com um máximo de `3` downloa
 
 ```php
 /**
- * Bootstrap any application services.
+ * Inicializar quaisquer serviços da aplicação
  */
 public function boot(): void
 {
@@ -763,7 +763,7 @@ Por padrão, o pré-carregamento começará quando o [evento _load_ da página](
 
 ```php
 /**
- * Bootstrap any application services.
+ * Inicializar quaisquer serviços da aplicação
  */
 public function boot(): void
 {
@@ -928,7 +928,7 @@ use Symfony\Component\HttpFoundation\Response;
 class AddContentSecurityPolicyHeaders
 {
     /**
-     * Handle an incoming request.
+     * Manipular uma requisição recebida
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
@@ -1066,7 +1066,7 @@ export default defineConfig({
         laravel({
             hotFile: 'storage/vite.hot', // Customize the "hot" file...
             buildDirectory: 'bundle', // Customize the build directory...
-            input: ['resources/js/app.js'], // Specify the entry points...
+            input: ['resources/js/app.js'], // Especificar os pontos de entrada
         }),
     ],
     build: {

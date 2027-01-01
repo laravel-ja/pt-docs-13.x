@@ -68,7 +68,7 @@ class LocationServiceTest extends TestCase
     #[UnitTest]
     public function test_get_state_returns_state_from_abbreviation(): void
     {
-        // This test runs without booting the application...
+        // Este teste é executado sem inicializar a aplicação
     }
 }
 ```
@@ -184,7 +184,7 @@ use PHPUnit\Framework\TestCase;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Bootstrap any application services.
+     * Inicializar quaisquer serviços da aplicação
      */
     public function boot(): void
     {
@@ -196,7 +196,7 @@ class AppServiceProvider extends ServiceProvider
             // ...
         });
 
-        // Executed when a test database is created...
+        // Executado quando um banco de dados de teste é criado
         ParallelTesting::setUpTestDatabase(function (string $database, int $token) {
             Artisan::call('db:seed');
         });

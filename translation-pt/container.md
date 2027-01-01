@@ -38,14 +38,14 @@ use Illuminate\View\View;
 class PodcastController extends Controller
 {
     /**
-     * Create a new controller instance.
+     * Crie uma nova instância de controlador
      */
     public function __construct(
         protected AppleMusic $apple,
     ) {}
 
     /**
-     * Show information about the given podcast.
+     * Mostre informações sobre o podcast fornecido
      */
     public function show(string $id): View
     {
@@ -464,14 +464,14 @@ use ReflectionParameter;
 class Config implements ContextualAttribute
 {
     /**
-     * Create a new attribute instance.
+     * Crie uma nova instância de atributo
      */
     public function __construct(public string $key, public mixed $default = null)
     {
     }
 
     /**
-     * Resolve the configuration value.
+     * Resolva o valor de configuração
      *
      * @param  self  $attribute
      * @param  \Illuminate\Contracts\Container\Container  $container
@@ -535,7 +535,7 @@ class Firewall
     protected $filters;
 
     /**
-     * Create a new class instance.
+     * Crie uma nova instância de classe
      */
     public function __construct(
         protected Logger $logger,
@@ -690,14 +690,14 @@ use App\Services\AppleMusic;
 class PodcastController extends Controller
 {
     /**
-     * Create a new controller instance.
+     * Crie uma nova instância de controlador
      */
     public function __construct(
         protected AppleMusic $apple,
     ) {}
 
     /**
-     * Show information about the given podcast.
+     * Mostre informações sobre o podcast fornecido
      */
     public function show(string $id): Podcast
     {
@@ -721,7 +721,7 @@ use App\Services\AppleMusic;
 class PodcastStats
 {
     /**
-     * Generate a new podcast stats report.
+     * Gere um novo relatório de estatísticas do podcast
      */
     public function generate(AppleMusic $apple): array
     {

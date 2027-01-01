@@ -93,7 +93,7 @@ test('basic example', function () {
 use Illuminate\Support\Facades\Cache;
 
 /**
- * A basic functional test example.
+ * Um exemplo básico de teste funcional
  */
 public function test_basic_example(): void
 {
@@ -164,7 +164,7 @@ use Illuminate\View\View;
 class UserController extends Controller
 {
     /**
-     * Show the profile for the given user.
+     * Exiba o perfil do usuário fornecido
      */
     public function showProfile(string $id): View
     {
@@ -183,7 +183,7 @@ Se olharmos para a classe `Illuminate\Support\Facades\Cache`, você verá que n�
 class Cache extends Facade
 {
     /**
-     * Get the registered name of the component.
+     * Obtenha o nome registrado do componente
      */
     protected static function getFacadeAccessor(): string
     {

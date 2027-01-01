@@ -194,7 +194,7 @@ use App\Models\Cashier\Subscription;
 use App\Models\Cashier\Transaction;
 
 /**
- * Bootstrap any application services.
+ * Inicializar quaisquer serviços da aplicação
  */
 public function boot(): void
 {
@@ -277,7 +277,7 @@ use Illuminate\Support\Facades\Event;
 use Laravel\Paddle\Events\TransactionCompleted;
 
 /**
- * Bootstrap any application services.
+ * Inicializar quaisquer serviços da aplicação
  */
 public function boot(): void
 {
@@ -297,7 +297,7 @@ use Laravel\Paddle\Events\TransactionCompleted;
 class CompleteOrder
 {
     /**
-     * Handle the incoming Cashier webhook event.
+     * Manipule o evento de webhook do Cashier recebido
      */
     public function handle(TransactionCompleted $event): void
     {
@@ -382,12 +382,12 @@ use Symfony\Component\HttpFoundation\Response;
 class Subscribed
 {
     /**
-     * Handle an incoming request.
+     * Manipular uma requisição recebida
      */
     public function handle(Request $request, Closure $next): Response
     {
         if (! $request->user()?->subscribed()) {
-            // Redirect user to billing page and ask them to subscribe...
+            // Redirecionar o usuário para a página de faturamento e solicitar que ele assine
             return redirect('/subscribe');
         }
 
@@ -700,7 +700,7 @@ public function paddleName(): string|null
 }
 
 /**
- * Get the customer's email address to associate with Paddle.
+ * Obtenha o endereço de e-mail do cliente para associar ao Paddle
  */
 public function paddleEmail(): string|null
 {
@@ -808,14 +808,14 @@ use Symfony\Component\HttpFoundation\Response;
 class EnsureUserIsSubscribed
 {
     /**
-     * Handle an incoming request.
+     * Manipular uma requisição recebida
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
     public function handle(Request $request, Closure $next): Response
     {
         if ($request->user() && ! $request->user()->subscribed()) {
-            // This user is not a paying customer...
+            // Este usuário não é um cliente pagante
             return redirect('/billing');
         }
 
@@ -886,7 +886,7 @@ Se você quiser que as assinaturas ainda sejam consideradas válidas quando esti
 use Laravel\Paddle\Cashier;
 
 /**
- * Register any application services.
+ * Registrar quaisquer serviços da aplicação
  */
 public function register(): void
 {
@@ -903,7 +903,7 @@ public function register(): void
 A maioria dos estados de assinatura também está disponível como escopos de consulta (query scopes) para que você possa consultar facilmente seu banco de dados por assinaturas que estejam em um determinado estado:
 
 ```php
-// Get all valid subscriptions...
+// Obtenha todas as assinaturas válidas
 $subscriptions = Subscription::query()->valid()->get();
 
 // Get all of the canceled subscriptions for a user...
@@ -1020,7 +1020,7 @@ $user = User::find(1);
 
 $user->subscription()->incrementQuantity();
 
-// Add five to the subscription's current quantity...
+// Adicionar cinco à quantidade atual da assinatura
 $user->subscription()->incrementQuantity(5);
 
 $user->subscription()->decrementQuantity();

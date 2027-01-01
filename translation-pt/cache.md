@@ -162,7 +162,7 @@ use Illuminate\Support\Facades\Cache;
 class UserController extends Controller
 {
     /**
-     * Show a list of all users of the application.
+     * Mostre uma lista de todos os usuários da aplicação
      */
     public function index(): array
     {
@@ -222,7 +222,7 @@ if (Cache::has('key')) {
 Os métodos `increment` e `decrement` podem ser usados para ajustar o valor de itens inteiros no cache. Ambos os métodos aceitam um segundo argumento opcional indicando a quantidade pela qual o valor do item deve ser incrementado ou decrementado:
 
 ```php
-// Initialize the value if it does not exist...
+// Inicialize o valor se ele não existir
 Cache::add('key', 0, now()->plus(hours: 4));
 
 // Increment or decrement the value...
@@ -509,7 +509,7 @@ use Illuminate\Support\Facades\Cache;
 $lock = Cache::lock('foo', 10);
 
 if ($lock->get()) {
-    // Lock acquired for 10 seconds...
+    // Lock adquirido por 10 segundos
 
     $lock->release();
 }
@@ -605,7 +605,7 @@ A funcionalidade de lock atômico do Laravel também fornece algumas maneiras de
 
 ```php
 Cache::withoutOverlapping('foo', function () {
-    // Lock acquired after waiting a maximum of 10 seconds...
+    // Lock adquirido após esperar no máximo 10 segundos
 });
 ```
 
@@ -627,7 +627,7 @@ Cache::funnel('foo')
     ->releaseAfter(60)
     ->block(10)
     ->then(function () {
-        // Concurrency lock acquired...
+        // Lock de concorrência adquirido
     }, function () {
         // Could not acquire concurrency lock...
     });
@@ -646,7 +646,7 @@ try {
         ->releaseAfter(60)
         ->block(10)
         ->then(function () {
-            // Concurrency lock acquired...
+            // Lock de concorrência adquirido
         });
 } catch (LimiterTimeoutException $e) {
     // Unable to acquire concurrency lock...
@@ -752,7 +752,7 @@ use Illuminate\Support\ServiceProvider;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * Registrar quaisquer serviços da aplicação
      */
     public function register(): void
     {
@@ -764,7 +764,7 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Bootstrap any application services.
+     * Inicializar quaisquer serviços da aplicação
      */
     public function boot(): void
     {

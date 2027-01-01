@@ -153,7 +153,7 @@ As integrações do Flysystem do Laravel funcionam muito bem com SFTP; no entant
     'driver' => 'sftp',
     'host' => env('SFTP_HOST'),
 
-    // Settings for basic authentication...
+    // Configurações para autenticação básica
     'username' => env('SFTP_USERNAME'),
     'password' => env('SFTP_PASSWORD'),
 
@@ -161,7 +161,7 @@ As integrações do Flysystem do Laravel funcionam muito bem com SFTP; no entant
     'privateKey' => env('SFTP_PRIVATE_KEY'),
     'passphrase' => env('SFTP_PASSPHRASE'),
 
-    // Settings for file / directory permissions...
+    // Configurações para permissões de arquivo / diretório
     'visibility' => 'private', // `private` = 0600, `public` = 0644
     'directory_visibility' => 'private', // `private` = 0700, `public` = 0755
 
@@ -401,7 +401,7 @@ use Illuminate\Support\ServiceProvider;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Bootstrap any application services.
+     * Inicializar quaisquer serviços da aplicação
      */
     public function boot(): void
     {
@@ -568,10 +568,10 @@ Fazer streaming de arquivos para o armazenamento reduz significativamente o uso 
 use Illuminate\Http\File;
 use Illuminate\Support\Facades\Storage;
 
-// Automatically generate a unique ID for filename...
+// Gere automaticamente um ID exclusivo para o nome do arquivo
 $path = Storage::putFile('photos', new File('/path/to/photo'));
 
-// Manually specify a filename...
+// Especifique manualmente um nome de arquivo
 $path = Storage::putFileAs('photos', new File('/path/to/photo'), 'photo.jpg');
 ```
 
@@ -680,8 +680,8 @@ No entanto, tenha em mente que os métodos `getClientOriginalName` e `getClientO
 ```php
 $file = $request->file('avatar');
 
-$name = $file->hashName(); // Generate a unique, random name...
-$extension = $file->extension(); // Determine the file's extension based on the file's MIME type...
+$name = $file->hashName(); // Gere um nome exclusivo e aleatório
+$extension = $file->extension(); // Determine a extensão do arquivo com base no tipo MIME do arquivo
 ```
 
 <a name="file-visibility"></a>
@@ -843,7 +843,7 @@ test('albums can be uploaded', function () {
         UploadedFile::fake()->image('photo2.jpg')
     ]);
 
-    // Assert one or more files were stored...
+    // Afirme que um ou mais arquivos foram armazenados
     Storage::disk('photos')->assertExists('photo1.jpg');
     Storage::disk('photos')->assertExists(['photo1.jpg', 'photo2.jpg']);
 
@@ -851,7 +851,7 @@ test('albums can be uploaded', function () {
     Storage::disk('photos')->assertMissing('missing.jpg');
     Storage::disk('photos')->assertMissing(['missing.jpg', 'non-existing.jpg']);
 
-    // Assert that the number of files in a given directory matches the expected count...
+    // Afirme que o número de arquivos em um determinado diretório corresponde à contagem esperada
     Storage::disk('photos')->assertCount('/wallpapers', 2);
 
     // Assert that a given directory is empty...
@@ -882,7 +882,7 @@ class ExampleTest extends TestCase
             UploadedFile::fake()->image('photo2.jpg')
         ]);
 
-        // Assert one or more files were stored...
+        // Afirme que um ou mais arquivos foram armazenados
         Storage::disk('photos')->assertExists('photo1.jpg');
         Storage::disk('photos')->assertExists(['photo1.jpg', 'photo2.jpg']);
 
@@ -890,7 +890,7 @@ class ExampleTest extends TestCase
         Storage::disk('photos')->assertMissing('missing.jpg');
         Storage::disk('photos')->assertMissing(['missing.jpg', 'non-existing.jpg']);
 
-        // Assert that the number of files in a given directory matches the expected count...
+        // Afirme que o número de arquivos em um determinado diretório corresponde à contagem esperada
         Storage::disk('photos')->assertCount('/wallpapers', 2);
 
         // Assert that a given directory is empty...
@@ -936,7 +936,7 @@ use Spatie\FlysystemDropbox\DropboxAdapter;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * Registrar quaisquer serviços da aplicação
      */
     public function register(): void
     {
@@ -944,7 +944,7 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Bootstrap any application services.
+     * Inicializar quaisquer serviços da aplicação
      */
     public function boot(): void
     {

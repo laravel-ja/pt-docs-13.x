@@ -54,7 +54,7 @@ use Illuminate\View\View;
 class UserController extends Controller
 {
     /**
-     * Show all application users.
+     * Mostre todos os usuários da aplicação
      */
     public function index(): View
     {
@@ -326,7 +326,7 @@ use Illuminate\Support\ServiceProvider;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Bootstrap any application services.
+     * Inicializar quaisquer serviços da aplicação
      */
     public function boot(): void
     {
@@ -346,7 +346,7 @@ O Laravel inclui views de paginação criadas usando [Bootstrap CSS](https://get
 use Illuminate\Pagination\Paginator;
 
 /**
- * Bootstrap any application services.
+ * Inicializar quaisquer serviços da aplicação
  */
 public function boot(): void
 {

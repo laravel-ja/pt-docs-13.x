@@ -50,7 +50,7 @@ class PasswordController extends Controller
      */
     public function update(Request $request): RedirectResponse
     {
-        // Validate the new password length...
+        // Valide o comprimento da nova senha
 
         $request->user()->fill([
             'password' => Hash::make($request->newPassword)

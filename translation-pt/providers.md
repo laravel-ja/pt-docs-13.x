@@ -84,7 +84,7 @@ use Illuminate\Support\ServiceProvider;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * All of the container bindings that should be registered.
+     * Todos os bindings de contêiner que devem ser registrados
      *
      * @var array
      */
@@ -93,7 +93,7 @@ class AppServiceProvider extends ServiceProvider
     ];
 
     /**
-     * All of the container singletons that should be registered.
+     * Todos os singletons de contêiner que devem ser registrados
      *
      * @var array
      */
@@ -120,7 +120,7 @@ use Illuminate\Support\ServiceProvider;
 class ComposerServiceProvider extends ServiceProvider
 {
     /**
-     * Bootstrap any application services.
+     * Inicializar quaisquer serviços da aplicação
      */
     public function boot(): void
     {
@@ -140,7 +140,7 @@ Você pode declarar o type-hint das dependências do método `boot` do seu servi
 use Illuminate\Contracts\Routing\ResponseFactory;
 
 /**
- * Bootstrap any application services.
+ * Inicializar quaisquer serviços da aplicação
  */
 public function boot(ResponseFactory $response): void
 {
@@ -196,7 +196,7 @@ use Illuminate\Support\ServiceProvider;
 class RiakServiceProvider extends ServiceProvider implements DeferrableProvider
 {
     /**
-     * Register any application services.
+     * Registrar quaisquer serviços da aplicação
      */
     public function register(): void
     {
@@ -206,7 +206,7 @@ class RiakServiceProvider extends ServiceProvider implements DeferrableProvider
     }
 
     /**
-     * Get the services provided by the provider.
+     * Obtenha os serviços fornecidos pelo provider
      *
      * @return array<int, string>
      */

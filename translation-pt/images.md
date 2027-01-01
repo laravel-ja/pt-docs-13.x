@@ -344,23 +344,23 @@ class VipsDriver implements Driver
      */
     public function process(string $contents, ImagePipeline $pipeline): string
     {
-        // Apply the pipeline's transformations and output options...
+        // Aplicar as transformações e opções de saída do pipeline
 
         return $contents;
     }
 
     /**
-     * Get the dimensions of the given image contents.
+     * Obter as dimensões do conteúdo da imagem fornecido
      */
     public function dimensions(string $contents): array
     {
-        // Read the image's width and height...
+        // Ler a largura e a altura da imagem
 
         return [0, 0];
     }
 
     /**
-     * Get the dominant (average) color of the image as a hex string.
+     * Obter a cor dominante (média) da imagem como uma string hexadecimal
      */
     public function dominantColor(string $contents): string
     {
@@ -370,11 +370,11 @@ class VipsDriver implements Driver
     }
 
     /**
-     * Register a transformation handler.
+     * Registrar um manipulador de transformação
      */
     public function transformUsing(string $transformation, callable $callback): static
     {
-        // Store the handler so it may be applied while processing the pipeline...
+        // Armazenar o manipulador para que possa ser aplicado durante o processamento do pipeline
 
         return $this;
     }
@@ -391,7 +391,7 @@ use Illuminate\Support\Facades\Image;
 use Illuminate\Image\ImageManager;
 
 /**
- * Bootstrap any application services.
+ * Inicializar quaisquer serviços da aplicação
  */
 public function boot(): void
 {

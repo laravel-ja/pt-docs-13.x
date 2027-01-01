@@ -158,7 +158,7 @@ Se o model pai não usar `id` como chave primária, ou se você quiser encontrar
 
 ```php
 /**
- * Get the user that owns the phone.
+ * Obtenha o usuário que possui o telefone
  */
 public function user(): BelongsTo
 {
@@ -182,7 +182,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Post extends Model
 {
     /**
-     * Get the comments for the blog post.
+     * Obtenha os comentários do post do blog
      */
     public function comments(): HasMany
     {
@@ -251,7 +251,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Post extends Model
 {
     /**
-     * Get the comments for the blog post.
+     * Obtenha os comentários do post do blog
      */
     public function comments(): HasMany
     {
@@ -286,7 +286,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Comment extends Model
 {
     /**
-     * Get the post that owns the comment.
+     * Obtenha o post que possui o comentário
      */
     public function post(): BelongsTo
     {
@@ -325,7 +325,7 @@ Se o seu model pai não usar `id` como chave primária, ou se você quiser encon
 
 ```php
 /**
- * Get the post that owns the comment.
+ * Obtenha o post que possui o comentário
  */
 public function post(): BelongsTo
 {
@@ -340,7 +340,7 @@ Os relacionamentos `belongsTo`, `hasOne`, `hasOneThrough` e `morphOne` permitem 
 
 ```php
 /**
- * Get the author of the post.
+ * Obtenha o autor do post
  */
 public function user(): BelongsTo
 {
@@ -352,7 +352,7 @@ Para preencher o model padrão com atributos, você pode passar um array ou um c
 
 ```php
 /**
- * Get the author of the post.
+ * Obtenha o autor do post
  */
 public function user(): BelongsTo
 {
@@ -454,7 +454,7 @@ Muitas vezes, ao recuperar um único model usando os métodos `latestOfMany`, `o
 
 ```php
 /**
- * Get the user's orders.
+ * Obtenha os pedidos do usuário
  */
 public function orders(): HasMany
 {
@@ -462,7 +462,7 @@ public function orders(): HasMany
 }
 
 /**
- * Get the user's largest order.
+ * Obtenha o maior pedido do usuário
  */
 public function largestOrder(): HasOne
 {
@@ -537,7 +537,7 @@ use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 class Mechanic extends Model
 {
     /**
-     * Get the car's owner.
+     * Obtenha o proprietário do carro
      */
     public function carOwner(): HasOneThrough
     {
@@ -551,7 +551,7 @@ O primeiro argumento passado ao método `hasOneThrough` é o nome do model final
 Ou, se os relacionamentos relevantes já tiverem sido definidos em todos os models envolvidos no relacionamento, você pode definir fluentemente um relacionamento "has-one-through" invocando o método `through` e fornecendo os nomes desses relacionamentos. Por exemplo, se o model `Mechanic` tiver um relacionamento `cars` e o model `Car` tiver um relacionamento `owner`, você pode definir um relacionamento "has-one-through" conectando o mecânico e o proprietário assim:
 
 ```php
-// String based syntax...
+// Sintaxe baseada em string
 return $this->through('cars')->has('owner');
 
 // Dynamic syntax...
@@ -567,14 +567,14 @@ As convenções típicas de chave estrangeira do Eloquent serão usadas ao execu
 class Mechanic extends Model
 {
     /**
-     * Get the car's owner.
+     * Obtenha o proprietário do carro
      */
     public function carOwner(): HasOneThrough
     {
         return $this->hasOneThrough(
             Owner::class,
             Car::class,
-            'mechanic_id', // Foreign key on the cars table...
+            'mechanic_id', // Chave estrangeira na tabela cars
             'car_id', // Foreign key on the owners table...
             'id', // Local key on the mechanics table...
             'id' // Local key on the cars table...
@@ -586,7 +586,7 @@ class Mechanic extends Model
 Ou, como discutido anteriormente, se os relacionamentos relevantes já tiverem sido definidos em todos os models envolvidos no relacionamento, você pode definir fluentemente um relacionamento "has-one-through" invocando o método `through` e fornecendo os nomes desses relacionamentos. Essa abordagem oferece a vantagem de reutilizar as convenções de chaves já definidas nos relacionamentos existentes:
 
 ```php
-// String based syntax...
+// Sintaxe baseada em string
 return $this->through('cars')->has('owner');
 
 // Dynamic syntax...
@@ -627,7 +627,7 @@ use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 class Application extends Model
 {
     /**
-     * Get all of the deployments for the application.
+     * Obtenha todas as implantações da aplicação
      */
     public function deployments(): HasManyThrough
     {
@@ -641,7 +641,7 @@ O primeiro argumento passado ao método `hasManyThrough` é o nome do model fina
 Ou, se os relacionamentos relevantes já tiverem sido definidos em todos os models envolvidos no relacionamento, você pode definir fluentemente um relacionamento "has-many-through" invocando o método `through` e fornecendo os nomes desses relacionamentos. Por exemplo, se o model `Application` tiver um relacionamento `environments` e o model `Environment` tiver um relacionamento `deployments`, você pode definir um relacionamento "has-many-through" conectando a aplicação e as implantações assim:
 
 ```php
-// String based syntax...
+// Sintaxe baseada em string
 return $this->through('environments')->has('deployments');
 
 // Dynamic syntax...
@@ -663,7 +663,7 @@ class Application extends Model
         return $this->hasManyThrough(
             Deployment::class,
             Environment::class,
-            'application_id', // Foreign key on the environments table...
+            'application_id', // Chave estrangeira na tabela environments
             'environment_id', // Foreign key on the deployments table...
             'id', // Local key on the applications table...
             'id' // Local key on the environments table...
@@ -675,7 +675,7 @@ class Application extends Model
 Ou, como discutido anteriormente, se os relacionamentos relevantes já tiverem sido definidos em todos os models envolvidos no relacionamento, você pode definir fluentemente um relacionamento "has-many-through" invocando o método `through` e fornecendo os nomes desses relacionamentos. Essa abordagem oferece a vantagem de reutilizar as convenções de chaves já definidas nos relacionamentos existentes:
 
 ```php
-// String based syntax...
+// Sintaxe baseada em string
 return $this->through('environments')->has('deployments');
 
 // Dynamic syntax...
@@ -698,7 +698,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class User extends Model
 {
     /**
-     * Get the user's posts.
+     * Obtenha os posts do usuário
      */
     public function posts(): HasMany
     {
@@ -706,7 +706,7 @@ class User extends Model
     }
 
     /**
-     * Get the user's featured posts.
+     * Obtenha os posts em destaque do usuário
      */
     public function featuredPosts(): HasMany
     {
@@ -1122,7 +1122,7 @@ use Illuminate\Database\Eloquent\Relations\MorphOne;
 class Post extends Model
 {
     /**
-     * Get the post's image.
+     * Obtenha a imagem do post
      */
     public function image(): MorphOne
     {
@@ -1136,7 +1136,7 @@ use Illuminate\Database\Eloquent\Relations\MorphOne;
 class User extends Model
 {
     /**
-     * Get the user's image.
+     * Obtenha a imagem do usuário
      */
     public function image(): MorphOne
     {
@@ -1227,7 +1227,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 class Comment extends Model
 {
     /**
-     * Get the parent commentable model (post or video).
+     * Obtenha o modelo commentable pai (post ou vídeo)
      */
     public function commentable(): MorphTo
     {
@@ -1241,7 +1241,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 class Post extends Model
 {
     /**
-     * Get all of the post's comments.
+     * Obtenha todos os comentários do post
      */
     public function comments(): MorphMany
     {
@@ -1255,7 +1255,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 class Video extends Model
 {
     /**
-     * Get all of the video's comments.
+     * Obtenha todos os comentários do vídeo
      */
     public function comments(): MorphMany
     {
@@ -1425,7 +1425,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 class Post extends Model
 {
     /**
-     * Get all of the tags for the post.
+     * Obtenha todas as tags do post
      */
     public function tags(): MorphToMany
     {
@@ -1452,7 +1452,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 class Tag extends Model
 {
     /**
-     * Get all of the posts that are assigned this tag.
+     * Obtenha todos os posts atribuídos a esta tag
      */
     public function posts(): MorphToMany
     {
@@ -1460,7 +1460,7 @@ class Tag extends Model
     }
 
     /**
-     * Get all of the videos that are assigned this tag.
+     * Obtenha todos os vídeos atribuídos a esta tag
      */
     public function videos(): MorphToMany
     {
@@ -1568,7 +1568,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class User extends Model
 {
     /**
-     * Get all of the posts for the user.
+     * Obtenha todos os posts do usuário
      */
     public function posts(): HasMany
     {
@@ -1776,7 +1776,7 @@ use App\Models\Post;
 use App\Models\Video;
 use Illuminate\Database\Eloquent\Builder;
 
-// Retrieve comments associated to posts or videos with a title like code%...
+// Recupere comentários associados a posts ou vídeos com um título como code%
 $comments = Comment::whereHasMorph(
     'commentable',
     [Post::class, Video::class],
@@ -2001,7 +2001,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Book extends Model
 {
     /**
-     * Get the author that wrote the book.
+     * Obtenha o autor que escreveu o livro
      */
     public function author(): BelongsTo
     {
@@ -2085,7 +2085,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 class ActivityFeed extends Model
 {
     /**
-     * Get the parent of the activity feed record.
+     * Obtenha o pai do registro do feed de atividades
      */
     public function parentable(): MorphTo
     {
@@ -2139,14 +2139,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Book extends Model
 {
     /**
-     * The relationships that should always be loaded.
+     * Os relacionamentos que devem sempre ser carregados
      *
      * @var array
      */
     protected $with = ['author'];
 
     /**
-     * Get the author that wrote the book.
+     * Obtenha o autor que escreveu o livro
      */
     public function author(): BelongsTo
     {
@@ -2154,7 +2154,7 @@ class Book extends Model
     }
 
     /**
-     * Get the genre of the book.
+     * Obtenha o gênero do livro
      */
     public function genre(): BelongsTo
     {
@@ -2276,7 +2276,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 class ActivityFeed extends Model
 {
     /**
-     * Get the parent of the activity feed record.
+     * Obtenha o pai do registro do feed de atividades
      */
     public function parentable(): MorphTo
     {
@@ -2308,7 +2308,7 @@ Em muitos casos, o Laravel pode carregar antecipadamente automaticamente os rela
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Bootstrap any application services.
+ * Inicializar quaisquer serviços da aplicação
  */
 public function boot(): void
 {
@@ -2353,7 +2353,7 @@ O método `preventLazyLoading` aceita um argumento booleano opcional que indica 
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Bootstrap any application services.
+ * Inicializar quaisquer serviços da aplicação
  */
 public function boot(): void
 {

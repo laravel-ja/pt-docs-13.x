@@ -657,7 +657,7 @@ use Illuminate\Http\Request;
 class InteractionMiddleware
 {
     /**
-     * Handle an incoming request.
+     * Manipular uma requisição recebida
      */
     public function handle(Request $request, Closure $next): mixed
     {

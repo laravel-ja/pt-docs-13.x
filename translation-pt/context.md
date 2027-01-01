@@ -36,7 +36,7 @@ use Symfony\Component\HttpFoundation\Response;
 class AddContext
 {
     /**
-     * Handle an incoming request.
+     * Manipular uma requisição recebida
      */
     public function handle(Request $request, Closure $next): Response
     {
@@ -63,11 +63,11 @@ User authenticated. {"auth_id":27} {"url":"https://example.com/login","trace_id"
 As informações adicionadas ao contexto também são disponibilizadas para jobs despachados para a fila. Por exemplo, imagine que despachamos um job `ProcessPodcast` para a fila depois de adicionar algumas informações ao contexto:
 
 ```php
-// In our middleware...
+// Em nosso middleware
 Context::add('url', $request->url());
 Context::add('trace_id', Str::uuid()->toString());
 
-// In our controller...
+// Em nosso controlador
 ProcessPodcast::dispatch($podcast);
 ```
 
@@ -81,7 +81,7 @@ class ProcessPodcast implements ShouldQueue
     // ...
 
     /**
-     * Execute the job.
+     * Execute o job
      */
     public function handle(): void
     {
@@ -411,7 +411,7 @@ use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Context;
 
 /**
- * Bootstrap any application services.
+ * Inicializar quaisquer serviços da aplicação
  */
 public function boot(): void
 {
@@ -437,7 +437,7 @@ use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Context;
 
 /**
- * Bootstrap any application services.
+ * Inicializar quaisquer serviços da aplicação
  */
 public function boot(): void
 {

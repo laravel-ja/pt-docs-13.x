@@ -67,7 +67,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class UserResource extends JsonResource
 {
     /**
-     * Transform the resource into an array.
+     * Transforme o recurso em um array
      *
      * @return array<string, mixed>
      */
@@ -304,7 +304,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class UserResource extends JsonResource
 {
     /**
-     * Transform the resource into an array.
+     * Transforme o recurso em um array
      *
      * @return array<string, mixed>
      */
@@ -457,7 +457,7 @@ use Illuminate\Support\ServiceProvider;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * Registrar quaisquer serviços da aplicação
      */
     public function register(): void
     {
@@ -465,7 +465,7 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Bootstrap any application services.
+     * Inicializar quaisquer serviços da aplicação
      */
     public function boot(): void
     {
@@ -625,7 +625,7 @@ public function paginationInformation($request, $paginated, $default)
 
 ```php
 /**
- * Transform the resource into an array.
+ * Transforme o recurso em um array
  *
  * @return array<string, mixed>
  */
@@ -671,7 +671,7 @@ Além disso, o método `whenNotNull` pode ser usado para incluir um atributo na 
 
 ```php
 /**
- * Transform the resource into an array.
+ * Transforme o recurso em um array
  *
  * @return array<string, mixed>
  */
@@ -707,7 +707,7 @@ O método `whenLoaded` pode ser usado para carregar um relacionamento condiciona
 use App\Http\Resources\PostResource;
 
 /**
- * Transform the resource into an array.
+ * Transforme o recurso em um array
  *
  * @return array<string, mixed>
  */
@@ -739,7 +739,7 @@ O método `whenCounted` pode ser usado para incluir condicionalmente a contagem 
 
 ```php
 /**
- * Transform the resource into an array.
+ * Transforme o recurso em um array
  *
  * @return array<string, mixed>
  */
@@ -774,7 +774,7 @@ Além de incluir informações de relacionamento condicionalmente nas suas respo
 
 ```php
 /**
- * Transform the resource into an array.
+ * Transforme o recurso em um array
  *
  * @return array<string, mixed>
  */
@@ -802,7 +802,7 @@ Se a sua tabela intermediária estiver usando um acessor diferente de `pivot`, v
 
 ```php
 /**
- * Transform the resource into an array.
+ * Transforme o recurso em um array
  *
  * @return array<string, mixed>
  */
@@ -867,7 +867,7 @@ class UserCollection extends ResourceCollection
     }
 
     /**
-     * Get additional data that should be returned with the resource array.
+     * Obtenha dados adicionais que devem ser retornados com o array do recurso
      *
      * @return array<string, mixed>
      */
@@ -1156,7 +1156,7 @@ public function toType(Request $request): string
 }
 
 /**
- * Get the resource's ID.
+ * Obtenha o ID do recurso
  */
 public function toId(Request $request): string
 {
@@ -1215,7 +1215,7 @@ public function toLinks(Request $request): array
 }
 
 /**
- * Get the resource's meta information.
+ * Obtenha as informações de metadados do recurso
  */
 public function toMeta(Request $request): array
 {
@@ -1286,7 +1286,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class UserResource extends JsonResource
 {
     /**
-     * Transform the resource into an array.
+     * Transforme o recurso em um array
      *
      * @return array<string, mixed>
      */
@@ -1298,7 +1298,7 @@ class UserResource extends JsonResource
     }
 
     /**
-     * Customize the outgoing response for the resource.
+     * Personalize a resposta de saída do recurso
      */
     public function withResponse(Request $request, JsonResponse $response): void
     {

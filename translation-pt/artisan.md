@@ -338,7 +338,7 @@ Em seguida, vejamos uma opção que espera um valor. Se o usuário precisar espe
 
 ```php
 /**
- * The name and signature of the console command.
+ * O nome e a assinatura do comando de console
  *
  * @var string
  */
@@ -506,7 +506,7 @@ use function Laravel\Prompts\confirm;
 // ...
 
 /**
- * Perform actions after the user was prompted for missing arguments.
+ * Executar ações depois que o usuário for solicitado a fornecer argumentos ausentes
  */
 protected function afterPromptingForMissingArguments(InputInterface $input, OutputInterface $output): void
 {
@@ -865,7 +865,7 @@ Artisan::queue('mail:send', [
 
 ```php
 /**
- * Execute the console command.
+ * Executar o comando de console
  */
 public function handle(): void
 {
@@ -949,7 +949,7 @@ Você pode personalizar os processos executados pelo comando `dev` usando a clas
 use Illuminate\Foundation\DevCommands;
 
 /**
- * Bootstrap any application services.
+ * Inicializar quaisquer serviços da aplicação
  */
 public function boot(): void
 {

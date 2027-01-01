@@ -1448,7 +1448,7 @@ $stream = stream();
 
 foreach ($words as $word) {
     $stream->append($word . ' ');
-    usleep(25_000); // Simulate delay between chunks...
+    usleep(25_000); // Simule atraso entre blocos
 }
 
 $stream->close();

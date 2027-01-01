@@ -49,7 +49,7 @@ use Illuminate\View\View;
 class UserController extends Controller
 {
     /**
-     * Show the profile for a given user.
+     * Mostre o perfil de um usuário fornecido
      */
     public function show(string $id): View
     {
@@ -544,7 +544,7 @@ Por padrão, `Route::resource` criará URIs de recursos usando verbos em inglês
 
 ```php
 /**
- * Bootstrap any application services.
+ * Inicializar quaisquer serviços da aplicação
  */
 public function boot(): void
 {
@@ -741,7 +741,7 @@ use App\Repositories\UserRepository;
 class UserController extends Controller
 {
     /**
-     * Create a new controller instance.
+     * Crie uma nova instância de controlador
      */
     public function __construct(
         protected UserRepository $users,
@@ -765,7 +765,7 @@ use Illuminate\Http\Request;
 class UserController extends Controller
 {
     /**
-     * Store a new user.
+     * Armazene um novo usuário
      */
     public function store(Request $request): RedirectResponse
     {
@@ -799,7 +799,7 @@ use Illuminate\Http\Request;
 class UserController extends Controller
 {
     /**
-     * Update the given user.
+     * Atualize o usuário fornecido
      */
     public function update(Request $request, string $id): RedirectResponse
     {

@@ -64,7 +64,7 @@ Sempre que você definir um formulário HTML "POST", "PUT", "PATCH" ou "DELETE" 
 <form method="POST" action="/profile">
     @csrf
 
-    <!-- Equivalent to... -->
+    <!-- Equivalente a-->
     <input type="hidden" name="_token" value="{{ csrf_token() }}" />
 </form>
 ```

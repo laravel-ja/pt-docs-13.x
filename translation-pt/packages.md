@@ -156,7 +156,7 @@ Se seu pacote contiver rotas, você pode carregá-las usando o método `loadRout
 
 ```php
 /**
- * Bootstrap any package services.
+ * Inicialize quaisquer serviços do pacote
  */
 public function boot(): void
 {
@@ -171,7 +171,7 @@ Se seu pacote contiver [migrações do banco de dados](/docs/{{version}}/migrati
 
 ```php
 /**
- * Bootstrap any package services.
+ * Inicialize quaisquer serviços do pacote
  */
 public function boot(): void
 {
@@ -206,7 +206,7 @@ Você pode registrar arquivos de tradução JSON para seu pacote usando o métod
 
 ```php
 /**
- * Bootstrap any package services.
+ * Inicialize quaisquer serviços do pacote
  */
 public function boot(): void
 {
@@ -317,7 +317,7 @@ Como alternativa, você pode usar o método `componentNamespace` para carregar c
 use Illuminate\Support\Facades\Blade;
 
 /**
- * Bootstrap your package's services.
+ * Inicializar os serviços do seu pacote
  */
 public function boot(): void
 {
@@ -370,7 +370,7 @@ use Courier\Console\Commands\InstallCommand;
 use Courier\Console\Commands\NetworkCommand;
 
 /**
- * Bootstrap any package services.
+ * Inicialize quaisquer serviços do pacote
  */
 public function boot(): void
 {
@@ -390,7 +390,7 @@ public function boot(): void
 
 ```php
 /**
- * Bootstrap any package services.
+ * Inicialize quaisquer serviços do pacote
  */
 public function boot(): void
 {

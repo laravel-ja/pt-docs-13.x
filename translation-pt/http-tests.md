@@ -643,7 +643,7 @@ test('fluent json', function () {
 use Illuminate\Testing\Fluent\AssertableJson;
 
 /**
- * A basic functional test example.
+ * Um exemplo básico de teste funcional
  */
 public function test_fluent_json(): void
 {

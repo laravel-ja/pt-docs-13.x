@@ -147,7 +147,7 @@ use Illuminate\Support\ServiceProvider;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * Registrar quaisquer serviços da aplicação
      */
     public function register(): void
     {
@@ -155,7 +155,7 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Bootstrap any application services.
+     * Inicializar quaisquer serviços da aplicação
      */
     public function boot(): void
     {
@@ -186,7 +186,7 @@ use Illuminate\View\View;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * Registrar quaisquer serviços da aplicação
      */
     public function register(): void
     {
@@ -194,11 +194,11 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Bootstrap any application services.
+     * Inicializar quaisquer serviços da aplicação
      */
     public function boot(): void
     {
-        // Using class-based composers...
+        // Usando compositores baseados em classes
         Facades\View::composer('profile', ProfileComposer::class);
 
         // Using closure-based composers...
@@ -233,7 +233,7 @@ class ProfileComposer
     ) {}
 
     /**
-     * Bind data to the view.
+     * Vincular dados à view
      */
     public function compose(View $view): void
     {

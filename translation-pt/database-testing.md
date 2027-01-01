@@ -133,11 +133,11 @@ class ExampleTest extends TestCase
     use RefreshDatabase;
 
     /**
-     * Test creating a new order.
+     * Teste a criação de um novo pedido
      */
     public function test_orders_can_be_created(): void
     {
-        // Run the DatabaseSeeder...
+        // Execute o DatabaseSeeder
         $this->seed();
 
         // Run a specific seeder...

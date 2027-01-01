@@ -380,7 +380,7 @@ Se você quiser que um parâmetro de rota seja sempre restringido por uma determ
 use Illuminate\Support\Facades\Route;
 
 /**
- * Bootstrap any application services.
+ * Inicializar quaisquer serviços da aplicação
  */
 public function boot(): void
 {
@@ -392,7 +392,7 @@ Depois que o padrão for definido, ele será aplicado automaticamente a todas as
 
 ```php
 Route::get('/user/{id}', function (string $id) {
-    // Only executed if {id} is numeric...
+    // Executado apenas se {id} for numérico
 });
 ```
 
@@ -484,7 +484,7 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Handle an incoming request.
+ * Manipular uma requisição recebida
  *
  * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
  */
@@ -601,7 +601,7 @@ Claro, o binding implícito também é possível ao usar métodos de controlador
 use App\Http\Controllers\UserController;
 use App\Models\User;
 
-// Route definition...
+// Definição de rota
 Route::get('/users/{user}', [UserController::class, 'show']);
 
 // Controller method definition...
@@ -750,7 +750,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 /**
- * Bootstrap any application services.
+ * Inicializar quaisquer serviços da aplicação
  */
 public function boot(): void
 {
@@ -782,7 +782,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 /**
- * Bootstrap any application services.
+ * Inicializar quaisquer serviços da aplicação
  */
 public function boot(): void
 {
@@ -852,7 +852,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 
 /**
- * Bootstrap any application services.
+ * Inicializar quaisquer serviços da aplicação
  */
 public function boot(): void
 {
@@ -870,7 +870,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 
 /**
- * Bootstrap any application services.
+ * Inicializar quaisquer serviços da aplicação
  */
 public function boot(): void
 {
@@ -965,7 +965,7 @@ RateLimiter::for('resource-not-found', function (Request $request) {
     return Limit::perMinute(10)
         ->by($request->user()?->id ?: $request->ip())
         ->after(function (Response $response) {
-            // Only count 404 responses toward the rate limit to prevent enumeration...
+            // Contar apenas respostas 404 para o limite de taxa a fim de evitar enumeração
             return $response->status() === 404;
         });
 });

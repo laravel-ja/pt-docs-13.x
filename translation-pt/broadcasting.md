@@ -800,14 +800,14 @@ class ServerCreated implements ShouldBroadcast
     use SerializesModels;
 
     /**
-     * Create a new event instance.
+     * Crie uma nova instância de evento
      */
     public function __construct(
         public User $user,
     ) {}
 
     /**
-     * Get the channels the event should broadcast on.
+     * Obtenha os canais nos quais o evento deve ser transmitido
      *
      * @return array<int, \Illuminate\Broadcasting\Channel>
      */
@@ -895,7 +895,7 @@ Alternativamente, você pode personalizar o nome da fila definindo um método `b
 
 ```php
 /**
- * The name of the queue on which to place the broadcasting job.
+ * O nome da fila na qual colocar o job de broadcasting
  */
 public function broadcastQueue(): string
 {
@@ -1056,12 +1056,12 @@ use App\Models\User;
 class OrderChannel
 {
     /**
-     * Create a new channel instance.
+     * Crie uma nova instância de canal
      */
     public function __construct() {}
 
     /**
-     * Authenticate the user's access to the channel.
+     * Autentique o acesso do usuário ao canal
      */
     public function join(User $user, Order $order): array|bool
     {
@@ -1151,7 +1151,7 @@ class OrderShipmentStatusUpdated implements ShouldBroadcast
     use InteractsWithBroadcasting;
 
     /**
-     * Create a new event instance.
+     * Crie uma nova instância de evento
      */
     public function __construct()
     {
@@ -1400,10 +1400,10 @@ const { leaveChannel, leave, stopListening, listen } = useEcho(
     },
 );
 
-// Stop listening without leaving channel...
+// Pare de escutar sem sair do canal
 stopListening();
 
-// Start listening again...
+// Comece a escutar novamente
 listen();
 
 // Leave channel...
@@ -1425,10 +1425,10 @@ const { leaveChannel, leave, stopListening, listen } = useEcho(
     },
 );
 
-// Stop listening without leaving channel...
+// Pare de escutar sem sair do canal
 stopListening();
 
-// Start listening again...
+// Comece a escutar novamente
 listen();
 
 // Leave channel...
@@ -1451,10 +1451,10 @@ const { leaveChannel, leave, stopListening, listen } = useEcho(
     },
 );
 
-// Stop listening without leaving channel...
+// Pare de escutar sem sair do canal
 stopListening();
 
-// Start listening again...
+// Comece a escutar novamente
 listen();
 
 // Leave channel...
@@ -1779,7 +1779,7 @@ class Post extends Model
     }
 
     /**
-     * Get the channels that model events should broadcast on.
+     * Obtenha os canais nos quais os eventos de modelo devem ser transmitidos
      *
      * @return array<int, \Illuminate\Broadcasting\Channel|\Illuminate\Database\Eloquent\Model>
      */
@@ -1902,7 +1902,7 @@ public function broadcastAs(string $event): string|null
 }
 
 /**
- * Get the data to broadcast for the model.
+ * Obtenha os dados a serem transmitidos para o modelo
  *
  * @return array<string, mixed>
  */

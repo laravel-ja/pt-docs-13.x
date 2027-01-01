@@ -254,7 +254,7 @@ use Laravel\Head\ErrorPages;
 use Laravel\Head\Facades\Head;
 
 /**
- * Bootstrap any application services.
+ * Inicializar quaisquer serviços da aplicação
  */
 public function boot(): void
 {

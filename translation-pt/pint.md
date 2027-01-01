@@ -193,7 +193,7 @@ Essa regra remove todos os comentários e a prosa de docblock do seu código, ma
 
 ```php
 /**
- * Get the posts for the user. [tl! remove]
+ * Obtenha as postagens do usuário [tl! remove]
  * [tl! remove]
  * @return HasMany<Post, $this>
  */

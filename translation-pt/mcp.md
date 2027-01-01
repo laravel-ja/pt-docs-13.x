@@ -111,7 +111,7 @@ use Laravel\Mcp\Server;
 class WeatherServer extends Server
 {
     /**
-     * The tools registered with this MCP server.
+     * As ferramentas registradas neste servidor MCP
      *
      * @var array<int, class-string<\Laravel\Mcp\Server\Tool>>
      */
@@ -192,7 +192,7 @@ use Laravel\Mcp\Server\Attributes\Cacheable;
 class WeatherServer extends Server
 {
     /**
-     * Get the cache hints for individual MCP methods.
+     * Obter as dicas de cache para métodos MCP individuais
      *
      * @return array<string, \Laravel\Mcp\Server\Attributes\Cacheable>
      */
@@ -239,7 +239,7 @@ use Laravel\Mcp\Server\Tool;
 class CurrentWeatherTool extends Tool
 {
     /**
-     * Handle the tool request.
+     * Manipular a requisição da ferramenta
      */
     public function handle(Request $request): Response
     {
@@ -251,7 +251,7 @@ class CurrentWeatherTool extends Tool
     }
 
     /**
-     * Get the tool's input schema.
+     * Obter o esquema de entrada da ferramenta
      *
      * @return array<string, \Illuminate\JsonSchema\Types\Type>
      */
@@ -473,7 +473,7 @@ class CurrentWeatherTool extends Tool
             'units' => 'in:celsius,fahrenheit',
         ]);
 
-        // Fetch weather data using the validated arguments...
+        // Obter dados meteorológicos usando os argumentos validados
     }
 }
 ```
@@ -506,7 +506,7 @@ use Laravel\Mcp\Server\Tool;
 class CurrentWeatherTool extends Tool
 {
     /**
-     * Create a new tool instance.
+     * Criar uma nova instância de ferramenta
      */
     public function __construct(
         protected WeatherRepository $weather,
@@ -614,7 +614,7 @@ use Laravel\Mcp\Server\Tool;
 class CurrentWeatherTool extends Tool
 {
     /**
-     * Determine if the tool should be registered.
+     * Determinar se a ferramenta deve ser registrada
      */
     public function shouldRegister(Request $request): bool
     {
@@ -961,7 +961,7 @@ class DescribeWeatherPrompt extends Prompt
 
         $tone = $validated['tone'];
 
-        // Generate the prompt response using the given tone...
+        // Gerar a resposta do prompt usando o tom fornecido
     }
 }
 ```
@@ -992,7 +992,7 @@ use Laravel\Mcp\Server\Prompt;
 class DescribeWeatherPrompt extends Prompt
 {
     /**
-     * Create a new prompt instance.
+     * Criar uma nova instância de prompt
      */
     public function __construct(
         protected WeatherRepository $weather,
@@ -1044,7 +1044,7 @@ use Laravel\Mcp\Server\Prompt;
 class CurrentWeatherPrompt extends Prompt
 {
     /**
-     * Determine if the prompt should be registered.
+     * Determinar se o prompt deve ser registrado
      */
     public function shouldRegister(Request $request): bool
     {
@@ -1199,14 +1199,14 @@ class UserFileResource extends Resource implements HasUriTemplate
     }
 
     /**
-     * Handle the resource request.
+     * Manipular a requisição do recurso
      */
     public function handle(Request $request): Response
     {
         $userId = $request->get('userId');
         $fileId = $request->get('fileId');
 
-        // Fetch and return the file content...
+        // Obter e retornar o conteúdo do arquivo
 
         return Response::text($content);
     }
@@ -1251,13 +1251,13 @@ class UserProfileResource extends Resource implements HasUriTemplate
 
     public function handle(Request $request): Response
     {
-        // Access the extracted variable
+        // Acessar a variável extraída
         $userId = $request->get('userId');
 
         // Access the full URI if needed
         $uri = $request->uri();
 
-        // Fetch user profile...
+        // Obter o perfil do usuário
 
         return Response::text("Profile for user {$userId}");
     }
@@ -1335,7 +1335,7 @@ use Laravel\Mcp\Server\Resource;
 class WeatherGuidelinesResource extends Resource
 {
     /**
-     * Create a new resource instance.
+     * Criar uma nova instância de recurso
      */
     public function __construct(
         protected WeatherRepository $weather,
@@ -1424,7 +1424,7 @@ use Laravel\Mcp\Server\Resource;
 class WeatherGuidelinesResource extends Resource
 {
     /**
-     * Determine if the resource should be registered.
+     * Determinar se o recurso deve ser registrado
      */
     public function shouldRegister(Request $request): bool
     {
@@ -1605,7 +1605,7 @@ use Laravel\Mcp\Server\Tool;
 class ShowWeatherDashboard extends Tool
 {
     /**
-     * Handle the tool request.
+     * Manipular a requisição da ferramenta
      */
     public function handle(Request $request): Response
     {
@@ -1792,7 +1792,7 @@ use Laravel\Mcp\Response;
 use Laravel\Mcp\ResponseFactory;
 
 /**
- * Handle the tool request.
+ * Manipular a requisição da ferramenta
  */
 public function handle(Request $request): ResponseFactory
 {
@@ -1950,7 +1950,7 @@ Depois, instrua o Passport a usar essa view por meio do método `Passport::autho
 use Laravel\Passport\Passport;
 
 /**
- * Bootstrap any application services.
+ * Inicializar quaisquer serviços da aplicação
  */
 public function boot(): void
 {
@@ -2256,8 +2256,8 @@ $result = Mcp::client('github')->callTool('list_issues', [
     'repo' => 'framework',
 ]);
 
-$result->text(); // The text content of the response...
-(string) $result; // Equivalent to calling text()...
+$result->text(); // O conteúdo de texto da resposta
+(string) $result; // Equivalente a chamar text()
 $result->isError; // Whether the tool reported an error...
 $result->structuredContent;  // Structured content, if any...
 ```
@@ -2311,9 +2311,9 @@ $result = Mcp::client('github')->getPrompt('issue_to_fix_workflow', [
     'description' => 'The installation section has a typo.',
 ]);
 
-$result->text(); // The text content of the messages...
-(string) $result; // Equivalent to calling text()...
-$result->messages; // The raw messages returned by the prompt...
+$result->text(); // O conteúdo de texto das mensagens
+(string) $result; // Equivalente a chamar text()
+$result->messages; // As mensagens brutas retornadas pelo prompt
 $result->description; // The prompt description, if any...
 ```
 
@@ -2350,8 +2350,8 @@ use Laravel\Mcp\Facades\Mcp;
 
 $result = Mcp::client('github')->readResource('repo://laravel/framework/contents/README.md');
 
-$result->content(); // The content of the resource, decoding base64 blobs as needed...
-(string) $result; // Equivalent to calling content()...
+$result->content(); // O conteúdo do recurso, decodificando blobs base64 conforme necessário
+(string) $result; // Equivalente a chamar content()
 $result->mimeType(); // The MIME type of the resource, if any...
 $result->contents; // The raw contents returned by the resource...
 ```
@@ -2400,7 +2400,7 @@ test('tool', function () {
 
 ```php tab=PHPUnit
 /**
- * Test a tool.
+ * Testar uma ferramenta
  */
 public function test_tool(): void
 {

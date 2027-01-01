@@ -45,7 +45,7 @@ use Illuminate\Http\Request;
 class UserController extends Controller
 {
     /**
-     * Store a new user.
+     * Armazene um novo usuário
      */
     public function store(Request $request): RedirectResponse
     {
@@ -92,7 +92,7 @@ use Illuminate\Http\Request;
 class UserController extends Controller
 {
     /**
-     * Update the specified user.
+     * Atualize o usuário especificado
      */
     public function update(Request $request, string $id): RedirectResponse
     {

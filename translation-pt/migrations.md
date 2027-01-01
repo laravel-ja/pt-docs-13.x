@@ -103,7 +103,7 @@ return new class extends Migration
     }
 
     /**
-     * Reverse the migrations.
+     * Reverter as migrações
      */
     public function down(): void
     {

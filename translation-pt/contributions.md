@@ -113,7 +113,7 @@ Abaixo está um exemplo de um bloco de documentação válido do Laravel. Observ
 
 ```php
 /**
- * Register a binding with the container.
+ * Registre um binding no contêiner
  *
  * @param  string|array  $abstract
  * @param  \Closure|string|null  $concrete
@@ -132,7 +132,7 @@ Quando os atributos `@param` ou `@return` forem redundantes devido ao uso de tip
 
 ```php
 /**
- * Execute the job.
+ * Execute o job
  * [tl! remove]
  * @return void [tl! remove]
  */
@@ -146,7 +146,7 @@ No entanto, quando o tipo nativo for genérico, indique o tipo genérico usando 
 
 ```php
 /**
- * Get the attachments for the message.
+ * Obtenha os anexos da mensagem
  * [tl! add]
  * @return array<int, \Illuminate\Mail\Mailables\Attachment> [tl! add]
  */
